@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Ctx } from './App';
-import { addRecord, notAName, told } from './addToBrain';
+import { addRecord, notAName, told } from './brainAdd';
 
 export interface FoundReport {
   names: { name: string; count: number; sceneIds: string[]; firstSceneId: string; firstSceneTitle: string }[];

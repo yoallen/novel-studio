@@ -3,7 +3,7 @@ import type { Ctx } from './App';
 import { api } from './api';
 import { statusWord } from './status';
 import { templateFor, KIND_LABELS } from '../core/templates';
-import { addRecord, addToField, capture, type BornIn } from './addToBrain';
+import { addRecord, addToField, capture, type BornIn } from './brainAdd';
 
 // Kinds a writer adds words to from the page. Notes, questions and the plan's own cards are not offered.
 const NOT_OFFERED = new Set(['question', 'idea', 'thought', 'note', 'scene_plan', 'storyworld', 'interview', 'act', 'sequence']);
