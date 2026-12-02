@@ -11,6 +11,9 @@ module.exports = {
   // an installed Writeous instead of sitting beside it.
   appId: 'org.yolandaallen.writeous',
   productName: 'Mosaic & Ink',
+  // Windows install folders cannot take the ampersand here, so the program file and its folder are
+  // spelled out. Everything she sees (Start menu, desktop, window, uninstall list) says Mosaic & Ink.
+  executableName: 'Mosaic and Ink',
   extraMetadata: { name: 'mosaic-and-ink', productName: 'Mosaic & Ink' },
   files: [...base.files, '!node_modules/@anthropic-ai/**'],
   extraResources: [],

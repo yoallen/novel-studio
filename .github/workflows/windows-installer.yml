@@ -33,6 +33,7 @@ jobs:
         include:
           - edition: canon
             name: Story Canon
+            install: Story Canon
             folder: Story Canon
             port: 47321
             log: story-canon.log
@@ -40,6 +41,7 @@ jobs:
             config: ''
           - edition: mosaic
             name: Mosaic & Ink
+            install: Mosaic and Ink
             folder: Mosaic & Ink
             port: 47331
             log: mosaic-and-ink.log
@@ -67,7 +69,7 @@ jobs:
         run: |
           $setup = Get-ChildItem release\*.exe | Select-Object -First 1
           Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
-          $exe = Join-Path $env:LOCALAPPDATA 'Programs\${{ matrix.folder }}\${{ matrix.name }}.exe'
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\${{ matrix.install }}\${{ matrix.install }}.exe'
           if (-not (Test-Path $exe)) { Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs') -Recurse -Depth 2 | Select-Object FullName; throw "Not installed where expected" }
           $p = Start-Process -FilePath $exe -PassThru
           $ok = $false
