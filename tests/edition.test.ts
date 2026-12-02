@@ -42,7 +42,7 @@ describe('the two editions', () => {
     expect(brand.motto).toBe('Story Canon remembers. You decide.');
     const chapters = guide(text.forEdition, []);
     expect(chapters.map(([, t]) => t).join('\n')).not.toMatch(/<!--(no)?ai/);
-    expect(chapters.find(([f]) => f.startsWith('09-'))![1]).toContain('The collaborator');
+    expect(chapters.find(([f]) => f.startsWith('09-'))![1]).toContain('The Sounding Board');
     expect(deadLinks(chapters)).toEqual([]);
   });
 
@@ -52,7 +52,7 @@ describe('the two editions', () => {
     expect(brand.motto).toBe('. . . until the book is finished.');
     const chapters = guide(text.forEdition, ['09-collaborator.md']);
     const all = chapters.map(([, t]) => t).join('\n');
-    expect(all).not.toMatch(/collaborator|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b|Story Canon|<!--|nothing gets lost|remembers\. You decide/);
+    expect(all).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b|Story Canon|<!--|nothing gets lost|remembers\. You decide/);
     expect(all).toContain('Welcome to Writeous');
     expect(deadLinks(chapters)).toEqual([]);
   });

@@ -15,6 +15,7 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - AI is built in as a switch in Settings. It starts OFF on a new install; the writer opts in. Her stance: use the technology responsibly and honestly.
 - Off looks exactly like Writeous today (no collaborator, no Ask about this, no Conversations, no About you, a guide that never mentions it). On looks like Story Canon. Build: move HAS_AI and HAS_CONVERSATIONS from build time to a setting; the markers in the screens and the guide already divide the two. The Story Brain is not AI and is there either way.
 - Brand draft (her brief, 2026-12-02): Magician leads (her notes and ingredients become a finished book, "a gorgeous dinner"), Caregiver supports (nothing lost, nothing missing, she feels "I did it"), Maverick is the edge (the writer chooses, and uses it honestly), Explorer as a quality (never hemmed in or locked into decisions). Ranking still hers to confirm.
+- Renamed (Yolanda, 2026-12-02): the collaborator is now **the Sounding Board**, because "collaborator" implies the AI shares the work. No "AI" tag beside the name (she found it redundant); Settings, the turn-on question and Help say plainly that it is an AI. She considered a human name (Jeffrey, Gio) and chose against it.
 - Next: a mockup of the switch for her approval. I Declare War stays in Story Canon until she moves it.
 
 ## Two editions: hers, and one with no AI (Yolanda, 2026-12-01)

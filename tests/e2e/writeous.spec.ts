@@ -38,7 +38,7 @@ test('Writeous has its own name, its own line, and no trace of an AI', async ({ 
   if (shot('w-record')) await page.screenshot({ path: shot('w-record') });
 
   await views.getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByRole('tab', { name: /The collaborator/ })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /The Sounding Board/ })).toHaveCount(0);
   await expect(page.getByRole('tab', { name: /About you/ })).toHaveCount(0);
   await expect(page.getByText(/Writeous, version/)).toBeVisible();
   if (shot('w-settings')) await page.screenshot({ path: shot('w-settings') });
@@ -47,7 +47,7 @@ test('Writeous has its own name, its own line, and no trace of an AI', async ({ 
   await expect(page.getByRole('heading', { name: 'Welcome to Writeous' })).toBeVisible();
   if (shot('w-help')) await page.screenshot({ path: shot('w-help') });
   const body = await page.locator('body').innerText();
-  expect(body).not.toMatch(/collaborator|ChatGPT|Claude|Story Canon/);
+  expect(body).not.toMatch(/collaborator|Sounding Board|ChatGPT|Claude|Story Canon/);
 
   // The server agrees: no collaborator to ask.
   expect((await request.get(`/api/projects/${pid}/ai`, { headers: H })).status()).toBe(404);

@@ -78,9 +78,9 @@ describe('behind-the-scenes steps and citation markers are kept but never shown 
 
 describe('one name for the AI partner (finding 198)', () => {
   it('names the collaborator the same way everywhere, and keeps another app its own name', () => {
-    expect(aiName('Collaborator')).toBe('the collaborator');
-    expect(aiName('assistant')).toBe('the collaborator');
-    expect(aiName('')).toBe('the collaborator');
+    expect(aiName('Collaborator')).toBe('the Sounding Board');
+    expect(aiName('assistant')).toBe('the Sounding Board');
+    expect(aiName('')).toBe('the Sounding Board');
     expect(aiName('CHATGPT (multimodal_text)')).toBe('CHATGPT');
     expect(aiName('Claude')).toBe('Claude');
   });
