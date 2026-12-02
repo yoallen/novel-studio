@@ -9,6 +9,14 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - High Beam (her phrase): a deliberate way to see further when she chooses to, then dip back. Mockups and her approval first.
 - Weigh every after-November item against this: does it light the next few feet of road, or does it make her stare at the whole map?
 
+## Two editions: hers, and one with no AI (Yolanda, 2026-12-01)
+
+- Decided after the AI-detection posts on Instagram: the climate treats any AI use as guilt, so authors may not buy a writing program with AI in it, even switched off.
+- Her copy keeps the AI and gets the updates she wants first. Once it is designed the way she likes, a second edition is made with no AI in it at all. That is the version to sell.
+- Build it as one codebase with two builds (an edition setting at build time), not a separate copy of the program, so every fix lands in both. The no-AI build leaves the collaborator code out of the installer entirely, not just hidden.
+- Honest wording: "nothing in here can write for you" or "no AI in the program." Not "made without AI": the program was built with AI help, and some teaching text was drafted with it (see below). Before selling, decide whether to rewrite that teaching text in her own words.
+- Companion idea, not yet decided: an authorship record (Story Trail, earlier versions, daily counts, pasted or imported text marked as such), kept on the author's computer and shared only if she chooses.
+
 ## Later: series, companion novels and starter kits
 
 Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, Flynn, Miller).
@@ -22,7 +30,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - **Parts from imports.** Bringing in a manuscript should turn its "Part One" headings into parts, not chapter notes.
 - **Parts in exports.** Parts show in the Writing Room; exported books should also print a part page (Part One: Winter) before its first chapter.
 
-## AI only if you invite it (closer to selling)
+## AI only if you invite it (closer to selling; for her edition, now that the sold edition has no AI)
 
 - **An "I don't use AI" setting.** Hides every trace of the collaborator: no Ask about this, no Conversations prompts, no AI wording anywhere. With no key the program already sends nothing; this makes that visible.
 - **Visible AI layers, chosen one by one.** Two kinds, shown separately:
