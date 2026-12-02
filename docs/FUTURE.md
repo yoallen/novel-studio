@@ -176,6 +176,14 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Decided (Yolanda, 2026-12-02): it must work for pantsers, plotters and everyone between. "New" means on her pages but nowhere in the Story Brain or the plan. For a pantser that is most of what she writes, so this becomes how her Story Brain gets built, from the pages: offers come grouped, with add-all, skip and later. For a plotter it also notices where the pages went somewhere the plan didn't, and offers Update the plan, Keep the plan, or I'm not sure yet (her addition, 2026-12-02: it becomes a question in the Story Brain, marked Still open); never framed as a mistake (her rule: if the page does a job better than the plan, the page wins).
 - Mockups and her approval first.
 
+## Words a stranger understands: I've got it (Yolanda, 2026-12-02)
+
+- Her point: Settings' "Kept for you" section speaks her private I Declare War language ("it's on you now", "Mine to choreograph"); a new writer would not understand it.
+- Decided: the mark becomes a **tag** named **I've got it** (her pick); the Story Brain list carries the same name. A tag has three stages for the work: **I've got it** (waiting on me), **On hold** (set aside), **It's handled** (done). Only the writer moves work to It's handled; the program may suggest, never mark it.
+- Decided: the words for decisions change for new novels: **Developing** becomes **Thinking about it**, **Still open** becomes **I'm not sure**; **Decided** stays. Her reasons: the old words are vague or "computer speak"; the new ones are the writer's own voice. Proposed sentence case, to match the program's labels (her call). About 165 places across screens, teaching and guide.
+- Plain explanation at the top of the section; plain starting kinds for new novels; her I Declare War keeps its own words (settings are per novel). Fix: the hint pointing to About you while the Sounding Board is off.
+- Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
