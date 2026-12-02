@@ -166,6 +166,14 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - NOT for the program: "Applying It to Your Comedy" and "Questions for Your Story" belong to her book.
 - Before building: check every number against Brody's book itself, write in Story Canon's own words, credit as the beat pages do, and include it in the rights review. Mockups and her approval first.
 
+## Add it to the story the moment it comes (Yolanda, 2026-12-02; before DOSS drafting, Dec 14)
+
+- Her discovery drafting I Declare War: in the last two chapters, new characters, facts, scenes and turning points arrived while she wrote. She needs to add them to the story right then: write, realize it, click, "Add this to XYZ."
+- Today: Capture (Ctrl+Shift+N) keeps her on the page but only sorts into thought, question or idea. It cannot make a new character or put words on an existing record's field.
+- Proposed, part one (from the page): select words, then a shortcut or right-click, **Add to Story Brain**: new character, place or thing named from the selection; add to an existing record and field; a question or idea; or decide later. Lands in pencil (a discovery, not a decision; her fear of being locked in early), and the record remembers the scene it was born in.
+- Part two (her idea): the program notices what is new in her pages that is not in the plan and offers to add it. Without AI: names that match no record, and scenes with no plan or beat. With the Sounding Board on: facts, relationships and turning points, offered as suggestions. Never while she types (her no-critique-while-drafting rule); offered at a natural stop. Offer, never add on its own.
+- Mockups and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
