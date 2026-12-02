@@ -82,7 +82,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 ## The tagline (Yolanda, 2026-10-28)
 
 - The current line, "Where your story takes shape, and nothing gets lost.", is a placeholder. Her brand judgment: "this is not it." It stays until she finds the real one.
-- Her new line (2026-12-01): ". . . until the book is finished." Spaced ellipsis as book publishers set it (or the single … character), lowercase "until" because "it carries the feeling," period at the end. Born from "what she needs to keep writing until the book is finished." Short form where space is tight: "until the book is finished." Before it goes in the program: check nobody else uses it.
+- Her new line (2026-12-01): ". . . until the book is finished." Spaced ellipsis as book publishers set it (or the single … character), lowercase "until" because "it carries the feeling," period at the end. It replaces the motto "Story Canon remembers. You decide." (her correction). Born from "what she needs to keep writing until the book is finished." Short form where space is tight: "until the book is finished." Before it goes in the program: check nobody else uses it.
 
 ## Before Story Canon is sold: a rights review (Yolanda asked, 2026-10-28)
 
