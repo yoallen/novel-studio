@@ -23,6 +23,15 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - Decided (Yolanda, 2026-12-01): Focus means nothing outside Story Canon. With Focus on, the research pane and "Open in my browser" are gone, and so is anything else that reaches the web. Story Canon can't stop other programs on the computer (that takes a blocker like Freedom or Cold Turkey); full screen makes leaving a deliberate act.
 - Companion idea, not yet decided: an authorship record (Story Trail, earlier versions, daily counts, pasted or imported text marked as such), kept on the author's computer and shared only if she chooses.
 
+## What a writer needs, and three things missing (agreed by Yolanda, 2026-12-01)
+
+- The lens for sorting every idea: what a writer needs to keep writing until the book is finished. Safety of her words; starting in seconds; not holding the whole story in her head; a way out when stuck that doesn't write for her; progress that feels like her book; permission; pride in the place she works; a way to finish and leave.
+- Missing, and none needs AI:
+  - **The hat inside Story Canon.** Her predicament deck (Situations, Wrinkles, Prices, Clocks, and a writer-stuck suit) as the no-AI edition's way out when stuck. Open question: the deck is also planned as its own business, so decide whether Story Canon carries the whole deck, a starter set, or links to it.
+  - **A self-editing pass for revision.** Rules-based, not AI: adverbs, filler words, weak verbs, repeated words, counted on her own words. Never shown while drafting (her no-critique rule); offered only in revision.
+  - **An ownership promise, said plainly.** Your book lives on your computer, leaves in standard files whenever you want, is never held behind a subscription, and is never training data.
+- Also for DOSS before Dec 14: the scratch pad (below).
+
 ## A scratch pad for processing (Yolanda, 2026-10-18; raised again 2026-12-01)
 
 - Her words (Dec 1): while drafting I Declare War, "I need a scratch pad. I need a place to write out some notes. And this place should not be riding in the novel. It should be outside of where I'm actually writing my story. But it's about my story because it's me taking notes. It's me processing."
