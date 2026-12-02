@@ -86,11 +86,12 @@ The name Story Canon uses for you in this novel. A gray line under the box tells
 - It uses the first word of this box, and the line says: "Mosaic & Ink calls you by the first word of your name." <!--noai-line-->
 - If not, it uses the first word of this box, and the line says: "Story Canon calls you by your first name here, unless you give it another in About you (page 5)." <!--ai-line-->
 
-This box is used for three things: <!--ai-line-->
-This box is used for two things: <!--noai-line-->
+This box is used for three things: <!--ai-line--><!--canon-line-->
+This box is used for two things: <!--ai-line--><!--mosaic-line-->
+This box is used for one thing: <!--noai-line-->
 
 - **The name on your messages** in conversations with the Sounding Board. Messages you send are signed with this box exactly as you typed it. <!--ai-line-->
-- **The Kept for you marker**, through your <!--ai-->About you name or your <!--/ai-->first name (see [Settings: the Kept for you marker](#settings-the-kept-for-you-marker)).
+- **The Kept for you marker**, through your <!--ai-->About you name or your <!--/ai-->first name (see [Settings: the Kept for you marker](#settings-the-kept-for-you-marker)). <!--canon-line-->
 - **The author name on exports**, unless you set a pen name in the next box.
 
 **This looks wrong but is fixable in one step.** A novel that came to you from someone else, such as an archive a friend sent, arrives with that person's name in this box. Your messages in its conversations will be signed with their name until you change it. Type your own name here and press **Save settings**. <!--ai-line-->
@@ -261,6 +262,7 @@ Renaming changes only the word on screen. It never changes what the status means
 
 **The common mistake** is renaming two statuses to the same word. Story Canon lets you, but you will no longer be able to tell them apart by name, only by their ink.
 
+<!--canon-->
 ### Settings: the Kept for you marker
 
 **Kept for you** is a mark you can put on any record or scene to say "this one is mine." You set it from the **Kept for you** dropdown near the top of a record, or the **Kept for you to write or decide** box in a scene's plan. The <!--ai-->Sounding Board never drafts anything carrying it, and the <!--/ai-->Story Brain lists everything marked this way under **Kept for you**.
@@ -274,7 +276,15 @@ The box **The marker for what is yours to write or decide** holds the words of t
 **Other markers for work you keep (one per line)** lists more specific "mine" marks, which say what kind of work waits for you. The gray line under the label explains: "Different kinds of work you keep for yourself, such as Mine to build or Mine to choreograph." The starting list is **Mine to write**, **Mine to build**, **Mine to design**, **Mine to choreograph**, **Mine to time**, **Mine to escalate** and **Mine to settle**; what each one means is in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
 
 Add your own, one per line, such as "Mine to research." Delete a line to remove a marker. Press **Save settings**. Every marker on this list, plus the main one, appears in the **Kept for you** dropdown on records and scenes.
+<!--/canon-->
+<!--mosaic ### Settings: I've got it
 
+Page **3 Writing** has a section headed **I've got it**. It explains the tag in one paragraph: "Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under I've got it, so you always see what is waiting on you."--><!--ai--><!--mosaic  With the Sounding Board on, one more sentence follows: "The Sounding Board can talk about tagged work with you, but never writes it."--><!--/ai--><!--mosaic 
+
+Under it are the three stages, each with its line: **I've got it** (waiting on you), **On hold** (set aside for now) and **It's handled** (done; it leaves the list, and the record remembers).
+
+There is nothing to fill in here. The stages are the same in every novel, so a tag means the same thing wherever you see it. You tag work from the **Tag** dropdown on a record, a beat or a scene's plan; see [I've got it: work you will handle yourself](#ive-got-it-work-you-will-handle-yourself).
+-->
 <!--ai-->
 ## Settings: the Sounding Board
 
@@ -328,7 +338,7 @@ The switch is for the whole program, every novel in your library. Each novel the
 
 | Question | What it is used for |
 | --- | --- |
-| **What should I call you?** | The name Story Canon and the Sounding Board call you. It also goes into the Kept for you marker. |
+| **What should I call you?** | The name Story Canon and the Sounding Board call you.<!--canon--> It also goes into the Kept for you marker.<!--/canon--> |
 | **Your pronouns** | So the Sounding Board never assumes. Click a suggestion (she/her, he/him, they/them, she/they, he/they, ze/zir, any pronouns, just my name) or type your own. |
 | **How do you find your story?** | **I plot first**, **I find the story as I write**, **Somewhere in between**, or your own words. The Sounding Board fits its help to how you work. |
 | **How long have you been writing?** | Years, books finished, or "this is my first." |

@@ -273,6 +273,7 @@ For a novel, use **Novel percentages (Brody)**. The Snyder numbers come from a 1
 
 ## Questions about settings, drafts and the book's shape
 
+<!--canon-->
 ### The "Kept for you" marker shows the wrong name, or no name.
 
 It uses your name from **About you**, or the first word of **Your name** in Settings. Fix either one and press **Save settings**. See [Settings: the Kept for you marker](#settings-the-kept-for-you-marker).
@@ -280,6 +281,7 @@ It uses your name from **About you**, or the first word of **Your name** in Sett
 ### What is the difference between "Mine to write" and "Mine to choreograph"?
 
 Each names the kind of work waiting for you: writing it, staging the movement, timing the reveal, and so on.<!--ai--> The Sounding Board drafts none of them.<!--/ai--> See [Settings: other markers for work you keep](#settings-other-markers-for-work-you-keep).
+<!--/canon-->
 
 ### The circle beside my scene does not match how much I wrote.
 

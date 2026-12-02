@@ -5,6 +5,7 @@ import { worldbuildingOn } from './catalog.js';
 import { CONDITIONAL_GROUPS, CHARACTERISTIC_FIELDS, STORY_TYPES } from './catalog.js';
 import { methods } from './methods.js';
 import { SETTING_WORDS } from './trailwords.js';
+import { TAG_HANDLED } from './labels.js';
 import { settingsOf, mergeSettings, ProjectSettings, pausePush, resumePush, endPushEarly } from './settings.js';
 import { templateFor, FieldDef, KIND_LABELS, BEAT_BOARD_FIELDS } from './templates.js';
 import { Store, Row, IdRow, withFields, NotFoundError, ValidationError, ConflictError, nowIso, newId } from './store.js';
@@ -604,9 +605,9 @@ export class Brain {
        GROUP BY e.id, s.field ORDER BY e.kind, e.title, s.field`,
     ).all(projectId) as Row[];
     const questions = this.store.db.prepare("SELECT id, title, body, attrs_json, created_at FROM elements WHERE project_id=? AND kind='question' AND state='open' AND deleted_at IS NULL ORDER BY created_at").all(projectId) as Row[];
-    const reserved = this.store.db.prepare(
+    const reserved = (this.store.db.prepare(
       "SELECT 'element' AS what, id, title, kind, reserved FROM elements WHERE project_id=? AND reserved IS NOT NULL AND deleted_at IS NULL UNION ALL SELECT 'scene' AS what, id, title, 'scene' AS kind, reserved FROM scenes WHERE project_id=? AND reserved IS NOT NULL AND deleted_at IS NULL",
-    ).all(projectId, projectId) as Row[];
+    ).all(projectId, projectId) as Row[]).filter((r) => r.reserved !== TAG_HANDLED);
     const pending = [...this.proposals(projectId, 'pending'), ...this.proposals(projectId, 'deferred')];
     // Field names as she sees them on the record, with the kind of record they belong to.
     const label = this.fieldLabeler(projectId);

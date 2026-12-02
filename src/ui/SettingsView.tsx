@@ -1,6 +1,8 @@
 import { Pages } from './Pages';
 import { BRAND } from '../brand';
-import { HAS_AI, SOUNDING_BOARD_SWITCH } from '../edition';
+import { HAS_AI, SOUNDING_BOARD_SWITCH, EDITION_ID } from '../edition';
+
+const MOSAIC = EDITION_ID === 'mosaic';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { SyncSettings } from './SyncViews';
@@ -80,7 +82,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ...(MOSAIC ? [['set-tag', "I've got it"]] as [string, string][] : []), ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -173,18 +175,35 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         <button className="btn small" onClick={() => { let label = 'New step', key = keyFor(label), n = 2; while (ladder.some((x) => x.key === key)) key = `${keyFor(label)}_${n++}`; setLadder([...ladder, { key, label, drafted: true }]); }}>Add a step</button>
       </section>
 
+      {MOSAIC && (
+        <section className="section settings-section" id="set-tag" aria-label="I've got it">
+          <h2>I've got it</h2>
+          <p>Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under <strong>I've got it</strong>, so you always see what is waiting on you.{HAS_AI ? ' The Sounding Board can talk about tagged work with you, but never writes it.' : ''}</p>
+          <p>A tag moves through three stages as you work:</p>
+          <dl className="tag-stages">
+            <dt>I've got it</dt><dd>Waiting on you.</dd>
+            <dt>On hold</dt><dd>Set aside for now.</dd>
+            <dt>It's handled</dt><dd>Done. It leaves the list, and the record remembers.</dd>
+          </dl>
+        </section>
+      )}
+
       <section className="section settings-section" id="set-words">
         <h2>Words for decisions</h2>
-        <p className="muted small">The words shown everywhere for how settled something is. Change any of them to your own.</p>
+        <p className="muted small">The words shown everywhere for how settled {MOSAIC ? 'an idea' : 'something'} is. Change any of them to your own.</p>
         <div className="cols">
           {(Object.keys(DEFAULT_STATUS_LABELS) as (keyof typeof DEFAULT_STATUS_LABELS)[]).map((k) => (
             <label key={k} className="field"><span>Shown instead of "{DEFAULT_STATUS_LABELS[k]}"</span>
               <input type="text" value={s.statusLabels[k] ?? DEFAULT_STATUS_LABELS[k]} onChange={(e) => setS({ ...s, statusLabels: { ...s.statusLabels, [k]: e.target.value } })} /></label>
           ))}
+          {!MOSAIC && (
           <label className="field"><span>The marker for what is yours to write or decide</span><input type="text" value={fillName(s.ownedLabel)} onChange={(e) => setS({ ...s, ownedLabel: unfillName(e.target.value) })} /><small className="muted">{callName ? `Your name, ${callName}, comes from ${(about?.name ?? '').trim() ? 'About you' : 'Your name above'} and follows it if it changes.` : 'Add your name in About you and it appears here.'}</small></label>
+          )}
         </div>
+        {!MOSAIC && (
         <label className="field"><span>Other markers for work you keep (one per line)</span><small className="muted" style={{ display: 'block', marginBottom: '0.3rem' }}>Different kinds of work you keep for yourself, such as Mine to build or Mine to choreograph. Marking a record or scene with one shows at a glance what kind of work waits for you there.</small>
           <textarea rows={4} value={(s.reservedMarkers as string[]).join('\n')} onChange={(e) => setS({ ...s, reservedMarkers: e.target.value.split('\n').map((x) => x.trim()).filter(Boolean) })} /></label>
+        )}
       </section>
 
         </>) },

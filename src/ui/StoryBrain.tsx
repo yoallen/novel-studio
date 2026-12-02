@@ -1,5 +1,7 @@
 import { KIND_LABELS } from '../core/templates';
-import { HAS_AI, HAS_CONVERSATIONS } from '../edition';
+import { HAS_AI, HAS_CONVERSATIONS, EDITION_ID } from '../edition';
+
+const MOSAIC = EDITION_ID === 'mosaic';
 import { Pages } from './Pages';
 import { slug } from './Help';
 import { KindTeach } from './Teach';
@@ -131,7 +133,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
                   <div className="small faint">For <button className="btn link small" onClick={() => setSel({ kind: 'element', id: x.element_id })}>{x.element_title}</button>, {String(x.field).replace(/^x_/, '').replace(/_/g, ' ')}{x.speaker_name ? `, from ${x.speaker_name}` : ''}</div>
                   <div className="row" style={{ marginTop: '0.3rem' }}>
                     <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'established', replaceCurrent: true }).then(load)}>Accept as {statusWord(ctx.settings, 'established')}</button>
-                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'developing' }).then(load)}>Accept as {statusWord(ctx.settings, 'developing')}</button>
+                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'developing' }).then(load)}>{MOSAIC ? "I'll think about it" : <>Accept as {statusWord(ctx.settings, 'developing')}</>}</button>
                     <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'set_aside' }).then(load)}>No, set it aside</button>
                   </div>
                 </li>
@@ -208,8 +210,8 @@ function ChoicesAhead({ ctx, onOpen, onNotes }: { ctx: Ctx; onOpen: (id: string)
             <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((c: any) => <li key={c.element_id + c.field} className="st" data-s="developing"><button className="btn link" onClick={() => onOpen(c.element_id)}>{c.element_title}</button>, {c.field_label} <span className="faint small">({c.options === 1 ? 'one idea so far' : `${c.options} ideas side by side`})</span></li>)}</ul></div>))}</section>) },
         { title: `Questions I have (${m.questions.length})`, filled: m.questions.length > 0, content: (
           <section><p className="small muted">Your open questions, the same ones kept in Questions and ideas. <button className="btn link small" onClick={onNotes}>Open Questions and ideas</button></p>{m.questions.length === 0 ? <p className="muted small">None open.</p> : <ul className="list">{m.questions.map((q: any) => <li key={q.id} className="st" data-s="unanswered"><button className="btn link" style={{ textAlign: 'left' }} onClick={() => onOpen(q.id)}><RefText text={q.title} inert /></button></li>)}</ul>}</section>) },
-        { title: `Kept for you (${m.reserved.length})`, filled: m.reserved.length > 0, content: (
-          <section>{m.reserved.length === 0 ? <p className="muted small">Nothing marked.</p> : <ul className="list">{m.reserved.map((r: any) => <li key={r.id}>{r.what === 'element' ? <button className="btn link" onClick={() => onOpen(r.id)}>{r.title}</button> : <span>{r.title} (scene)</span>} <span className="hers">{r.reserved}</span></li>)}</ul>}</section>) },
+        { title: `${MOSAIC ? "I've got it" : 'Kept for you'} (${m.reserved.length})`, filled: m.reserved.length > 0, content: (
+          <section>{m.reserved.length === 0 ? <p className="muted small">{MOSAIC ? 'Nothing tagged.' : 'Nothing marked.'}</p> : <ul className="list">{m.reserved.map((r: any) => <li key={r.id}>{r.what === 'element' ? <button className="btn link" onClick={() => onOpen(r.id)}>{r.title}</button> : <span>{r.title} (scene)</span>} <span className="hers">{r.reserved}</span></li>)}</ul>}</section>) },
         { title: `Suggestions waiting (${m.pending.length + (m.slips ?? 0)})`, filled: m.pending.length + (m.slips ?? 0) > 0, content: (
           <section><p className="small">{m.pending.length + (m.slips ?? 0) === 0 ? 'None.' : `${m.pending.length + (m.slips ?? 0)} waiting for you, in Suggestions waiting in the list on the left.`}</p></section>) },
       ]} />

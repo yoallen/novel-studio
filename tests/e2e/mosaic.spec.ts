@@ -19,6 +19,7 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await newNovel(page, 'The Death of Sabrina Sawyer');
   const views = page.getByRole('navigation', { name: 'Views' });
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /Loose ends/ })).toBeVisible();
   if (shot('w-home')) await page.screenshot({ path: shot('w-home') });
 
   await heroWrite(page).click(); await editor(page).click();
@@ -33,12 +34,19 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await page.getByLabel('New Character').fill('Bria');
   await page.getByRole('button', { name: 'Add character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Bria');
-  await expect(page.getByText('Kept for you').first()).toBeVisible();
+  // Mosaic & Ink's words: a Tag, and the writer's own words for how settled an idea is.
+  await expect(page.getByLabel('Tag')).toBeVisible();
+  await expect(page.getByText('Thinking about it (pencil)')).toBeVisible();
+  await expect(page.getByText("I'm not sure (a blank line)")).toBeVisible();
   await expect(page.getByRole('button', { name: 'Ask about this' })).toHaveCount(0);
   if (shot('w-record')) await page.screenshot({ path: shot('w-record') });
 
   await views.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByRole('tab', { name: /About you/ })).toHaveCount(0);
+  await page.getByRole('tab', { name: /Writing/ }).click();
+  await expect(page.getByRole('heading', { name: "I've got it" })).toBeVisible();
+  await expect(page.getByText('Shown instead of "Thinking about it"')).toBeVisible();
+  if (shot('w-tag-settings')) { await page.getByRole('heading', { name: "I've got it" }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-tag-settings') }); }
   await page.getByRole('tab', { name: /The Sounding Board/ }).click();
   const board = page.locator('#set-collab');
   await expect(board.getByText('Off', { exact: true })).toBeVisible();

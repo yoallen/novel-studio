@@ -1,4 +1,5 @@
 import { BRAND } from '../brand';
+import { LOOSE_ENDS } from '../core/labels';
 import { Pages } from './Pages';
 import { CoachCard } from './Coach';
 import { useEffect, useState } from 'react';
@@ -97,7 +98,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
       <LaterList ctx={ctx} limit={8} />
 
         </>) },
-        { title: 'Still open', filled: w.openQuestions.length + w.decisions.length + w.recentCaptures.length + w.openTrail.length > 0, content: (
+        { title: LOOSE_ENDS, filled: w.openQuestions.length + w.decisions.length + w.recentCaptures.length + w.openTrail.length > 0, content: (
       <div className="cols where-cols">
         <section aria-labelledby="wq-h">
           <h3 id="wq-h">Questions still open</h3>

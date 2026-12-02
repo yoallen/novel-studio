@@ -41,7 +41,7 @@ The page is the middle of the room, and the only part you truly need.
 
 **The word line.** Under the last sheet is a small gray line that counts the scene, its chapter and the whole novel, for example *Scene: 607 words, about 2½ pages. Chapter: 1,733 words, about 7 pages. Novel: 3,620 words, about 14½ pages.* Below it is **New chapter** with its keys, *Ctrl+Shift+Enter* (see [Writing Room: adding chapters and scenes](#writing-room-adding-chapters-and-scenes)), then *Today's goal: 1,743 words.* once you have set a daily goal or a writing push (see [Goals, sprints and November](#goals-sprints-and-november)). On the right is a reminder, *Ctrl+Shift+L leaves a note for later*, which [Writing Room: notes for later](#writing-room-notes-for-later) explains. (The reminder is hidden while the door is closed; see [Goals: door closed](#goals-door-closed).) Notes for later are never counted in the scene's words or its pages.
 
-**If the scene is kept for you.** When a scene is marked in **Kept for you to write or decide** (see [Writing Room: kept for you to write or decide](#writing-room-kept-for-you-to-write-or-decide)), the marker, such as *Mine to write*, appears just above the title, so you see it every time you open the page.
+<!--canon-->**If the scene is kept for you.** When a scene is marked in **Kept for you to write or decide** (see [Writing Room: kept for you to write or decide](#writing-room-kept-for-you-to-write-or-decide)), the marker, such as *Mine to write*, appears just above the title, so you see it every time you open the page.<!--/canon--><!--mosaic **If the scene is tagged.** When a scene has a tag (see [Writing Room: the tag](#writing-room-the-tag)), the stage, such as *I've got it*, appears just above the title, so you see it every time you open the page.-->
 
 **Example.** You open the Writing Room for the first time on *The Keeper of Gull Point*. The book has no scenes yet, so Story Canon makes Chapter 1 with one empty scene, *Scene 1*, and opens it. You click the title, type *The empty boat*, press **Enter**, and start: *The boat came in on the morning tide with nobody in it.* The word line says *Scene: 11 words, under half a page.*, and the sheet's foot says *1*.
 
@@ -343,6 +343,7 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 
 **Example.** *The empty boat* is told through Marisol, so you choose **Marisol Vega**. A later scene in the harbor office is told through Cyrus, so there you choose **Cyrus Hale**.
 
+<!--canon-->
 ### Writing Room: kept for you to write or decide
 
 **What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The Sounding Board may talk about a marked scene, but it never writes or decides that part for you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for you** mark that records and beats have, with the same choices; every choice is explained in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
@@ -352,7 +353,15 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 **How to use it.** Open the dropdown and choose a marker; choose **Not marked** to clear it. The gray line under the dropdown explains the choice you picked, and the marker appears above the scene's title on the page.
 
 **Example.** The scene where Marisol finally says Eli's name aloud is one you want to write without help. You choose **Mine to write**, and *Mine to write* appears above the scene's title.
+<!--/canon-->
+<!--mosaic ### Writing Room: the tag
 
+**What it is.** This dropdown, **Tag**, marks the scene **I've got it**: yours to handle yourself.--><!--ai--><!--mosaic  The Sounding Board may talk about a tagged scene, but it never writes it.--><!--/ai--><!--mosaic  It is the same tag that records and beats have, with the same three stages, all explained in [I've got it: work you will handle yourself](#ive-got-it-work-you-will-handle-yourself).
+
+**How to use it.** Open the dropdown and choose a stage; choose **Not tagged** to clear it. The gray line under the dropdown explains the stage you picked, and the tag appears above the scene's title on the page.
+
+**Example.** The scene where Marisol finally says Eli's name aloud is one you want to write yourself. You choose **I've got it**, and *I've got it* appears above the scene's title. When the scene is written, you choose **It's handled**.
+-->
 ### Writing Room: this draft is settled
 
 **What it is.** A checkbox: **This draft is settled: the page wins over the plan**. Tick it once the scene reads the way you want. From then on, where the page and the plan disagree, the page is the truth and the old plan becomes history.

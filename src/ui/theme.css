@@ -807,6 +807,10 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .board-list { line-height: 1.7; }
 .board-line { font-family: var(--book); font-style: italic; color: var(--margin); margin: 1.2rem 0; }
 #set-collab .board-off { margin-top: 1.2rem; }
+/* I've got it: the tag's three stages, each with its one line. */
+.tag-stages { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.4rem; margin: 0.4rem 0 0.5rem; }
+.tag-stages dt { font-weight: 700; font-family: var(--ui); }
+.tag-stages dd { margin: 0; font-size: 0.875rem; align-self: center; }
 #set-collab:has(.board-state) { padding-bottom: 1.4rem; }
 .save-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; margin: 2rem 0 0; padding: 0.8rem 0; background: var(--page); border-top: 1px solid var(--line-strong); }
 .save-bar-status { font-size: 0.9375rem; color: var(--muted); }

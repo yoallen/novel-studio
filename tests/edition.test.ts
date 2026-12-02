@@ -118,4 +118,33 @@ describe('the two editions', () => {
       expect((await app.inject({ method: 'PUT', url: '/api/sounding-board', headers, payload: JSON.stringify({ on: false }) })).statusCode).toBe(400);
     } finally { await app.close(); rmSync(dir, { recursive: true, force: true }); }
   });
+
+  it("Mosaic & Ink speaks in the writer's own words, and handled work leaves I've got it", async () => {
+    const { app: mod } = await as('mosaic');
+    const labels = await import('../src/core/labels.js');
+    const settings = await import('../src/core/settings.js');
+    expect(labels.DEFAULT_STATUS_LABELS.developing).toBe('Thinking about it');
+    expect(labels.DEFAULT_STATUS_LABELS.unanswered).toBe("I'm not sure");
+    expect(labels.LOOSE_ENDS).toBe('Loose ends');
+    // A novel saved with Story Canon's starting words gets Mosaic & Ink's; words she changed stay.
+    const old = settings.settingsOf({ settings: { ownedLabel: "{author}, it's on you now", reservedMarkers: ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'] } });
+    expect([old.ownedLabel, ...old.reservedMarkers]).toEqual(["I've got it", 'On hold', "It's handled"]);
+    const own = settings.settingsOf({ settings: { ownedLabel: 'Mine, all mine', reservedMarkers: ['Mine to sing'] } });
+    expect([own.ownedLabel, ...own.reservedMarkers]).toEqual(['Mine, all mine', 'Mine to sing']);
+
+    const dir = mkdtempSync(join(tmpdir(), 'ns-ed-'));
+    const { app } = await mod.buildApp({ dataPath: join(dir, 'db.sqlite3'), backupDir: join(dir, 'backups'), token: TOKEN, port: PORT });
+    try {
+      const headers = { host: `127.0.0.1:${PORT}`, 'x-studio-token': TOKEN, 'content-type': 'application/json' };
+      const call = async (method: 'GET' | 'POST' | 'PATCH', url: string, body?: unknown) => JSON.parse((await app.inject({ method, url, headers, payload: body === undefined ? undefined : JSON.stringify(body) })).body);
+      const p = await call('POST', '/api/projects', { title: 'The Death of Sabrina Sawyer' });
+      const bria = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Bria' });
+      const nina = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Nina' });
+      await call('PATCH', `/api/elements/${bria.id}`, { reserved: "I've got it" });
+      await call('PATCH', `/api/elements/${nina.id}`, { reserved: "It's handled" });
+      const list = await call('GET', `/api/projects/${p.id}/open-decisions`);
+      const titles = (list.reserved ?? []).map((r: { title: string }) => r.title);
+      expect(titles).toEqual(['Bria']);
+    } finally { await app.close(); rmSync(dir, { recursive: true, force: true }); }
+  });
 });

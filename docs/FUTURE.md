@@ -182,7 +182,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Decided: the mark becomes a **tag** named **I've got it** (her pick); the Story Brain list carries the same name. A tag has three stages for the work: **I've got it** (waiting on me), **On hold** (set aside), **It's handled** (done). Only the writer moves work to It's handled; the program may suggest, never mark it.
 - Decided: the words for decisions change for new novels: **Developing** becomes **Thinking about it**, **Still open** becomes **I'm not sure**; **Decided** stays. Her reasons: the old words are vague or "computer speak"; the new ones are the writer's own voice. Proposed sentence case, to match the program's labels (her call). About 165 places across screens, teaching and guide.
 - Plain explanation at the top of the section; plain starting kinds for new novels; her I Declare War keeps its own words (settings are per novel). Fix: the hint pointing to About you while the Sounding Board is off.
-- Mockup and her approval first.
+- BUILT (approved 2026-12-02): in Mosaic & Ink only; Story Canon keeps its words for I Declare War. Her names: Where was I?'s page Still open becomes **Loose ends**; the pencil button is **I'll think about it**.
 
 ## Already approved, not yet built
 

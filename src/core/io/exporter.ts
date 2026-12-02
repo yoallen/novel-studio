@@ -2,6 +2,7 @@
 // Before: say what the format cannot keep. After: read the file back and check every chapter and every word is there (R-B-078).
 // Exporting never changes the novel. Private writing aids stay out unless she ticks them in.
 
+import { EDITION_ID } from '../../edition.js';
 import { StoryTime } from '../storytime.js';
 import { Store, Row, ValidationError, newId } from '../store.js';
 import { Brain } from '../brain.js';
@@ -147,7 +148,7 @@ export class Exporter {
         if (d.stillOpen.length) { blocks.push(H('Still open', 1)); for (const x of d.stillOpen) blocks.push(P(`${x.element_title as string}, ${String(x.field).replace(/_/g, ' ')}${x.note ? `: ${x.note as string}` : ''}`)); }
         if (d.choosing.length) { blocks.push(H('Choosing between possibilities', 1)); for (const x of d.choosing) blocks.push(P(`${x.element_title as string}, ${String(x.field).replace(/_/g, ' ')}: ${x.options as number} possibilities`)); }
         if (d.questions.length) { blocks.push(H('Questions', 1)); for (const q of d.questions) blocks.push(P(q.body ? (q.body as string) : (q.title as string))); }
-        if (d.reserved.length) { blocks.push(H('Kept for you to write', 1)); for (const r of d.reserved) blocks.push(P(`${r.title as string} (${r.reserved as string})`)); }
+        if (d.reserved.length) { blocks.push(H(EDITION_ID === 'mosaic' ? "I've got it" : 'Kept for you to write', 1)); for (const r of d.reserved) blocks.push(P(`${r.title as string} (${r.reserved as string})`)); }
         out.push({ heading: 'Open decisions', blocks: blocks.length ? blocks : [P('Nothing open right now.', { i: true })] });
       }
       if (s === 'setups_payoffs') {

@@ -40,7 +40,7 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 
 | Question | What to put there |
 | --- | --- |
-| **What should I call you?** | Your first name, a nickname or a pen name. Story Canon uses it on screen, for example in **Kept for you**, a label you can put on a record to say "this part is mine, the Sounding Board stays out of it". With your name it reads *(your name), it's on you now*. It is taught in [The Story Brain](#the-story-brain). |
+| **What should I call you?** | Your first name, a nickname or a pen name. Story Canon uses it on screen<!--canon-->, for example in **Kept for you**, a label you can put on a record to say "this part is mine, the Sounding Board stays out of it". With your name it reads *(your name), it's on you now*<!--/canon--><!--mosaic  and when the Sounding Board talks with you-->. It is taught in [The Story Brain](#the-story-brain). |
 | **Your pronouns** | Type your own, or click one of the suggestions: *she/her*, *he/him*, *they/them*, *she/they*, *he/they*, *ze/zir*, *any pronouns*, *just my name*. Nothing is ever guessed from your name. |
 | **How do you find your story?** | Click *I plot first*, *I find the story as I write* or *Somewhere in between*, or use your own words. |
 | **How long have you been writing?** | Years, books finished, or "this is my first." |
@@ -425,7 +425,7 @@ The page promises: *Nothing you have written is ever hidden or removed by a chan
 
 | Carries over | Stays with this novel only |
 | --- | --- |
-| Your name from **Settings**, and the wording of the *it's on you now* marker | Genres |
+| Your name from **Settings**<!--canon-->, and the wording of the *it's on you now* marker<!--/canon--> | Genres |
 | Your storytelling toolkit, and the beat sheet that drives the board | Story types and their ingredients |
 | Your **How I use it** notes | Everything under **How the story is told** |
 | Your words for decisions (what each status is called) | The one sentence and the one paragraph |

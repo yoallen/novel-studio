@@ -3,7 +3,10 @@ import { slug } from './Help';
 import { aiName } from '../core/io/chat-exports';
 import { KIND_LABELS } from '../core/templates';
 import { askAbout } from './askAbout';
-import { HAS_AI } from '../edition';
+import { HAS_AI, EDITION_ID } from '../edition';
+
+// Mosaic & Ink's words (Yolanda, 2026-12-02): a tag named I've got it, and I'll think about it for pencil.
+const MOSAIC = EDITION_ID === 'mosaic';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pagesFor, SPECIAL } from './recordPages';
 import { api } from './api';
@@ -237,9 +240,9 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
         </div>
       )}
       <div className="row small" style={{ marginBottom: '1rem' }}>
-        <label className="row">Kept for you
+        <label className="row">{MOSAIC ? 'Tag' : 'Kept for you'}
           <select value={el.reserved ?? ''} onChange={(e) => void act(api.patch(`/api/elements/${el.id}`, { reserved: e.target.value || null }))} style={{ width: 'auto' }}>
-            <option value="">Not marked</option>
+            <option value="">{MOSAIC ? 'Not tagged' : 'Not marked'}</option>
             {[ownedWord(ctx.settings), ...(ctx.settings.reservedMarkers as string[])].map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
         </label>
@@ -488,7 +491,7 @@ export function Suggestions({ ctx, items, onDone, onAccepted }: { ctx: Ctx; item
             <div className="small faint">{statusWord(ctx.settings, 'proposed')}{p.target?.field ? `, for ${String(p.target.field).replace(/_/g, ' ')}` : ''}{p.rationale ? `. ${p.rationale}` : ''}{p.status === 'deferred' ? ' (you said not yet)' : ''}</div>
             <div className="row" style={{ marginTop: '0.3rem' }}>
               {p.kind === 'statement' && <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'established' }), p.target?.field)}>Accept as {statusWord(ctx.settings, 'established')}</button>}
-              <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'developing' }), p.target?.field)}>{p.kind === 'statement' ? `Accept as ${statusWord(ctx.settings, 'developing')}` : 'Accept'}</button>
+              <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'developing' }), p.target?.field)}>{p.kind === 'statement' ? (MOSAIC ? "I'll think about it" : `Accept as ${statusWord(ctx.settings, 'developing')}`) : 'Accept'}</button>
               {p.status !== 'deferred' && <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/decide`, { status: 'deferred' }))}>Not yet</button>}
               <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/decide`, { status: 'rejected' }))}>No</button>
             </div>

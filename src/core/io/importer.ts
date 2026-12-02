@@ -7,6 +7,7 @@ import { Manuscript, docToText } from '../manuscript.js';
 import type { WritingDesk } from '../writing.js';
 import { Structure, SAVE_THE_CAT } from '../structure.js';
 import { settingsOf } from '../settings.js';
+import { DEFAULT_STATUS_LABELS } from '../labels.js';
 import { blocksToDoc } from './blocks.js';
 import { readBlocks } from './readers.js';
 import { planManuscript, finalShape, expectedText, ManuscriptPlan } from './manuscript-import.js';
@@ -480,7 +481,7 @@ export class Importer {
           for (const piece of pieces) {
             const before = items.length;
             push(piece.field, piece.text, arcFields.some((a) => a.field === piece.field) && !charFields.some((c) => c.field === piece.field), true,
-              piece.status ? '' : p.status === 'unlabeled' ? 'No label in the document; it comes in as Developing. Change it if it is more or less settled.' : '');
+              piece.status ? '' : p.status === 'unlabeled' ? `No label in the document; it comes in marked ${DEFAULT_STATUS_LABELS.developing}. Change it if it is more or less settled.` : '');
             const it = items[before]!;
             if (piece.status) it.status = piece.status;
             else if (p.status === 'unlabeled') it.status = 'developing';

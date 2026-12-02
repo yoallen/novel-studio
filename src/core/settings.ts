@@ -2,6 +2,7 @@
 // genre starts working immediately, and the author can change any of them (R-A-109: the program is editable).
 
 import { DEFAULT_STATUS_LABELS, DEFAULT_OWNED_LABEL, StatusKey } from './labels.js';
+import { EDITION_ID } from '../edition.js';
 import { ValidationError } from './store.js';
 
 export interface LadderStep { key: string; label: string; drafted?: boolean }
@@ -76,6 +77,8 @@ export const DEFAULT_IMPORT_LABELS: ImportLabel[] = [
   { label: 'Still open', status: 'unanswered' },
   { label: 'Open', status: 'unanswered' },
   { label: 'Developing', status: 'developing' },
+  { label: 'Thinking about it', status: 'developing' },
+  { label: "I'm not sure", status: 'unanswered' },
   { label: 'What it is', status: 'developing' },
   { label: 'Set aside', status: 'set_aside' },
   // Labels used in her decision archives.
@@ -127,7 +130,11 @@ export interface ProjectSettings {
   writingNow: string[] | null;
 }
 
-export const DEFAULT_RESERVED_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
+const STORY_CANON_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
+// Mosaic & Ink: the tag's other two stages (its first is the owned label, I've got it).
+export const DEFAULT_RESERVED_MARKERS = EDITION_ID === 'mosaic' ? ['On hold', "It's handled"] : STORY_CANON_MARKERS;
+/** A novel saved with Story Canon's starting words, opened in Mosaic & Ink, gets Mosaic & Ink's. Words she changed stay. */
+const sameList = (a: unknown, b: string[]) => Array.isArray(a) && a.length === b.length && a.every((x, i) => x === b[i]);
 
 export function settingsOf(profile: Record<string, unknown> | undefined, today = localDay()): ProjectSettings {
   return promoted(readSettings(profile), today);
@@ -157,8 +164,8 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     targetWords: typeof s.targetWords === 'number' ? s.targetWords : (typeof p.target_words === 'number' ? p.target_words : null),
     wordsPerPage: Array.isArray(s.wordsPerPage) && s.wordsPerPage.length ? s.wordsPerPage : [250, 300],
     statusLabels: s.statusLabels ?? {},
-    ownedLabel: s.ownedLabel ?? DEFAULT_OWNED_LABEL,
-    reservedMarkers: Array.isArray(s.reservedMarkers) && s.reservedMarkers.length ? s.reservedMarkers : DEFAULT_RESERVED_MARKERS,
+    ownedLabel: s.ownedLabel && !(EDITION_ID === 'mosaic' && s.ownedLabel === "{author}, it's on you now") ? s.ownedLabel : DEFAULT_OWNED_LABEL,
+    reservedMarkers: Array.isArray(s.reservedMarkers) && s.reservedMarkers.length && !(EDITION_ID === 'mosaic' && sameList(s.reservedMarkers, STORY_CANON_MARKERS)) ? s.reservedMarkers : DEFAULT_RESERVED_MARKERS,
     nextWritingAction: typeof s.nextWritingAction === 'string' ? s.nextWritingAction : '',
     watchWords: Array.isArray(s.watchWords) ? s.watchWords : DEFAULT_WATCH_WORDS,
     importLabels: Array.isArray(s.importLabels) && s.importLabels.length ? s.importLabels : DEFAULT_IMPORT_LABELS,

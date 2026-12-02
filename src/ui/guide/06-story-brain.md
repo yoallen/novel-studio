@@ -245,6 +245,7 @@ The record's name is the large heading at the top. It is also a box you can type
 - Renaming never breaks anything. Connections<!--ai-->, scene cards and conversations<!--/ai--><!--noai  and scene cards--> point to the record itself, not to its old name.
 - A name can't be empty. If you clear it and click away, the change is not saved, and the old name comes back the next time you open the record.
 
+<!--canon-->
 ### Kept for you: work only you will do
 
 Under the name, on the left, is **Kept for you**, with a dropdown that says **Not marked** until you choose something.
@@ -280,7 +281,36 @@ You can rename these markers, or add your own, in **Settings**, under **Words fo
 **The common mistake** is marking everything. If every record is kept for you, the mark stops telling you anything. Keep it for the parts that are truly yours.
 
 **Example.** Marisol's writer has pictured the night Eli drowned for years. She marks that event record **Mine to write**. <!--ai-->She will ask the Sounding Board about the harbor town's history, but not about that night.<!--/ai--><!--noai Every time she opens Choices ahead, that night is waiting for her, and only her.-->
+<!--/canon-->
+<!--mosaic ### I've got it: work you will handle yourself
 
+Under the name, on the left, is **Tag**, with a dropdown that says **Not tagged** until you choose something.
+
+**What it is.** A tag that says "I've got it": this one is yours to handle yourself. Tagged work gathers in your Story Brain under **I've got it**, so you always see what is waiting on you.--><!--ai--><!--mosaic  The Sounding Board can talk about tagged work with you, but never writes it.--><!--/ai--><!--mosaic 
+
+**Why it matters.** Some parts of a book are the reason you are writing it: the scene you have pictured for years, the turn only you can stage. Tagging them keeps them in front of you, across the whole book, until they are done.
+
+**Do most writers need it?** Not at first. It earns its place once your book has a few parts you are carrying in your head and do not want to lose track of.
+
+**The three stages.** A tag moves with the work:
+
+| Choice | Meaning |
+| --- | --- |
+| **Not tagged** | No tag. The usual state. |
+| **I've got it** | Yours to handle, and waiting on you. |
+| **On hold** | Set aside for now. It stays on your I've got it list. |
+| **It's handled** | Done. It leaves the list, and the record remembers it was yours. |
+
+**How to do it.** Click the **Tag** dropdown and choose a stage. As the work moves, come back and choose the next one. To clear it, choose **Not tagged**.
+
+**Where the tag shows.** Beside the record's name in its kind's list, and on the **I've got it** page of **Choices ahead** until it is handled.
+
+**The same tag elsewhere.** Beats and scene cards in Narrative Zoom carry the same dropdown, and so does each written scene, in the Writing Room's scene plan, where the tag shows above the scene's title.
+
+**The common mistake** is tagging everything. If everything says I've got it, the list stops telling you what matters. Tag the parts that are truly yours. The second mistake is forgetting the last stage: when the work is done, choose **It's handled**, so the list stays true.
+
+**Example.** Marisol's writer has pictured the night Eli drowned for years. She tags that event record **I've got it**.--><!--ai--><!--mosaic  She will ask the Sounding Board about the harbor town's history, but not about that night.--><!--/ai--><!--noai  Every time she opens Choices ahead, that night is waiting for her.--><!--mosaic  When the chapter is written, she sets it to **It's handled**, and it leaves the list.
+-->
 ### Chips beside Kept for you
 
 Some records show a small rounded label (a **chip**) on the same line:
