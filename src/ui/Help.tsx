@@ -13,7 +13,7 @@ export const slug = (s: string) => decode(s.replace(/<[^>]+>/g, '')).toLowerCase
 
 interface Chapter { id: string; title: string; md: string; heads: { level: number; text: string; id: string }[] }
 
-// Writeous has no collaborator, so its guide has no chapter about it, and every chapter is read for its edition.
+// Mosaic & Ink has no collaborator, so its guide has no chapter about it, and every chapter is read for its edition.
 export const CHAPTERS: Chapter[] = Object.keys(files).sort().filter((path) => HAS_AI || !/09-collaborator\.md$/.test(path)).map((path) => {
   const md = forEdition(files[path]!);
   const id = path.replace(/^.*\/\d+-/, '').replace(/\.md$/, '');

@@ -170,3 +170,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 
 - Color presets ("bindings") a writer can choose.
 - Choices Ahead: show what depends on each open decision, and the evidence for each option.
+
+## 2026-12-02: the name is Mosaic & Ink
+
+Yolanda named the program and the company Mosaic & Ink, with the line ". . . until the book is finished." It replaces Writeous (installers 0.1.56 and 0.1.57). A mosaic is many small pieces that become one picture when you step back, the way notes and scraps become one story; the word comes from the Greek for "of the Muses." Ink is the writing that stays. The rename keeps the old installer id, so it replaces an installed Writeous, and a Writeous library, backups and exports move to the new folders the first time it opens. Next: Mosaic & Ink becomes the whole program, with the Sounding Board built in and delivered switched off, so the writer opts in (mockup first).

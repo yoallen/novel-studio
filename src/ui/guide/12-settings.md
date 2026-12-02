@@ -82,7 +82,7 @@ The novel's title. It shows on the book's cover in the Library, at the top of ev
 The name Story Canon uses for you in this novel. A gray line under the box tells you which name it actually calls you by:
 
 - If you gave a name in **About you** (page 5), it calls you that, and the line says so, for example: "Story Canon calls you Dana, the name in About you (page 5)." <!--ai-line-->
-- It uses the first word of this box, and the line says: "Writeous calls you by the first word of your name." <!--noai-line-->
+- It uses the first word of this box, and the line says: "Mosaic & Ink calls you by the first word of your name." <!--noai-line-->
 - If not, it uses the first word of this box, and the line says: "Story Canon calls you by your first name here, unless you give it another in About you (page 5)." <!--ai-line-->
 
 This box is used for three things: <!--ai-line-->

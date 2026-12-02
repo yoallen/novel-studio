@@ -25,7 +25,7 @@ export const TIMING = [
   { key: 'unknown', label: 'Timing not decided' },
 ] as const;
 
-// Prompts are read for this edition (Writeous never mentions the Sounding Board).
+// Prompts are read for this edition (Mosaic & Ink never mentions the Sounding Board).
 const f = (group: string, field: string, label: string, extra: Partial<FieldDef> = {}): FieldDef => ({ group, field, label, ...extra, ...(extra.prompt ? { prompt: forEdition(extra.prompt) } : {}) });
 
 const CHARACTER: FieldDef[] = [

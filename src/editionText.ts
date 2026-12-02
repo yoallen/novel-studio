@@ -1,12 +1,12 @@
 // Words that differ between the two editions live side by side in the same text, marked with
 // HTML comments, so the guide reads correctly in either program and in Markdown viewers:
 //   <!--ai-->Only Story Canon says this.<!--/ai-->
-//   <!--noai Only Writeous says this.-->
+//   <!--noai Only Mosaic & Ink says this.-->
 // A whole line (a table row, a list item) belongs to one edition with a marker anywhere in it:
 //   | **Conversations** | ... <!--ai-line--> |      only in Story Canon
-//   | **Something** | ... <!--noai-line--> |        only in Writeous
+//   | **Something** | ... <!--noai-line--> |        only in Mosaic & Ink
 // Story Canon keeps the first and drops the second (a comment is invisible in Markdown anyway).
-// Writeous drops the first, keeps the second, and says its own name wherever "Story Canon" appears.
+// Mosaic & Ink drops the first, keeps the second, and says its own name wherever "Story Canon" appears.
 
 import { HAS_AI } from './edition.js';
 import { BRAND } from './brand.js';

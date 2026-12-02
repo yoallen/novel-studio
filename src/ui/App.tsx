@@ -8,7 +8,7 @@ import { Desk } from './Desk';
 import { SearchView } from './SearchView';
 import { StoryBrain } from './StoryBrain';
 import { HAS_CONVERSATIONS } from '../edition';
-// Writeous has no Conversations view, so it is only loaded in Story Canon.
+// Mosaic & Ink has no Conversations view, so it is only loaded in Story Canon.
 const ConversationsView = HAS_CONVERSATIONS ? lazy(() => import('./ConversationsView').then((m) => ({ default: m.ConversationsView }))) : null;
 import { NarrativeZoom, Stuck, ZoomRequest } from './NarrativeZoom';
 import { TrailView, HistoryView, TrashView } from './Records';

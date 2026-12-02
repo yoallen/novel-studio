@@ -20,11 +20,11 @@ You do not need to have written a novel before. You do not need to plot in advan
 
 *Story Canon remembers. You decide.*
 
-That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.<!--/ai--><!--noai When you open Writeous, the first page shows its name, a small flower ornament, and one line in slanted type:
+That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.<!--/ai--><!--noai When you open Mosaic & Ink, the first page shows its name, a small flower ornament, and one line in slanted type:
 
 *. . . until the book is finished.*
 
-That line is what the whole program is for. Everything in it is there so you keep writing until the book is finished. It does that by splitting the work: Writeous remembers, and you decide.-->
+That line is what the whole program is for. Everything in it is there so you keep writing until the book is finished. It does that by splitting the work: Mosaic & Ink remembers, and you decide.-->
 
 ### Story Canon remembers
 

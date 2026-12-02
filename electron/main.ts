@@ -4,7 +4,7 @@
 
 import { app, BrowserWindow, dialog, ipcMain, Menu, safeStorage, shell } from 'electron';
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { basename, join } from 'node:path';
 import { buildApp } from '../src/server/app.js';
@@ -12,14 +12,22 @@ import { BRAND } from '../src/brand.js';
 import { HAS_AI, EDITION_ID } from '../src/edition.js';
 
 app.setName(BRAND.name);
-// Each edition keeps its library in its own folder: %APPDATA%\Story Canon or %APPDATA%\Writeous.
+// Each edition keeps its library in its own folder: %APPDATA%\Story Canon or %APPDATA%\Mosaic & Ink.
 app.setPath('userData', join(app.getPath('appData'), BRAND.name));
 if (!app.requestSingleInstanceLock()) app.quit();
+// Mosaic & Ink was called Writeous until 2026-12-02. A library, its backups and its exports made under
+// the old name move to the new one the first time it opens, so nothing is left behind.
+if (EDITION_ID === 'mosaic') {
+  for (const base of [app.getPath('appData'), app.getPath('documents')]) {
+    const old = join(base, 'Writeous'), now = join(base, BRAND.name);
+    try { if (existsSync(old) && !existsSync(now)) renameSync(old, now); } catch { /* the old folder stays; nothing is lost */ }
+  }
+}
 
 const here = app.getAppPath();
 const userData = app.getPath('userData');
 const keyFile = join(userData, 'claude-key.bin');
-const logFile = join(userData, EDITION_ID === 'writeous' ? 'writeous.log' : 'story-canon.log');
+const logFile = join(userData, EDITION_ID === 'mosaic' ? 'mosaic-and-ink.log' : 'story-canon.log');
 const log = (m: string) => { try { appendFileSync(logFile, `${new Date().toISOString()} ${m}\n`); } catch { /* nowhere to write */ } };
 
 // Tests on Linux machines with no keyring can opt in to plain-text storage; Windows always uses Data Protection.
@@ -52,8 +60,8 @@ function tryPort(port: number): Promise<number | null> {
 async function steadyPort(): Promise<number> {
   const file = join(userData, 'port.txt');
   const saved = existsSync(file) ? Number(readFileSync(file, 'utf8')) : 0;
-  // Each edition has its own home port, so Story Canon and Writeous can both be open at once.
-  const home = EDITION_ID === 'writeous' ? 47331 : 47321;
+  // Each edition has its own home port, so Story Canon and Mosaic & Ink can both be open at once.
+  const home = EDITION_ID === 'mosaic' ? 47331 : 47321;
   for (const p of [saved, home].filter((x) => x > 1024)) { const ok = await tryPort(p); if (ok) { writeFileSync(file, String(ok)); return ok; } }
   const any = (await tryPort(0))!;
   writeFileSync(file, String(any));

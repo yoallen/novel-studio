@@ -1,17 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { newNovel, open, editor, heroWrite, waitSaved, TOKEN } from './helpers';
 
-// Writeous: the edition with no AI in it. Runs only against a Writeous build
-// (STORY_EDITION=writeous for both the window build and the server).
+// Mosaic & Ink: the edition with no AI in it. Runs only against a Mosaic & Ink build
+// (STORY_EDITION=mosaic for both the window build and the server).
 const H = { 'x-studio-token': TOKEN, 'content-type': 'application/json' };
 const shot = (name: string) => (process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/${name}.png` : undefined);
 
-test.skip(process.env.STORY_EDITION !== 'writeous', 'Writeous build only');
+test.skip(process.env.STORY_EDITION !== 'mosaic', 'Mosaic & Ink build only');
 
-test('Writeous has its own name, its own line, and no trace of an AI', async ({ page, request }) => {
+test('Mosaic & Ink has its own name, its own line, and no trace of an AI', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await open(page);
-  await expect(page.getByRole('heading', { level: 1, name: 'Writeous' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Mosaic & Ink' })).toBeVisible();
   await expect(page.getByText('. . . until the book is finished.')).toBeVisible();
   await expect(page.getByText(/tell .* about you/i)).toHaveCount(0);
   if (shot('w-library')) await page.screenshot({ path: shot('w-library') });
@@ -40,11 +40,11 @@ test('Writeous has its own name, its own line, and no trace of an AI', async ({ 
   await views.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByRole('tab', { name: /The Sounding Board/ })).toHaveCount(0);
   await expect(page.getByRole('tab', { name: /About you/ })).toHaveCount(0);
-  await expect(page.getByText(/Writeous, version/)).toBeVisible();
+  await expect(page.getByText(/Mosaic & Ink, version/)).toBeVisible();
   if (shot('w-settings')) await page.screenshot({ path: shot('w-settings') });
 
   await views.getByRole('button', { name: 'Help' }).click();
-  await expect(page.getByRole('heading', { name: 'Welcome to Writeous' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome to Mosaic & Ink' })).toBeVisible();
   if (shot('w-help')) await page.screenshot({ path: shot('w-help') });
   const body = await page.locator('body').innerText();
   expect(body).not.toMatch(/collaborator|Sounding Board|ChatGPT|Claude|Story Canon/);

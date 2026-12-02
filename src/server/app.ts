@@ -116,8 +116,8 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   services.setup = new Setup(store, brain, structure, services.continuity);
   services.importer = new Importer(store, brain, ms, structure, services.desk);
   services.exporter = new Exporter(store, brain, ms, structure, services.continuity);
-  // Writeous has no AI in it: the Sounding Board is never loaded, so its code is not even in that build.
-  // __HAS_AI__ is set by the desktop build, so in Writeous this whole block, and the Sounding Board's
+  // Mosaic & Ink has no AI in it: the Sounding Board is never loaded, so its code is not even in that build.
+  // __HAS_AI__ is set by the desktop build, so in Mosaic & Ink this whole block, and the Sounding Board's
   // module with it, is dropped while bundling. Tests and the dev server fall back to HAS_AI.
   if (typeof __HAS_AI__ === 'undefined' ? HAS_AI : __HAS_AI__) {
     const { Collaborator, anthropicClientFactory } = await import('../core/ai.js');

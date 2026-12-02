@@ -27,13 +27,13 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
     return () => window.removeEventListener('keydown', k);
   }, []);
   const [askAbout, setAskAbout] = useState(false);
-  // About you shapes only how the Sounding Board speaks, so Writeous never asks.
+  // About you shapes only how the Sounding Board speaks, so Mosaic & Ink never asks.
   useEffect(() => { if (!HAS_AI) return; api.get('/api/author-profile').then((p) => setAskAbout(!p.about?.asked)).catch(() => {}); }, []);
   const [seeds, setSeeds] = useState<any[]>([]);
   const [opening, setOpening] = useState('');
   const [laterSeeds, setLaterSeeds] = useState<{ file: string; title: string }[]>([]);
   const loadSeeds = () => { api.get('/api/seeds/dismissed').then(setLaterSeeds).catch(() => setLaterSeeds([])); return api.get('/api/seeds').then(setSeeds).catch(() => setSeeds([])); };
-  // A prepared novel is built from AI planning conversations, so Writeous never offers one.
+  // A prepared novel is built from AI planning conversations, so Mosaic & Ink never offers one.
   useEffect(() => { if (HAS_CONVERSATIONS) void loadSeeds(); }, []);
   async function openSeed(file: string) {
     setOpening(file); setError('');

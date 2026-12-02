@@ -136,7 +136,7 @@ export class RoadNotes {
 }
 
 /** The line Story Canon puts at the top of the file, whatever the novel was called then. */
-function isHeader(p: string) { return /^Notes for .+\. Write or dictate below, one note to a paragraph\. (?:Story Canon|Writeous) brings each new paragraph into Capture/.test(p); }
+function isHeader(p: string) { return /^Notes for .+\. Write or dictate below, one note to a paragraph\. (?:Story Canon|Mosaic & Ink|Writeous) brings each new paragraph into Capture/.test(p); }
 
 /** The file's paragraphs, each trimmed, empty ones left out. */
 export async function paragraphs(path: string): Promise<string[]> {

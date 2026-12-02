@@ -1,4 +1,4 @@
-# Builds two Windows installers from the same code: Story Canon, and Writeous (the edition with no AI in it).
+# Builds two Windows installers from the same code: Story Canon, and Mosaic & Ink (the edition with no AI in it).
 # Runs on every push to main and when started by hand (Actions tab, "Run workflow").
 # A tag such as v0.2.0 also publishes the installer as a GitHub Release.
 name: Windows installer
@@ -38,13 +38,13 @@ jobs:
             log: story-canon.log
             artifact: Story-Canon-Setup
             config: ''
-          - edition: writeous
-            name: Writeous
-            folder: Writeous
+          - edition: mosaic
+            name: Mosaic & Ink
+            folder: Mosaic & Ink
             port: 47331
-            log: writeous.log
-            artifact: Writeous-Setup
-            config: --config build/writeous.builder.cjs
+            log: mosaic-and-ink.log
+            artifact: Mosaic-and-Ink-Setup
+            config: --config build/mosaic.builder.cjs
     env:
       STORY_EDITION: ${{ matrix.edition }}
     steps:

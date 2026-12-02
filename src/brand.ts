@@ -15,12 +15,12 @@ const STORY_CANON = {
   company: '',
 };
 
-// Writeous: the edition with no AI in it. Its line is the one Yolanda chose on 2026-12-01.
-const WRITEOUS = {
-  name: 'Writeous',
+// Mosaic & Ink: the edition with no AI in it. Its line is the one Yolanda chose on 2026-12-01.
+const MOSAIC = {
+  name: 'Mosaic & Ink',
   tagline: '',
   motto: '.\u00A0.\u00A0.\u00A0until the book is finished.',
   company: '',
 };
 
-export const BRAND: { readonly name: string; readonly tagline: string; readonly motto: string; readonly company: string } = EDITION_ID === 'writeous' ? WRITEOUS : STORY_CANON;
+export const BRAND: { readonly name: string; readonly tagline: string; readonly motto: string; readonly company: string } = EDITION_ID === 'mosaic' ? MOSAIC : STORY_CANON;

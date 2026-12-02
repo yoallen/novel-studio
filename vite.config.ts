@@ -7,10 +7,10 @@ const version = (JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'ut
 
 // The UI is built to static files and served by the local service (same origin, so the
 // Host/Origin/token checks apply unchanged). No CDN: everything ships inside the app.
-// STORY_EDITION=writeous builds Writeous, the edition with no AI in it. Every import of src/edition.ts
-// is pointed at edition.canon.ts or edition.writeous.ts, whose plain true and false let the bundler
+// STORY_EDITION=mosaic builds Mosaic & Ink, the edition with no AI in it. Every import of src/edition.ts
+// is pointed at edition.canon.ts or edition.mosaic.ts, whose plain true and false let the bundler
 // drop the other edition's code from the build entirely.
-const edition = process.env.STORY_EDITION === 'writeous' ? 'writeous' : 'canon';
+const edition = process.env.STORY_EDITION === 'mosaic' ? 'mosaic' : 'canon';
 const editionFile = resolve(__dirname, 'src/edition.ts');
 const pickEdition: Plugin = {
   name: 'pick-edition',
@@ -22,15 +22,15 @@ const pickEdition: Plugin = {
   },
 };
 
-// Writeous carries no AI code and no AI words. The screens that exist only for the collaborator
-// become empty, and the guide and the field teaching are read for Writeous before they are bundled,
+// Mosaic & Ink carries no AI code and no AI words. The screens that exist only for the collaborator
+// become empty, and the guide and the field teaching are read for Mosaic & Ink before they are bundled,
 // so the Story Canon-only passages are not in the build at all (src/editionText.ts says how).
 const AI_ONLY_SCREENS = ['ConversationsView.tsx', 'AboutYou.tsx'];
-const writeousOnly: Plugin = {
-  name: 'writeous-only',
+const mosaicOnly: Plugin = {
+  name: 'mosaic-only',
   enforce: 'pre',
   async load(id) {
-    if (edition !== 'writeous') return null;
+    if (edition !== 'mosaic') return null;
     const file = id.split('?')[0]!;
     const name = file.split(/[\\/]/).pop()!;
     if (AI_ONLY_SCREENS.includes(name) && /src[\\/]ui[\\/]/.test(file)) {
@@ -49,7 +49,7 @@ const writeousOnly: Plugin = {
 export default defineConfig({
   root: resolve(__dirname, 'src/ui'),
   base: './',
-  plugins: [pickEdition, writeousOnly, react()],
+  plugins: [pickEdition, mosaicOnly, react()],
   define: { __APP_VERSION__: JSON.stringify(version) },
   build: { outDir: resolve(__dirname, 'dist/ui'), emptyOutDir: true, sourcemap: true, chunkSizeWarningLimit: 2000 },
 });

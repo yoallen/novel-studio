@@ -1,4 +1,4 @@
-// Two programs from one codebase: Story Canon (with the collaborator) and Writeous (no AI at all).
+// Two programs from one codebase: Story Canon (with the collaborator) and Mosaic & Ink (no AI at all).
 // Each test loads the code fresh for one edition, the way each installer is built.
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -9,7 +9,7 @@ const GUIDE = join(__dirname, '..', 'src', 'ui', 'guide');
 const PORT = 47124;
 const TOKEN = 'test-token-0123456789abcdef';
 
-async function as(edition: 'canon' | 'writeous') {
+async function as(edition: 'canon' | 'mosaic') {
   vi.resetModules();
   process.env.STORY_EDITION = edition;
   return {
@@ -46,24 +46,24 @@ describe('the two editions', () => {
     expect(deadLinks(chapters)).toEqual([]);
   });
 
-  it('Writeous has its own name and line, and its guide never mentions an AI', async () => {
-    const { brand, text } = await as('writeous');
-    expect(brand.name).toBe('Writeous');
+  it('Mosaic & Ink has its own name and line, and its guide never mentions an AI', async () => {
+    const { brand, text } = await as('mosaic');
+    expect(brand.name).toBe('Mosaic & Ink');
     expect(brand.motto).toBe('. . . until the book is finished.');
     const chapters = guide(text.forEdition, ['09-collaborator.md']);
     const all = chapters.map(([, t]) => t).join('\n');
     expect(all).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b|Story Canon|<!--|nothing gets lost|remembers\. You decide/);
-    expect(all).toContain('Welcome to Writeous');
+    expect(all).toContain('Welcome to Mosaic & Ink');
     expect(deadLinks(chapters)).toEqual([]);
   });
 
-  it('Writeous renumbers the Settings pages the guide names', async () => {
-    const { text } = await as('writeous');
+  it('Mosaic & Ink renumbers the Settings pages the guide names', async () => {
+    const { text } = await as('mosaic');
     expect(text.forEdition('page **8 Other computers and backups**, then **6 All my novels**')).toBe('page **6 Other computers and backups**, then **4 All my novels**');
   });
 
-  it('Writeous serves no collaborator and takes in no chats', async () => {
-    const { app: mod } = await as('writeous');
+  it('Mosaic & Ink serves no collaborator and takes in no chats', async () => {
+    const { app: mod } = await as('mosaic');
     const dir = mkdtempSync(join(tmpdir(), 'ns-ed-'));
     const { app } = await mod.buildApp({ dataPath: join(dir, 'db.sqlite3'), backupDir: join(dir, 'backups'), token: TOKEN, port: PORT });
     try {
