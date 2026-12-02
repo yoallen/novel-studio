@@ -116,9 +116,9 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>
           <h1>Suggestions waiting</h1>
-          <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the collaborator, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
+          <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the Sounding Board, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
           <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions waiting" pages={[
-            ...(HAS_AI ? [{ title: `From the collaborator (${pending.length})`, filled: pending.length > 0, content: (<>
+            ...(HAS_AI ? [{ title: `From the Sounding Board (${pending.length})`, filled: pending.length > 0, content: (<>
           {pending.length === 0 ? <p className="muted small">None waiting.</p> : <Suggestions ctx={ctx} items={pending} onDone={() => void load()} />}
             </>) }] : []),
             { title: `From your planning documents (${slips.length})`, filled: slips.length > 0, content: (<>

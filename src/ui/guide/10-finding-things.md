@@ -21,7 +21,7 @@ Two more safety nets live elsewhere. A **kept draft** is a saved copy of the who
 
 **What it is.** **Search** looks through everything inside the novel that is open now, all at once: your scenes, every record in the Story Brain and every fact written on them, <!--ai-->every conversation, <!--/ai-->and every planning document you brought in.
 
-**Why it matters.** A novel collects hundreds of small decisions. You will forget what you named the harbor master's boat, or which scene has the storm<!--ai-->, or where the collaborator said something useful about Marisol's brother<!--/ai--><!--noai , or which old note says something useful about Marisol's brother-->. Search is the fastest way back to any of it, and it saves you from writing the same decision twice in two different ways.
+**Why it matters.** A novel collects hundreds of small decisions. You will forget what you named the harbor master's boat, or which scene has the storm<!--ai-->, or where the Sounding Board said something useful about Marisol's brother<!--/ai--><!--noai , or which old note says something useful about Marisol's brother-->. Search is the fastest way back to any of it, and it saves you from writing the same decision twice in two different ways.
 
 **Do you need it?** Yes. Every writer uses Search, usually several times a day once the book is under way.
 
@@ -42,7 +42,7 @@ The gray line under the box says it plainly: Search looks at everything inside t
 
 - **Only this novel.** Search looks in the novel that is open now. To search another of your novels, open that one first from the Library.
 - **Not what you deleted.** Things in **Deleted Things** are not searched. Restore them first (see [Deleted Things: restoring what you removed](#deleted-things-restoring-what-you-removed)).
-- **Only what you brought in.**<!--ai--> A chat that lives only in Claude or ChatGPT is not in Story Canon until you bring it in from the **Conversations** view (see [Conversations and the collaborator](#conversations-and-the-collaborator)).<!--/ai--> A planning document is searchable once you have brought it in on the **Import and export** view, even passages you did not put into any record (see [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out)).
+- **Only what you brought in.**<!--ai--> A chat that lives only in Claude or ChatGPT is not in Story Canon until you bring it in from the **Conversations** view (see [Conversations and the Sounding Board](#conversations-and-the-sounding-board)).<!--/ai--> A planning document is searchable once you have brought it in on the **Import and export** view, even passages you did not put into any record (see [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out)).
 
 ### Narrowing search results
 
@@ -161,7 +161,7 @@ Thoughts you save with **Capture** (taught in [Writing Room: Capture while writi
 Each row in the trail has these parts:
 
 - **What changed**, in words. For example: "Added the question "Does Cyrus own a second boat?"", "Delete scene "The empty boat"", "Changed this novel's settings", "Marisol Vega: wound", or "Write "The empty boat"". A "Write" row is one stretch of your typing in one scene.<!--ai--> A row starting "A message in the conversation" is one message in a conversation.<!--/ai-->
-- **Who did it**, when it was not you, in a small tag: **By the collaborator** for something the collaborator made, or **Brought in** for something that arrived in an import. A change with no tag is yours. <!--ai-line-->
+- **Who did it**, when it was not you, in a small tag: **By the Sounding Board** for something the Sounding Board made, or **Brought in** for something that arrived in an import. A change with no tag is yours. <!--ai-line-->
 - **Who did it**, when it was not you, in a small tag: **Brought in** for something that arrived in an import. A change with no tag is yours. <!--noai-line-->
 - **When**: the date and time.
 - **A button** on the right: **Undo**, or **Put it back** on a row that is itself an undo.

@@ -163,7 +163,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
         </section>);
     if (item === SPECIAL.guardrails) return (<section className="section record-section" id="sec-guardrails">
           <h2>Guardrails</h2>
-          <p className="muted small">What must stay true about this character. {HAS_AI ? 'The collaborator checks every suggestion against these.' : 'Check your pages against these when you revise.'}</p>
+          <p className="muted small">What must stay true about this character. {HAS_AI ? 'The Sounding Board checks every suggestion against these.' : 'Check your pages against these when you revise.'}</p>
           <ul className="list">{page.guardrails.map((g: any) => <li key={g.id} className="row"><span className="grow st" data-s="established">{g.body || g.title}</span><button className="btn small" onClick={() => void act(api.del(`/api/elements/${g.id}`))}>Remove</button></li>)}</ul>
           <AddLine label="Add a guardrail" onAdd={(t) => act(api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'guardrail', title: t.slice(0, 80), body: t, parentId: el.id }))} />
         </section>);
@@ -722,7 +722,7 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
             {origin.hasTurn !== false && origin.conversationTitle && (
               <>
                 <h3 className="small">In the conversation</h3>
-                <p className="small muted">{origin.conversationTitle}, message {origin.position}, {origin.speaker} ({origin.speakerKind === 'assistant' ? (aiName(origin.speaker) === 'the collaborator' ? 'the collaborator' : 'an AI') : origin.speakerKind === 'author' ? 'you' : 'a source'}), {when(origin.saidAt)}</p>
+                <p className="small muted">{origin.conversationTitle}, message {origin.position}, {origin.speaker} ({origin.speakerKind === 'assistant' ? (aiName(origin.speaker) === 'the Sounding Board' ? 'the Sounding Board' : 'an AI') : origin.speakerKind === 'author' ? 'you' : 'a source'}), {when(origin.saidAt)}</p>
                 <blockquote className="tail" style={{ whiteSpace: 'pre-wrap' }}>{origin.text}</blockquote>
               </>
             )}

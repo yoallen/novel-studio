@@ -6,7 +6,7 @@ The Story Brain is where everything you know about your story lives: the people,
 
 **What it is.** The **Story Brain** is the view that holds your novel's records. Each record is one thing in your story (a person, a place, a clue, a song) with its own page of fields. When you write something in a field, it becomes a fact, with a status that says how sure you are, a date, and a note of where it came from.
 
-**Why it matters.** A novel holds hundreds of small decisions. The Story Brain keeps each one on the page where you will look for it, marked with how sure you were, so you stop hunting through notebooks and stop building on guesses you forgot were guesses. It is also what the rest of Story Canon reads.<!--ai--> The collaborator reads it before it answers you, and the checks<!--/ai--><!--noai  The checks--> you will meet later in [Narrative Zoom](#narrative-zoom) and [Catching problems: the continuity checks](#catching-problems-the-continuity-checks) are built from the records and the connections between them.
+**Why it matters.** A novel holds hundreds of small decisions. The Story Brain keeps each one on the page where you will look for it, marked with how sure you were, so you stop hunting through notebooks and stop building on guesses you forgot were guesses. It is also what the rest of Story Canon reads.<!--ai--> The Sounding Board reads it before it answers you, and the checks<!--/ai--><!--noai  The checks--> you will meet later in [Narrative Zoom](#narrative-zoom) and [Catching problems: the continuity checks](#catching-problems-the-continuity-checks) are built from the records and the connections between them.
 
 **Do most writers need it?** Yes, but only a little at a time. You never have to fill it. A writer who keeps five characters, two places and a handful of questions here is using it well. Some writers plan in it for weeks before they draft; others write first and only come here to jot down what they discovered. Both work.
 
@@ -42,7 +42,7 @@ These three are not kinds of records. They gather things from every record in th
 | --- | --- | --- |
 | **Questions and ideas** | Every question you have about the story, every idea you are turning over, and every thought you caught with Capture. | Your questions, ideas and captured thoughts together, in every state (open and answered alike). |
 | **Choices ahead** | A map of everything not yet decided: fields marked **Still open**, and fields holding ideas in pencil with nothing chosen. | Those two together. Your open questions have a page of their own there but are not counted here. |
-| **Suggestions waiting** | Ideas someone else offered (<!--ai-->the collaborator, or a chat or document you brought in<!--/ai--><!--noai in a document you brought in-->) that you have not accepted or turned down. | Every suggestion waiting, from both places. |
+| **Suggestions waiting** | Ideas someone else offered (<!--ai-->the Sounding Board, or a chat or document you brought in<!--/ai--><!--noai in a document you brought in-->) that you have not accepted or turned down. | Every suggestion waiting, from both places. |
 
 Each has its own section at the end of this chapter: [Questions and ideas: your open questions and possibilities](#questions-and-ideas-your-open-questions-and-possibilities), [Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet) and [Choices ahead: a map of what is still undecided](#choices-ahead-a-map-of-what-is-still-undecided).
 
@@ -129,7 +129,7 @@ The numbers in the list are counts of records, and a few of them surprise people
 
 - **Beats says 21, but the Board shows 15.** Some beats have smaller steps inside them (the Finale of Save the Cat has five). The count beside **Beats** includes those steps; the Board shows only the beats. When this happens, the Beats list page says so in a line at the top.
 - **Choices ahead is in the hundreds.** It counts every field marked **Still open** and every field with pencil ideas and nothing chosen, across the whole book. A big number early in planning is normal. It is a map, not a to-do list.
-- **Suggestions waiting says 30, but the page says "None waiting."** Suggestions waiting has two pages. "None waiting." on **From the collaborator** can mean all thirty are on the other page. Look at the page tabs: **From your planning documents (30)** says where they are. Click it. <!--ai-line-->
+- **Suggestions waiting says 30, but the page says "None waiting."** Suggestions waiting has two pages. "None waiting." on **From the Sounding Board** can mean all thirty are on the other page. Look at the page tabs: **From your planning documents (30)** says where they are. Click it. <!--ai-line-->
 - **Questions and ideas counts answered questions too.** Its number in the left list counts every question, idea and captured thought, whatever state it is in. The page tabs inside it count less: each tab counts only the first state on its page (**Open** questions, ideas you are **Considering**, thoughts **Not filed yet**).
 - **Story world says 1.** There is only ever one Story world record per book. Clicking **Story world** opens it straight away instead of showing a list of one.
 
@@ -155,7 +155,7 @@ Click a kind in the left list, and its list page opens on the right. From top to
 
 **What it is.** Making a new record: a new person, place, clue or anything else, with its own page.
 
-**Why it matters.** A record is findable. Once something has a record, search finds it, you can connect it to scenes, and <!--ai-->the collaborator knows about it<!--/ai--><!--noai Remind me and the checks know about it-->.
+**Why it matters.** A record is findable. Once something has a record, search finds it, you can connect it to scenes, and <!--ai-->the Sounding Board knows about it<!--/ai--><!--noai Remind me and the checks know about it-->.
 
 **How to do it.**
 
@@ -226,7 +226,7 @@ Click a record's name, and its page opens. Every kind of record uses the same la
 3. A line only some kinds have: **Whose move is this?** on a hidden move, **Between** on a relationship, **This question is** on a question.
 4. **Kept for you**<!--ai-->, any chips, **Ask about this**, and sometimes **Where did this come from?**<!--/ai--><!--noai  and any chips-->
 5. **The Legend**: a key to the status inks.
-6. **Suggestions waiting for you**, if the collaborator has suggested something for this record. <!--ai-line-->
+6. **Suggestions waiting for you**, if the Sounding Board has suggested something for this record. <!--ai-line-->
 7. On a character, **Fill in one line**.
 8. **The page tabs**: the numbered pages and **All pages**.
 9. **One page**: its heading, the About fold-out (on the first page), and its groups of fields, each field with its facts.
@@ -249,19 +249,19 @@ The record's name is the large heading at the top. It is also a box you can type
 
 Under the name, on the left, is **Kept for you**, with a dropdown that says **Not marked** until you choose something.
 
-**What it is.** A mark that says "this one is mine."<!--ai--> The collaborator will not draft or settle what you keep. Its suggestions about that record wait for you, and nothing is decided for you.<!--/ai--><!--noai  It names the kind of work waiting for you there.-->
+**What it is.** A mark that says "this one is mine."<!--ai--> The Sounding Board will not draft or settle what you keep. Its suggestions about that record wait for you, and nothing is decided for you.<!--/ai--><!--noai  It names the kind of work waiting for you there.-->
 
 **Why it matters.** Some parts of a book are the reason you are writing it. Marking them protects them from an eager helper, and the mark shows you at a glance, across the whole book, what kind of work is waiting for you.
 
-**Do most writers need it?** Not at first. It earns its place <!--ai-->once you work with the collaborator, or <!--/ai-->once your book has a few set pieces you have been carrying in your head for years.
+**Do most writers need it?** Not at first. It earns its place <!--ai-->once you work with the Sounding Board, or <!--/ai-->once your book has a few set pieces you have been carrying in your head for years.
 
 **What the choices mean:**
 
 | Choice | Meaning |
 | --- | --- |
 | **Not marked** | No mark. The usual state. |
-| ***Your name*, it's on you now** | Handed back to you.<!--ai--> The collaborator offers nothing more here unless you ask. (Your first name comes from About you or from Settings.<!--/ai--><!--noai  Yours to write or decide. (Your first name comes from Settings.--> Without a name it reads *It's on you now*.) |
-| **Mine to write** | You write this one<!--ai-->. The collaborator never drafts it<!--/ai--><!--noai , start to finish-->. |
+| ***Your name*, it's on you now** | Handed back to you.<!--ai--> The Sounding Board offers nothing more here unless you ask. (Your first name comes from About you or from Settings.<!--/ai--><!--noai  Yours to write or decide. (Your first name comes from Settings.--> Without a name it reads *It's on you now*.) |
+| **Mine to write** | You write this one<!--ai-->. The Sounding Board never drafts it<!--/ai--><!--noai , start to finish-->. |
 | **Mine to build** | You work out how it is built: the mechanics, the setup, how the pieces fit. |
 | **Mine to design** | You design it: how it looks, the space, the shape of the trick or the trap. |
 | **Mine to choreograph** | You stage the movement: who goes where, the fight, the chase. |
@@ -279,24 +279,24 @@ You can rename these markers, or add your own, in **Settings**, under **Words fo
 
 **The common mistake** is marking everything. If every record is kept for you, the mark stops telling you anything. Keep it for the parts that are truly yours.
 
-**Example.** Marisol's writer has pictured the night Eli drowned for years. She marks that event record **Mine to write**. <!--ai-->She will ask the collaborator about the harbor town's history, but not about that night.<!--/ai--><!--noai Every time she opens Choices ahead, that night is waiting for her, and only her.-->
+**Example.** Marisol's writer has pictured the night Eli drowned for years. She marks that event record **Mine to write**. <!--ai-->She will ask the Sounding Board about the harbor town's history, but not about that night.<!--/ai--><!--noai Every time she opens Choices ahead, that night is waiting for her, and only her.-->
 
 ### Chips beside Kept for you
 
 Some records show a small rounded label (a **chip**) on the same line:
 
-- **Written by you, kept by you, placement open** on a kept line you saved from a conversation. It says who wrote the line, that you chose to keep it, and that it is not placed in a scene yet. If the collaborator wrote it, the chip names the collaborator instead of you. <!--ai-line-->
+- **Written by you, kept by you, placement open** on a kept line you saved from a conversation. It says who wrote the line, that you chose to keep it, and that it is not placed in a scene yet. If the Sounding Board wrote it, the chip names the Sounding Board instead of you. <!--ai-line-->
 - **Suggested by** *a name*, such as **Suggested by ChatGPT**, on a record an AI suggested. It reminds you that the whole record started as someone else's idea. <!--ai-line-->
 - **Brought from** *a novel's name* and a date, such as **Brought from I Declare War on October 21, 2026**, on a record you brought from another novel. See [Bringing a record from another novel](#bringing-a-record-from-another-novel).
 
 <!--ai-->
 ### Ask about this on a record
 
-**Ask about this** is a link on the same line. Click it, and Story Canon opens **Conversations** with a new conversation titled *About* followed by the record's name, set up to talk the record through with the collaborator.
+**Ask about this** is a link on the same line. Click it, and Story Canon opens **Conversations** with a new conversation titled *About* followed by the record's name, set up to talk the record through with the Sounding Board.
 
 - **When to use it:** when you are stuck on this person, place or clue and want to think out loud.
-- **What it does not do:** it does not change the record. Anything the collaborator suggests comes back as a suggestion, waiting for you.
-- If you have not turned the collaborator on in Settings, the conversation opens but cannot get answers until you do. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+- **What it does not do:** it does not change the record. Anything the Sounding Board suggests comes back as a suggestion, waiting for you.
+- If you have not turned the Sounding Board on in Settings, the conversation opens but cannot get answers until you do. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 <!--/ai-->
 <!--ai-->
@@ -327,7 +327,7 @@ The Legend is not clickable. If you renamed the status words in **Settings** (on
 <!--ai-->
 ### Suggestions waiting for you on a record
 
-If the collaborator has suggested something for this record, a section headed **Suggestions waiting for you** appears under the Legend, above the page tabs, so you see it whichever page you are on. Each suggestion shows the idea on a slip and these buttons:
+If the Sounding Board has suggested something for this record, a section headed **Suggestions waiting for you** appears under the Legend, above the page tabs, so you see it whichever page you are on. Each suggestion shows the idea on a slip and these buttons:
 
 | Button | What it does |
 | --- | --- |
@@ -335,9 +335,9 @@ If the collaborator has suggested something for this record, a section headed **
 | **Accept as Developing** | Takes the idea in, in pencil. (Only for a fact.) |
 | **Accept** | Takes the idea in. This single button replaces the two above when the suggestion is not a fact but a new record (it reads *New* followed by the kind and name, such as a new question) or a connection (it reads *Connect:* followed by the connection word). |
 | **Not yet** | Keeps it waiting, marked *(you said not yet)*. It comes back each time you open the record. Once you have said not yet, this button no longer shows. |
-| **No** | Turns it down. It leaves every list of waiting suggestions and does not come back. Nothing is erased: the conversation it came from still holds the collaborator's message, word for word. |
+| **No** | Turns it down. It leaves every list of waiting suggestions and does not come back. Nothing is erased: the conversation it came from still holds the Sounding Board's message, word for word. |
 
-When you accept a fact, the record turns to the page where it landed, so you can see it in place, and its margin says *Suggested by* the collaborator *, accepted by you*.
+When you accept a fact, the record turns to the page where it landed, so you can see it in place, and its margin says *Suggested by* the Sounding Board *, accepted by you*.
 
 Suggestions that came in from your planning documents don't sit here. They sit in their own fields, as slips, right where they apply. Both kinds are gathered on one page: see [Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet).
 
@@ -501,7 +501,7 @@ To the right of every fact is its **margin**, a narrow column behind a thin line
 2. **Where it came from**, in slanted type, when it did not come from you typing it:
    - *From* a document's name: it came in with a document you brought in.
    - *From* another novel's name: you brought the record it sits on from that novel.
-   - *Suggested by* a name, such as *Suggested by the collaborator*: an AI offered it. <!--ai-line-->
+   - *Suggested by* a name, such as *Suggested by the Sounding Board*: an AI offered it. <!--ai-line-->
    - *, accepted by you* at the end: you accepted that suggestion.
 3. **Its timing**, if it has one, such as *True when the story opens*.
 4. **What you can do with it**, as buttons. Only the buttons that make sense appear:
@@ -561,7 +561,7 @@ Nothing is lost. The fact stays where it is, now in pencil, and you can decide i
 Click **Where did this come from?** in a fact's margin, and a window titled **Where this came from** opens over the page. What it shows depends on where the fact came from:
 
 - **From a document:** the document's name and, after a comma, the row or place in it. Two dates, explained in plain words: when the fact was settled in your planning, and when the document that carried it in was made. Then the document's own entry, laid out in rows when it has them: **About**, **What it says**, **Status in your planning** (shown in Story Canon's status words), **Where your planning got it**, and **How it changed**. When the entry points to passages of your planning documents, those passages follow under a heading of their own.
-- **From a conversation:** under **In the conversation**, the conversation's title, which message it was, who said it (you, the collaborator, or another AI), when, and the message itself, word for word. <!--ai-line-->
+- **From a conversation:** under **In the conversation**, the conversation's title, which message it was, who said it (you, the Sounding Board, or another AI), when, and the message itself, word for word. <!--ai-line-->
 - **From another novel:** a line such as *Brought from I Declare War on October 21, 2026.*, and, if the fact had a note in that novel, the note itself.
 - **Typed by you:** *This was entered directly, not from a conversation or a document.* <!--ai-line-->
 - **Typed by you:** *This was entered directly, not from a document.* <!--noai-line-->
@@ -602,13 +602,13 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 | **Developing** | Pencil gray, dashed underline | The default when you save; **Not decided after all**; **Bring back**; accepting a suggestion as Developing | **Decide this**, **Set aside** |
 | **Still open** | A blank line with a gray prompt | You choose it when you save | **Write it** (if empty) or **Decide this** (if it holds words), **Set aside** |
 | **Example** | Sepia, slanted, boxed "Example" label | You choose it when you save | **Set aside** |
-| **Suggestion** | A white slip, tucked in, in handwriting | Only someone else makes one: the collaborator, or a document or chat you brought in | **Decide this**, **Set aside**, or the accept buttons on Suggestions waiting <!--ai-line--> |
+| **Suggestion** | A white slip, tucked in, in handwriting | Only someone else makes one: the Sounding Board, or a document or chat you brought in | **Decide this**, **Set aside**, or the accept buttons on Suggestions waiting <!--ai-line--> |
 | **Suggestion** | A white slip, tucked in, in handwriting | Only someone else makes one: a document you brought in | **Decide this**, **Set aside**, or the accept buttons on Suggestions waiting <!--noai-line--> |
 | **Set aside** | Faded, line through it, in the earlier versions | **Set aside**, or **No, set it aside** on a planning slip | **Bring back** |
 
 ### Decided on a record
 
-**What it means here.** You have made up your mind. This is canon: part of your story, what <!--ai-->the collaborator and <!--/ai-->the checks treat as true.
+**What it means here.** You have made up your mind. This is canon: part of your story, what <!--ai-->the Sounding Board and <!--/ai-->the checks treat as true.
 
 **How it looks.** Ink blue words with a small blue square in front, like something written in pen. The margin says **DECIDED**, in blue, with its own small square.
 
@@ -640,7 +640,7 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 
 **How it looks.** Slanted gray words sitting on a ruled line, like a form waiting to be filled, with a short solid dash in front. The margin says **STILL OPEN**.
 
-**How it behaves.** A Still open field with nothing written shows a blank line and *Still open: nothing written yet*, with a **Write it** button in its margin. Click **Write it** when you are ready; the writing box opens. If you wrote the question itself when you marked it, the words show on the blank line, and **Decide this** can make them the answer. Every Still open field appears in **Choices ahead**, under **Still open**. Nothing in Story Canon<!--ai-->, and nothing the collaborator does,<!--/ai--> ever fills a Still open line in by guessing.
+**How it behaves.** A Still open field with nothing written shows a blank line and *Still open: nothing written yet*, with a **Write it** button in its margin. Click **Write it** when you are ready; the writing box opens. If you wrote the question itself when you marked it, the words show on the blank line, and **Decide this** can make them the answer. Every Still open field appears in **Choices ahead**, under **Still open**. Nothing in Story Canon<!--ai-->, and nothing the Sounding Board does,<!--/ai--> ever fills a Still open line in by guessing.
 
 **Why it matters.** "I haven't decided" is different from "I forgot." Marking a question open keeps it in view and keeps it from being answered by accident.
 
@@ -650,7 +650,7 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 
 ### Example on a record
 
-**What it means here.** An illustration, never canon. Use it to try out what an answer could look like (for yourself<!--ai-->, or to show the collaborator the kind of thing you mean<!--/ai-->) without committing to it.
+**What it means here.** An illustration, never canon. Use it to try out what an answer could look like (for yourself<!--ai-->, or to show the Sounding Board the kind of thing you mean<!--/ai-->) without committing to it.
 
 **How it looks.** Sepia (a warm brown) slanted words, in a book typeface, after a small boxed label reading "Example", so you can't mistake it for a plan. The margin says **EXAMPLE**, in sepia.
 
@@ -673,9 +673,9 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 | Where you see it | Where it came from | What you can do |
 | --- | --- | --- |
 | Inside a field, as a slip | A document or chat you brought in | **Decide this** takes it in as Decided. **Set aside** lets it go. |
-| Under **Suggestions waiting for you**, above the page tabs | The collaborator | **Accept as Decided**, **Accept as Developing** (or a single **Accept**, for a new record or a connection), **Not yet** or **No**. See [Suggestions waiting for you on a record](#suggestions-waiting-for-you-on-a-record). <!--ai-line--> |
+| Under **Suggestions waiting for you**, above the page tabs | The Sounding Board | **Accept as Decided**, **Accept as Developing** (or a single **Accept**, for a new record or a connection), **Not yet** or **No**. See [Suggestions waiting for you on a record](#suggestions-waiting-for-you-on-a-record). <!--ai-line--> |
 
-An accepted suggestion keeps its history: its margin says *Suggested by* <!--ai-->the collaborator (or ChatGPT, or a document's name)<!--/ai--><!--noai the document's name--> *, accepted by you*, even once it is Decided. Deciding it makes it yours, but Story Canon still remembers where the idea started. **Choices ahead** counts every slip, and **Suggestions waiting** gathers them all on one page.
+An accepted suggestion keeps its history: its margin says *Suggested by* <!--ai-->the Sounding Board (or ChatGPT, or a document's name)<!--/ai--><!--noai the document's name--> *, accepted by you*, even once it is Decided. Deciding it makes it yours, but Story Canon still remembers where the idea started. **Choices ahead** counts every slip, and **Suggestions waiting** gathers them all on one page.
 
 **Why it matters.** You see the idea right where it applies, but it never counts as yours until you choose it.
 
@@ -704,7 +704,7 @@ Statuses are not decoration. The rest of Story Canon reads them:
 - **Where was I?** lists your open questions and your latest decisions, on its page **2 Still open**.
 - **Choices ahead**, in the Story Brain, collects every Still open field, every field with pencil answers and no decision, and every suggestion waiting.
 - **Narrative Zoom** counts a scene card as placed only when its spot is decided, so its checks never report a problem based on a guess.
-- **The collaborator** treats Decided facts as true, treats pencil as possibilities, never fills in an open line by guessing, and never offers an example as a fact. <!--ai-line-->
+- **The Sounding Board** treats Decided facts as true, treats pencil as possibilities, never fills in an open line by guessing, and never offers an example as a fact. <!--ai-line-->
 
 So the more honest your statuses, the more useful everything else becomes.
 
@@ -760,7 +760,7 @@ A field you added to **Just this** record has no remove link. Choose its name wi
 
 **What it is.** A **guardrail** is a firm rule about your story, written down so it can't be broken by accident: "Marisol never lets the light go dark, even on her worst night." "No one in Port Ellery is cruel to a child."
 
-**Why it matters.** It's easy to forget a rule you made three months ago<!--ai-->, and easy for an eager collaborator to suggest exactly the thing you ruled out. The collaborator reads every guardrail in the book before it answers you, and if an idea would break one, it says which.<!--/ai--><!--noai , and easy to break it in a draft without noticing. Guardrails keep every rule in one list you can check your pages against.-->
+**Why it matters.** It's easy to forget a rule you made three months ago<!--ai-->, and easy for the Sounding Board to suggest exactly the thing you ruled out. The Sounding Board reads every guardrail in the book before it answers you, and if an idea would break one, it says which.<!--/ai--><!--noai , and easy to break it in a draft without noticing. Guardrails keep every rule in one list you can check your pages against.-->
 
 **Do most writers need it?** Many books have two or three. You need one the first time you catch yourself thinking "whatever happens, this never happens."
 
@@ -768,7 +768,7 @@ A field you added to **Just this** record has no remove link. Choose its name wi
 
 ### Guardrails for one character
 
-Each character has a **Guardrails** section on its **Notes, guardrails and writing aids** page, with the line *What must stay true about this character. <!--ai-->The collaborator checks every suggestion against these.<!--/ai--><!--noai Check your pages against these when you revise.-->* Each guardrail is a line in ink with a **Remove** button.
+Each character has a **Guardrails** section on its **Notes, guardrails and writing aids** page, with the line *What must stay true about this character. <!--ai-->The Sounding Board checks every suggestion against these.<!--/ai--><!--noai Check your pages against these when you revise.-->* Each guardrail is a line in ink with a **Remove** button.
 
 **How to add one.**
 
@@ -788,7 +788,7 @@ A rule about the whole story, rather than one character, is a guardrail record o
 2. Type the rule in the box at the bottom, such as "No one in Port Ellery is cruel to a child."
 3. Click **Add guardrail**.
 
-The **Guardrails** list shows every guardrail in the book: the book-wide ones, and each character's, with the character's name first.<!--ai--> The collaborator reads the guardrail's Notes if you wrote any, and otherwise its name, so keep the whole rule in one of those two places.<!--/ai--><!--noai  Keep the whole rule in its name or its Notes, so it reads clearly in the list.-->
+The **Guardrails** list shows every guardrail in the book: the book-wide ones, and each character's, with the character's name first.<!--ai--> The Sounding Board reads the guardrail's Notes if you wrote any, and otherwise its name, so keep the whole rule in one of those two places.<!--/ai--><!--noai  Keep the whole rule in its name or its Notes, so it reads clearly in the list.-->
 
 ## Connections between records
 
@@ -849,7 +849,7 @@ The dropdown in **Make a connection** groups its words under gray headings: *Cau
 
 ### The inferred chip
 
-Some connections carry a small gray chip that says **inferred**. When any do, a line above the list explains it: the program worked the connection out from your planning (for example, a character named in a scene's plan) rather than you drawing it. Point at the chip with the mouse to see why it was made.<!--ai--> A suggestion of a connection that you accept from the collaborator is also marked inferred.<!--/ai-->
+Some connections carry a small gray chip that says **inferred**. When any do, a line above the list explains it: the program worked the connection out from your planning (for example, a character named in a scene's plan) rather than you drawing it. Point at the chip with the mouse to see why it was made.<!--ai--> A suggestion of a connection that you accept from the Sounding Board is also marked inferred.<!--/ai-->
 
 - **Why it helps:** a book you bring in arrives already connected, so the checks work from day one.
 - **What to do:** glance over them. Click **Remove** on any that is wrong. Leave the rest. An inferred connection counts exactly like one you made.
@@ -1400,7 +1400,7 @@ The Setups and payoffs check in Narrative Zoom reads the **plants** and **pays o
 
 **Its pages.** **1 The kept line**: **The line** (*Said by (in the story)* and *How it is delivered*: emphasis, timing, the small action a speaker does while talking) and **Where it goes** (*Where it might go*, possible places, side by side in pencil). Then **2 Notes and connections**, which starts with a gray note, *Keeping a line does not place it. To tie it to a scene, connect it with "appears in" and the scene card.*, and a **Tie it to a scene** button.
 
-The Kept lines list shows each line and who says it.<!--ai--> You can also keep a line straight from a conversation, which makes a record here with the chip **Written by you, kept by you, placement open** (or the collaborator's name, if it wrote the line).<!--/ai-->
+The Kept lines list shows each line and who says it.<!--ai--> You can also keep a line straight from a conversation, which makes a record here with the chip **Written by you, kept by you, placement open** (or the Sounding Board's name, if it wrote the line).<!--/ai-->
 
 **Placing a kept line, step by step:**
 
@@ -1533,7 +1533,7 @@ These two can sit together. The moral premise is the argument; the controlling i
 
 **How the rest of the program uses these.** The Viewpoint view in Narrative Zoom shows your default person and tense on every scene that doesn't set its own. The Story review reads your viewpoint rule: if your words say *scene*, it asks about any scene that lists more than one viewpoint; if they say *chapter*, it asks about any chapter whose scenes have different viewpoints. So write the rule with the word *scene* or *chapter* in it if you want it checked. That catches **head-hopping**: drifting from one character's thoughts into another's in the middle of a scene.
 
-**Knowledge** has one field: **Does this book hide a truth from the reader?**, with **Yes** and **No** buttons under the writing box. Say yes if the book keeps a secret from the reader on purpose, such as a hidden culprit. It records your intent for you<!--ai--> and the collaborator<!--/ai-->; the tools that track the secret (Secret operations and Who knows what) are there whether you answer it or not.
+**Knowledge** has one field: **Does this book hide a truth from the reader?**, with **Yes** and **No** buttons under the writing box. Say yes if the book keeps a secret from the reader on purpose, such as a hidden culprit. It records your intent for you<!--ai--> and the Sounding Board<!--/ai-->; the tools that track the secret (Secret operations and Who knows what) are there whether you answer it or not.
 
 #### Story types and their ingredients
 
@@ -1635,7 +1635,7 @@ Click a question to open its record. It looks like any record, with two pages, *
 <!--ai-->
 ### Questions an AI raised
 
-**What it is.** A fourth page, **Questions an AI raised**, appears as the last page tab (with its count, such as **Questions an AI raised (2)**) when there is at least one. When there are none, the tab is not there at all. It holds questions that an AI asked rather than you: questions you marked in a conversation from a message the collaborator wrote, or from an AI's message in a chat you brought in (marking passages in a conversation is taught in [Conversations and the collaborator](#conversations-and-the-collaborator)). They wait here, apart from yours, under the line *From the collaborator, or from a chat you brought in. These are not yours until you adopt them.*
+**What it is.** A fourth page, **Questions an AI raised**, appears as the last page tab (with its count, such as **Questions an AI raised (2)**) when there is at least one. When there are none, the tab is not there at all. It holds questions that an AI asked rather than you: questions you marked in a conversation from a message the Sounding Board wrote, or from an AI's message in a chat you brought in (marking passages in a conversation is taught in [Conversations and the Sounding Board](#conversations-and-the-sounding-board)). They wait here, apart from yours, under the line *From the Sounding Board, or from a chat you brought in. These are not yours until you adopt them.*
 
 **Why it matters.** Questions I have is your own list. A question an AI asked might be a good one, but it should not be filed under your name until you say so.
 
@@ -1644,14 +1644,14 @@ Click a question to open its record. It looks like any record, with two pages, *
 - **Make it one of my questions** moves it into **Questions I have**, as Open.
 - **Not relevant** puts it away. It leaves this page and is kept, never deleted.
 
-**Not the same as a suggested question.** When the collaborator offers a question of its own during a conversation, it arrives as a suggestion instead: it waits under **Suggestions waiting**, reading *New question:* and the question, with a single **Accept** button (see [Suggestions from the collaborator](#suggestions-from-the-collaborator)). Accepting it makes it one of your questions straight away, in Questions I have.
+**Not the same as a suggested question.** When the Sounding Board offers a question of its own during a conversation, it arrives as a suggestion instead: it waits under **Suggestions waiting**, reading *New question:* and the question, with a single **Accept** button (see [Suggestions from the Sounding Board](#suggestions-from-the-sounding-board)). Accepting it makes it one of your questions straight away, in Questions I have.
 
 <!--/ai-->
 ## Suggestions waiting: ideas you have not taken yet
 
 Click **Suggestions waiting** at the top of the left list.
 
-**What a suggestion is.** An idea someone other than you offered: <!--ai-->the collaborator, or a chat or document you brought in<!--/ai--><!--noai a document you brought in-->. Nothing here is part of your story until you accept it. The page says so at the top.
+**What a suggestion is.** An idea someone other than you offered: <!--ai-->the Sounding Board, or a chat or document you brought in<!--/ai--><!--noai a document you brought in-->. Nothing here is part of your story until you accept it. The page says so at the top.
 
 **Why it matters.** <!--ai-->Saying "sure" to an AI in a chat does not settle anything.<!--/ai--><!--noai An idea in an old document does not settle anything.--> This page is where you decide on purpose, one idea at a time.
 
@@ -1662,24 +1662,24 @@ The screen has one numbered page, **From your planning documents**: <!--noai-lin
 
 | Page tab | What is on it |
 | --- | --- |
-| **From the collaborator (N)** | Ideas the collaborator offered in a conversation <!--ai-line--> |
+| **From the Sounding Board (N)** | Ideas the Sounding Board offered in a conversation <!--ai-line--> |
 | **From your planning documents (N)** | Ideas that came in marked as suggestions in a document<!--ai--> or chat<!--/ai--> you brought in |
 
 The number in each tab counts what is waiting on that page, and the page number turns ink blue when anything is. The link at the bottom of each page turns to the other one. While the program stays open, Story Canon remembers which page you were on. <!--ai-line-->
 The number in the tab counts what is waiting, and the page number turns ink blue when anything is. <!--noai-line-->
 
 <!--ai-->
-### Suggestions from the collaborator
+### Suggestions from the Sounding Board
 
-On the page **From the collaborator**: ideas the collaborator offered during a conversation. A suggestion can be a fact for a field, a new record (it reads *New* followed by the kind and name), or a connection (it reads *Connect:* followed by the kind of connection). Each one shows, on a slip:
+On the page **From the Sounding Board**: ideas the Sounding Board offered during a conversation. A suggestion can be a fact for a field, a new record (it reads *New* followed by the kind and name), or a connection (it reads *Connect:* followed by the kind of connection). Each one shows, on a slip:
 
 - the idea itself;
-- under it, in small type: *Suggestion, for* the field it is meant for, the collaborator's reason if it gave one, and *(you said not yet)* if you put it off before.
+- under it, in small type: *Suggestion, for* the field it is meant for, the Sounding Board's reason if it gave one, and *(you said not yet)* if you put it off before.
 
 The buttons are the same as on a record (see [Suggestions waiting for you on a record](#suggestions-waiting-for-you-on-a-record)):
 
 - **Accept as Decided** and **Accept as Developing**, for a fact.
-- A single **Accept**, for anything that is not a fact: a new record (including a question the collaborator raised, which reads *New question:*) or a connection. An accepted question goes straight into **Questions I have**; an accepted connection is marked **inferred**.
+- A single **Accept**, for anything that is not a fact: a new record (including a question the Sounding Board raised, which reads *New question:*) or a connection. An accepted question goes straight into **Questions I have**; an accepted connection is marked **inferred**.
 - **Not yet** keeps it waiting, marked *(you said not yet)*. Once you have said not yet, this button no longer shows.
 - **No** turns it down. It leaves this page and does not come back. Nothing is erased: the conversation still holds the message it came from.
 
@@ -1712,7 +1712,7 @@ Click **Choices ahead** in the left list. The page opens with a reminder: *Not a
 | **Possibilities (N)** | *Places with ideas in pencil and no decision yet, gathered by kind of record*, with *(one idea so far)* or *(2 ideas side by side)*. Suggestion slips count here too. |
 | **Questions I have (N)** | Your open questions, the same ones as in Questions and ideas, with an **Open Questions and ideas** link. When there are none, it says *None open.* |
 | **Kept for you (N)** | Every record (and every scene) you marked Kept for you, with its marker. |
-| **Suggestions waiting (N)** | How many suggestions are waiting<!--ai-->, from the collaborator and your planning documents together<!--/ai-->: "3 waiting for you, in Suggestions waiting in the list on the left." |
+| **Suggestions waiting (N)** | How many suggestions are waiting<!--ai-->, from the Sounding Board and your planning documents together<!--/ai-->: "3 waiting for you, in Suggestions waiting in the list on the left." |
 
 Click a tab to turn to that page, or use the links at the bottom of each page, which name the page before and after. **All pages**, at the end of the row, shows all five one after another. While the program stays open, Story Canon remembers which page you were on.
 

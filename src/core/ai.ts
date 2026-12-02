@@ -3,7 +3,7 @@
 // - Everything it suggests arrives as a suggestion that waits for her (R-A-024, R-A-097).
 // - It never writes into the manuscript, and on anything marked as hers it declines to draft (R-A-012).
 // - It writes sample lines only when she asks, always labeled as an example (D-18).
-// - Nothing leaves her computer unless she has turned the collaborator on for this novel (R-A-108).
+// - Nothing leaves her computer unless she has turned the Sounding Board on for this novel (R-A-108).
 
 import type { Structure } from './structure.js';
 import { localDay } from './goals.js';
@@ -23,7 +23,7 @@ export type Mode = 'discuss' | 'teach' | 'show' | 'hand' | 'critique' | 'resourc
 export interface AiMessage { role: 'user' | 'assistant'; content: unknown }
 export interface AiTool { name: string; description: string; input_schema: Record<string, unknown> }
 export interface AiResponse { content: { type: string; text?: string; id?: string; name?: string; input?: unknown }[]; stop_reason: string | null }
-/** The narrow surface the collaborator needs, so tests can run without the network. */
+/** The narrow surface the Sounding Board needs, so tests can run without the network. */
 export interface AiClient { create(req: { model: string; max_tokens: number; system: string; messages: AiMessage[]; tools?: AiTool[] }): Promise<AiResponse> }
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -71,7 +71,7 @@ export class Collaborator {
     return { keySet: !!this.key, enabled: !!ai.enabled, shareManuscript: !!ai.shareManuscript, model: (ai.model as string) || DEFAULT_MODEL, guidanceWhilePlanning: s.guidanceWhilePlanning, guidanceWhileDrafting: s.guidanceWhileDrafting, consentedAt: (ai.consented_at as string | null) ?? null };
   }
 
-  /** Turning the collaborator on is her explicit consent for story records (and, separately, prose) to be sent (R-A-108). */
+  /** Turning the Sounding Board on is her explicit consent for story records (and, separately, prose) to be sent (R-A-108). */
   configure(projectId: string, input: { enabled?: boolean; shareManuscript?: boolean; model?: string }) {
     const p = this.brain.project(projectId);
     const ai = { ...((p.profile.ai ?? {}) as Record<string, unknown>), ...input, consented_at: input.enabled ? nowIso() : (p.profile.ai as Record<string, unknown> | undefined)?.consented_at ?? null };
@@ -80,12 +80,12 @@ export class Collaborator {
   }
 
   private client(): AiClient {
-    if (!this.key) throw new ValidationError('Add your Claude API key in Settings to talk with the collaborator. Everything else works without it.');
+    if (!this.key) throw new ValidationError('Add your Claude API key in Settings to talk with the Sounding Board. Everything else works without it.');
     if (this.clientFactory) return this.clientFactory(this.key);
-    throw new ValidationError('The collaborator is not available in this build.');
+    throw new ValidationError('The Sounding Board is not available in this build.');
   }
 
-  /** What the collaborator is told about the story: her decisions first, then what is still open, then guardrails (R-A-095). */
+  /** What the Sounding Board is told about the story: her decisions first, then what is still open, then guardrails (R-A-095). */
   context(projectId: string, focusElementId?: string | null, sceneId?: string | null) {
     const p = this.brain.project(projectId);
     const st = settingsOf(p.profile);
@@ -161,7 +161,7 @@ export class Collaborator {
       // Her settled draft is the truth for this scene: where it and the scene plan disagree, the draft wins.
       if (s.confirmed) lines.push('The author has settled this draft: where the prose and the scene plan disagree, the prose is right and the plan is history.');
       if (ai.shareManuscript) lines.push("The author’s prose (do not rewrite it; comment only if asked):", String(s.text).slice(-12000));
-      else lines.push('(The author has not chosen to share manuscript prose with the collaborator.)');
+      else lines.push('(The author has not chosen to share manuscript prose with the Sounding Board.)');
     }
     return lines.join('\n');
   }
@@ -200,7 +200,7 @@ export class Collaborator {
 
   private system(projectId: string, mode: Mode, drafting: boolean) {
     const st = settingsOf(this.brain.project(projectId).profile);
-    // Door closed: while drafting, the collaborator keeps problems to itself unless asked.
+    // Door closed: while drafting, the Sounding Board keeps problems to itself unless asked.
     const shut = drafting && !!st.doorClosedUntil && localDay() <= st.doorClosedUntil;
     const level = shut ? 'quiet' : drafting ? st.guidanceWhileDrafting : st.guidanceWhilePlanning;
     const about = (() => { const r = this.store.db.prepare("SELECT value_json FROM settings WHERE key='author_profile'").get() as Row | undefined; return ((r ? JSON.parse(r.value_json as string) : {}).about ?? {}) as Record<string, string>; })();
@@ -215,7 +215,7 @@ export class Collaborator {
     ].filter(Boolean) as string[];
     return [
       ...(aboutLines.length ? [`ABOUT THE AUTHOR, in the author’s own words (honor these):`, ...aboutLines.map((l) => `- ${l}`), ''] : []),
-      `You are the collaborator inside ${BRAND.name}, a novel-writing program. You are talking with ${name}, the author. ${BRAND.name} remembers; the author decides.`,
+      `You are the Sounding Board inside ${BRAND.name}, a novel-writing program. You are talking with ${name}, the author. ${BRAND.name} remembers; the author decides.`,
       'Your role: a thinking partner and story architect\'s assistant. Not a ghostwriter, not a creative director. You help the author think; the program remembers; the author decides.',
       'Rules you never break:',
       '- Never write or rewrite the author’s manuscript. Never "improve" the author’s prose or narration.',
@@ -237,12 +237,12 @@ export class Collaborator {
     ].join('\n');
   }
 
-  /** Ask the collaborator. Her message and its reply are kept word for word in the conversation; its suggestions wait for her. */
+  /** Ask the Sounding Board. Her message and its reply are kept word for word in the conversation; its suggestions wait for her. */
   async ask(conversationId: string, input: { text: string; mode?: Mode; focusElementId?: string | null; sceneId?: string | null }) {
     const conv = this.convs.get(conversationId);
     const pid = conv.project_id as string;
     const status = this.status(pid);
-    if (!status.enabled) throw new ValidationError('The collaborator is off for this novel. Turn it on in Settings when you are ready; nothing is sent until you do.');
+    if (!status.enabled) throw new ValidationError('The Sounding Board is off for this novel. Turn it on in Settings when you are ready; nothing is sent until you do.');
     if (!input.text.trim()) throw new ValidationError('Say something first.');
     const mode = input.mode ?? 'discuss';
     const client = this.client();
@@ -269,7 +269,7 @@ export class Collaborator {
         const code = (e as { status?: number }).status;
         if (code === 401 || code === 403) throw new ValidationError('Claude did not accept the API key. Check it in Settings. Your message is kept.');
         if (code === 429 || code === 529) throw new ValidationError('Claude is busy right now. Try again in a minute. Your message is kept.');
-        throw new ValidationError('The collaborator could not be reached. Check the internet connection. Your message is kept.');
+        throw new ValidationError('The Sounding Board could not be reached. Check the internet connection. Your message is kept.');
       }
       const uses = res.content.filter((c) => c.type === 'tool_use');
       const said = res.content.filter((c) => c.type === 'text').map((c) => c.text ?? '').join('').trim();
@@ -300,10 +300,10 @@ export class Collaborator {
     }
     text = stripPageCitations(text);
     if (!text.trim()) text = suggestions.length ? 'I left my suggestions for you to look at.' : '(No reply.)';
-    const reply = this.convs.addTurn(conversationId, { speaker_kind: 'assistant', speaker_name: 'Collaborator', text });
+    const reply = this.convs.addTurn(conversationId, { speaker_kind: 'assistant', speaker_name: 'Sounding Board', text });
     for (const s of pending) {
       if (s.kind === 'question') {
-        // A question the collaborator raises is a suggestion like any other: it becomes one of her
+        // A question the Sounding Board raises is a suggestion like any other: it becomes one of her
         // questions only when she accepts it.
         const text = String((s.after as Record<string, string>).text);
         this.brain.propose(pid, { origin: 'assistant', kind: 'element', target: { aboutId: s.target.aboutId ?? null }, after: { kind: 'question', title: text.slice(0, 80), body: text }, conversationId, turnId: reply.id as string });
@@ -337,7 +337,7 @@ export function assertMode(m: string): Mode {
   return m as Mode;
 }
 
-/** A safety net under the prompt: the collaborator never cites chapter or page numbers it cannot verify (R-A-105). */
+/** A safety net under the prompt: the Sounding Board never cites chapter or page numbers it cannot verify (R-A-105). */
 export function stripPageCitations(text: string) {
   return text
     .replace(/,?\s*\(?\b(?:pp?\.|pages?)\s*\d+(?:\s*[-\u2013]\s*\d+)?\)?/gi, '')

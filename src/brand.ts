@@ -1,6 +1,6 @@
 // Every word that speaks for the product, in one place. Change them here and the whole program follows.
 // Nothing else needs to be touched: the window title, the Library's title page, the colophon on every
-// page, file metadata, error messages and the collaborator all read from this file.
+// page, file metadata, error messages and the Sounding Board all read from this file.
 
 import { EDITION_ID } from './edition.js';
 

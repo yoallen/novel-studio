@@ -74,7 +74,7 @@ The first five names are large. These are the main rooms, where you will spend m
 | **The Writing Room** | Where you write the book. Your chapters and scenes are in the **Binder** on the left, the page you are writing is in the middle, and the plan for that scene sits on the right. Clicking this name always lands you on a page you can write on: the scene you had open; or, if none is open, the scene Where was I? suggests next; or a new page for the next scene you planned but haven't written; or the scene you worked on most recently; or, in an empty book, a first empty scene. |
 | **Story Brain** | Everything you know about your story, with each person, place, clue or question on its own page. This is where you keep track of what is decided and what is still open. |
 | **Narrative Zoom** | The shape of your plot, from the whole book down to one scene, like zooming a map. It also holds the checks that catch problems, such as a character who knows something before they could have learned it. |
-| **Conversations** | Your talks with the collaborator (the optional AI writing partner built into Story Canon), and any chats you bring in from ChatGPT or Claude. <!--ai-line--> |
+| **Conversations** | Your talks with the Sounding Board (the optional AI writing partner built into Story Canon), and any chats you bring in from ChatGPT or Claude. <!--ai-line--> |
 
 **Still open, the page, and Still open, the status.** The next chapter teaches six words for how sure you are about something, and one of them is also *Still open*. The page **Still open** on Where was I? is a place: it gathers what you are carrying in your head, such as your open questions and your latest decisions. The status **Still open** is a label on one thing you wrote, saying "this matters, and I haven't answered it yet".
 
@@ -85,7 +85,7 @@ The first five names are large. These are the main rooms, where you will spend m
 | **Search** | Look through everything at once: your pages, everything in the Story Brain, every <!--ai-->conversation and every <!--/ai-->document you brought in. |
 | **Story Trail** | The history of every change to your story, newest first, with **Undo** beside each one. From here, **Deleted Things** opens the place where anything you deleted waits to be restored. |
 | **Import and export** | Bringing files in (a manuscript, a planning document, a spreadsheet, an editor's changes) and sending your book out (as a Word file, a PDF, an ebook and more). |
-| **Settings** | Choices for this novel and for all your novels, including **Novel setup** (what kind of book this is and which methods you use), <!--ai-->**About you**, the collaborator, <!--/ai--><!--noai your -->goals, your other computers and backups. |
+| **Settings** | Choices for this novel and for all your novels, including **Novel setup** (what kind of book this is and which methods you use), <!--ai-->**About you**, the Sounding Board, <!--/ai--><!--noai your -->goals, your other computers and backups. |
 | **Help** | This guide, inside the program. |
 
 ### Pages that light up another name
@@ -159,7 +159,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [The Story Brain](#the-story-brain) | Everything you know about your story, including characters and how they change. |
 | [Narrative Zoom](#narrative-zoom) | The shape of your plot, from the whole book down to one scene. |
 | [Catching problems: the continuity checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
-| [Conversations and the collaborator](#conversations-and-the-collaborator) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
+| [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |
 | [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out) | Importing your files and exporting your book. |
 | [Settings and your other computers](#settings-and-your-other-computers) | Every choice in Settings, and using Story Canon on more than one computer. |

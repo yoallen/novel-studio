@@ -27,7 +27,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
     return () => window.removeEventListener('keydown', k);
   }, []);
   const [askAbout, setAskAbout] = useState(false);
-  // About you shapes only how the collaborator speaks, so Writeous never asks.
+  // About you shapes only how the Sounding Board speaks, so Writeous never asks.
   useEffect(() => { if (!HAS_AI) return; api.get('/api/author-profile').then((p) => setAskAbout(!p.about?.asked)).catch(() => {}); }, []);
   const [seeds, setSeeds] = useState<any[]>([]);
   const [opening, setOpening] = useState('');

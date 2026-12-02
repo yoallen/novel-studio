@@ -372,7 +372,7 @@ If you end a sprint early with **End the sprint**, the note says **Sprint over.*
 - No red spelling underlines on the page.
 - No echoes, watch words or long sentences in **Read it back** (reading aloud still works).
 - No story review or misspelled names in Narrative Zoom.
-- The collaborator stays quiet about problems unless you ask. <!--ai-line-->
+- The Sounding Board stays quiet about problems unless you ask. <!--ai-line-->
 - The *Ctrl+Shift+L leaves a note for later* reminder under the page is hidden.
 
 Your plans, notes, search and reading aloud all stay. Anything that waits shows a **Look anyway** link, so you can still check something on purpose.

@@ -162,31 +162,31 @@ No. Both computers changed the novel before sharing, so it asks which one is the
 The novel has to be open in Story Canon, on a computer that shares through that folder. The note arrives about a minute after the file stops changing and syncs, and a few minutes longer just after Story Canon starts or the computer wakes. Look under **Thoughts waiting to be sorted** on Where was I?, page **2 Still open**. See [Sharing: notes from the road](#sharing-notes-from-the-road).
 
 <!--ai-->
-## Questions about the collaborator
+## Questions about the Sounding Board
 
-### The collaborator says "not set up." What do I do?
+### The Sounding Board says "not set up." What do I do?
 
-Add your Claude API key in **Settings**, on page **4 The collaborator**, click **Use this key**, and tick **Use the collaborator for** this novel. If it says "off for this novel," the key is there and only the tick is missing. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+Add your Claude API key in **Settings**, on page **4 The Sounding Board**, click **Use this key**, and tick **Use the Sounding Board for** this novel. If it says "off for this novel," the key is there and only the tick is missing. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
-### Does the collaborator read my manuscript?
+### Does the Sounding Board read my manuscript?
 
-Only if you allow it, and only one scene at a time. Tick **Also share the prose of a scene when I ask about that scene** in Settings, then ask from the scene with **Ask about this scene**. Otherwise it sees your plans and records, never your pages. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+Only if you allow it, and only one scene at a time. Tick **Also share the prose of a scene when I ask about that scene** in Settings, then ask from the scene with **Ask about this scene**. Otherwise it sees your plans and records, never your pages. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
-### Does the collaborator cost money?
+### Does the Sounding Board cost money?
 
-Yes, a little per question, billed by Anthropic to your own API key. Longer questions and answers cost more, and **Opus** costs the most per question. Everything else in Story Canon works without it. See [Settings: the collaborator](#settings-the-collaborator).
+Yes, a little per question, billed by Anthropic to your own API key. Longer questions and answers cost more, and **Opus** costs the most per question. Everything else in Story Canon works without it. See [Settings: the Sounding Board](#settings-the-sounding-board).
 
 ### Does anything get sent anywhere without me knowing?
 
-No. Nothing goes to the collaborator until you have set a key, ticked **Use the collaborator for** this novel, and asked a question. There is no background sending. (Sharing between your own computers, if you turn it on, writes only to the folder you chose.) See [Conversations and the collaborator](#conversations-and-the-collaborator).
+No. Nothing goes to the Sounding Board until you have set a key, ticked **Use the Sounding Board for** this novel, and asked a question. There is no background sending. (Sharing between your own computers, if you turn it on, writes only to the folder you chose.) See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
-### The collaborator raised a question I never asked. Did it change my story?
+### The Sounding Board raised a question I never asked. Did it change my story?
 
-No. A question waits for you in one of two places, depending on how it arrived. A question the collaborator offers on its own waits in **Suggestions waiting**, shown as "New question:", with **Accept** and **No**. A question you caught from an AI's words in a conversation, with **It's a question**, waits in the Story Brain under **Questions and ideas**, on its own page, **Questions an AI raised**, with **Make it one of my questions** and **Not relevant**. Until you take it on, it is not yours. See [Questions an AI raised](#questions-an-ai-raised).
+No. A question waits for you in one of two places, depending on how it arrived. A question the Sounding Board offers on its own waits in **Suggestions waiting**, shown as "New question:", with **Accept** and **No**. A question you caught from an AI's words in a conversation, with **It's a question**, waits in the Story Brain under **Questions and ideas**, on its own page, **Questions an AI raised**, with **Make it one of my questions** and **Not relevant**. Until you take it on, it is not yours. See [Questions an AI raised](#questions-an-ai-raised).
 
 ### I said "sounds good" to an idea in the chat. Is it in my story now?
 
-No. Agreeing in a conversation decides nothing. Accept the idea on purpose in **Suggestions waiting**, or select its words and use **Add as a possibility**. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+No. Agreeing in a conversation decides nothing. Accept the idea on purpose in **Suggestions waiting**, or select its words and use **Add as a possibility**. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### My messages are signed with someone else's name.
 
@@ -194,37 +194,37 @@ Your messages are signed with **Your name** in Settings. A novel that came from 
 
 ### I started from "Ask about this scene," but "Focus on…" shows nothing chosen.
 
-That is fine. The scene goes along with every question anyway; the focus list holds records, and a page of prose is not a record. If the scene has a scene card, the card is chosen for you. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+That is fine. The scene goes along with every question anyway; the focus list holds records, and a page of prose is not a record. If the scene has a scene card, the card is chosen for you. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
-### Why did the collaborator give a short answer when I wanted a full one?
+### Why did the Sounding Board give a short answer when I wanted a full one?
 
-Check two things: the way you asked (choose **Teach it** or **Critique** instead of **Talk it through**), and your guidance level (**Quiet** answers only what you asked). With the door closed, questions from a scene are always quiet. See [Settings: the guidance levels](#settings-the-guidance-levels) and [Conversations and the collaborator](#conversations-and-the-collaborator).
+Check two things: the way you asked (choose **Teach it** or **Critique** instead of **Talk it through**), and your guidance level (**Quiet** answers only what you asked). With the door closed, questions from a scene are always quiet. See [Settings: the guidance levels](#settings-the-guidance-levels) and [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ## Questions about conversations and search
 
 ### Why are there stars and pound signs in my imported chat?
 
-ChatGPT and Claude use them for bold text and headings. Story Canon keeps every character exactly as it was written, so they stay. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+ChatGPT and Claude use them for bold text and headings. Story Canon keeps every character exactly as it was written, so they stay. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### My chat says it has hundreds of behind-the-scenes steps. Did something go wrong?
 
-No. Those are the other app reading files, running tools and taking notes to itself. They are kept but hidden, because they are not conversation. Click **Show them** to see them faintly. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+No. Those are the other app reading files, running tools and taking notes to itself. They are kept but hidden, because they are not conversation. Click **Show them** to see them faintly. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### Harvest shows "None." under every heading. Is it broken?
 
-No. Harvest gathers what *you* caught. It never picks things out for you. Go back to the conversation, select the words that matter, keep or file them, and Harvest fills up. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+No. Harvest gathers what *you* caught. It never picks things out for you. Go back to the conversation, select the words that matter, keep or file them, and Harvest fills up. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### I selected some words but no bar appeared.
 
-Your selection probably ran across two messages. Select within one message only. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+Your selection probably ran across two messages. Select within one message only. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### I chose "Add as a possibility" on ChatGPT's words, and it arrived as a Suggestion, not Developing.
 
-That is on purpose. Words an AI said always arrive as a Suggestion, so an AI's idea never becomes yours just by being selected. Accept it when you are ready. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+That is on purpose. Words an AI said always arrive as a Suggestion, so an AI's idea never becomes yours just by being selected. Accept it when you are ready. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### If I bring in the same Claude or ChatGPT export twice, will I get duplicates?
 
-No. Chats you already brought in say **already here** in the list. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+No. Chats you already brought in say **already here** in the list. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### Search did not find something I said in ChatGPT. Why?
 
@@ -279,7 +279,7 @@ It uses your name from **About you**, or the first word of **Your name** in Sett
 
 ### What is the difference between "Mine to write" and "Mine to choreograph"?
 
-Each names the kind of work waiting for you: writing it, staging the movement, timing the reveal, and so on.<!--ai--> The collaborator drafts none of them.<!--/ai--> See [Settings: other markers for work you keep](#settings-other-markers-for-work-you-keep).
+Each names the kind of work waiting for you: writing it, staging the movement, timing the reveal, and so on.<!--ai--> The Sounding Board drafts none of them.<!--/ai--> See [Settings: other markers for work you keep](#settings-other-markers-for-work-you-keep).
 
 ### The circle beside my scene does not match how much I wrote.
 

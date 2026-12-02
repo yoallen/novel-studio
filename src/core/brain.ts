@@ -268,7 +268,7 @@ export class Brain {
     }
     // Author sovereignty: assistants can only propose or illustrate; only the author or her own documents establish.
     if (input.speaker.kind === 'assistant' && !['proposed', 'illustrative'].includes(input.status)) {
-      throw new ValidationError('What the collaborator or another AI says can only be a suggestion or an example. You decide.');
+      throw new ValidationError('What the Sounding Board or another AI says can only be a suggestion or an example. You decide.');
     }
     if (input.sourceId) {
       const s = this.store.get('sources', input.sourceId);
@@ -611,7 +611,7 @@ export class Brain {
     // Field names as she sees them on the record, with the kind of record they belong to.
     const label = this.fieldLabeler(projectId);
     const named = <T extends Record<string, unknown>>(r: T) => ({ ...r, field_label: label(r.element_kind as string, r.field as string), kind_label: (KIND_LABELS[r.element_kind as string]?.label ?? String(r.element_kind)).toLowerCase() });
-    // Suggestions that came inside her planning documents wait too, beside the collaborator's.
+    // Suggestions that came inside her planning documents wait too, beside the Sounding Board's.
     const slips = (this.store.db.prepare("SELECT COUNT(*) AS n FROM statements s JOIN elements e ON e.id=s.element_id WHERE s.project_id=? AND s.status='proposed' AND s.deleted_at IS NULL AND s.superseded_by_id IS NULL AND e.deleted_at IS NULL").get(projectId) as { n: number }).n;
     return { stillOpen: stillOpen.map(named), choosing: choosing.map(named), questions, reserved, pending, slips };
   }

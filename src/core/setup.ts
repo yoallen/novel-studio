@@ -25,12 +25,12 @@ export interface SetupState {
 /** Who the author is, in the author's own words. Every line is optional; nothing is ever inferred. */
 export interface AuthorAbout {
   name?: string;          // what to call them
-  pronouns?: string;      // in their words; when empty the collaborator uses their name, or they
+  pronouns?: string;      // in their words; when empty the Sounding Board uses their name, or they
   approach?: string;      // plotter, pantser, somewhere between, or their own words
   experience?: string;    // how long they have been writing, books finished
   helpStyle?: string;     // how they like to be helped and taught
   avoid?: string;         // what drains them or what to stay away from
-  more?: string;          // anything else they want the collaborator to know
+  more?: string;          // anything else they want the Sounding Board to know
   asked?: boolean;        // the Library has asked once; it does not ask again
 }
 

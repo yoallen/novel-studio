@@ -83,10 +83,10 @@ export function HistoryView({ ctx }: { ctx: Ctx }) {
   );
 }
 
-/** Who made a change, when it was not her: the collaborator, or a document brought in. */
+/** Who made a change, when it was not her: the Sounding Board, or a document brought in. */
 function whoDid(actor: string): string {
   if (!actor || actor === 'author') return '';
-  if (actor.startsWith('assistant')) return 'By the collaborator';
+  if (actor.startsWith('assistant')) return 'By the Sounding Board';
   if (actor.startsWith('import') || actor.startsWith('source')) return 'Brought in';
   return 'By ' + actor.replace(/[:_]/g, ' ');
 }

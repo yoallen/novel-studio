@@ -21,7 +21,7 @@ export function AboutYou({ first, onDone, value, onChange }: { first?: boolean; 
     setError('');
     try {
       await api.patch('/api/author-profile', { about: { ...a, asked } });
-      setMsg(first ? '' : 'Saved. The collaborator reads this before every conversation.');
+      setMsg(first ? '' : 'Saved. The Sounding Board reads this before every conversation.');
       onDone?.();
     } catch (e) { setError((e as Error).message); }
   }
@@ -34,7 +34,7 @@ export function AboutYou({ first, onDone, value, onChange }: { first?: boolean; 
   return (
     <section className={first ? 'section seed about' : 'section about'} aria-label="About you">
       <h2>{first ? `Before we begin, tell ${BRAND.name} about you` : 'About you'}</h2>
-      <p className="small muted">Every answer is optional. It stays on this computer, goes to the collaborator only when you talk with it, and shapes nothing but how it speaks with you. Change it any time in Settings.</p>
+      <p className="small muted">Every answer is optional. It stays on this computer, goes to the Sounding Board only when you talk with it, and shapes nothing but how it speaks with you. Change it any time in Settings.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       {msg && <div className="notice" role="status">{msg}</div>}
       <div className="cols">
@@ -46,7 +46,7 @@ export function AboutYou({ first, onDone, value, onChange }: { first?: boolean; 
         <label className="field"><span>How long have you been writing?</span><input type="text" value={a.experience ?? ''} onChange={(e) => set('experience', e.target.value)} placeholder="Years, books finished, or this is my first" /></label>
       </div>
       <label className="field"><span>How do you like to be helped and taught?</span><textarea rows={2} value={a.helpStyle ?? ''} onChange={(e) => set('helpStyle', e.target.value)} placeholder="For example: teach the idea fully before you show me an example, and don't talk down to me." /></label>
-      <label className="field"><span>Anything that drains you, or that the collaborator should stay away from?</span><textarea rows={2} value={a.avoid ?? ''} onChange={(e) => set('avoid', e.target.value)} /></label>
+      <label className="field"><span>Anything that drains you, or that the Sounding Board should stay away from?</span><textarea rows={2} value={a.avoid ?? ''} onChange={(e) => set('avoid', e.target.value)} /></label>
       <label className="field"><span>Anything else about you as a writer</span><textarea rows={2} value={a.more ?? ''} onChange={(e) => set('more', e.target.value)} /></label>
       {!controlled && <div className="row">
         <button className="btn write" onClick={() => void save(true)}>Save</button>

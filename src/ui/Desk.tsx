@@ -66,7 +66,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     if (!sceneId) return;
     await flushEditor();
     const title = outline?.chapters?.flatMap((c: any) => c.scenes).find((x: any) => x.id === sceneId)?.title ?? '';
-    // The conversation is about this scene: its card is chosen in "Focus on", so the collaborator reads its plan too.
+    // The conversation is about this scene: its card is chosen in "Focus on", so the Sounding Board reads its plan too.
     const card = await api.post(`/api/scenes/${sceneId}/card`, {}).catch(() => null);
     await askAbout(ctx, { title: `About the scene ${title}`.trim(), sceneId, elementId: card?.id ?? null });
   }

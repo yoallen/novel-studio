@@ -81,7 +81,7 @@ export function MethodsView({ ctx }: { ctx: Ctx }) {
 
       <section className="section" aria-label="Questions">
         <h2>Questions it asks of a story</h2>
-        <textarea rows={4} aria-label="Questions, one per line" value={edit.questionsText} onChange={(e) => setEdit({ ...edit, questionsText: e.target.value })} placeholder={HAS_AI ? 'One per line. The collaborator and Novel setup will ask them.' : 'One per line. Novel setup will ask them.'} />
+        <textarea rows={4} aria-label="Questions, one per line" value={edit.questionsText} onChange={(e) => setEdit({ ...edit, questionsText: e.target.value })} placeholder={HAS_AI ? 'One per line. The Sounding Board and Novel setup will ask them.' : 'One per line. Novel setup will ask them.'} />
       </section>
 
       <section className="section" aria-label="Fields">

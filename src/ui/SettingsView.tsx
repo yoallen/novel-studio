@@ -80,7 +80,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The collaborator'], ['set-about', 'About you']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -119,7 +119,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         { title: 'Goals and focused efforts', content: (<>
       <section className="section settings-section" id="set-goals" aria-label={HAS_AI ? 'Guidance and goals' : 'Goals'}>
         <h2>{HAS_AI ? 'Guidance and goals' : 'Goals'}</h2>
-        {HAS_AI && <p className="small muted">How much the collaborator speaks up about concerns, while you draft and while you plan.</p>}
+        {HAS_AI && <p className="small muted">How much the Sounding Board speaks up about concerns, while you draft and while you plan.</p>}
         <div className="cols">
           {HAS_AI && <><label className="field"><span>Guidance while drafting</span>
             <select value={s.guidanceWhileDrafting} onChange={(e) => setS({ ...s, guidanceWhileDrafting: e.target.value })}>
@@ -188,7 +188,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       </section>
 
         </>) },
-        ...(HAS_AI ? [{ title: 'The collaborator', content: (<>
+        ...(HAS_AI ? [{ title: 'The Sounding Board', content: (<>
       <AiSettings ctx={ctx} />
         </>) },
         { title: 'About you', content: (<>
@@ -238,7 +238,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
   );
 }
 
-// The collaborator is off until she turns it on, per novel; prose is shared only if she says so (R-A-108).
+// The Sounding Board is off until she turns it on, per novel; prose is shared only if she says so (R-A-108).
 function AiSettings({ ctx }: { ctx: Ctx }) {
   const [st, setSt] = useState<any>(null);
   const [key, setKey] = useState('');
@@ -256,8 +256,8 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
   }
   if (!st) return null;
   return (
-    <section className="section settings-section" id="set-collab" aria-label="The collaborator">
-      <h2>The collaborator <span className="saves-now">Takes effect right away</span></h2>
+    <section className="section settings-section" id="set-collab" aria-label="The Sounding Board">
+      <h2>The Sounding Board <span className="saves-now">Takes effect right away</span></h2>
       <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It never writes into your manuscript, and its suggestions wait for you. It uses your own Claude API key.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       <div className="row">
@@ -265,7 +265,7 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
         {st.keySet ? <button className="btn small" onClick={() => void saveKey(null)}>Remove key</button> : <button className="btn small" disabled={!key.trim()} onClick={() => void saveKey(key)}>Use this key</button>}
       </div>
       <p className="small faint">{(window as any).storyCanon?.isDesktop ? 'The key is kept in Windows secure storage.' : 'In this preview the key is kept only while the program is open.'}</p>
-      <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the collaborator for {ctx.project.title}. Story records you ask about are sent to Claude when you ask.</label>
+      <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the Sounding Board for {ctx.project.title}. Story records you ask about are sent to Claude when you ask.</label>
       <label className="row"><input type="checkbox" checked={st.shareManuscript} disabled={!st.enabled} onChange={(e) => void set({ shareManuscript: e.target.checked })} />Also share the prose of a scene when I ask about that scene</label>
       <fieldset className="model-choice">
         <legend>Which Claude answers</legend>
@@ -288,7 +288,7 @@ function AuthorLevel({ ctx, books, setBooks, stages, setStages }: { ctx: Ctx; bo
     <section className="section settings-section" id="set-all" aria-label="For all my novels">
       <h2>For all my novels</h2>
       <h3 className="small">My craft shelf</h3>
-      <p className="small muted">The books and teachers you learn from.{HAS_AI ? ' The collaborator starts here when it points you to where to learn more, by title and author only.' : ' Keep them here, with what you use each one for.'}</p>
+      <p className="small muted">The books and teachers you learn from.{HAS_AI ? ' The Sounding Board starts here when it points you to where to learn more, by title and author only.' : ' Keep them here, with what you use each one for.'}</p>
       {books && (
         <div role="group" aria-label="My craft shelf" className="craft-shelf">
           <div className="shelf-row shelf-head" aria-hidden="true"><span>Title</span><span>Author</span><span>What I use it for</span><span /></div>

@@ -2104,7 +2104,7 @@ Example: "Past tense throughout, except the prologue, which is present tense bec
 
 *Whether the book keeps a secret from the reader. Turning this on lets Story Canon track what the reader knows versus what is true.*
 
-**Does this book hide a truth from the reader?.** Whether your book keeps a significant truth from the reader on purpose, to reveal later. Your answer reminds you<!--ai--> and the collaborator<!--/ai-->; the Who knows what view in Narrative Zoom, which tracks what the reader knows versus what is really happening, is always there for you to use. Only for some books. Mysteries, thrillers and twist stories depend on managing what the reader knows. Tracking the gap keeps clues fair and the reveal satisfying instead of cheap.
+**Does this book hide a truth from the reader?.** Whether your book keeps a significant truth from the reader on purpose, to reveal later. Your answer reminds you<!--ai--> and the Sounding Board<!--/ai-->; the Who knows what view in Narrative Zoom, which tracks what the reader knows versus what is really happening, is always there for you to use. Only for some books. Mysteries, thrillers and twist stories depend on managing what the reader knows. Tracking the gap keeps clues fair and the reveal satisfying instead of cheap.
 
 The common mistake: Hiding a truth by having a viewpoint character simply not think about it, which readers feel as a cheat.
 
@@ -2136,9 +2136,9 @@ A Research record holds something you looked up: a fact, a source, a detail of a
 
 ## Guardrails: every field
 
-A Guardrail is something that must stay true about a character or the story.<!--ai--> The collaborator checks every suggestion against it.<!--/ai--><!--noai  You check your pages against it when you revise.--> Guardrails protect the decisions you care about most from drift<!--ai-->, your own and the collaborator's<!--/ai-->. They are how you say: whatever else changes, not this.
+A Guardrail is something that must stay true about a character or the story.<!--ai--> The Sounding Board checks every suggestion against it.<!--/ai--><!--noai  You check your pages against it when you revise.--> Guardrails protect the decisions you care about most from drift<!--ai-->, your own and the Sounding Board's<!--/ai-->. They are how you say: whatever else changes, not this.
 
-**When to use it.** Add one when you catch yourself<!--ai-->, or the collaborator,<!--/ai--> pulling a character somewhere they would never go.
+**When to use it.** Add one when you catch yourself<!--ai-->, or the Sounding Board,<!--/ai--> pulling a character somewhere they would never go.
 
 **The common mistake.** Writing guardrails as plot points. A guardrail is a boundary ("she never lies to her daughter"), not an event.
 

@@ -362,7 +362,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const at = z.object({ at: z.string().datetime() }).parse(req.query ?? {}).at;
     return { words: svc.progress.wordsSince(pid, new Date(at).toISOString()) };
   });
-  // Suggestions that arrived inside her planning documents ("Here's a suggestion"): they wait beside the collaborator's.
+  // Suggestions that arrived inside her planning documents ("Here's a suggestion"): they wait beside the Sounding Board's.
   app.get('/api/projects/:id/proposed-facts', async (req) => {
     const pid = params(req, P).id; brain.project(pid);
     return store.db.prepare(
@@ -484,7 +484,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });
 
-  // ----- the collaborator (off until she turns it on; the key never leaves this process) -----
+  // ----- the Sounding Board (off until she turns it on; the key never leaves this process) -----
   if (HAS_AI) {
     app.get('/api/projects/:id/ai', async (req) => svc.ai.status(params(req, P).id));
     app.patch('/api/projects/:id/ai', async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));

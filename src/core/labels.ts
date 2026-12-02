@@ -47,7 +47,7 @@ export function sceneCircle(ladder: { key: string; drafted?: boolean }[], status
 
 /** One line each: what the "Kept for you" markers mean. Markers she adds herself have no line. */
 export const RESERVED_HINTS: Record<string, string> = {
-  'Mine to write': HAS_AI ? 'You write this one. The collaborator never drafts it.' : 'You write this one, start to finish.',
+  'Mine to write': HAS_AI ? 'You write this one. The Sounding Board never drafts it.' : 'You write this one, start to finish.',
   'Mine to build': 'You work out how it is built: the mechanics, the setup, how the pieces fit.',
   'Mine to design': 'You design it: how it looks, the space, the shape of the gag or the trap.',
   'Mine to choreograph': 'You stage the movement: who goes where, the fight, the chase, the physical comedy.',

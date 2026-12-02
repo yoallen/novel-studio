@@ -28,11 +28,11 @@ The Library has its own **Help** button at the top right of the window, on the p
 <!--ai-->
 ## About you: telling Story Canon who you are
 
-**What it is.** A short set of questions about you as a writer: what to call you, your pronouns, how you work, and how you like to be helped. Your answers shape how the collaborator speaks with you, and the name Story Canon uses for you on screen.
+**What it is.** A short set of questions about you as a writer: what to call you, your pronouns, how you work, and how you like to be helped. Your answers shape how the Sounding Board speaks with you, and the name Story Canon uses for you on screen.
 
 **Where it is.** The first time you open Story Canon, a card near the top of the Library says **Before we begin, tell Story Canon about you**. After you answer it (or skip it), it does not ask again. The same questions live in **Settings**, on page **5 About you**, where you can change them any time.
 
-**Do most writers need it?** You can write a whole book without it. But if you plan to talk with the collaborator at all, it is the best minute you will spend.
+**Do most writers need it?** You can write a whole book without it. But if you plan to talk with the Sounding Board at all, it is the best minute you will spend.
 
 ### About you: the questions
 
@@ -40,12 +40,12 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 
 | Question | What to put there |
 | --- | --- |
-| **What should I call you?** | Your first name, a nickname or a pen name. Story Canon uses it on screen, for example in **Kept for you**, a label you can put on a record to say "this part is mine, the collaborator stays out of it". With your name it reads *(your name), it's on you now*. It is taught in [The Story Brain](#the-story-brain). |
+| **What should I call you?** | Your first name, a nickname or a pen name. Story Canon uses it on screen, for example in **Kept for you**, a label you can put on a record to say "this part is mine, the Sounding Board stays out of it". With your name it reads *(your name), it's on you now*. It is taught in [The Story Brain](#the-story-brain). |
 | **Your pronouns** | Type your own, or click one of the suggestions: *she/her*, *he/him*, *they/them*, *she/they*, *he/they*, *ze/zir*, *any pronouns*, *just my name*. Nothing is ever guessed from your name. |
 | **How do you find your story?** | Click *I plot first*, *I find the story as I write* or *Somewhere in between*, or use your own words. |
 | **How long have you been writing?** | Years, books finished, or "this is my first." |
 | **How do you like to be helped and taught?** | For example: "Teach the idea fully before you show me an example, and don't talk down to me." |
-| **Anything that drains you, or that the collaborator should stay away from?** | Topics, habits or tones you don't want. |
+| **Anything that drains you, or that the Sounding Board should stay away from?** | Topics, habits or tones you don't want. |
 | **Anything else about you as a writer** | Whatever else you would like it to know. |
 
 ### About you: answering, step by step
@@ -54,15 +54,15 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 2. On the first-time card in the Library, click **Save**. Or click **Not now**: the card goes away and won't ask again. (**Not now** also keeps anything you had already typed.)
 3. Later, in **Settings**, turn to page **5 About you** and change the answers, then click **Save settings** at the bottom of the window. In Settings, nothing on that page is kept until you click **Save settings**.
 
-**Where your answers go.** The card says it plainly: every answer stays on this computer, goes to the collaborator only when you talk with it, and shapes nothing but how it speaks with you. Your story is never changed by it.
+**Where your answers go.** The card says it plainly: every answer stays on this computer, goes to the Sounding Board only when you talk with it, and shapes nothing but how it speaks with you. Your story is never changed by it.
 
-**Why it helps.** The collaborator reads these answers before every conversation. It calls you by your name, uses your pronouns, and adjusts how it explains things.
+**Why it helps.** The Sounding Board reads these answers before every conversation. It calls you by your name, uses your pronouns, and adjusts how it explains things.
 
 **Your name in other places.** **Settings** also has a **Your name** box, on its page **1 This novel**. When About you has a name, the line under that box says Story Canon calls you by the About you name. **Author name on this book** is separate again: it is the name printed on the title page when you export, so you can put a pen name there. Settings is taught in [Settings and your other computers](#settings-and-your-other-computers).
 
 **The common mistake** is skipping this because it feels like a form. It takes a minute, and it is the difference between a partner who talks over your head and one who talks to you.
 
-**Example.** A first-time novelist writes, under **How do you like to be helped and taught?**, "This is my first book. Define craft words when you use them." Weeks later she asks the collaborator about her opening, and when it mentions a beat, it adds in plain words what a beat is.
+**Example.** A first-time novelist writes, under **How do you like to be helped and taught?**, "This is my first book. Define craft words when you use them." Weeks later she asks the Sounding Board about her opening, and when it mentions a beat, it adds in plain words what a beat is.
 
 <!--/ai-->
 ## The Library: your shelf of novels
@@ -429,7 +429,7 @@ The page promises: *Nothing you have written is ever hidden or removed by a chan
 | Your storytelling toolkit, and the beat sheet that drives the board | Story types and their ingredients |
 | Your **How I use it** notes | Everything under **How the story is told** |
 | Your words for decisions (what each status is called) | The one sentence and the one paragraph |
-| Your writing preferences: <!--ai-->how much the collaborator speaks up unasked while you draft and while you plan (its **guidance**), <!--/ai-->the words per page used to turn word counts into page counts, and your **scene status steps** (the steps a scene moves through, such as *Idea*, *Planned* and *Drafting*) | Every record, scene and word of the book |
+| Your writing preferences: <!--ai-->how much the Sounding Board speaks up unasked while you draft and while you plan (its **guidance**), <!--/ai-->the words per page used to turn word counts into page counts, and your **scene status steps** (the steps a scene moves through, such as *Idea*, *Planned* and *Drafting*) | Every record, scene and word of the book |
 
 **How to do it:**
 

@@ -268,10 +268,10 @@ A beat page is the beat's record (chapter 01 introduced records, fields and page
 
 - **The title**, such as **Catalyst**.
 - **Where it falls**, in one line: "At 10% of the book." If you've set a target length (see [Where beats fall: the numbers for your length](#where-beats-fall-the-numbers-for-your-length)), it adds the words: "around word 9,000 of 90,000". Once you've written scenes on this beat, it adds where the beat actually starts in what you've written so far.
-- **Kept for you**: a dropdown that marks this beat as yours alone, such as **Mine to write**.<!--ai--> The collaborator (the optional AI writing partner) may talk about a marked beat but never writes or decides it for you.<!--/ai--> **Not marked** means no mark.
-- **Ask about this**: opens a conversation with the collaborator about this beat. See [Conversations and the collaborator](#conversations-and-the-collaborator). <!--ai-line-->
+- **Kept for you**: a dropdown that marks this beat as yours alone, such as **Mine to write**.<!--ai--> The Sounding Board (the optional AI writing partner) may talk about a marked beat but never writes or decides it for you.<!--/ai--> **Not marked** means no mark.
+- **Ask about this**: opens a conversation with the Sounding Board about this beat. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board). <!--ai-line-->
 - **The Legend**, one line of samples showing how each status looks on the page: **Decided (inked)**, **Developing (pencil)**, **Still open (a blank line)**, **Example, never canon**, **Suggestion (a slip, tucked in)** and **Set aside (faded, kept below)**, the last one faded with a line through it.
-- **Suggestions waiting for you**, if the collaborator has suggested anything for this beat. Accepting one turns to the page where it landed. <!--ai-line-->
+- **Suggestions waiting for you**, if the Sounding Board has suggested anything for this beat. Accepting one turns to the page where it landed. <!--ai-line-->
 
 #### Beat page: its pages
 

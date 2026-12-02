@@ -133,11 +133,12 @@ export function speakerLabel(name: string | null | undefined): string {
 
 /**
  * Who an AI line came from, in words: a chat app's own name when the line came in from one ("ChatGPT"),
- * otherwise "the collaborator", the one name Story Canon's own AI partner has everywhere on screen.
+ * otherwise "the Sounding Board", the one name Story Canon's own AI partner has everywhere on screen
+ * (it was "the collaborator" until 2026-12-02, so old conversations still say that).
  */
 export function aiName(name: string | null | undefined): string {
   const n = speakerLabel(name);
-  return !n || /^(assistant|collaborator|the collaborator)$/i.test(n) ? 'the collaborator' : n;
+  return !n || /^(assistant|collaborator|the collaborator|sounding board|the sounding board)$/i.test(n) ? 'the Sounding Board' : n;
 }
 
 /** For a "continued" message: the heading inside the earlier message that was misread as a speaker. */

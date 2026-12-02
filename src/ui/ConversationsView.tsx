@@ -346,8 +346,8 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
         );
       })}
       {aiStatus?.enabled && aiStatus?.keySet ? (
-        <form onSubmit={askIt} className="section ask-form" aria-label="Ask the collaborator">
-          <h2>Ask the collaborator</h2>
+        <form onSubmit={askIt} className="section ask-form" aria-label="Ask the Sounding Board">
+          <h2>Ask the Sounding Board</h2>
           <div className="cols ask-modes" role="radiogroup" aria-label="How should it help">
             {MODES.map(([k, label, hint]) => (
               <label key={k} className="choice">
@@ -357,7 +357,7 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
             ))}
           </div>
           <div className="row small ask-presets"><span className="muted">Start from:</span>{PRESETS.map(([label, m, text]) => <button key={label} type="button" className="btn link small" onClick={() => { setMode(m); setAsk(text); }}>{label}</button>)}</div>
-          <label className="field"><span>Your question</span><textarea rows={3} aria-label="Ask the collaborator" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void askIt(e as unknown as React.FormEvent); }} /></label>
+          <label className="field"><span>Your question</span><textarea rows={3} aria-label="Ask the Sounding Board" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void askIt(e as unknown as React.FormEvent); }} /></label>
           <div className="row small">
             <select value={about} onChange={(e) => setAbout(e.target.value)} style={{ maxWidth: 300 }} aria-label="Focus on"><option value="">Focus on… (optional)</option><RecordOptions all={all} kinds={kinds} /></select>
             <span className="grow" />
@@ -371,7 +371,7 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
           )}
         </form>
       ) : (
-        <p className="small muted section">The collaborator is {aiStatus?.keySet ? 'off for this novel' : 'not set up'}. <button className="btn link small" onClick={() => { openAtPage(`settings:${ctx.projectId}`, 3); ctx.go('settings'); }}>Turn it on in Settings</button> when you are ready. Nothing is sent anywhere until you do.</p>
+        <p className="small muted section">The Sounding Board is {aiStatus?.keySet ? 'off for this novel' : 'not set up'}. <button className="btn link small" onClick={() => { openAtPage(`settings:${ctx.projectId}`, 3); ctx.go('settings'); }}>Turn it on in Settings</button> when you are ready. Nothing is sent anywhere until you do.</p>
       )}
       <form onSubmit={send} className="section">
         <label className="field"><span>Add a message from elsewhere</span><textarea rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} /></label>
@@ -476,10 +476,10 @@ function Harvest({ ctx, h, onBack, onDone }: { ctx: Ctx; h: any; onBack: () => v
       <button className="btn link small" onClick={onBack}>Back to the conversation</button>
       <h1>Harvest: {h.conversation.title}</h1>
       <p className="muted">{h.turnCount} messages between {joinNames(h.speakers)}. The full conversation stays saved word for word. Nothing here was decided for you.</p>
-      <p className="harvest-what">The harvest gathers what you caught in this conversation: lines you kept, possibilities, questions, ideas and what you set aside as not canon, plus anything the collaborator left for you. To catch more, go back and select words in any message.</p>
+      <p className="harvest-what">The harvest gathers what you caught in this conversation: lines you kept, possibilities, questions, ideas and what you set aside as not canon, plus anything the Sounding Board left for you. To catch more, go back and select words in any message.</p>
       <Section title="Lines you kept" items={h.kept} render={(m) => <span className="st" data-s="established" style={{ whiteSpace: 'pre-wrap' }}>{withoutMarkers(m.quote)}</span>} />
-      <Section title="Possibilities" items={h.statements} render={(s) => <span className="st" data-s={s.status}>{s.element_title}, {String(s.field).replace(/^x_/, '').replace(/_/g, ' ')}: {valueText(s.value)} <span className="faint small">({statusWord(ctx.settings, s.status)}{s.speaker_kind === 'assistant' ? `, ${speakerLabel(s.speaker_name) || 'the collaborator'} said it` : ''})</span></span>} />
-      <Section title="New questions" items={questions} render={(q) => <span className="st" data-s="unanswered">{withoutMarkers(q.text)}{q.raised && <span className="faint small"> (the collaborator raised it; it waits in Questions and ideas)</span>}</span>} />
+      <Section title="Possibilities" items={h.statements} render={(s) => <span className="st" data-s={s.status}>{s.element_title}, {String(s.field).replace(/^x_/, '').replace(/_/g, ' ')}: {valueText(s.value)} <span className="faint small">({statusWord(ctx.settings, s.status)}{s.speaker_kind === 'assistant' ? `, ${speakerLabel(s.speaker_name) || 'the Sounding Board'} said it` : ''})</span></span>} />
+      <Section title="New questions" items={questions} render={(q) => <span className="st" data-s="unanswered">{withoutMarkers(q.text)}{q.raised && <span className="faint small"> (the Sounding Board raised it; it waits in Questions and ideas)</span>}</span>} />
       <Section title="New ideas" items={h.ideas} render={(m) => <span className="st" data-s="developing">{withoutMarkers(m.quote)}</span>} />
       <Section title="Not canon" items={h.notCanon} render={(m) => <span className="faint" style={{ textDecoration: 'line-through' }}>{withoutMarkers(m.quote)}</span>} />
       <Section title="What this touches" about="The characters, scenes and other records that what you caught is linked to, and the record this conversation was about. These are the places to look next." items={h.implicated} render={(e) => <span>{e.title} <span className="faint small">({String(e.kind).replace(/_/g, ' ')})</span></span>} />

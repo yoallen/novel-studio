@@ -240,10 +240,10 @@ export class Conversations {
     return {
       // Real messages and real speakers only: behind-the-scenes steps and misread headings are not people.
       conversation, turnCount: turns.filter((t) => turnRole(t) === 'talk').length,
-      speakers: [...new Set(turns.filter((t) => turnRole(t) === 'talk').map((t) => speakerLabel(t.speaker_name as string) || (t.speaker_kind === 'author' ? 'You' : t.speaker_kind === 'assistant' ? 'the collaborator' : 'a source')))],
+      speakers: [...new Set(turns.filter((t) => turnRole(t) === 'talk').map((t) => speakerLabel(t.speaker_name as string) || (t.speaker_kind === 'author' ? 'You' : t.speaker_kind === 'assistant' ? 'the Sounding Board' : 'a source')))],
       kept: byKind('keep'), possibilities: byKind('possibility'), questions: byKind('question'), ideas: byKind('idea'), notCanon: byKind('not_canon'),
       statements, created: created.map((c) => ({ ...c, attrs: JSON.parse(c.attrs_json as string) as Record<string, unknown> })), implicated,
-      // Questions the collaborator raised while you talked: they wait in Questions and ideas until you adopt them.
+      // Questions the Sounding Board raised while you talked: they wait in Questions and ideas until you adopt them.
       raised: created.filter((c) => c.kind === 'question' && c.state !== 'not_relevant' && !marks.some((m) => m.element_id === c.id) && (JSON.parse(c.attrs_json as string) as Record<string, unknown>).suggested === true).map((c) => ({ id: c.id, text: (c.body as string) || (c.title as string) })),
       pendingSuggestions: pending.map((p) => this.brain.proposal(p.id as string)),
       decidedNothingForYou: statements.every((s) => s.status !== 'established' || s.speaker_kind === 'author'),

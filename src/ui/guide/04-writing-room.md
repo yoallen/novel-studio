@@ -345,9 +345,9 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 
 ### Writing Room: kept for you to write or decide
 
-**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The collaborator may talk about a marked scene, but it never writes or decides that part for you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for you** mark that records and beats have, with the same choices; every choice is explained in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
+**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The Sounding Board may talk about a marked scene, but it never writes or decides that part for you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for you** mark that records and beats have, with the same choices; every choice is explained in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
 
-**Do you need it?** <!--ai-->Only if you use the collaborator. Without it, the marker is simply a reminder to yourself above the title.<!--/ai--><!--noai Only if it helps you. The marker is a reminder to yourself above the title.-->
+**Do you need it?** <!--ai-->Only if you use the Sounding Board. Without it, the marker is simply a reminder to yourself above the title.<!--/ai--><!--noai Only if it helps you. The marker is a reminder to yourself above the title.-->
 
 **How to use it.** Open the dropdown and choose a marker; choose **Not marked** to clear it. The gray line under the dropdown explains the choice you picked, and the marker appears above the scene's title on the page.
 
@@ -357,7 +357,7 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 
 **What it is.** A checkbox: **This draft is settled: the page wins over the plan**. Tick it once the scene reads the way you want. From then on, where the page and the plan disagree, the page is the truth and the old plan becomes history.
 
-**Why it matters.** Plans change in the writing. Ticking this box tells Story Canon<!--ai-->, and the collaborator,<!--/ai--> to believe the page.
+**Why it matters.** Plans change in the writing. Ticking this box tells Story Canon<!--ai-->, and the Sounding Board,<!--/ai--> to believe the page.
 
 **When to tick it.** When you have finished a draft of the scene you are happy with, not while you are still finding it.
 
@@ -505,7 +505,7 @@ While the door is closed (a setting that stops Story Canon judging your draft un
 <!--ai-->
 ### Writing Room: Ask about this scene
 
-**Ask about this scene** opens a new conversation with the collaborator, titled *About the scene (the scene's name)*, already focused on this scene, so the collaborator reads its plan. If the collaborator isn't turned on yet, the conversation says so, with a link to turn it on in Settings; nothing is sent anywhere until you do. See [Conversations and the collaborator](#conversations-and-the-collaborator).
+**Ask about this scene** opens a new conversation with the Sounding Board, titled *About the scene (the scene's name)*, already focused on this scene, so the Sounding Board reads its plan. If the Sounding Board isn't turned on yet, the conversation says so, with a link to turn it on in Settings; nothing is sent anywhere until you do. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 Asking leaves the page, so it is a detour: use **Return to Writing** to come back.
 

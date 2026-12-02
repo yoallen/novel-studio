@@ -1,14 +1,14 @@
-# Conversations and the collaborator
+# Conversations and the Sounding Board
 
-This chapter covers the **Conversations** view and the collaborator, which live there together. The first half is about conversations themselves: keeping every chat you have about your book (with ChatGPT, with Claude in a web browser, with a friend over email), bringing them in, catching the words that matter, and gathering what a conversation produced. The second half is about the collaborator, Story Canon's optional AI thinking partner: what it does and never does, how to turn it on, how to ask it well, and how to turn it off. Read the first half whenever you have a chat worth keeping. Read the second half only if you want to use AI at all.
+This chapter covers the **Conversations** view and the Sounding Board, which live there together. The first half is about conversations themselves: keeping every chat you have about your book (with ChatGPT, with Claude in a web browser, with a friend over email), bringing them in, catching the words that matter, and gathering what a conversation produced. The second half is about the Sounding Board, Story Canon's optional AI thinking partner: what it does and never does, how to turn it on, how to ask it well, and how to turn it off. Read the first half whenever you have a chat worth keeping. Read the second half only if you want to use AI at all.
 
-You can use everything in the first half without the collaborator. Bringing in chats, selecting words to keep, and Harvest all work with the collaborator switched off, and with no internet connection.
+You can use everything in the first half without the Sounding Board. Bringing in chats, selecting words to keep, and Harvest all work with the Sounding Board switched off, and with no internet connection.
 
 ## The Conversations view: every conversation, word for word
 
 **Where:** **Conversations**, in Views on the right.
 
-**What it is.** One page that lists every conversation kept in this novel. A **conversation** here is any back-and-forth about your book, kept word for word: a chat you brought in, a talk with the collaborator, or one you built by hand.
+**What it is.** One page that lists every conversation kept in this novel. A **conversation** here is any back-and-forth about your book, kept word for word: a chat you brought in, a talk with the Sounding Board, or one you built by hand.
 
 **Why keep conversations here at all?** Ideas from a chat are easy to lose and hard to trace. Months later you will not remember whether a line was yours or ChatGPT's. Here, every conversation is kept whole, and anything you keep from it links back to the exact message. On a record, **Where did this come from?** opens the very words.
 
@@ -20,7 +20,7 @@ Across the top are three buttons:
 
 - **Bring in from a Claude or ChatGPT export** brings in whole chats from a data export file. See [Bringing in chats from a Claude or ChatGPT export](#bringing-in-chats-from-a-claude-or-chatgpt-export).
 - **Bring in a conversation** brings in one conversation you paste, or save as a text file. See [Bringing in one conversation by pasting it](#bringing-in-one-conversation-by-pasting-it).
-- **Start a new one** starts an empty conversation named "Conversation" and today's date. You can fill it yourself, or ask the collaborator in it.
+- **Start a new one** starts an empty conversation named "Conversation" and today's date. You can fill it yourself, or ask the Sounding Board in it.
 
 ### Reading a conversation
 
@@ -124,7 +124,7 @@ At the very bottom of every conversation is a box called **Add a message from el
 
 It appears at the end of the conversation like any other message, and you can select words in it, keep lines from it, and harvest it.
 
-**This works with the collaborator off.** It is the way to build a conversation by hand. Adding a message here never sends anything anywhere.
+**This works with the Sounding Board off.** It is the way to build a conversation by hand. Adding a message here never sends anything anywhere.
 
 **The common mistake** is pasting a whole long chat here one message at a time. For a full chat, use **Bring in a conversation**, which sorts out who said what for you.
 
@@ -159,7 +159,7 @@ After any of these (except **Cancel**), the words in the message are highlighted
 
 Select words that ask something you need to settle, and click **It's a question**. Select words that offer something you might use, and click **It's an idea**. Both go to **Questions and ideas** in the Story Brain, word for word, with a link back to the message.
 
-A question you catch from an AI's message (the collaborator's, or ChatGPT's in a chat you brought in) is kept apart from your own questions. It waits in **Questions and ideas**, on its own page, **Questions an AI raised** (that page tab appears only while there is one), until you click **Make it one of my questions** (or **Not relevant**). That way nothing is filed under your name that you did not ask.
+A question you catch from an AI's message (the Sounding Board's, or ChatGPT's in a chat you brought in) is kept apart from your own questions. It waits in **Questions and ideas**, on its own page, **Questions an AI raised** (that page tab appears only while there is one), until you click **Make it one of my questions** (or **Not relevant**). That way nothing is filed under your name that you did not ask.
 
 ### Add as a possibility
 
@@ -174,13 +174,13 @@ A **possibility** is a maybe written on a record, in pencil, linked back to thes
 The words now sit in that field, linked to this message, and **Where did this come from?** beside them opens it. Their status depends on who said them:
 
 - **Words you said** (or words pasted from a person) go in as **Developing**, in pencil.
-- **Words an AI said** (ChatGPT, Claude, the collaborator) go in as a **Suggestion**, a slip that waits for you to accept it. An AI's idea never becomes yours just by being selected. You still choose it on purpose.
+- **Words an AI said** (ChatGPT, Claude, the Sounding Board) go in as a **Suggestion**, a slip that waits for you to accept it. An AI's idea never becomes yours just by being selected. You still choose it on purpose.
 
 **The common mistake** is using **Keep this line** for facts. A kept line is for wording you like. A fact about a character belongs on the character, so use **Add as a possibility**.
 
 ### Not canon
 
-**Not canon** marks words as something you have ruled out, so they are never mistaken for a decision later, by you, by Search, or by the collaborator.
+**Not canon** marks words as something you have ruled out, so they are never mistaken for a decision later, by you, by Search, or by the Sounding Board.
 
 **When to use it:** a chat proposed a twist you rejected, and you want the rejection on record. The words stay, crossed out, so you can see what you turned down and when.
 
@@ -222,11 +222,11 @@ At the bottom are two buttons. **Done, back to writing** marks the conversation 
 
 **Example.** After an hour talking through the empty boat, Harvest shows two kept lines, one possibility on Cyrus Hale ("Secret: he heard the mayday", Developing), three new questions, and under **What this touches**, Cyrus Hale, Eli and the scene card "The harbor inquest". You know exactly where to go next.
 
-## The collaborator: what it is, and what it never does
+## The Sounding Board: what it is, and what it never does
 
-**The collaborator** is an AI writing partner inside Story Canon. It is powered by Claude, an AI made by the company Anthropic. You type a question in a conversation, and it answers there, the way a chat app does.
+**The Sounding Board** is an AI writing partner inside Story Canon. It is powered by Claude, an AI made by the company Anthropic. A sounding board is the person you think out loud to: you talk, it listens and answers back. It does not write with you. It was called the collaborator in earlier versions; the name changed because a collaborator shares the work, and this one never does. You type a question in a conversation, and it answers there, the way a chat app does.
 
-The difference is what it knows and what it is allowed to do. A chat app in your web browser starts every conversation knowing nothing about your book. It treats your maybes as facts, and it will happily rewrite your chapter if you paste it in. The collaborator is built the other way around.
+The difference is what it knows and what it is allowed to do. A chat app in your web browser starts every conversation knowing nothing about your book. It treats your maybes as facts, and it will happily rewrite your chapter if you paste it in. The Sounding Board is built the other way around.
 
 **What it does:**
 
@@ -242,27 +242,27 @@ The difference is what it knows and what it is allowed to do. A chat app in your
 - It never drafts anything you marked as **kept for you** (a mark for work only you will do; see [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do)). On those, it asks questions or teaches instead.
 - It writes sample lines only when you ask for them, and labels each one "One way it could be done", which means an example, never a decision.
 
-**Why it is built this way.** A novel has to sound like one person. The moment an AI's sentences slip into your pages, your voice starts to blur, and you can no longer tell which ideas were yours. Keeping the collaborator outside your pages, with its ideas waiting on slips, gives you a sounding board without losing authorship.
+**Why it is built this way.** A novel has to sound like one person. The moment an AI's sentences slip into your pages, your voice starts to blur, and you can no longer tell which ideas were yours. Keeping the Sounding Board outside your pages, with its ideas waiting on slips, gives you a sounding board without losing authorship.
 
 **Do most writers need it?** No. It is entirely optional, it costs money per question, and every other part of Story Canon works without it. Some writers use it daily; many never turn it on.
 
 **The common mistake** is saying "sure, sounds good" in a conversation and assuming that settled it. Agreeing in a chat changes nothing in your story. If you want an idea, accept it in **Suggestions waiting**, on purpose.
 
-**Example.** You ask the collaborator, "Why would Cyrus stay silent for twelve years?" It answers with two possible motives, then leaves a suggestion slip on Cyrus's record: "Motive: he was drinking on duty that night." Cyrus's record does not change. The slip waits until you say yes, not yet, or no.
+**Example.** You ask the Sounding Board, "Why would Cyrus stay silent for twelve years?" It answers with two possible motives, then leaves a suggestion slip on Cyrus's record: "Motive: he was drinking on duty that night." Cyrus's record does not change. The slip waits until you say yes, not yet, or no.
 
-## Turning the collaborator on
+## Turning the Sounding Board on
 
-The collaborator is off until you turn it on, and it is turned on one novel at a time. Until you do, nothing about your book is sent anywhere.
+The Sounding Board is off until you turn it on, and it is turned on one novel at a time. Until you do, nothing about your book is sent anywhere.
 
 ### Getting an API key and using it
 
-An **API key** is a private code, like a password, that lets Story Canon talk to Claude on your behalf. Anthropic bills each question you ask to that key, from credit you load in advance. A Claude.ai subscription is separate and does not include this. You create a key in Anthropic's Console (Anthropic's website for developers), after adding credit there, and paste it into Story Canon in **Settings**, page **4 The collaborator**.
+An **API key** is a private code, like a password, that lets Story Canon talk to Claude on your behalf. Anthropic bills each question you ask to that key, from credit you load in advance. A Claude.ai subscription is separate and does not include this. You create a key in Anthropic's Console (Anthropic's website for developers), after adding credit there, and paste it into Story Canon in **Settings**, page **4 The Sounding Board**.
 
-**Where:** **Settings**, page **4 The collaborator**. Click that tab in the row of page tabs near the top of Settings.
+**Where:** **Settings**, page **4 The Sounding Board**. Click that tab in the row of page tabs near the top of Settings.
 
 **How:**
 
-1. Open **Settings** and click the page tab **4 The collaborator**.
+1. Open **Settings** and click the page tab **4 The Sounding Board**.
 2. Click in the box marked **Claude API key** and paste your key. The letters show as dots so nobody can read it over your shoulder.
 3. Click **Use this key**. The box is replaced by the words **Your key is set.**
 4. Tick the box described in the next section.
@@ -271,11 +271,11 @@ The heading says **Takes effect right away**. That means these choices are kept 
 
 **Where the key is kept.** The line under the key says **The key is kept in Windows secure storage.** That is the same locked store Windows uses for its own passwords. The key is never put into your novel, your backups or your exports. If Windows cannot store it, a note says "Your key works for now, but this computer could not store it securely, so you will need to enter it again next time."
 
-**If the key is wrong**, the first question you ask shows: "Claude did not accept the API key. Check it in Settings. Your message is kept." Your question is saved in the conversation either way. Two other messages you may see: "Claude is busy right now. Try again in a minute. Your message is kept." and "The collaborator could not be reached. Check the internet connection. Your message is kept."
+**If the key is wrong**, the first question you ask shows: "Claude did not accept the API key. Check it in Settings. Your message is kept." Your question is saved in the conversation either way. Two other messages you may see: "Claude is busy right now. Try again in a minute. Your message is kept." and "The Sounding Board could not be reached. Check the internet connection. Your message is kept."
 
-### Use the collaborator for this novel
+### Use the Sounding Board for this novel
 
-Under the key is a tick box that reads **Use the collaborator for** and your novel's title, followed by "Story records you ask about are sent to Claude when you ask."
+Under the key is a tick box that reads **Use the Sounding Board for** and your novel's title, followed by "Story records you ask about are sent to Claude when you ask."
 
 - **What it means:** ticking it is your permission for this one novel. It is the switch that lets anything about this book leave your computer.
 - **When it sends:** only when you click **Ask**. Story Canon never sends anything in the background.
@@ -283,10 +283,10 @@ Under the key is a tick box that reads **Use the collaborator for** and your nov
 
 The box below it, **Also share the prose of a scene when I ask about that scene**, is off at first, and can only be ticked once the first box is. **Prose** means your actual written sentences, as opposed to your notes and plans.
 
-- **Off:** the collaborator sees your plans and records, never your pages.
+- **Off:** the Sounding Board sees your plans and records, never your pages.
 - **On:** when you ask from inside a scene (with **Ask about this scene** in the Writing Room), it also sees the text of that one scene, up to about the last twelve thousand characters. It never sees other scenes' pages, and it is told never to rewrite them.
 
-**When to turn it on:** when you want the collaborator to comment on a scene you wrote, for example with **Critique** (one of the six ways to ask, explained in [The six ways to ask](#the-six-ways-to-ask)). Many writers leave it off while drafting and turn it on in revision.
+**When to turn it on:** when you want the Sounding Board to comment on a scene you wrote, for example with **Critique** (one of the six ways to ask, explained in [The six ways to ask](#the-six-ways-to-ask)). Many writers leave it off while drafting and turn it on in revision.
 
 ### Choosing which Claude answers
 
@@ -301,7 +301,7 @@ Under **Which Claude answers** you pick the model. A **model** is one version of
 
 The line above the choices says it plainly: "Each question is billed to your own key. Longer questions and longer answers cost more." Your choice applies to this novel and takes effect right away.
 
-## What the collaborator sees when you ask
+## What the Sounding Board sees when you ask
 
 Every time you click **Ask**, Story Canon gathers a briefing about your book and sends it along with your question. Knowing what is in it helps you ask well, and tells you exactly what leaves your computer.
 
@@ -324,15 +324,15 @@ Every time you click **Ask**, Story Canon gathers a briefing about your book and
 - Your private writing aids on a character: casting notes, theme music and playlists.
 - Documents you brought in, other conversations, and earlier versions of anything.
 
-**Why it matters.** The briefing is why the collaborator's answers fit your book instead of books in general. It is also why a tidy Story Brain gets you better help: a decision written down as **Decided** is treated as settled, while the same idea left in pencil is treated as still open.
+**Why it matters.** The briefing is why the Sounding Board's answers fit your book instead of books in general. It is also why a tidy Story Brain gets you better help: a decision written down as **Decided** is treated as settled, while the same idea left in pencil is treated as still open.
 
 **The common mistake** is expecting it to know something you only said in another conversation. Each conversation carries only its own last thirty messages. What it knows across conversations is what you put into the Story Brain.
 
 ## Guidance levels: Quiet, Advisory and Deep
 
-A **guidance level** is how much the collaborator speaks up beyond what you asked. You set it in **Settings**, on page **2 Goals and focused efforts**, under **Guidance and goals**, with two dropdowns: **Guidance while drafting** and **Guidance while planning**. Unlike the collaborator section, these are saved with **Save settings**.
+A **guidance level** is how much the Sounding Board speaks up beyond what you asked. You set it in **Settings**, on page **2 Goals and focused efforts**, under **Guidance and goals**, with two dropdowns: **Guidance while drafting** and **Guidance while planning**. Unlike the Sounding Board section, these are saved with **Save settings**.
 
-| Level | On screen | What the collaborator does |
+| Level | On screen | What the Sounding Board does |
 | --- | --- | --- |
 | **Quiet** | Quiet: note concerns, never interrupt | Answers only what you asked, briefly. It raises nothing else unless your idea would break a decision or a guardrail |
 | **Advisory** | Advisory: small notices you can ignore | Answers what you asked, then mentions at most one thing you may want to look at next |
@@ -349,11 +349,11 @@ Which of your two levels applies depends on where you asked from:
 
 **Example.** With planning at **Deep**, you ask "Is the Midpoint of *The Keeper of Gull Point* strong enough?" The answer covers the Midpoint, then asks whether the stakes rise afterward and whether Marisol causes her own trouble. With **Quiet**, the same question gets a short answer about the Midpoint only.
 
-## Asking the collaborator
+## Asking the Sounding Board
 
-Every conversation with the collaborator is kept in **Conversations**, word for word, like a chat you brought in. You can start one three ways.
+Every conversation with the Sounding Board is kept in **Conversations**, word for word, like a chat you brought in. You can start one three ways.
 
-### Three ways to start a conversation with the collaborator
+### Three ways to start a conversation with the Sounding Board
 
 | Where you are | What you click | What you get |
 | --- | --- | --- |
@@ -365,7 +365,7 @@ All three land you in **Conversations** with the new conversation open. (**Ask a
 
 **How to ask, step by step:**
 
-1. Scroll to **Ask the collaborator**, below the messages.
+1. Scroll to **Ask the Sounding Board**, below the messages.
 2. Choose one of the six ways to ask (the next section explains each).
 3. Type in the box marked **Your question**.
 4. If you like, choose a record in **Focus on… (optional)**.
@@ -373,7 +373,7 @@ All three land you in **Conversations** with the new conversation open. (**Ask a
 
 Your question and the answer appear in the conversation. Your message is signed with the name you gave in **About you** (or, if that is empty, the name in Settings under **Your name**), and the answer is signed **Collaborator**.
 
-**If the collaborator is off**, the place where **Ask the collaborator** would be says "The collaborator is not set up" (or "is off for this novel"), with a link, **Turn it on in Settings**, and "Nothing is sent anywhere until you do." The link opens Settings at page **4 The collaborator**. Nothing is broken. It is waiting for your key or your tick.
+**If the Sounding Board is off**, the place where **Ask the Sounding Board** would be says "The Sounding Board is not set up" (or "is off for this novel"), with a link, **Turn it on in Settings**, and "Nothing is sent anywhere until you do." The link opens Settings at page **4 The Sounding Board**. Nothing is broken. It is waiting for your key or your tick.
 
 ### The six ways to ask
 
@@ -403,7 +403,7 @@ A few notes on each:
 
 Under the six choices is a row headed **Start from:** with ready-made questions. Clicking one fills in **Your question** for you and switches the choice to **Critique**. You can edit the words before you click **Ask**.
 
-| Start from | What it asks the collaborator to look at |
+| Start from | What it asks the Sounding Board to look at |
 | --- | --- |
 | **Does this cause and effect convince?** | Where one event is said to cause the next but the link is only asserted, not earned |
 | **Does what happens surprise the character?** | Where what the character expects parts from what actually happens, and whether that gap is big enough to matter |
@@ -411,13 +411,13 @@ Under the six choices is a row headed **Start from:** with ready-made questions.
 | **Do these voices sound different?** | Where a reader might confuse two characters by how they speak and think |
 | **Does the comedy escalate?** | Whether each comic beat raises the stakes or only repeats |
 
-These work best in a focused conversation, so the collaborator knows which scene, character or cause you mean.
+These work best in a focused conversation, so the Sounding Board knows which scene, character or cause you mean.
 
-**Example.** You open Marisol's record, click **Ask about this**, then click **Is this character deep enough?** and **Ask**. The collaborator, reading her Lie ("Anyone I care about will leave"), her Want and her Need, asks what Marisol would never do, even to keep Ana from leaving. It does not answer for you.
+**Example.** You open Marisol's record, click **Ask about this**, then click **Is this character deep enough?** and **Ask**. The Sounding Board, reading her Lie ("Anyone I care about will leave"), her Want and her Need, asks what Marisol would never do, even to keep Ana from leaving. It does not answer for you.
 
 ## Focusing a conversation on one record or scene
 
-**What it is.** **Focus** tells the collaborator which record you are talking about. It then reads everything on that record, in full, including beats and scene cards, which the general briefing only names.
+**What it is.** **Focus** tells the Sounding Board which record you are talking about. It then reads everything on that record, in full, including beats and scene cards, which the general briefing only names.
 
 **Where:** the dropdown marked **Focus on… (optional)**, beside the **Ask** button.
 
@@ -428,14 +428,14 @@ These work best in a focused conversation, so the collaborator knows which scene
 **Things that look odd but are working as designed:**
 
 - A conversation started with **Ask about this** already has the focus set to that record.
-- A conversation started with **Ask about this scene** has the focus set to the scene's card. If the scene had no card yet, Story Canon makes one for it, so the collaborator can read the scene's plan.
+- A conversation started with **Ask about this scene** has the focus set to the scene's card. If the scene had no card yet, Story Canon makes one for it, so the Sounding Board can read the scene's plan.
 - You can change the focus between questions. Each question uses whatever is chosen when you click **Ask**.
 
-**The common mistake** is asking about a character in an unfocused conversation and getting a general answer. The briefing holds every fact, but focus tells the collaborator which ones matter right now.
+**The common mistake** is asking about a character in an unfocused conversation and getting a general answer. The briefing holds every fact, but focus tells the Sounding Board which ones matter right now.
 
-## Suggestions from the collaborator, and how they wait
+## Suggestions from the Sounding Board, and how they wait
 
-When the collaborator has an idea it thinks belongs in your story, it does not just say it. It files a **suggestion**. A suggestion from the collaborator is one of three things:
+When the Sounding Board has an idea it thinks belongs in your story, it does not just say it. It files a **suggestion**. A suggestion from the Sounding Board is one of three things:
 
 - **A proposed fact** for one field of a record, such as a motive for Cyrus.
 - **A proposed question**, one it thinks you should answer.
@@ -449,9 +449,9 @@ After an answer that left suggestions, a note appears under the **Ask** button: 
 
 **Where:** **Story Brain**, the entry called **Suggestions waiting**, near the top of the list on the left (under **Questions and ideas** and **Choices ahead**). The number beside it counts what is waiting.
 
-The screen has two numbered pages, each with its count in the page tab. Suggestions from the collaborator sit on the page **From the collaborator**. Ideas that came in from a chat or document you brought in sit on the page **From your planning documents**. ([Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet) covers this list in full.)
+The screen has two numbered pages, each with its count in the page tab. Suggestions from the Sounding Board sit on the page **From the Sounding Board**. Ideas that came in from a chat or document you brought in sit on the page **From your planning documents**. ([Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet) covers this list in full.)
 
-Each suggestion from the collaborator has these buttons:
+Each suggestion from the Sounding Board has these buttons:
 
 | Button | Shown for | What it does |
 | --- | --- | --- |
@@ -463,28 +463,28 @@ Each suggestion from the collaborator has these buttons:
 
 Ideas under **From your planning documents** have three buttons instead: **Accept as Decided**, **Accept as Developing**, and **No, set it aside**. **No, set it aside** keeps the words on their record as **Set aside**, faded with a line through them, so you can still see what you turned down.
 
-Accepting a fact on a record's own page turns to the page where it landed. Anything you accept stays marked as suggested by the collaborator and accepted by you.
+Accepting a fact on a record's own page turns to the page where it landed. Anything you accept stays marked as suggested by the Sounding Board and accepted by you.
 
 **The common mistake** is accepting as **Decided** because the idea sounds good today. If you are not sure, accept it as **Developing**. Pencil is free.
 
-**Example.** The collaborator suggests the question "What does Marisol lose if the boat's owner is found alive?" In **Suggestions waiting** it reads "New question:" and the question, with **Accept**, **Not yet** and **No**. You click **Accept**. It becomes one of your questions in **Questions I have**.
+**Example.** The Sounding Board suggests the question "What does Marisol lose if the boat's owner is found alive?" In **Suggestions waiting** it reads "New question:" and the question, with **Accept**, **Not yet** and **No**. You click **Accept**. It becomes one of your questions in **Questions I have**.
 
-## The collaborator while the door is closed
+## The Sounding Board while the door is closed
 
 **Door closed** keeps everything in Story Canon from judging your first draft until a day you choose; it is taught in [Goals: door closed](#goals-door-closed).
 
-While the door is closed, any question you ask about a scene (from a conversation started with **Ask about this scene**) is treated as **Quiet**, whatever your drafting level says, and the collaborator is told you are getting the story down, not getting it right. It will not point out problems in the draft unless you ask for them by name, for example "What is weak about this scene?" Questions you ask outside a scene still use your planning level.
+While the door is closed, any question you ask about a scene (from a conversation started with **Ask about this scene**) is treated as **Quiet**, whatever your drafting level says, and the Sounding Board is told you are getting the story down, not getting it right. It will not point out problems in the draft unless you ask for them by name, for example "What is weak about this scene?" Questions you ask outside a scene still use your planning level.
 
-## Turning the collaborator off, or never using AI at all
+## Turning the Sounding Board off, or never using AI at all
 
-**To turn it off for one novel:** open **Settings**, page **4 The collaborator**, and untick **Use the collaborator for** and your novel's title. It takes effect right away. Your conversations stay, word for word, and nothing more is sent. Tick it again any time.
+**To turn it off for one novel:** open **Settings**, page **4 The Sounding Board**, and untick **Use the Sounding Board for** and your novel's title. It takes effect right away. Your conversations stay, word for word, and nothing more is sent. Tick it again any time.
 
-**To turn it off for every novel:** click **Remove key** in the same section. The key belongs to you, not to one book, so removing it stops the collaborator in every novel until you add a key again.
+**To turn it off for every novel:** click **Remove key** in the same section. The key belongs to you, not to one book, so removing it stops the Sounding Board in every novel until you add a key again.
 
-**To stop sharing your pages but keep the collaborator:** untick **Also share the prose of a scene when I ask about that scene**. It goes back to seeing plans and records only.
+**To stop sharing your pages but keep the Sounding Board:** untick **Also share the prose of a scene when I ask about that scene**. It goes back to seeing plans and records only.
 
 **To never use AI at all:** do nothing. Never add a key and never tick the box. Story Canon works fully without it: the Story Brain, Narrative Zoom and every continuity check, the Writing Room, Search, Story Trail, bringing in chats and documents, keeping lines, and Harvest. None of them needs the internet, and nothing about your book leaves your computer.
 
-**What stays when you turn it off.** Everything the collaborator ever said stays in its conversations. Suggestions it left are still waiting in **Suggestions waiting** for you to accept or turn down. Anything you already accepted stays in your story, marked on its record as suggested by the collaborator and accepted by you.
+**What stays when you turn it off.** Everything the Sounding Board ever said stays in its conversations. Suggestions it left are still waiting in **Suggestions waiting** for you to accept or turn down. Anything you already accepted stays in your story, marked on its record as suggested by the Sounding Board and accepted by you.
 
-**The common mistake** is thinking you have to turn the collaborator on to use **Conversations**. You do not. The whole first half of this chapter works without it.
+**The common mistake** is thinking you have to turn the Sounding Board on to use **Conversations**. You do not. The whole first half of this chapter works without it.

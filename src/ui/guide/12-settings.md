@@ -1,6 +1,6 @@
 # Settings and your other computers
 
-**Settings** is the view where you tell Story Canon how you want one novel to work: the name it calls you, how long you expect the book to be, your goals, <!--ai-->how much the collaborator speaks up, <!--/ai-->the words it uses for each status, and where your backups go. This chapter walks through Settings page by page, every section in the order you meet it on screen. Then it covers three things you reach from Settings or near it: sharing your novels between two computers (including setting up a second computer from the Library), **My methods** (making a beat sheet of your own), and **Drafts** (keeping a whole version of the book).
+**Settings** is the view where you tell Story Canon how you want one novel to work: the name it calls you, how long you expect the book to be, your goals, <!--ai-->how much the Sounding Board speaks up, <!--/ai-->the words it uses for each status, and where your backups go. This chapter walks through Settings page by page, every section in the order you meet it on screen. Then it covers three things you reach from Settings or near it: sharing your novels between two computers (including setting up a second computer from the Library), **My methods** (making a beat sheet of your own), and **Drafts** (keeping a whole version of the book).
 
 Read this chapter when you want to change how Story Canon behaves, when you buy a second computer, or when something on another screen sends you here. You do not need to read it before you start writing. Nothing in Settings is required. Every choice already has a sensible starting value, and a new writer can leave the whole page alone for weeks.
 
@@ -28,7 +28,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | **1 This novel** | **Title**, **Your name**, **Author name on this book**, **Target length in words**, **Words per page for page estimates**, and **Your next writing action** |
 | **2 Goals and focused efforts** | **Guidance and goals** (the guidance levels and your everyday goal), **A writing push**, and **Door closed** |
 | **3 Writing** | **Scene status steps** and **Words for decisions** |
-| **4 The collaborator** | Your API key, sharing, and which Claude answers <!--ai-line--> |
+| **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
 | **5 About you** | The questions about you as a writer <!--ai-line--> |
 | **6 All my novels** | **For all my novels**: My craft shelf, My methods, and the stages a book can be in |
 | **7 Appearance** | Light, dark, or matching Windows |
@@ -44,7 +44,7 @@ Story Canon remembers which page of Settings you were on, for each novel, while 
 
 **Save settings works across pages.** You can change something on page 1, turn to page 3, change something there, and press **Save settings** once. Both changes are kept. Turning a page never throws away what you typed.
 
-When this guide or the program points you to a part of Settings, it names the page. <!--ai-->For example, the line under **Your name** says *About you (page 5)*. Two links elsewhere open Settings straight at the right page: **Turn it on in Settings**, in a conversation while the collaborator is off, opens page **4 The collaborator**, and the **Settings** link<!--/ai--><!--noai For example, the **Settings** link--> in the drafting progress on Where was I? opens page **2 Goals and focused efforts**.
+When this guide or the program points you to a part of Settings, it names the page. <!--ai-->For example, the line under **Your name** says *About you (page 5)*. Two links elsewhere open Settings straight at the right page: **Turn it on in Settings**, in a conversation while the Sounding Board is off, opens page **4 The Sounding Board**, and the **Settings** link<!--/ai--><!--noai For example, the **Settings** link--> in the drafting progress on Where was I? opens page **2 Goals and focused efforts**.
 
 **Example.** You want to rename **Developing** to "Pencil" in *The Keeper of Gull Point*. You click **Settings**, then the tab **3 Writing**, and find **Words for decisions** there.
 
@@ -61,7 +61,7 @@ Most of this page is kept only when you press **Save settings**. That button sit
 | **Saved at 3:25 PM.** | Your last press worked, at that time. |
 | **Not saved.** followed by a reason, in red | Something on the page can't be kept as it is, such as a push whose last day comes before its first. The reason says what and where. Nothing on the page was saved: fix that one thing and press **Save settings** again. |
 
-A few sections save the moment you change them, and their headings carry a small tag reading **Takes effect right away**: <!--ai-->**The collaborator**, <!--/ai-->**Appearance** and **Backups**. Two more act at once through their own buttons, with no need for **Save settings**: **Door closed** and **Your other computers**.
+A few sections save the moment you change them, and their headings carry a small tag reading **Takes effect right away**: <!--ai-->**The Sounding Board**, <!--/ai-->**Appearance** and **Backups**. Two more act at once through their own buttons, with no need for **Save settings**: **Door closed** and **Your other computers**.
 
 **Why it is built this way.** Settings changes how the whole novel behaves. Waiting for one deliberate press means a stray keystroke in a box you scrolled past cannot quietly rename your statuses or change your goal.
 
@@ -88,7 +88,7 @@ The name Story Canon uses for you in this novel. A gray line under the box tells
 This box is used for three things: <!--ai-line-->
 This box is used for two things: <!--noai-line-->
 
-- **The name on your messages** in conversations with the collaborator. Messages you send are signed with this box exactly as you typed it. <!--ai-line-->
+- **The name on your messages** in conversations with the Sounding Board. Messages you send are signed with this box exactly as you typed it. <!--ai-line-->
 - **The Kept for you marker**, through your <!--ai-->About you name or your <!--/ai-->first name (see [Settings: the Kept for you marker](#settings-the-kept-for-you-marker)).
 - **The author name on exports**, unless you set a pen name in the next box.
 
@@ -132,20 +132,20 @@ Leave it empty and Story Canon suggests one from where you left off, usually the
 ## Settings: Guidance and goals <!--ai-line-->
 ## Settings: Goals <!--noai-line-->
 
-Page **2 Goals and focused efforts** starts here.<!--ai--> The line under the heading reads: "How much the collaborator speaks up about concerns, while you draft and while you plan." This section holds two kinds of setting: the guidance levels, and your everyday goal.<!--/ai--><!--noai  Its heading on screen is **Goals**, and it holds your everyday goal.-->
+Page **2 Goals and focused efforts** starts here.<!--ai--> The line under the heading reads: "How much the Sounding Board speaks up about concerns, while you draft and while you plan." This section holds two kinds of setting: the guidance levels, and your everyday goal.<!--/ai--><!--noai  Its heading on screen is **Goals**, and it holds your everyday goal.-->
 
 <!--ai-->
 ### Settings: the guidance levels
 
-**Guidance** is how much the collaborator volunteers about problems it notices, beyond what you asked. Two dropdowns set it: **Guidance while drafting** and **Guidance while planning**. Each offers three choices:
+**Guidance** is how much the Sounding Board volunteers about problems it notices, beyond what you asked. Two dropdowns set it: **Guidance while drafting** and **Guidance while planning**. Each offers three choices:
 
 - **Quiet: note concerns, never interrupt**
 - **Advisory: small notices you can ignore**
 - **Deep: full detail on everything it notices**
 
-Drafting starts at **Quiet** and planning at **Advisory**. "Drafting" applies when you ask the collaborator from inside a scene; "planning" applies everywhere else.
+Drafting starts at **Quiet** and planning at **Advisory**. "Drafting" applies when you ask the Sounding Board from inside a scene; "planning" applies everywhere else.
 
-**Why two settings.** While you draft, a long list of concerns pulls you out of the story. While you plan, those same concerns are exactly what you want to hear. Most writers keep the starting values. What each level does in a conversation, with examples, is in [Conversations and the collaborator](#conversations-and-the-collaborator).
+**Why two settings.** While you draft, a long list of concerns pulls you out of the story. While you plan, those same concerns are exactly what you want to hear. Most writers keep the starting values. What each level does in a conversation, with examples, is in [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 <!--/ai-->
 ### Settings: the everyday goal
@@ -254,7 +254,7 @@ Every fact in Story Canon carries a status. Six boxes let you rename the words f
 | **Shown instead of "Suggestion"** | Someone else's idea, waiting for you. |
 | **Shown instead of "Set aside"** | Retired, but kept. |
 
-**When to use it:** your own notes already say "Locked" instead of "Decided," or you think in "Ink" and "Pencil." Use your words. After you press **Save settings**, they appear everywhere: on records, in the Legend under a record's name, in search<!--ai-->, in exports, and in what the collaborator is told<!--/ai--><!--noai  and in exports-->.
+**When to use it:** your own notes already say "Locked" instead of "Decided," or you think in "Ink" and "Pencil." Use your words. After you press **Save settings**, they appear everywhere: on records, in the Legend under a record's name, in search<!--ai-->, in exports, and in what the Sounding Board is told<!--/ai--><!--noai  and in exports-->.
 
 Renaming changes only the word on screen. It never changes what the status means or how it looks. A fact you call "Locked" is still written in blue ink with a small blue square, because it is still Decided underneath. (Each status's look is taught in [The words Story Canon uses, and getting help](#the-words-story-canon-uses-and-getting-help).)
 
@@ -262,7 +262,7 @@ Renaming changes only the word on screen. It never changes what the status means
 
 ### Settings: the Kept for you marker
 
-**Kept for you** is a mark you can put on any record or scene to say "this one is mine." You set it from the **Kept for you** dropdown near the top of a record, or the **Kept for you to write or decide** box in a scene's plan. The <!--ai-->collaborator never drafts anything carrying it, and the <!--/ai-->Story Brain lists everything marked this way under **Kept for you**.
+**Kept for you** is a mark you can put on any record or scene to say "this one is mine." You set it from the **Kept for you** dropdown near the top of a record, or the **Kept for you to write or decide** box in a scene's plan. The <!--ai-->Sounding Board never drafts anything carrying it, and the <!--/ai-->Story Brain lists everything marked this way under **Kept for you**.
 
 The box **The marker for what is yours to write or decide** holds the words of the main mark. It starts as your name followed by "it's on you now," for example "Dana, it's on you now." The name is filled in for you and follows your name if it changes. A gray line says where the name came from: "Your name, Dana, comes from About you and follows it if it changes" (or "from Your name above").
 
@@ -275,35 +275,35 @@ The box **The marker for what is yours to write or decide** holds the words of t
 Add your own, one per line, such as "Mine to research." Delete a line to remove a marker. Press **Save settings**. Every marker on this list, plus the main one, appears in the **Kept for you** dropdown on records and scenes.
 
 <!--ai-->
-## Settings: the collaborator
+## Settings: the Sounding Board
 
-This section, page **4 The collaborator**, turns the collaborator on for this novel, holds your API key, says whether a scene's prose may be shared, and picks which Claude model answers. It is tagged **Takes effect right away**.
+This section, page **4 The Sounding Board**, turns the Sounding Board on for this novel, holds your API key, says whether a scene's prose may be shared, and picks which Claude model answers. It is tagged **Takes effect right away**.
 
 An **API key** is a long code from Anthropic, the company that makes Claude, that lets Story Canon ask Claude questions on your behalf. Each question is billed to your own key.
 
 In order, the section holds:
 
 - A box, **Claude API key**, and **Use this key**. Once a key is set, the box is replaced by "Your key is set." and a **Remove key** button. A faint line says where the key is kept: "The key is kept in Windows secure storage."
-- **Use the collaborator for** (your novel's title)**. Story records you ask about are sent to Claude when you ask.** Nothing is sent until this is ticked.
-- **Also share the prose of a scene when I ask about that scene.** This can only be ticked once the collaborator is on.
+- **Use the Sounding Board for** (your novel's title)**. Story records you ask about are sent to Claude when you ask.** Nothing is sent until this is ticked.
+- **Also share the prose of a scene when I ask about that scene.** This can only be ticked once the Sounding Board is on.
 - **Which Claude answers**: **Opus** (the most careful, slower, costs the most per question), **Sonnet** (a good everyday choice at a middle cost), **Haiku** (the fastest and least costly) or **Fable** (another model your key may reach; check its price with Anthropic first).
 
 If Windows cannot store the key securely, a message says the key works for now but you will need to enter it again next time.
 
-**Do most writers need it?** No. Every other part of Story Canon works without the collaborator. Each choice here is taught step by step in [Conversations and the collaborator](#conversations-and-the-collaborator).
+**Do most writers need it?** No. Every other part of Story Canon works without the Sounding Board. Each choice here is taught step by step in [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ## Settings: About you
 
-**About you**, page **5**, is the same set of questions Story Canon asks the first time you open it, in the Library. Every answer is optional. The gray line explains: it stays on this computer, goes to the collaborator only when you talk with it, and shapes nothing but how the collaborator speaks with you.
+**About you**, page **5**, is the same set of questions Story Canon asks the first time you open it, in the Library. Every answer is optional. The gray line explains: it stays on this computer, goes to the Sounding Board only when you talk with it, and shapes nothing but how the Sounding Board speaks with you.
 
 | Question | What it is used for |
 | --- | --- |
-| **What should I call you?** | The name Story Canon and the collaborator call you. It also goes into the Kept for you marker. |
-| **Your pronouns** | So the collaborator never assumes. Click a suggestion (she/her, he/him, they/them, she/they, he/they, ze/zir, any pronouns, just my name) or type your own. |
-| **How do you find your story?** | **I plot first**, **I find the story as I write**, **Somewhere in between**, or your own words. The collaborator fits its help to how you work. |
+| **What should I call you?** | The name Story Canon and the Sounding Board call you. It also goes into the Kept for you marker. |
+| **Your pronouns** | So the Sounding Board never assumes. Click a suggestion (she/her, he/him, they/them, she/they, he/they, ze/zir, any pronouns, just my name) or type your own. |
+| **How do you find your story?** | **I plot first**, **I find the story as I write**, **Somewhere in between**, or your own words. The Sounding Board fits its help to how you work. |
 | **How long have you been writing?** | Years, books finished, or "this is my first." |
 | **How do you like to be helped and taught?** | For example, "teach the idea fully before you show me an example." |
-| **Anything that drains you, or that the collaborator should stay away from?** | Topics, kinds of feedback, anything. |
+| **Anything that drains you, or that the Sounding Board should stay away from?** | Topics, kinds of feedback, anything. |
 | **Anything else about you as a writer** | Whatever else you want it to know. |
 
 Here in Settings, these answers are kept with **Save settings**. They belong to you, not to one novel, so every book uses them.
@@ -315,7 +315,7 @@ Page **6 All my novels** holds the section headed **For all my novels**. Everyth
 
 ### Settings: My craft shelf
 
-**My craft shelf** lists the craft books and teachers you learn from. <!--ai-->When you ask the collaborator where to learn more about something, it starts with your shelf, naming books by title and author only.<!--/ai--><!--noai Keep them here, with what you use each one for.-->
+**My craft shelf** lists the craft books and teachers you learn from. <!--ai-->When you ask the Sounding Board where to learn more about something, it starts with your shelf, naming books by title and author only.<!--/ai--><!--noai Keep them here, with what you use each one for.-->
 
 The shelf is a small table with three columns:
 
@@ -323,7 +323,7 @@ The shelf is a small table with three columns:
 | --- | --- |
 | **Title** | The book's title. |
 | **Author** | Who wrote it. |
-| **What I use it for** | Your own note, such as "structure for mysteries" or "when a character feels flat." <!--ai-->This is what tells the collaborator which book fits which problem.<!--/ai--><!--noai It reminds you which book fits which problem.--> |
+| **What I use it for** | Your own note, such as "structure for mysteries" or "when a character feels flat." <!--ai-->This is what tells the Sounding Board which book fits which problem.<!--/ai--><!--noai It reminds you which book fits which problem.--> |
 
 Each row ends with **Remove**. **Add a book** adds an empty row. A row with no title is dropped when you save.
 
@@ -568,7 +568,7 @@ Each beat is a numbered row:
 
 ### My methods: questions it asks and fields it adds
 
-**Questions it asks of a story**: one question per line, such as "What does the hero believe on page one that is false?" <!--ai-->The collaborator and Novel setup ask<!--/ai--><!--noai Novel setup asks--> them of any novel using this method.
+**Questions it asks of a story**: one question per line, such as "What does the hero believe on page one that is false?" <!--ai-->The Sounding Board and Novel setup ask<!--/ai--><!--noai Novel setup asks--> them of any novel using this method.
 
 **Fields it adds**: places to write what the method needs you to know. For each, choose which kind of record it goes on (**Each character**, **Each character arc**, **Each scene card**, **Each beat**, **The story world**, **Each relationship**, **Each place**, **Each storyline** or **Each set piece**), type a **Field name**, and if you like, **A prompt** that appears as the hint under the field. **Add a field** adds a row; **Remove** deletes one. In a novel using the method, these fields appear grouped under the method's name, on the record's pages.
 
