@@ -23,6 +23,14 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - Decided (Yolanda, 2026-12-01): Focus means nothing outside Story Canon. With Focus on, the research pane and "Open in my browser" are gone, and so is anything else that reaches the web. Story Canon can't stop other programs on the computer (that takes a blocker like Freedom or Cold Turkey); full screen makes leaving a deliberate act.
 - Companion idea, not yet decided: an authorship record (Story Trail, earlier versions, daily counts, pasted or imported text marked as such), kept on the author's computer and shared only if she chooses.
 
+## A scratch pad for processing (Yolanda, 2026-10-18; raised again 2026-12-01)
+
+- Her words (Dec 1): while drafting I Declare War, "I need a scratch pad. I need a place to write out some notes. And this place should not be riding in the novel. It should be outside of where I'm actually writing my story. But it's about my story because it's me taking notes. It's me processing."
+- Not Capture. Capture is a slip of paper: one quick thought, filed as a thought, question or idea. The pad is a page to think on: long, messy, unsorted, never counted as manuscript words, never given a status.
+- From her Oct 18 idea: lined like a notebook (lines optional); one pad per book, maybe one general pad too; later, highlight a line to make it a task (with a due date), send it to the Story Brain as a question or idea, or give it a label (a beat such as "Theme Stated", or a free one such as "good callback to the garden").
+- Proposed: it opens beside the page, like Remind me, and stays available in Focus (it is inside Story Canon). Dated entries, so it doubles as a writing journal. Part of the no-AI edition's answer to being stuck: thinking on paper.
+- For DOSS: before drafting starts Dec 14 if possible. Mockup and her approval first; name to choose ("Scratch pad" or "Notebook").
+
 ## Later: series, companion novels and starter kits
 
 Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, Flynn, Miller).
