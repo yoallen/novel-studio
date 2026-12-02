@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
+import { HAS_AI, HAS_CONVERSATIONS } from '../edition';
 import { AboutYou } from './AboutYou';
 import { api } from './api';
 import { Elsewhere, SyncSettings } from './SyncViews';
@@ -26,12 +27,14 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
     return () => window.removeEventListener('keydown', k);
   }, []);
   const [askAbout, setAskAbout] = useState(false);
-  useEffect(() => { api.get('/api/author-profile').then((p) => setAskAbout(!p.about?.asked)).catch(() => {}); }, []);
+  // About you shapes only how the collaborator speaks, so Writeous never asks.
+  useEffect(() => { if (!HAS_AI) return; api.get('/api/author-profile').then((p) => setAskAbout(!p.about?.asked)).catch(() => {}); }, []);
   const [seeds, setSeeds] = useState<any[]>([]);
   const [opening, setOpening] = useState('');
   const [laterSeeds, setLaterSeeds] = useState<{ file: string; title: string }[]>([]);
   const loadSeeds = () => { api.get('/api/seeds/dismissed').then(setLaterSeeds).catch(() => setLaterSeeds([])); return api.get('/api/seeds').then(setSeeds).catch(() => setSeeds([])); };
-  useEffect(() => { void loadSeeds(); }, []);
+  // A prepared novel is built from AI planning conversations, so Writeous never offers one.
+  useEffect(() => { if (HAS_CONVERSATIONS) void loadSeeds(); }, []);
   async function openSeed(file: string) {
     setOpening(file); setError('');
     try { const r = await api.post('/api/seeds/open', { file }); await load(); await loadSeeds(); onOpen(r.projectId); }
@@ -95,7 +98,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
       <div className="content titlepage">
       <header className="title-page">
         <h1>{BRAND.name}</h1>
-        <p className="sub">{BRAND.tagline}</p>
+        {BRAND.tagline && <p className="sub">{BRAND.tagline}</p>}
         <p className="motto" aria-hidden="true">&#10086;</p>
         <p className="motto">{BRAND.motto}</p>{BRAND.company && <p className="small muted">{BRAND.company}</p>}
       </header>

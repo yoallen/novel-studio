@@ -8,16 +8,6 @@ import { readExport, turnRole, speakerLabel, continuedHeading, markerRanges, wit
 // Conversations, kept word for word (R-A-054). Select words in any message to keep a line, add a
 // possibility, raise a question or idea, or mark something not canon, in one action (R-A-055).
 // The harvest gathers what came out of it, and nothing is decided for her (R-A-056).
-/** Start a conversation focused on one record or scene and open it (the "Ask about this" entry points). */
-export async function askAbout(ctx: Ctx, input: { title: string; elementId?: string | null; sceneId?: string | null }) {
-  const c = await api.post(`/api/projects/${ctx.projectId}/conversations`, { title: input.title, focusElementId: input.elementId ?? null, mode: 'discuss' });
-  try {
-    sessionStorage.setItem('ns-conv', c.id);
-    if (input.sceneId) sessionStorage.setItem(`ns-conv-scene-${c.id}`, input.sceneId);
-  } catch { /* ignore */ }
-  ctx.go('conversations');
-}
-
 export function ConversationsView({ ctx }: { ctx: Ctx }) {
   const [list, setList] = useState<any[] | null>(null);
   const [openId, setOpenId] = useState<string | null>(() => { try { return sessionStorage.getItem('ns-conv'); } catch { return null; } });

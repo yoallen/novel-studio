@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:e2e": "vite build && playwright test",
     "start": "vite build && node --import tsx src/server/dev.ts",
-    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist-electron/main.mjs && node -e \"require('fs').copyFileSync('electron/preload.cjs','dist-electron/preload.cjs')\"",
+    "build:electron": "node scripts/build-electron.mjs",
     "desktop": "npm run build:ui && npm run build:electron && electron .",
     "dist:win": "npm run build:ui && npm run build:electron && electron-builder --win nsis --publish never"
   },

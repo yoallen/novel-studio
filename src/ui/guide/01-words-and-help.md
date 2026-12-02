@@ -33,7 +33,7 @@ The chapter [Your first hour: the Library and a new novel](#your-first-hour-the-
 
 ### View
 
-A **view** is one of the main screens of a novel, picked from the list of names down the right edge of the window: **Where was I?**, **The Writing Room**, **Story Brain**, **Narrative Zoom**, **Conversations**, then **Search**, **Story Trail**, **Import and export**, **Settings** and **Help**. The view you are on is lit cream and bold in that list. [Welcome to Story Canon](#welcome-to-story-canon) says what each one is for.
+A **view** is one of the main screens of a novel, picked from the list of names down the right edge of the window: **Where was I?**, **The Writing Room**, **Story Brain**, **Narrative Zoom**, <!--ai-->**Conversations**, <!--/ai-->then **Search**, **Story Trail**, **Import and export**, **Settings** and **Help**. The view you are on is lit cream and bold in that list. [Welcome to Story Canon](#welcome-to-story-canon) says what each one is for.
 
 - **Why it matters:** this guide often says "in the Story Brain view" or "open the Writing Room". That always means: click that name in Views on the right.
 - **Example:** to look up Port Ellery, you open the **Story Brain** view. To write about it, you open **The Writing Room** view.
@@ -107,10 +107,11 @@ When you write a fact yourself, you choose Decided, Developing, Still open or Ex
 
 **Canon** is what is officially true in your story. In Story Canon, canon is everything you have marked **Decided**. Developing facts might become canon. Still open questions are not canon yet. Examples and set-aside facts never are. A suggestion becomes canon only if you decide it.
 
-- **Why it matters:** the rest of the program builds on canon. The continuity checks (tools in Narrative Zoom that catch slips, such as a character knowing something before they could have learned it) and the collaborator (next) treat Decided facts as true and everything else as possible.
+- **Why it matters:** the rest of the program builds on canon. The continuity checks (tools in Narrative Zoom that catch slips, such as a character knowing something before they could have learned it)<!--ai--> and the collaborator (next)<!--/ai--> treat Decided facts as true and everything else as possible.
 - **The common mistake:** marking something Decided just so the page looks finished. If you aren't sure, leave it in pencil. Pencil costs nothing.
 - **Example:** "Marisol has never left the island" is canon. "Maybe Ana grew up in Port Ellery" is not, until you decide it.
 
+<!--ai-->
 ### The collaborator
 
 **The collaborator** is a writing partner built into Story Canon, powered by Claude, an AI made by the company Anthropic. It is optional, and it is off until you turn it on, novel by novel, in **Settings**, using your own Claude API key (a private code, like a password, that you get from Anthropic and pay for by use).
@@ -120,15 +121,16 @@ Before it answers, it reads your decisions, your open questions and what you tol
 Some screens, and planning you bring in, mention an outside AI by name, such as ChatGPT or Claude. Those are chats your planning came from. Inside Story Canon, the collaborator is the one partner. It has its own chapter: [Conversations and the collaborator](#conversations-and-the-collaborator).
 
 - **Example:** you ask the collaborator, "Why would Cyrus hide what he knows about the boat?" It answers in the conversation, and anything it thinks belongs on a record arrives as a suggestion (next).
+<!--/ai-->
 
 ### Suggestion and slip
 
-A **suggestion** is an idea about your story that came from someone other than you: the collaborator, or an outside chat (with ChatGPT or Claude, say) that you brought in with your planning. On a record, a suggestion is drawn as a **slip**: a small sheet of paper tucked in between the pages at a slight angle, in a handwriting typeface, rather than written on the page itself.
+A **suggestion** is an idea about your story that came from someone other than you: <!--ai-->the collaborator, or an outside chat (with ChatGPT or Claude, say) that you brought in with your planning<!--/ai--><!--noai a friend's note or a planning document you brought in, where it was marked as a suggestion-->. On a record, a suggestion is drawn as a **slip**: a small sheet of paper tucked in between the pages at a slight angle, in a handwriting typeface, rather than written on the page itself.
 
 - **Why it matters:** you see the idea right where it applies, but it never counts as yours, and never becomes canon, until you choose it.
 - **What you can do:** take it in, keep it waiting, or let it go. The buttons are taught in [The Story Brain](#the-story-brain).
-- **The common mistake:** saying "sure, sounds good" to an AI in a chat and assuming that settled it. It didn't. If you want the idea, accept it on the record, on purpose.
-- **Example:** a slip on Cyrus Hale's record reads "He was the last person to see Eli alive." It is the collaborator's idea. It waits.
+- **The common mistake:** saying "sure, sounds good" to <!--ai-->an AI in a chat<!--/ai--><!--noai an idea in a document--> and assuming that settled it. It didn't. If you want the idea, accept it on the record, on purpose.
+- **Example:** a slip on Cyrus Hale's record reads "He was the last person to see Eli alive." It is <!--ai-->the collaborator's idea<!--/ai--><!--noai an idea from a planning document-->. It waits.
 
 ### Beat
 
@@ -191,7 +193,7 @@ The full steps are in [Writing Room: Capture while writing](#writing-room-captur
 | **Fact** | One entry written in a field, with a status, a date and a source. |
 | **Status** | How sure you are: Decided, Developing, Still open, Example, Suggestion, Set aside. |
 | **Canon** | What is officially true in your story: what you have decided. |
-| **The collaborator** | The optional AI writing partner built into Story Canon. |
+| **The collaborator** | The optional AI writing partner built into Story Canon. <!--ai-line--> |
 | **Suggestion** and **slip** | Someone else's idea, drawn as a slip of paper tucked in. |
 | **Beat** | A turning point in the story. |
 | **Scene card** | Your plan for one scene. |

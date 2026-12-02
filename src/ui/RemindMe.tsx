@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -251,7 +252,7 @@ function Beat({ data, showBeat }: { data: any; showBeat: (id: string) => void })
     </>) : data.description ? <p className="remind-line">{data.description}</p> : <p className="small muted">This beat has no teaching of its own yet. Its page in Narrative Zoom holds what you wrote about it.</p>}
     {data.test && <p className="small"><b>The test:</b> {data.test}</p>}
     <div className="remind-links"><button className="btn link small" onClick={() => showBeat(data.id)}>Open this beat in Narrative Zoom</button></div>
-    {b && <p className="small faint">Drawn from Jessica Brody's Save the Cat! Writes a Novel, in Story Canon's own words.</p>}
+    {b && <p className="small faint">Drawn from Jessica Brody's Save the Cat! Writes a Novel, in {BRAND.name}'s own words.</p>}
   </>);
 }
 

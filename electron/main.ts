@@ -9,14 +9,17 @@ import { createServer } from 'node:net';
 import { basename, join } from 'node:path';
 import { buildApp } from '../src/server/app.js';
 import { BRAND } from '../src/brand.js';
+import { HAS_AI, EDITION_ID } from '../src/edition.js';
 
 app.setName(BRAND.name);
+// Each edition keeps its library in its own folder: %APPDATA%\Story Canon or %APPDATA%\Writeous.
+app.setPath('userData', join(app.getPath('appData'), BRAND.name));
 if (!app.requestSingleInstanceLock()) app.quit();
 
 const here = app.getAppPath();
 const userData = app.getPath('userData');
 const keyFile = join(userData, 'claude-key.bin');
-const logFile = join(userData, 'story-canon.log');
+const logFile = join(userData, EDITION_ID === 'writeous' ? 'writeous.log' : 'story-canon.log');
 const log = (m: string) => { try { appendFileSync(logFile, `${new Date().toISOString()} ${m}\n`); } catch { /* nowhere to write */ } };
 
 // Tests on Linux machines with no keyring can opt in to plain-text storage; Windows always uses Data Protection.
@@ -49,7 +52,9 @@ function tryPort(port: number): Promise<number | null> {
 async function steadyPort(): Promise<number> {
   const file = join(userData, 'port.txt');
   const saved = existsSync(file) ? Number(readFileSync(file, 'utf8')) : 0;
-  for (const p of [saved, 47321].filter((x) => x > 1024)) { const ok = await tryPort(p); if (ok) { writeFileSync(file, String(ok)); return ok; } }
+  // Each edition has its own home port, so Story Canon and Writeous can both be open at once.
+  const home = EDITION_ID === 'writeous' ? 47331 : 47321;
+  for (const p of [saved, home].filter((x) => x > 1024)) { const ok = await tryPort(p); if (ok) { writeFileSync(file, String(ok)); return ok; } }
   const any = (await tryPort(0))!;
   writeFileSync(file, String(any));
   return any;
@@ -69,8 +74,8 @@ async function start() {
     token, port,
     staticDir: join(here, 'dist', 'ui'),
     seedDir: join(resources, 'seed'),
-    aiKey: readKey(),
-    onKeyChange: writeKey,
+    aiKey: HAS_AI ? readKey() : null,
+    onKeyChange: HAS_AI ? writeKey : undefined,
     desktop: true,
   });
   service = built.app;

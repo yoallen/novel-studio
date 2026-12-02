@@ -3,13 +3,14 @@
 // paragraph arrives in Capture on whichever computer has the novel open. Story Canon never changes
 // the file after making it: what she wrote stays exactly as she wrote it, in both places.
 
+import { BRAND } from '../brand.js';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Brain } from './brain.js';
 import type { Store } from './store.js';
 
-export const NOTES_DIR = 'Story Canon notes';
+export const NOTES_DIR = `${BRAND.name} notes`;
 /** Which notes file belongs to which novel. */
 const INDEX = '.story-canon-index.json';
 const KEEP_SEEN = 5000;
@@ -18,7 +19,7 @@ const key = (t: string) => createHash('sha256').update(t.replace(/\s+/g, ' ').tr
 const safeName = (title: string) => (title.replace(/[<>:"/\\|?*\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, '') || 'Novel').slice(0, 80);
 
 export function headerFor(title: string) {
-  return `Notes for ${title}. Write or dictate below, one note to a paragraph. Story Canon brings each new paragraph into Capture the next time the novel is open, and never changes this file.`;
+  return `Notes for ${title}. Write or dictate below, one note to a paragraph. ${BRAND.name} brings each new paragraph into Capture the next time the novel is open, and never changes this file.`;
 }
 
 interface Kept { seen: string[] }
@@ -135,7 +136,7 @@ export class RoadNotes {
 }
 
 /** The line Story Canon puts at the top of the file, whatever the novel was called then. */
-function isHeader(p: string) { return /^Notes for .+\. Write or dictate below, one note to a paragraph\. Story Canon brings each new paragraph into Capture/.test(p); }
+function isHeader(p: string) { return /^Notes for .+\. Write or dictate below, one note to a paragraph\. (?:Story Canon|Writeous) brings each new paragraph into Capture/.test(p); }
 
 /** The file's paragraphs, each trimmed, empty ones left out. */
 export async function paragraphs(path: string): Promise<string[]> {

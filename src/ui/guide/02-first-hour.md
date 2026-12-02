@@ -25,6 +25,7 @@ Above the page, on the purple cover across the top of the window, runs the **Sto
 
 The Library has its own **Help** button at the top right of the window, on the purple edge. Click it, or press **F1**, and the whole guide opens over the Library. Press **Esc**, or click **Close Help**, to go back. Inside a novel, Help is one of the views in Views on the right, and F1 works there too.
 
+<!--ai-->
 ## About you: telling Story Canon who you are
 
 **What it is.** A short set of questions about you as a writer: what to call you, your pronouns, how you work, and how you like to be helped. Your answers shape how the collaborator speaks with you, and the name Story Canon uses for you on screen.
@@ -63,6 +64,7 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 
 **Example.** A first-time novelist writes, under **How do you like to be helped and taught?**, "This is my first book. Define craft words when you use them." Weeks later she asks the collaborator about her opening, and when it mentions a beat, it adds in plain words what a beat is.
 
+<!--/ai-->
 ## The Library: your shelf of novels
 
 **What it is.** The Library is the bookshelf that holds every novel you are working on, with places to start a new one, bring one in, and put one back. It is the only screen where no novel is open.
@@ -74,8 +76,8 @@ From top to bottom, the Library holds the parts below. Several only appear when 
 | Part | What it is | When you see it |
 | --- | --- | --- |
 | **Help** (top right of the window, on the purple edge) | The whole guide | Always |
-| The title page | *Story Canon*, the line *Where your story takes shape, and nothing gets lost.*, and the motto *Story Canon remembers. You decide.* | Always |
-| **Before we begin, tell Story Canon about you** | The About you card, above | The first time only |
+| The title page | <!--ai-->*Story Canon*, the line *Where your story takes shape, and nothing gets lost.*, and the motto *Story Canon remembers. You decide.*<!--/ai--><!--noai *Writeous*, an ornament, and the line *. . . until the book is finished.*--> | Always |
+| **Before we begin, tell Story Canon about you** | The About you card, above | The first time only <!--ai-line--> |
 | **Your novels** | The shelf itself | Always. With no novels, it says *Nothing here yet. Start a novel below, or bring one in from an archive.* |
 | **On your other computers** | Novels another computer has shared that are not on this one yet | Only when you share between computers and one is waiting |
 | **Your other computers** | Where you turn on sharing between two computers | Always |
@@ -144,12 +146,14 @@ They are separate, but they help each other in two ways:
 
 ### Removed novels: putting a book back
 
-The **Removed novels** list appears at the bottom of the Library only when you have removed at least one book. Each line shows the title, the date it was removed, and **Put back on the shelf**. Click that link and the book returns to the shelf exactly as it was, with every word, record and conversation.
+The **Removed novels** list appears at the bottom of the Library only when you have removed at least one book. Each line shows the title, the date it was removed, and **Put back on the shelf**. Click that link and the book returns to the shelf exactly as it was, with every <!--ai-->word, record and conversation<!--/ai--><!--noai word and record-->.
 
+<!--ai-->
 ### A novel prepared for you
 
 Now and then a card may appear above your shelf, headed with a book's title and *is ready*. It offers a novel already *Built from your planning documents and conversations.* Click **Bring in (the title)** to add it to your shelf, or **Not now** to hide the card. If you already brought that novel in on your other computer, don't bring it in again here: turn on sharing (next section) so both computers hold the same book. Most writers never see this card.
 
+<!--/ai-->
 ### On your other computers, and turning on sharing from the Library
 
 If you write on two computers (say, a laptop at home and another at work), Story Canon can keep your novels in step through a folder both computers can see, such as OneDrive. Most writers with one computer can skip this section.
@@ -425,7 +429,7 @@ The page promises: *Nothing you have written is ever hidden or removed by a chan
 | Your storytelling toolkit, and the beat sheet that drives the board | Story types and their ingredients |
 | Your **How I use it** notes | Everything under **How the story is told** |
 | Your words for decisions (what each status is called) | The one sentence and the one paragraph |
-| Your writing preferences: how much the collaborator speaks up unasked while you draft and while you plan (its **guidance**), the words per page used to turn word counts into page counts, and your **scene status steps** (the steps a scene moves through, such as *Idea*, *Planned* and *Drafting*) | Every record, scene and word of the book |
+| Your writing preferences: <!--ai-->how much the collaborator speaks up unasked while you draft and while you plan (its **guidance**), <!--/ai-->the words per page used to turn word counts into page counts, and your **scene status steps** (the steps a scene moves through, such as *Idea*, *Planned* and *Drafting*) | Every record, scene and word of the book |
 
 **How to do it:**
 

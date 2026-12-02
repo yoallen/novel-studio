@@ -10,8 +10,12 @@ Names and labels (hers): anything with an official name in Story Canon, a name t
 
 Check by looking at real screenshots (SHOT_DIR with the e2e specs), including hard cases, not only by tests.
 
+## Two editions, one codebase (since 2026-12-01)
+
+Story Canon (hers, with the collaborator) and Writeous (no AI at all; she plans The Death of Sabrina Sawyer in it). STORY_EDITION=writeous picks Writeous for the window build, the desktop shell and tests; nothing set means Story Canon. Use HAS_AI / HAS_CONVERSATIONS from src/edition.ts, never a copy of the program. Guide and teaching text that differs is marked in place: <!--ai-->...<!--/ai-->, <!--noai ...-->, and whole lines with <!--ai-line--> or <!--noai-line--> (src/editionText.ts). tests/edition.test.ts proves Writeous's guide never mentions an AI and has no dead links; tests/e2e/writeous.spec.ts runs against a Writeous build. Writeous's installer: build/writeous.builder.cjs.
+
 ## Shipping
 
-Unit: `npx vitest run`. E2E: `npx vite build` then `PW_PORT=47561 PW_CHROMIUM=/opt/pw-browsers/chromium-1194/chrome-linux/chrome npx playwright test --reporter=line --timeout=30000`.
+Unit: `npx vitest run`. E2E: `npx vite build` then `PW_PORT=47561 PW_CHROMIUM=<the chromium under /opt/pw-browsers> npx playwright test --reporter=line --timeout=30000`. Writeous: `STORY_EDITION=writeous npx vite build`, then the same command with STORY_EDITION=writeous and tests/e2e/writeous.spec.ts.
 Never create files whose names differ only by case (Windows): `git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d`.
-Pushing main builds the Windows installer (0.1.<run number>). Update the guide in src/ui/guide with every user-facing change.
+Pushing main builds both Windows installers, Story Canon and Writeous (0.1.<run number>). Update the guide in src/ui/guide with every user-facing change.

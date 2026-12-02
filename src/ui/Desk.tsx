@@ -1,5 +1,6 @@
 import { ReadBack } from './ReadBack';
-import { askAbout } from './ConversationsView';
+import { askAbout } from './askAbout';
+import { HAS_AI } from '../edition';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -222,7 +223,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm stuck</button>}
-          {!quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask about this scene</button>}
+          {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask about this scene</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>}
           {!quiet && <button className="btn link small" onClick={ctx.startSprint} title="A set time of nothing but the page">Sprint</button>}
           {!ctx.sprinting && !focus && <button className="btn link small" onClick={() => setFocus(true)} title="Only the page, nothing else on screen (Ctrl+Shift+F)">Focus</button>}

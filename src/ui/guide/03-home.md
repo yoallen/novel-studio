@@ -416,7 +416,7 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 | --- | --- |
 | The sentence about today still says 0 words just after you typed | A day's words are counted from saved versions. A version is saved after a short pause in typing, or when you leave the scene. Wait a moment, or come back from the Writing Room, and the count catches up |
 | Next ignores your planned scenes | You have a scene open with words in it, so Next keeps you there. Planned scenes come next once nothing is under way, and they are always listed in the Writing Room under **Planned, not written yet** |
-| A question you never typed is in Questions still open | It arrived with planning you brought in, or from a conversation. Click it to see its record and where it came from |
+| A question you never typed is in Questions still open | It arrived with planning you brought in<!--ai-->, or from a conversation<!--/ai-->. Click it to see its record and where it came from |
 | Detours still open keeps listing a detour you came back from | You came back with Views on the right or a scene link, not with **Return to Writing**. Click the ribbon, or press **Ctrl+Shift+W**, once |
 | The page can't be typed on after you open a scene from the *Unsaved typing was kept* notice | The scene is waiting for you to choose **Use the kept typing** or **Keep the saved version** |
 | The *Set up this novel* note won't go away | You have not changed anything in Novel setup yet. One tick there is enough |

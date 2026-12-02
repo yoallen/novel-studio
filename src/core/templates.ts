@@ -2,6 +2,7 @@
 // offered as places to put what she knows, and lens questions are prompts, never requirements.
 // The author can add her own kinds and fields per novel (R-A-109); they merge with these.
 // Private fields are off-page writing aids and never leave the program in manuscript exports (R-A-070).
+import { forEdition } from '../editionText.js';
 
 export interface FieldDef {
   field: string;
@@ -24,7 +25,8 @@ export const TIMING = [
   { key: 'unknown', label: 'Timing not decided' },
 ] as const;
 
-const f = (group: string, field: string, label: string, extra: Partial<FieldDef> = {}): FieldDef => ({ group, field, label, ...extra });
+// Prompts are read for this edition (Writeous never mentions the collaborator).
+const f = (group: string, field: string, label: string, extra: Partial<FieldDef> = {}): FieldDef => ({ group, field, label, ...extra, ...(extra.prompt ? { prompt: forEdition(extra.prompt) } : {}) });
 
 const CHARACTER: FieldDef[] = [
   f('Role in the story', 'role', 'Role', { prompt: 'Co-lead, B-story lead, hidden engine, supporting, narrator, secret-keeper…' }),
@@ -398,7 +400,7 @@ const STORYWORLD: FieldDef[] = [
   f('Viewpoint', 'pov_approach', 'Viewpoint approach', { prompt: 'For example: alternating first person between two narrators.' }),
   f('Viewpoint', 'pov_rule', 'Viewpoint rule', { prompt: 'One viewpoint per scene, one per chapter, or no rule.' }),
   f('Viewpoint', 'pov_person', 'Default narrative person'), f('Viewpoint', 'pov_tense', 'Default tense'),
-  f('Knowledge', 'hidden_truth', 'Does this book hide a truth from the reader?', { prompt: 'A reminder for you and the collaborator. If yes, use Who knows what in Narrative Zoom to track what the reader suspects and the moves kept from them; it is always there.', suggestions: ['Yes', 'No'] }),
+  f('Knowledge', 'hidden_truth', 'Does this book hide a truth from the reader?', { prompt: 'A reminder for you<!--ai--> and the collaborator<!--/ai-->. If yes, use Who knows what in Narrative Zoom to track what the reader suspects and the moves kept from them; it is always there.', suggestions: ['Yes', 'No'] }),
 ];
 
 const HIDDEN_MOVE: FieldDef[] = [

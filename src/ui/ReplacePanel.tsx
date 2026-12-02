@@ -1,3 +1,4 @@
+import { HAS_CONVERSATIONS } from '../edition';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -75,7 +76,7 @@ export function ReplacePanel({ ctx, startWith }: { ctx: Ctx; startWith: string }
   return (
     <section className="section replace" aria-labelledby="replace-h">
       <h2 id="replace-h">Replace in your pages</h2>
-      <p className="small muted">This changes only your pages, the scenes you wrote in the Writing Room. Story records, conversations and documents stay as they are. You see every change below before anything moves.</p>
+      <p className="small muted">This changes only your pages, the scenes you wrote in the Writing Room. Story records, {HAS_CONVERSATIONS ? 'conversations and documents' : 'and documents you brought in'} stay as they are. You see every change below before anything moves.</p>
       <div className="row" style={{ alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <label className="field grow"><span>Find</span><input value={find} onChange={(e) => { setFind(e.target.value); setDone(null); }} /></label>
         <label className="field grow"><span>Replace with</span><input value={repl} onChange={(e) => { setRepl(e.target.value); setDone(null); }} /></label>

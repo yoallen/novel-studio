@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { flushEditor } from './flush';
@@ -67,7 +68,7 @@ export function SyncNotice({ projectId, onTook }: { projectId: string | null; on
       )}
       {!st.diverged && !st.incoming && st.busyElsewhere?.length > 0 && hidden !== key && (
         <div className="notice sync-notice" data-kind="busy" role="region" aria-label="Open on your other computer">
-          This novel is open on your {st.busyElsewhere[0].name} with changes it has not shared yet (last seen {clock(st.busyElsewhere[0].lastSeen)}). If you write here too, Story Canon will ask you which version to keep as the main one; nothing is lost.{' '}
+          This novel is open on your {st.busyElsewhere[0].name} with changes it has not shared yet (last seen {clock(st.busyElsewhere[0].lastSeen)}). If you write here too, {BRAND.name} will ask you which version to keep as the main one; nothing is lost.{' '}
           <button className="btn link small" onClick={() => setHidden(key)}>Write here anyway</button>
         </div>
       )}
@@ -89,7 +90,7 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
     setBusy(true);
     try {
       await api.put('/api/sync', { dir, name: name.trim() || undefined });
-      onMsg(projectId ? 'Sharing is on. Your novels are in the shared folder now; install Story Canon on your other computer and choose the same folder there.' : 'Sharing is on. Novels your other computer has shared appear in this Library under On your other computers. Bring each one here once, and from then on it stays one book on both computers.');
+      onMsg(projectId ? `Sharing is on. Your novels are in the shared folder now; install ${BRAND.name} on your other computer and choose the same folder there.` : 'Sharing is on. Novels your other computer has shared appear in this Library under On your other computers. Bring each one here once, and from then on it stays one book on both computers.');
       setTyped(''); await load(); onChanged?.();
     } catch (e) { onError((e as Error).message); } finally { setBusy(false); }
   }
@@ -103,7 +104,7 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
       <h2 id="sync-h">Your other computers</h2>
       {!st.on ? (
         <>
-          <p className="muted small">Write on this computer and another, such as a laptop at home and another at work. Both use a folder they can each see, like OneDrive. Each computer keeps its own copy of your novels and shares what changed every few minutes and when you close Story Canon; the other takes it in when it opens. Nothing is ever overwritten: if both computers change a novel before sharing, Story Canon asks you which is the main version and keeps the other beside it.</p>
+          <p className="muted small">Write on this computer and another, such as a laptop at home and another at work. Both use a folder they can each see, like OneDrive. Each computer keeps its own copy of your novels and shares what changed every few minutes and when you close {BRAND.name}; the other takes it in when it opens. Nothing is ever overwritten: if both computers change a novel before sharing, {BRAND.name} asks you which is the main version and keeps the other beside it.</p>
           <label className="field" style={{ maxWidth: 360 }}><span>Call this computer</span><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Home, Work…" maxLength={60} /></label>
           <div className="row">
             {desktop?.chooseFolder ? <button className="btn" disabled={busy} onClick={() => void choose()}>Choose the shared folder</button> : (
@@ -118,12 +119,12 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
         <>
           <p className="small" style={{ margin: '0 0 0.4rem' }}><span className="muted">This computer is</span> <strong>{st.device}</strong><span className="muted">, sharing through</span> <code>{st.folder}</code></p>
           {projectId && <p className="small" style={{ margin: '0 0 0.4rem' }}>
-            {st.unshared ? 'This novel has changes not shared yet. They go out within a few minutes, and when you close Story Canon.' : st.sharedAt ? `This novel was last shared ${clock(st.sharedAt)}. Nothing new since.` : 'This novel is up to date.'}
+            {st.unshared ? `This novel has changes not shared yet. They go out within a few minutes, and when you close ${BRAND.name}.` : st.sharedAt ? `This novel was last shared ${clock(st.sharedAt)}. Nothing new since.` : 'This novel is up to date.'}
             {st.tookAt ? ` Last brought in from another computer ${clock(st.tookAt)}.` : ''}
           </p>}
           {st.others.length > 0
             ? <p className="small muted" style={{ margin: '0 0 0.6rem' }}>Also sharing: {st.others.map((o: any) => `${o.name} (last seen ${clock(o.lastSeen)})`).join(', ')}.</p>
-            : <p className="small muted" style={{ margin: '0 0 0.6rem' }}>No other computer has joined yet. Install Story Canon there and choose this same folder.</p>}
+            : <p className="small muted" style={{ margin: '0 0 0.6rem' }}>No other computer has joined yet. Install {BRAND.name} there and choose this same folder.</p>}
           <label className="choice" style={{ maxWidth: 640, marginBottom: '0.6rem' }}>
             <input type="checkbox" checked={st.ask} onChange={(e) => void api.put('/api/sync/ask', { ask: e.target.checked }).then(load).catch((er) => onError(er.message))} />
             <span>Ask me before bringing in work from my other computer<small>On: nothing changes until you click Bring it in. Off: newer work comes in on its own when there is nothing to choose (a backup is made first). Either way, when both computers changed a novel, you always choose.</small></span>
@@ -150,7 +151,7 @@ function RoadNotesInfo({ projectId }: { projectId: string }) {
     <section className="section" aria-label="Notes from the road" style={{ margin: '0.75rem 0' }}>
       <h3 style={{ marginTop: 0 }}>Notes from the road</h3>
       <p className="small" style={{ margin: '0 0 0.4rem' }}>This novel has its own notes file in your shared folder: <code>{at.path}</code></p>
-      <p className="small muted" style={{ margin: '0 0 0.4rem' }}>On your phone, open it from OneDrive in Word and tap the microphone to dictate. Start each note on a new line. When Story Canon has this novel open, each new paragraph arrives under Thoughts waiting to be sorted, usually within a minute of the file syncing. Your file is never changed, and a note that is already in comes in only once, so you can leave old notes in the file or delete them; either is fine.</p>
+      <p className="small muted" style={{ margin: '0 0 0.4rem' }}>On your phone, open it from OneDrive in Word and tap the microphone to dictate. Start each note on a new line. When {BRAND.name} has this novel open, each new paragraph arrives under Thoughts waiting to be sorted, usually within a minute of the file syncing. Your file is never changed, and a note that is already in comes in only once, so you can leave old notes in the file or delete them; either is fine.</p>
       <button className="btn link small" onClick={() => { void navigator.clipboard?.writeText(at.path!).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2000); }); }}>{copied ? 'Copied' : 'Copy where it is'}</button>
     </section>
   );

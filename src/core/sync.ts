@@ -10,6 +10,7 @@
 // new. When both computers changed the novel since they last agreed, it stops and asks her which
 // version stays the main one; the other is kept beside it, on both computers, either way.
 
+import { BRAND } from '../brand.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -31,7 +32,7 @@ export interface SharedCopy { file: string; projectId: string; deviceId: string;
 interface Presence { name: string; lastSeen: string; open: string | null; unshared: string[] }
 export type TakeResult = { result: 'nothing' | 'took' | 'same' | 'diverged' | 'retry' | 'kept_both' | 'changed'; from?: string; copyId?: string; copyTitle?: string };
 
-const ROOT = 'Story Canon shared';
+const ROOT = `${BRAND.name} shared`;
 const KEEP = 10;            // copies kept per computer per novel
 // Not part of what she wrote: where she is looking, and typing kept for crash recovery on this computer only.
 const NOISE = new Set(['writing_state', 'trail', 'autosave_journal']);
@@ -136,7 +137,7 @@ export class Sync {
   }
   private async read(c: SharedCopy): Promise<Archive> {
     const buf = await readFile(join(this.novelDir(c.projectId), c.file));
-    if (sha(buf) !== c.sha) throw new ValidationError('A shared copy is incomplete. It may still be arriving; Story Canon will try again.');
+    if (sha(buf) !== c.sha) throw new ValidationError(`A shared copy is incomplete. It may still be arriving; ${BRAND.name} will try again.`);
     return JSON.parse(gunzipSync(buf).toString('utf8')) as Archive;
   }
 

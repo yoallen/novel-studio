@@ -16,19 +16,23 @@ You do not need to have written a novel before. You do not need to plot in advan
 
 ## The one big idea: Story Canon remembers, you decide
 
-When you open Story Canon, the first page shows its name, a short line under it (*Where your story takes shape, and nothing gets lost.*), a small flower ornament, and a motto in slanted type:
+<!--ai-->When you open Story Canon, the first page shows its name, a short line under it (*Where your story takes shape, and nothing gets lost.*), a small flower ornament, and a motto in slanted type:
 
 *Story Canon remembers. You decide.*
 
-That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.
+That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.<!--/ai--><!--noai When you open Writeous, the first page shows its name, a small flower ornament, and one line in slanted type:
+
+*. . . until the book is finished.*
+
+That line is what the whole program is for. Everything in it is there so you keep writing until the book is finished. It does that by splitting the work: Writeous remembers, and you decide.-->
 
 ### Story Canon remembers
 
-Every idea you write down, every chat you bring in from planning, every change you make is kept, along with who said it and when. Nothing is quietly thrown away. Even what you delete waits in a place where you can bring it back. Months from now you can ask "where did this come from?" and get an answer.
+Every idea you write down, every <!--ai-->chat<!--/ai--><!--noai document--> you bring in from planning, every change you make is kept, along with who said it and when. Nothing is quietly thrown away. Even what you delete waits in a place where you can bring it back. Months from now you can ask "where did this come from?" and get an answer.
 
 ### You decide
 
-Only you settle anything about your book. The program never turns a maybe into a yes for you. An idea from a friend, from an AI chat such as ChatGPT, or from the writing partner built into Story Canon stays an idea until you choose it, on purpose, with a click.
+Only you settle anything about your book. The program never turns a maybe into a yes for you. An idea from a friend<!--ai-->, from an AI chat such as ChatGPT, or from the writing partner built into Story Canon<!--/ai--><!--noai  or from a document you brought in--> stays an idea until you choose it, on purpose, with a click.
 
 ### Why this matters to your book
 
@@ -38,7 +42,7 @@ Most notebooks treat every line the same. Over months of planning, a line you on
 
 **Example.** You are writing *The Keeper of Gull Point*, a mystery about Marisol Vega, the keeper of a lighthouse on a small island. In March you jot down, "Maybe her brother Eli drowned off the north rocks?" By June you have forgotten that was only a guess. In Story Canon, that line still looks like pencil in June, with its March date beside it. You see at a glance that you never decided it.
 
-The name of the program comes from this idea. **Canon** is a word readers use for what is officially true in a story: if it's canon, it happened. Story Canon keeps track of what is canon in your book, what might become canon, and what never will. The next chapter teaches this word, and the other words the program uses, properly.
+<!--ai-->The name of the program comes from this idea. **Canon** is a word<!--/ai--><!--noai The idea has a word of its own. **Canon** is a word--> readers use for what is officially true in a story: if it's canon, it happened. Story Canon keeps track of what is canon in your book, what might become canon, and what never will. The next chapter teaches this word, and the other words the program uses, properly.
 
 ## The window: a book you can open
 
@@ -70,7 +74,7 @@ The first five names are large. These are the main rooms, where you will spend m
 | **The Writing Room** | Where you write the book. Your chapters and scenes are in the **Binder** on the left, the page you are writing is in the middle, and the plan for that scene sits on the right. Clicking this name always lands you on a page you can write on: the scene you had open; or, if none is open, the scene Where was I? suggests next; or a new page for the next scene you planned but haven't written; or the scene you worked on most recently; or, in an empty book, a first empty scene. |
 | **Story Brain** | Everything you know about your story, with each person, place, clue or question on its own page. This is where you keep track of what is decided and what is still open. |
 | **Narrative Zoom** | The shape of your plot, from the whole book down to one scene, like zooming a map. It also holds the checks that catch problems, such as a character who knows something before they could have learned it. |
-| **Conversations** | Your talks with the collaborator (the optional AI writing partner built into Story Canon), and any chats you bring in from ChatGPT or Claude. |
+| **Conversations** | Your talks with the collaborator (the optional AI writing partner built into Story Canon), and any chats you bring in from ChatGPT or Claude. <!--ai-line--> |
 
 **Still open, the page, and Still open, the status.** The next chapter teaches six words for how sure you are about something, and one of them is also *Still open*. The page **Still open** on Where was I? is a place: it gathers what you are carrying in your head, such as your open questions and your latest decisions. The status **Still open** is a label on one thing you wrote, saying "this matters, and I haven't answered it yet".
 
@@ -78,10 +82,10 @@ The first five names are large. These are the main rooms, where you will spend m
 
 | View | What it is for |
 | --- | --- |
-| **Search** | Look through everything at once: your pages, everything in the Story Brain, every conversation and every document you brought in. |
+| **Search** | Look through everything at once: your pages, everything in the Story Brain, every <!--ai-->conversation and every <!--/ai-->document you brought in. |
 | **Story Trail** | The history of every change to your story, newest first, with **Undo** beside each one. From here, **Deleted Things** opens the place where anything you deleted waits to be restored. |
 | **Import and export** | Bringing files in (a manuscript, a planning document, a spreadsheet, an editor's changes) and sending your book out (as a Word file, a PDF, an ebook and more). |
-| **Settings** | Choices for this novel and for all your novels, including **Novel setup** (what kind of book this is and which methods you use), **About you**, the collaborator, goals, your other computers and backups. |
+| **Settings** | Choices for this novel and for all your novels, including **Novel setup** (what kind of book this is and which methods you use), <!--ai-->**About you**, the collaborator, <!--/ai--><!--noai your -->goals, your other computers and backups. |
 | **Help** | This guide, inside the program. |
 
 ### Pages that light up another name
@@ -155,7 +159,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [The Story Brain](#the-story-brain) | Everything you know about your story, including characters and how they change. |
 | [Narrative Zoom](#narrative-zoom) | The shape of your plot, from the whole book down to one scene. |
 | [Catching problems: the continuity checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
-| [Conversations and the collaborator](#conversations-and-the-collaborator) | The optional AI writing partner, and the chats you keep. |
+| [Conversations and the collaborator](#conversations-and-the-collaborator) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |
 | [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out) | Importing your files and exporting your book. |
 | [Settings and your other computers](#settings-and-your-other-computers) | Every choice in Settings, and using Story Canon on more than one computer. |

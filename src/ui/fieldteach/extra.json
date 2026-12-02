@@ -59,7 +59,7 @@
  "rule": {
   "about": {
    "what": "A Story rule records something that must always be true in your book: how magic works, what a law allows, what a character can never do.",
-   "why": "Readers forgive almost anything except a story that breaks its own rules. Writing them down keeps you consistent across hundreds of pages, and the program and collaborator can check against them.",
+   "why": "Readers forgive almost anything except a story that breaks its own rules. Writing them down keeps you consistent across hundreds of pages, and the program<!--ai--> and collaborator<!--/ai--> can check against them.",
    "when": "Add one the moment you invent a limit or a law, especially in fantasy, mystery and science fiction.",
    "mistake": "Writing rules you then quietly break to get out of a corner. If the ending needs the rule bent, the rule needs rewriting early.",
    "example": "Lands: \"The ferry cannot cross after dark; the harbor master locks the chain.\" Every late-night plan has to work around it. Fails: the chain is simply forgotten in the climax.",
@@ -97,9 +97,9 @@
  },
  "guardrail": {
   "about": {
-   "what": "A Guardrail is something that must stay true about a character or the story. The collaborator checks every suggestion against it.",
-   "why": "Guardrails protect the decisions you care about most from drift, your own and the collaborator's. They are how you say: whatever else changes, not this.",
-   "when": "Add one when you catch yourself, or the collaborator, pulling a character somewhere they would never go.",
+   "what": "A Guardrail is something that must stay true about a character or the story.<!--ai--> The collaborator checks every suggestion against it.<!--/ai--><!--noai  You check your pages against it when you revise.-->",
+   "why": "Guardrails protect the decisions you care about most from drift<!--ai-->, your own and the collaborator's<!--/ai-->. They are how you say: whatever else changes, not this.",
+   "when": "Add one when you catch yourself<!--ai-->, or the collaborator,<!--/ai--> pulling a character somewhere they would never go.",
    "mistake": "Writing guardrails as plot points. A guardrail is a boundary (\"she never lies to her daughter\"), not an event.",
    "example": "\"The baker never sells her mother's recipe, whatever it costs her.\" Any suggestion that has her sell it is flagged.",
    "differs": "A guardrail protects one character. A story rule is a law of the whole story world."

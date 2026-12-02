@@ -1,3 +1,4 @@
+import { HAS_AI } from '../edition';
 import { Pages } from './Pages';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
@@ -86,10 +87,10 @@ export function NotesView({ ctx, embedded, onOpen }: { ctx: Ctx; embedded?: bool
         );
         return { title: `${g.short} (${all.filter((x) => x.state === g.states[0][0]).length})`, filled: all.length > 0, content: page };
       }),
-      { title: `Questions an AI raised (${suggested.length})`, hidden: suggested.length === 0, filled: suggested.length > 0, content: (
+      { title: `Questions an AI raised (${suggested.length})`, hidden: !HAS_AI || suggested.length === 0, filled: suggested.length > 0, content: (
         <section id="notes-suggested" className="notes-group">
           <h2>Questions an AI raised</h2>
-          <p className="muted small">From the collaborator, or from a chat you brought in. These are not yours until you adopt them.</p>
+          {HAS_AI && <p className="muted small">From the collaborator, or from a chat you brought in. These are not yours until you adopt them.</p>}
           <ul className="list">
             {suggested.map((n) => (
               <li key={n.id}>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
 import { api, ApiError } from './api';
 import { SyncNotice } from './SyncViews';
@@ -7,7 +7,9 @@ import { Home } from './Home';
 import { Desk } from './Desk';
 import { SearchView } from './SearchView';
 import { StoryBrain } from './StoryBrain';
-import { ConversationsView } from './ConversationsView';
+import { HAS_CONVERSATIONS } from '../edition';
+// Writeous has no Conversations view, so it is only loaded in Story Canon.
+const ConversationsView = HAS_CONVERSATIONS ? lazy(() => import('./ConversationsView').then((m) => ({ default: m.ConversationsView }))) : null;
 import { NarrativeZoom, Stuck, ZoomRequest } from './NarrativeZoom';
 import { TrailView, HistoryView, TrashView } from './Records';
 import { SettingsView } from './SettingsView';
@@ -213,7 +215,7 @@ export function App() {
     showBeat: (id: string) => { setZoomReq({ node: { level: 'beat', id }, nonce: Date.now() }); go('zoom'); } };
   const saveText = save.state === 'saving' ? 'Saving…' : save.state === 'saved' ? 'Saved' : save.state === 'unsaved' ? 'Not saved yet' : save.state === 'error' ? (save.message ?? 'Not saved') : '';
 
-  const PRIMARY: View[] = ['home', 'write', 'brain', 'zoom', 'conversations'];
+  const PRIMARY: View[] = HAS_CONVERSATIONS ? ['home', 'write', 'brain', 'zoom', 'conversations'] : ['home', 'write', 'brain', 'zoom'];
   const SECONDARY: View[] = ['search', 'history', 'files', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write' };
@@ -241,7 +243,7 @@ export function App() {
           {view === 'write' && <Desk ctx={ctx} sceneId={sceneId} />}
           {view === 'brain' && <StoryBrain ctx={ctx} />}
           {view === 'zoom' && <NarrativeZoom ctx={ctx} request={zoomReq} />}
-          {view === 'conversations' && <ConversationsView ctx={ctx} />}
+          {view === 'conversations' && ConversationsView && <Suspense fallback={null}><ConversationsView ctx={ctx} /></Suspense>}
           {view === 'search' && <SearchView ctx={ctx} />}
           {view === 'trail' && <TrailView ctx={ctx} />}
           {view === 'history' && <HistoryView ctx={ctx} />}

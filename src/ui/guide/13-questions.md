@@ -86,7 +86,7 @@ The color of the words shows each fact's status, like ink on a page:
 | **Suggestion** | On a white slip, tucked in at a slight angle, in a handwriting typeface. Someone else's idea, waiting for you. |
 | **Set aside** | Folded away under the field, out of sight. Click **Show earlier and set-aside versions** to see it, faded, with a line through it. Retired, but kept. |
 
-The Legend under a record's name shows a small sample of all six, so you can glance at it whenever you forget which look is which. The last sample, *Set aside (faded, kept below)*, has a line through it, and "kept below" reminds you that set-aside facts are folded away under their field. See [Reading a record: the status legend](#reading-a-record-the-status-legend).
+The Legend under a record's name shows a small sample of all six, so you can glance at it whenever you forget which look is which. The last sample, *Set aside (faded, kept below)*, has a line through it, and "kept below" reminds you that set-aside facts are folded away under their field. See [Reading a record: the status legend](#reading-a-record-the-legend).
 
 ### I renamed "Decided" in Settings. Did the blue ink change?
 
@@ -161,6 +161,7 @@ No. Both computers changed the novel before sharing, so it asks which one is the
 
 The novel has to be open in Story Canon, on a computer that shares through that folder. The note arrives about a minute after the file stops changing and syncs, and a few minutes longer just after Story Canon starts or the computer wakes. Look under **Thoughts waiting to be sorted** on Where was I?, page **2 Still open**. See [Sharing: notes from the road](#sharing-notes-from-the-road).
 
+<!--ai-->
 ## Questions about the collaborator
 
 ### The collaborator says "not set up." What do I do?
@@ -229,9 +230,12 @@ No. Chats you already brought in say **already here** in the list. See [Conversa
 
 Search only sees what is inside Story Canon. Bring the chat in first, from the Conversations view. See [Finding things: Search and Story Trail](#finding-things-search-and-story-trail).
 
-### There are 176 results. How do I narrow them?
+<!--/ai-->
+<!--noai ## Questions about search
 
-Use the row above the results: **Your pages**, **Story records**, **Conversations** or **Documents**. See [Finding things: Search and Story Trail](#finding-things-search-and-story-trail).
+-->### There are 176 results. How do I narrow them?
+
+Use the row above the results: **Your pages**, **Story records**, <!--ai-->**Conversations** <!--/ai-->or **Documents**. See [Finding things: Search and Story Trail](#finding-things-search-and-story-trail).
 
 ## Questions about importing and exporting
 
@@ -275,7 +279,7 @@ It uses your name from **About you**, or the first word of **Your name** in Sett
 
 ### What is the difference between "Mine to write" and "Mine to choreograph"?
 
-Each names the kind of work waiting for you: writing it, staging the movement, timing the reveal, and so on. The collaborator drafts none of them. See [Settings: other markers for work you keep](#settings-other-markers-for-work-you-keep).
+Each names the kind of work waiting for you: writing it, staging the movement, timing the reveal, and so on.<!--ai--> The collaborator drafts none of them.<!--/ai--> See [Settings: other markers for work you keep](#settings-other-markers-for-work-you-keep).
 
 ### The circle beside my scene does not match how much I wrote.
 

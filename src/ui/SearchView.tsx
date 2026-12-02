@@ -1,3 +1,4 @@
+import { HAS_CONVERSATIONS } from '../edition';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -7,7 +8,7 @@ import { KIND_LABELS } from '../core/templates';
 import { ReplacePanel } from './ReplacePanel';
 
 /** The places a result can live, so a long list can be narrowed to one. */
-const PLACES: [string, string, string[]][] = [['all', 'Everything', []], ['scene', 'Your pages', ['scene']], ['record', 'Story records', ['element', 'statement']], ['turn', 'Conversations', ['turn']], ['passage', 'Documents', ['passage']]];
+const PLACES: [string, string, string[]][] = [['all', 'Everything', []], ['scene', 'Your pages', ['scene']], ['record', 'Story records', ['element', 'statement']], ...(HAS_CONVERSATIONS ? [['turn', 'Conversations', ['turn']]] as [string, string, string[]][] : []), ['passage', 'Documents', ['passage']]];
 
 // Search everything in this novel, including an exact remembered line (R-B-009).
 export function SearchView({ ctx }: { ctx: Ctx }) {
@@ -37,7 +38,7 @@ export function SearchView({ ctx }: { ctx: Ctx }) {
   };
   const label: Record<string, string> = { scene: 'Your pages', element: 'Story record', statement: 'Story detail', turn: 'Conversation', passage: 'Document' };
   const kindName = (k: string) => k === 'note' ? 'a planning note, kept with your records' : (KIND_LABELS[k]?.label ?? k.replace(/^x_/, '').replace(/_/g, ' ')).toLowerCase();
-  const shown = (hits ?? []).filter((h) => place === 'all' || PLACES.find((p) => p[0] === place)![2].includes(h.hit));
+  const shown = (hits ?? []).filter((h) => (HAS_CONVERSATIONS || h.hit !== 'turn') && (place === 'all' || PLACES.find((p) => p[0] === place)![2].includes(h.hit)));
   const remember = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } };
   /** Open a result where it lives: the scene, the record, the message in its conversation, or the passage in its document. */
   function openHit(h: any) {
@@ -52,7 +53,7 @@ export function SearchView({ ctx }: { ctx: Ctx }) {
     <div className="scroll"><div className="content">
       <h1>Search</h1>
       <input ref={ref} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A name, a phrase, a line you remember" aria-label="Search this novel" />
-      <p className="small faint" style={{ marginTop: '0.4rem' }}>Searches everything inside this novel: your pages, records, the conversations and documents you brought in. Chats that live only in Claude or ChatGPT are not here until you bring them in from Conversations.</p>
+      <p className="small faint" style={{ marginTop: '0.4rem' }}>{HAS_CONVERSATIONS ? 'Searches everything inside this novel: your pages, records, the conversations and documents you brought in. Chats that live only in Claude or ChatGPT are not here until you bring them in from Conversations.' : 'Searches everything inside this novel: your pages, records, and the documents you brought in.'}</p>
       <p className="small" style={{ marginTop: '0.4rem' }}><button className="btn link small" aria-expanded={replacing} onClick={() => setReplacing(!replacing)}>{replacing ? 'Close replace' : 'Replace in your pages'}</button></p>
       {replacing && <ReplacePanel ctx={ctx} startWith={q} />}
       {error && <div className="notice error">{error}</div>}

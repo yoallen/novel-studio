@@ -1,5 +1,6 @@
 import { Pages } from './Pages';
 import { BRAND } from '../brand';
+import { HAS_AI } from '../edition';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { SyncSettings } from './SyncViews';
@@ -79,7 +80,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', 'Guidance and goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ['set-collab', 'The collaborator'], ['set-about', 'About you'], ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The collaborator'], ['set-about', 'About you']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -102,7 +103,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         { title: 'This novel', content: (<>
       <section className="cols settings-section" id="set-novel" aria-label="This novel">
         <label className="field"><span>Title</span><input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className="field"><span>Your name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{(about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About you (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About you (page 5).`}</small></label>
+        <label className="field"><span>Your name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About you (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About you (page 5).`}</small></label>
         <label className="field"><span>Author name on this book (your pen name, if it has one)</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
         <label className="field"><span>Target length in words (optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>
         <label className="field"><span>Words per page for page estimates</span><input type="text" value={(s.wordsPerPage as number[]).join(', ')} onChange={(e) => setS({ ...s, wordsPerPage: e.target.value.split(',').map((x) => Number(x.trim())).filter((n) => n > 0) })} /></label>
@@ -116,18 +117,18 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
 
         </>) },
         { title: 'Goals and focused efforts', content: (<>
-      <section className="section settings-section" id="set-goals" aria-label="Guidance and goals">
-        <h2>Guidance and goals</h2>
-        <p className="small muted">How much the collaborator speaks up about concerns, while you draft and while you plan.</p>
+      <section className="section settings-section" id="set-goals" aria-label={HAS_AI ? 'Guidance and goals' : 'Goals'}>
+        <h2>{HAS_AI ? 'Guidance and goals' : 'Goals'}</h2>
+        {HAS_AI && <p className="small muted">How much the collaborator speaks up about concerns, while you draft and while you plan.</p>}
         <div className="cols">
-          <label className="field"><span>Guidance while drafting</span>
+          {HAS_AI && <><label className="field"><span>Guidance while drafting</span>
             <select value={s.guidanceWhileDrafting} onChange={(e) => setS({ ...s, guidanceWhileDrafting: e.target.value })}>
               {GUIDANCE.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select></label>
           <label className="field"><span>Guidance while planning</span>
             <select value={s.guidanceWhilePlanning} onChange={(e) => setS({ ...s, guidanceWhilePlanning: e.target.value })}>
               {GUIDANCE.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-            </select></label>
+            </select></label></>}
           <label className="field"><span>Everyday goal</span>
             <select value={s.goal.type} onChange={(e) => setS({ ...s, goal: { ...s.goal, type: e.target.value } })}>
               <option value="none">No goals</option><option value="words">Words per day</option><option value="scenes">Scenes per week</option><option value="time">Minutes per day</option><option value="milestones">Milestones</option>
@@ -187,13 +188,13 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       </section>
 
         </>) },
-        { title: 'The collaborator', content: (<>
+        ...(HAS_AI ? [{ title: 'The collaborator', content: (<>
       <AiSettings ctx={ctx} />
         </>) },
         { title: 'About you', content: (<>
       <div id="set-about" className="settings-section">{about && <AboutYou value={about} onChange={setAbout} />}</div>
 
-        </>) },
+        </>) }] : []),
         { title: 'All my novels', content: (<>
       <AuthorLevel ctx={ctx} books={books} setBooks={setBooks} stages={stages} setStages={setStages} />
 
@@ -287,7 +288,7 @@ function AuthorLevel({ ctx, books, setBooks, stages, setStages }: { ctx: Ctx; bo
     <section className="section settings-section" id="set-all" aria-label="For all my novels">
       <h2>For all my novels</h2>
       <h3 className="small">My craft shelf</h3>
-      <p className="small muted">The books and teachers you learn from. The collaborator starts here when it points you to where to learn more, by title and author only.</p>
+      <p className="small muted">The books and teachers you learn from.{HAS_AI ? ' The collaborator starts here when it points you to where to learn more, by title and author only.' : ' Keep them here, with what you use each one for.'}</p>
       {books && (
         <div role="group" aria-label="My craft shelf" className="craft-shelf">
           <div className="shelf-row shelf-head" aria-hidden="true"><span>Title</span><span>Author</span><span>What I use it for</span><span /></div>

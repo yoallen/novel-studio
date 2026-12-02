@@ -19,9 +19,9 @@ Two more safety nets live elsewhere. A **kept draft** is a saved copy of the who
 
 ## Search: finding any word in your novel
 
-**What it is.** **Search** looks through everything inside the novel that is open now, all at once: your scenes, every record in the Story Brain and every fact written on them, every conversation, and every planning document you brought in.
+**What it is.** **Search** looks through everything inside the novel that is open now, all at once: your scenes, every record in the Story Brain and every fact written on them, <!--ai-->every conversation, <!--/ai-->and every planning document you brought in.
 
-**Why it matters.** A novel collects hundreds of small decisions. You will forget what you named the harbor master's boat, or which scene has the storm, or where the collaborator said something useful about Marisol's brother. Search is the fastest way back to any of it, and it saves you from writing the same decision twice in two different ways.
+**Why it matters.** A novel collects hundreds of small decisions. You will forget what you named the harbor master's boat, or which scene has the storm<!--ai-->, or where the collaborator said something useful about Marisol's brother<!--/ai--><!--noai , or which old note says something useful about Marisol's brother-->. Search is the fastest way back to any of it, and it saves you from writing the same decision twice in two different ways.
 
 **Do you need it?** Yes. Every writer uses Search, usually several times a day once the book is under way.
 
@@ -38,11 +38,11 @@ To empty the box and start again, click the small **×** at its right end. If no
 
 ### Search: what it can and cannot see
 
-The gray line under the box says it plainly: Search looks at everything inside this novel, meaning your pages, records, and the conversations and documents you brought in. Two things follow from that.
+The gray line under the box says it plainly: Search looks at everything inside this novel, meaning your pages, records, and the <!--ai-->conversations and <!--/ai-->documents you brought in. Two things follow from that.
 
 - **Only this novel.** Search looks in the novel that is open now. To search another of your novels, open that one first from the Library.
 - **Not what you deleted.** Things in **Deleted Things** are not searched. Restore them first (see [Deleted Things: restoring what you removed](#deleted-things-restoring-what-you-removed)).
-- **Only what you brought in.** A chat that lives only in Claude or ChatGPT is not in Story Canon until you bring it in from the **Conversations** view (see [Conversations and the collaborator](#conversations-and-the-collaborator)). A planning document is searchable once you have brought it in on the **Import and export** view, even passages you did not put into any record (see [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out)).
+- **Only what you brought in.**<!--ai--> A chat that lives only in Claude or ChatGPT is not in Story Canon until you bring it in from the **Conversations** view (see [Conversations and the collaborator](#conversations-and-the-collaborator)).<!--/ai--> A planning document is searchable once you have brought it in on the **Import and export** view, even passages you did not put into any record (see [Bringing things in and sending things out](#bringing-things-in-and-sending-things-out)).
 
 ### Narrowing search results
 
@@ -53,7 +53,7 @@ Above the results, a line says how many were found. Under it is a row of choices
 | **Everything** | All results. This is where you start. |
 | **Your pages** | Your manuscript: the scenes you wrote in the Writing Room. |
 | **Story records** | Records in the Story Brain, and the facts written on them. |
-| **Conversations** | Messages in any conversation. |
+| **Conversations** | Messages in any conversation. <!--ai-line--> |
 | **Documents** | Passages in the planning documents you brought in. A **passage** is one paragraph or labeled block of a document. |
 
 Click a choice to show only that kind of result. Click **Everything** to see them all again. A choice with no results is grayed out and cannot be clicked.
@@ -68,9 +68,9 @@ Each result has three lines.
    - "Your pages" is a scene.
    - "Story record, character" is a whole record, followed by its kind.
    - "Story detail, character, Decided" is one fact on a record, followed by the record's kind and the fact's status.
-   - "Conversation" is a message in a conversation.
+   - "Conversation" is a message in a conversation. <!--ai-line-->
    - "Document, Characters > Ana Ruiz, paragraph 3" is a passage in a planning document, followed by where it sits in that document: the headings above it and its paragraph number.
-2. **The underlined title.** For a scene, the scene's title. For a record, its name. For a fact, the record's name and the field it is written in, in small letters, such as "Marisol Vega, wounds" for her **Wounds** field. (A few fields go by a shorter name here than the label on the record.) For a message, the conversation's title. For a passage, the document's name.
+2. **The underlined title.** For a scene, the scene's title. For a record, its name. For a fact, the record's name and the field it is written in, in small letters, such as "Marisol Vega, wounds" for her **Wounds** field. (A few fields go by a shorter name here than the label on the record.) For a <!--ai-->message, the conversation's title. For a <!--/ai-->passage, the document's name.
 3. **A few lines around the match**, in the book's typeface, so you can tell whether it is the one you want.
 
 The word you searched for is highlighted in each title and snippet.
@@ -86,7 +86,7 @@ Story Canon opens each result in its own home, at the exact spot.
 | **Your pages** | That scene in the Writing Room, ready to write. |
 | **Story record** | That record in the Story Brain. |
 | **Story detail** | That record in the Story Brain, turned to the page that holds the fact you found. On a character, for example, a match in the **Wounds** field opens the **Inner life** page, not the first page. |
-| **Conversation** | That conversation on the Conversations view, scrolled to the exact message and marked with a pink bar at its left. If the match is in a behind-the-scenes step, those steps are shown so you can see it. |
+| **Conversation** | That conversation on the Conversations view, scrolled to the exact message and marked with a pink bar at its left. If the match is in a behind-the-scenes step, those steps are shown so you can see it. <!--ai-line--> |
 | **Document** | **Your documents** on the Import and export view, with that document open, scrolled to the exact passage and marked with a pink bar. |
 
 If you were writing when you searched, the **Return to Writing** ribbon appears at the top left of the page. Click it (or press **Ctrl+Shift+W**) to go straight back to your exact spot in the scene.
@@ -95,7 +95,7 @@ If you were writing when you searched, the **Return to Writing** ribbon appears 
 
 ## Replace in your pages: changing a word everywhere
 
-**What it is.** **Replace in your pages** finds a word or a phrase in every scene you wrote and changes it to something else, all at once. You give it two things: the words to **find**, and the words to **replace with**. It only ever changes your pages, meaning the prose of your scenes in the Writing Room. Your Story Brain records, your conversations and the documents you brought in are never touched.
+**What it is.** **Replace in your pages** finds a word or a phrase in every scene you wrote and changes it to something else, all at once. You give it two things: the words to **find**, and the words to **replace with**. It only ever changes your pages, meaning the prose of your scenes in the Writing Room. Your Story Brain records<!--ai-->, your conversations and<!--/ai--><!--noai  and--> the documents you brought in are never touched.
 
 **Why it matters.** Books change while you write them. On day nine you decide the harbor town is not Port Ellery after all, or that a name needs a surname, or you notice you spelled a word wrong forty times. Fixing each one by hand takes an evening and you will still miss one. Replace does it in a minute, and it shows you every single change before it makes any of them. That is a rule in Story Canon: nothing moves until you have seen what the change would do.
 
@@ -160,11 +160,12 @@ Thoughts you save with **Capture** (taught in [Writing Room: Capture while writi
 
 Each row in the trail has these parts:
 
-- **What changed**, in words. For example: "Added the question "Does Cyrus own a second boat?"", "Delete scene "The empty boat"", "Changed this novel's settings", "Marisol Vega: wound", or "Write "The empty boat"". A "Write" row is one stretch of your typing in one scene. A row starting "A message in the conversation" is one message in a conversation.
-- **Who did it**, when it was not you, in a small tag: **By the collaborator** for something the collaborator made, or **Brought in** for something that arrived in an import. A change with no tag is yours.
+- **What changed**, in words. For example: "Added the question "Does Cyrus own a second boat?"", "Delete scene "The empty boat"", "Changed this novel's settings", "Marisol Vega: wound", or "Write "The empty boat"". A "Write" row is one stretch of your typing in one scene.<!--ai--> A row starting "A message in the conversation" is one message in a conversation.<!--/ai-->
+- **Who did it**, when it was not you, in a small tag: **By the collaborator** for something the collaborator made, or **Brought in** for something that arrived in an import. A change with no tag is yours. <!--ai-line-->
+- **Who did it**, when it was not you, in a small tag: **Brought in** for something that arrived in an import. A change with no tag is yours. <!--noai-line-->
 - **When**: the date and time.
 - **A button** on the right: **Undo**, or **Put it back** on a row that is itself an undo.
-- **A gray line** starting "Undo:" that tells you in plain words what clicking the button would do, such as "Undo: Brings it back." or "Undo: Removes this message from the conversation. Nothing in your story changes." Pointing at the button shows the same words.
+- **A gray line** starting "Undo:" that tells you in plain words what clicking the button would do, such as "Undo: Brings it back."<!--ai--> or "Undo: Removes this message from the conversation. Nothing in your story changes."<!--/ai--> Pointing at the button shows the same words.
 
 ### Undo, and what it takes back
 
@@ -184,7 +185,7 @@ What undo does depends on the change:
 | Editing or moving something | Puts it back the way it was just before. |
 | Replacing words in your pages | Puts back the old words in every scene the replace changed, in one step. |
 | A connection between two records | Removes the connection. |
-| A message in a conversation | Removes that message from the conversation. Your story does not change. |
+| A message in a conversation | Removes that message from the conversation. Your story does not change. <!--ai-line--> |
 | Bringing in a file | Takes back what the import added, in one step. |
 
 **The common mistake** is undoing the newest rows one by one to reach an old change. You do not need to. Find the old change and undo just that one; everything after it stays.
@@ -214,7 +215,7 @@ Nothing happens until you choose.
 
 The names are close, so here is one line on each.
 
-- The **Story Trail** (this view) is every change to your novel: records, scenes, settings, conversations.
+- The **Story Trail** (this view) is every change to your novel: records, scenes<!--ai-->, settings, conversations<!--/ai--><!--noai  and settings-->.
 - The **Writing Trail** is part of the Writing Room. It lists each **detour**, meaning each time you stepped away from the page to look something up, so you can get back. It changes nothing in your story. See [Writing Room: detours and Return to Writing](#writing-room-detours-and-return-to-writing).
 
 ## Deleted Things: restoring what you removed

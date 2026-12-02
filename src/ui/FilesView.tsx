@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { Pages } from './Pages';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api';
@@ -428,7 +429,7 @@ function SavedNote({ saved, onAgain }: { saved: Saved; onAgain: () => void }) {
 }
 
 const SECTIONS: [string, string][] = [['characters', 'Character profiles'], ['beats', 'Beat sheet'], ['places', 'Places'], ['set_pieces', 'Set pieces'], ['open_decisions', 'Open decisions'], ['setups_payoffs', 'Setups and payoffs'], ['timeline', 'Timeline'], ['soundtrack', 'Soundtrack'], ['all_records', 'Every other record']];
-const FORMATS: [string, string][] = [['docx', 'Word (.docx)'], ['pdf', 'PDF'], ['epub', 'E-book (.epub)'], ['odt', 'OpenDocument (.odt)'], ['rtf', 'Rich Text (.rtf)'], ['md', 'Markdown (.md)'], ['txt', 'Plain text (.txt)'], ['html', 'Web page (.html)'], ['json', 'Story Canon data (.json), for other programs']];
+const FORMATS: [string, string][] = [['docx', 'Word (.docx)'], ['pdf', 'PDF'], ['epub', 'E-book (.epub)'], ['odt', 'OpenDocument (.odt)'], ['rtf', 'Rich Text (.rtf)'], ['md', 'Markdown (.md)'], ['txt', 'Plain text (.txt)'], ['html', 'Web page (.html)'], ['json', `${BRAND.name} data (.json), for other programs`]];
 
 function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [presets, setPresets] = useState<any[]>([]);

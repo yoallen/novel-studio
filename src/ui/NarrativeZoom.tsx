@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { DoorNote } from './Door';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
@@ -694,8 +695,8 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
           {b.size === 'single'
             ? <p><strong>A single-scene beat.</strong> One scene or one chapter: one piece of information. It is an action, a hinge the story turns on.</p>
             : <p><strong>A multi-scene beat.</strong> It spans several scenes or chapters{b.range ? `, from ${pct(b.range[0])} to ${pct(b.range[1])} of the book` : ''}: a stretch where the hero lives with what just happened.{room?.words ? ` At your target of ${n(room.target)} words, that is about ${n(room.words)} words${room.scenes ? `: roughly ${room.scenes} scenes at your usual length of ${n(room.usual)} words` : ''}.` : ''}</p>}
-          {b.size === 'multi' && room?.words && !room.scenes && <p className="small muted">Once you have written a few scenes, Story Canon also says how many scenes that comes to at your usual length.</p>}
-          {b.size === 'multi' && room && !room.words && <p className="small muted">Set a target length in Settings, and Story Canon works out how many words this stretch comes to, and roughly how many scenes.</p>}
+          {b.size === 'multi' && room?.words && !room.scenes && <p className="small muted">Once you have written a few scenes, {BRAND.name} also says how many scenes that comes to at your usual length.</p>}
+          {b.size === 'multi' && room && !room.words && <p className="small muted">Set a target length in Settings, and {BRAND.name} works out how many words this stretch comes to, and roughly how many scenes.</p>}
           {room && (
             <p className={ask ? 'room-question' : 'small'}>
               <strong>In your book: {room.cards === 0 ? 'no scene cards here yet.' : `${room.cards} scene card${room.cards === 1 ? '' : 's'}${b.size === 'multi' ? ' so far' : ''}.`}</strong>
@@ -713,7 +714,7 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
           <h3 className="small">Questions to check it</h3>
           <ul className="small">{b.checklist.map((q: string, i: number) => <li key={i}>{q}</li>)}</ul>
         </>)}
-        <p className="small faint">Drawn from Jessica Brody's <em>Save the Cat! Writes a Novel</em>, in Story Canon's own words. Story Canon is not affiliated with or endorsed by Jessica Brody or Save the Cat!</p>
+        <p className="small faint">Drawn from Jessica Brody's <em>Save the Cat! Writes a Novel</em>, in {BRAND.name}'s own words. {BRAND.name} is not affiliated with or endorsed by Jessica Brody or Save the Cat!</p>
       </section>
     </>
   );

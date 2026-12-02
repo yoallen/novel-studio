@@ -2,7 +2,8 @@ import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
 import { aiName } from '../core/io/chat-exports';
 import { KIND_LABELS } from '../core/templates';
-import { askAbout } from './ConversationsView';
+import { askAbout } from './askAbout';
+import { HAS_AI } from '../edition';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pagesFor, SPECIAL } from './recordPages';
 import { api } from './api';
@@ -162,7 +163,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
         </section>);
     if (item === SPECIAL.guardrails) return (<section className="section record-section" id="sec-guardrails">
           <h2>Guardrails</h2>
-          <p className="muted small">What must stay true about this character. The collaborator checks every suggestion against these.</p>
+          <p className="muted small">What must stay true about this character. {HAS_AI ? 'The collaborator checks every suggestion against these.' : 'Check your pages against these when you revise.'}</p>
           <ul className="list">{page.guardrails.map((g: any) => <li key={g.id} className="row"><span className="grow st" data-s="established">{g.body || g.title}</span><button className="btn small" onClick={() => void act(api.del(`/api/elements/${g.id}`))}>Remove</button></li>)}</ul>
           <AddLine label="Add a guardrail" onAdd={(t) => act(api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'guardrail', title: t.slice(0, 80), body: t, parentId: el.id }))} />
         </section>);
@@ -245,7 +246,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
         {el.attrs?.written_by && <span className="chip">Written by {el.attrs.written_by === 'assistant' ? aiName(el.attrs.written_by_name) : 'you'}, kept by you, placement open</span>}
         {el.attrs?.brought_from && <span className="chip">Brought from {el.attrs.brought_from.novel} on {new Date(el.attrs.brought_from.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>}
         {el.attrs?.suggested && <span className="chip">Suggested by {aiName(el.attrs.origin_name)}</span>}
-        <button className="btn link small" onClick={() => void askAbout(ctx, { title: `About ${el.title}`, elementId: el.id }).catch((e) => setError(e.message))}>Ask about this</button>
+        {HAS_AI && <button className="btn link small" onClick={() => void askAbout(ctx, { title: `About ${el.title}`, elementId: el.id }).catch((e) => setError(e.message))}>Ask about this</button>}
         {(el.attrs?.turn_id) && <button className="btn link small" onClick={() => void api.get(`/api/origin?element=${el.id}`).then(setOrigin)}>Where did this come from?</button>}
       </div>
       <div className="legend" aria-hidden="true">

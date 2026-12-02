@@ -1,5 +1,7 @@
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
 
+import { BRAND } from '../brand.js';
+import { HAS_AI, HAS_CONVERSATIONS } from '../edition.js';
 import { INTERVIEW_SETS } from '../core/storytime.js';
 import { existsSync, readdirSync, readFileSync, mkdirSync, accessSync, constants as fsConstants } from 'node:fs';
 import { join, isAbsolute } from 'node:path';
@@ -483,26 +485,32 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });
 
   // ----- the collaborator (off until she turns it on; the key never leaves this process) -----
-  app.get('/api/projects/:id/ai', async (req) => svc.ai.status(params(req, P).id));
-  app.patch('/api/projects/:id/ai', async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));
-  app.put('/api/ai/key', async (req) => { const b = body(req, z.object({ key: z.string().max(400).nullable() })); svc.ai.setKey(b.key); const kept = svc.opts.onKeyChange ? svc.opts.onKeyChange(b.key?.trim() || null) : true; return { keySet: svc.ai.hasKey(), kept }; });
-  app.get('/api/projects/:id/ai/context', async (req) => { const q = z.object({ element: id.optional(), scene: id.optional() }).parse(req.query); return { text: svc.ai.context(params(req, P).id, q.element ?? null, q.scene ?? null) }; });
-  app.post('/api/conversations/:id/ask', async (req) => svc.ai.ask(params(req, P).id, body(req, z.object({ text: z.string().min(1).max(200_000), mode: z.enum(['discuss', 'teach', 'show', 'hand', 'critique', 'resources']).optional(), focusElementId: id.nullable().optional(), sceneId: id.nullable().optional() }))));
+  if (HAS_AI) {
+    app.get('/api/projects/:id/ai', async (req) => svc.ai.status(params(req, P).id));
+    app.patch('/api/projects/:id/ai', async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));
+    app.put('/api/ai/key', async (req) => { const b = body(req, z.object({ key: z.string().max(400).nullable() })); svc.ai.setKey(b.key); const kept = svc.opts.onKeyChange ? svc.opts.onKeyChange(b.key?.trim() || null) : true; return { keySet: svc.ai.hasKey(), kept }; });
+    app.get('/api/projects/:id/ai/context', async (req) => { const q = z.object({ element: id.optional(), scene: id.optional() }).parse(req.query); return { text: svc.ai.context(params(req, P).id, q.element ?? null, q.scene ?? null) }; });
+    app.post('/api/conversations/:id/ask', async (req) => svc.ai.ask(params(req, P).id, body(req, z.object({ text: z.string().min(1).max(200_000), mode: z.enum(['discuss', 'teach', 'show', 'hand', 'critique', 'resources']).optional(), focusElementId: id.nullable().optional(), sceneId: id.nullable().optional() }))));
+  }
 
   // ----- conversations -----
   app.get('/api/projects/:id/conversations', async (req) => { const pid = params(req, P).id; brain.project(pid); return convs.list(pid); });
-  app.post('/api/projects/:id/conversations', async (req) => convs.create(params(req, P).id, body(req, z.object({ title: z.string().max(300), focusElementId: id.nullable().optional(), mode: z.string().max(40).optional() }))));
-  app.post('/api/projects/:id/conversations/import', async (req) => {
-    const b = body(req, z.object({ title: z.string().min(1).max(300), text: z.string().min(1).max(50_000_000), focusElementId: id.nullable().optional() }));
-    const pid = params(req, P).id;
-    return convs.importText(pid, { ...b, authorName: brain.settings(pid).authorName });
-  });
+  if (HAS_CONVERSATIONS) {
+    app.post('/api/projects/:id/conversations', async (req) => convs.create(params(req, P).id, body(req, z.object({ title: z.string().max(300), focusElementId: id.nullable().optional(), mode: z.string().max(40).optional() }))));
+    app.post('/api/projects/:id/conversations/import', async (req) => {
+      const b = body(req, z.object({ title: z.string().min(1).max(300), text: z.string().min(1).max(50_000_000), focusElementId: id.nullable().optional() }));
+      const pid = params(req, P).id;
+      return convs.importText(pid, { ...b, authorName: brain.settings(pid).authorName });
+    });
+  }
   app.get('/api/projects/:id/conversations/origins', async (req) => convs.origins(params(req, P).id));
-  app.post('/api/projects/:id/conversations/import-chat', async (req) => {
-    const turn = z.object({ speaker_kind: z.enum(['author', 'assistant']), speaker_name: z.string().max(120), text: z.string().max(5_000_000), said_at: z.string().datetime().nullable() });
-    const b = body(req, z.object({ title: z.string().min(1).max(300), app: z.enum(['Claude', 'ChatGPT']), origin: z.string().min(1).max(300), turns: z.array(turn).min(1).max(20_000) }));
-    return convs.importTurns(params(req, P).id, { title: b.title, turns: b.turns, format: `${b.app} export`, origin: b.origin });
-  });
+  if (HAS_CONVERSATIONS) {
+    app.post('/api/projects/:id/conversations/import-chat', async (req) => {
+      const turn = z.object({ speaker_kind: z.enum(['author', 'assistant']), speaker_name: z.string().max(120), text: z.string().max(5_000_000), said_at: z.string().datetime().nullable() });
+      const b = body(req, z.object({ title: z.string().min(1).max(300), app: z.enum(['Claude', 'ChatGPT']), origin: z.string().min(1).max(300), turns: z.array(turn).min(1).max(20_000) }));
+      return convs.importTurns(params(req, P).id, { title: b.title, turns: b.turns, format: `${b.app} export`, origin: b.origin });
+    });
+  }
   app.get('/api/conversations/:id', async (req) => convs.full(params(req, P).id));
   app.post('/api/conversations/:id/turns', async (req) => convs.addTurn(params(req, P).id, body(req, z.object({ speaker_kind: z.enum(['author', 'assistant', 'source']), speaker_name: z.string().max(120).optional(), text: z.string().max(2_000_000), said_at: z.string().datetime().nullable().optional() }))));
   const range = { start: z.number().int().min(0), end: z.number().int().min(1) };
@@ -716,7 +724,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ dir: z.string().max(1000).nullable() }));
     const dir = b.dir?.trim() || '';
     if (dir) {
-      if (!isAbsolute(dir)) throw new AppError('invalid', 'Choose a whole folder path, such as D:\\Backups\\Story Canon.');
+      if (!isAbsolute(dir)) throw new AppError('invalid', `Choose a whole folder path, such as D:\\Backups\\${BRAND.name}.`);
       try { mkdirSync(dir, { recursive: true }); accessSync(dir, fsConstants.W_OK); }
       catch { throw new AppError('invalid', 'That folder cannot be written to. Choose another, or check that the drive is connected.'); }
     }

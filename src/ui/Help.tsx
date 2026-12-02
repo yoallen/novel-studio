@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
+import { HAS_AI } from '../edition';
+import { forEdition } from '../editionText';
 
 // Help: the whole User's Guide, inside the program. Every "Learn more" in Story Canon opens the
 // right section here, so the answer to "what is this for?" is always one click away.
@@ -11,8 +13,9 @@ export const slug = (s: string) => decode(s.replace(/<[^>]+>/g, '')).toLowerCase
 
 interface Chapter { id: string; title: string; md: string; heads: { level: number; text: string; id: string }[] }
 
-export const CHAPTERS: Chapter[] = Object.keys(files).sort().map((path) => {
-  const md = files[path]!;
+// Writeous has no collaborator, so its guide has no chapter about it, and every chapter is read for its edition.
+export const CHAPTERS: Chapter[] = Object.keys(files).sort().filter((path) => HAS_AI || !/09-collaborator\.md$/.test(path)).map((path) => {
+  const md = forEdition(files[path]!);
   const id = path.replace(/^.*\/\d+-/, '').replace(/\.md$/, '');
   const heads = [...md.matchAll(/^(#{1,4}) (.+)$/gm)].map((m) => ({ level: m[1]!.length, text: m[2]!.replace(/[*_`]/g, ''), id: slug(m[2]!) }));
   return { id, title: heads[0]?.text ?? id, md, heads };

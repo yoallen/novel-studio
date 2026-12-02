@@ -3,6 +3,8 @@
 // Renamable in Settings; stored labels override these defaults. {author} is replaced with the
 // author's first name from Settings, so the words work for any author using the program.
 
+import { HAS_AI } from '../edition.js';
+
 export const DEFAULT_STATUS_LABELS = {
   established: 'Decided',
   developing: 'Developing',
@@ -45,7 +47,7 @@ export function sceneCircle(ladder: { key: string; drafted?: boolean }[], status
 
 /** One line each: what the "Kept for you" markers mean. Markers she adds herself have no line. */
 export const RESERVED_HINTS: Record<string, string> = {
-  'Mine to write': 'You write this one. The collaborator never drafts it.',
+  'Mine to write': HAS_AI ? 'You write this one. The collaborator never drafts it.' : 'You write this one, start to finish.',
   'Mine to build': 'You work out how it is built: the mechanics, the setup, how the pieces fit.',
   'Mine to design': 'You design it: how it looks, the space, the shape of the gag or the trap.',
   'Mine to choreograph': 'You stage the movement: who goes where, the fight, the chase, the physical comedy.',

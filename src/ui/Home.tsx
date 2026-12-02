@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { Pages } from './Pages';
 import { CoachCard } from './Coach';
 import { useEffect, useState } from 'react';
@@ -50,7 +51,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
       <header className="home-intro">
         <h1>Where was I?</h1>
         <p className="home-intro-sub">This is <em>{ctx.project?.title ?? 'your novel'}</em>'s home page.</p>
-        <p className="home-intro-text">Story Canon opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
+        <p className="home-intro-text">{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
       </header>
       <BookMap ctx={ctx} />
       <section className="hero" aria-labelledby="next-h">

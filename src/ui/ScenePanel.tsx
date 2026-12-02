@@ -7,6 +7,7 @@ import { flushEditor } from './flush';
 import { LaterList } from './LaterList';
 import { sceneCircle, CIRCLE_WORDS, RESERVED_HINTS, type SceneCircle } from '../core/labels';
 import { valueText } from './status';
+import { HAS_AI } from '../edition';
 import { ownedWord } from './status';
 
 // The scene's plan beside the page. Readiness is information, never a gate (R-B-014).
@@ -55,7 +56,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
   const markers: string[] = ctx.settings.reservedMarkers;
   const name = myName || ctx.settings.authorName || '';
   const owned = ownedWord(ctx.settings);
-  const ownedHint = 'Handed back to you: the collaborator offers nothing more here unless you ask.';
+  const ownedHint = HAS_AI ? 'Handed back to you: the collaborator offers nothing more here unless you ask.' : 'Handed back to you: yours to write or decide.';
   const hintOf = (m: string) => (m === owned ? ownedHint : RESERVED_HINTS[m] ?? '');
   const options = [owned, ...markers].filter((m, i, a) => m && a.indexOf(m) === i);
   // Old marks keep their words even if the name has changed since.
@@ -135,7 +136,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
           <option value="">Not marked</option>
           {options.map((m) => <option key={m} value={m} title={hintOf(m) || undefined}>{m}</option>)}
         </select>
-        <small id="reserved-hint" className="field-hint">{c.scene.reserved && hintOf(c.scene.reserved) ? hintOf(c.scene.reserved) : 'Mark what is yours alone. The collaborator may talk about it, but never writes or decides it for you.'}</small>
+        <small id="reserved-hint" className="field-hint">{c.scene.reserved && hintOf(c.scene.reserved) ? hintOf(c.scene.reserved) : (HAS_AI ? 'Mark what is yours alone. The collaborator may talk about it, but never writes or decides it for you.' : 'Mark the kind of work this scene is waiting on from you.')}</small>
       </label>
       <label className="check small confirm-check">
         <input type="checkbox" checked={!!c.scene.confirmed} onChange={(e) => void patchScene({ confirmed: e.target.checked }, 'confirmed')} aria-describedby="confirm-hint" />

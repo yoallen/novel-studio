@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { openAtPage } from './Pages';
 import { useEffect, useState } from 'react';
 import { api } from './api';
@@ -220,14 +221,14 @@ export function BookMap({ ctx }: { ctx: Ctx }) {
       </div>
       {choosing && strip.segs.length > 0 && (
         <div className="beat-chooser" role="group" aria-label="Where are you writing?">
-          <p className="small" style={{ margin: '0 0 0.5rem' }}>Pick every beat you're working in. Story Canon follows the scene you're writing on its own; what you pick here wins.</p>
+          <p className="small" style={{ margin: '0 0 0.5rem' }}>Pick every beat you're working in. {BRAND.name} follows the scene you're writing on its own; what you pick here wins.</p>
           <div className="beat-chips">
             {strip.segs.map((sg) => <button key={sg.id} className="beat-chip" aria-pressed={nowIds.has(sg.id)} data-written={sg.written || undefined} onClick={() => toggle(sg.id)}>{nowIds.has(sg.id) ? '\u2713 ' : ''}{sg.name}</button>)}
           </div>
           <div className="row small" style={{ marginTop: '0.5rem' }}>
             <span className="muted">Ink: beats with scenes written. Pink: writing now. Pencil: still ahead.</span>
             <span className="grow" />
-            {strip.mine && strip.mine.length > 0 && <button className="btn link small" onClick={() => void setMine(null)}>Let Story Canon follow my scenes</button>}
+            {strip.mine && strip.mine.length > 0 && <button className="btn link small" onClick={() => void setMine(null)}>Let {BRAND.name} follow my scenes</button>}
             <button className="btn link small" onClick={() => setChoosing(false)}>Done</button>
           </div>
         </div>

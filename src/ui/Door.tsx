@@ -1,3 +1,4 @@
+import { HAS_AI } from '../edition';
 import { useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -30,7 +31,7 @@ export function DoorSetting({ ctx, onError }: { ctx: Ctx; onError: (m: string) =
   return (
     <section className="section" aria-labelledby="door-h">
       <h2 id="door-h">Door closed</h2>
-      <p className="muted small">A first draft is for getting the story down, not for getting it right. With the door closed, nothing judges your pages: no red spelling underlines, no echoes, watch words or long sentences in Read it back, no story review or misspelled names in Narrative Zoom, and the collaborator stays quiet about problems unless you ask. Your plans, notes, search and reading aloud all stay. Anything can still be looked at on purpose, and the door opens on its own the day after the date you choose.</p>
+      <p className="muted small">A first draft is for getting the story down, not for getting it right. With the door closed, nothing judges your pages: no red spelling underlines, no echoes, watch words or long sentences in Read it back, no story review or misspelled names in Narrative Zoom{HAS_AI ? ', and the collaborator stays quiet about problems unless you ask' : ''}. Your plans, notes, search and reading aloud all stay. Anything can still be looked at on purpose, and the door opens on its own the day after the date you choose.</p>
       <div className="row small">
         {closed ? (
           <>

@@ -18,7 +18,10 @@ import { Structure } from '../core/structure.js';
 import { Ripple } from '../core/ripple.js';
 import { Zoom } from '../core/zoom.js';
 import { Continuity } from '../core/continuity.js';
-import { Collaborator, AiClient, anthropicClientFactory } from '../core/ai.js';
+import type { Collaborator, AiClient } from '../core/ai.js';
+import { HAS_AI } from '../edition.js';
+
+declare const __HAS_AI__: boolean | undefined;
 import { Importer } from '../core/io/importer.js';
 import { Exporter } from '../core/io/exporter.js';
 import { Setup } from '../core/setup.js';
@@ -113,8 +116,14 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   services.setup = new Setup(store, brain, structure, services.continuity);
   services.importer = new Importer(store, brain, ms, structure, services.desk);
   services.exporter = new Exporter(store, brain, ms, structure, services.continuity);
-  services.ai = new Collaborator(store, brain, ms, services.convs, services.continuity, opts.aiClientFactory ?? anthropicClientFactory());
-  services.ai.setKey(opts.aiKey ?? null);
+  // Writeous has no AI in it: the collaborator is never loaded, so its code is not even in that build.
+  // __HAS_AI__ is set by the desktop build, so in Writeous this whole block, and the collaborator's
+  // module with it, is dropped while bundling. Tests and the dev server fall back to HAS_AI.
+  if (typeof __HAS_AI__ === 'undefined' ? HAS_AI : __HAS_AI__) {
+    const { Collaborator, anthropicClientFactory } = await import('../core/ai.js');
+    services.ai = new Collaborator(store, brain, ms, services.convs, services.continuity, opts.aiClientFactory ?? anthropicClientFactory());
+    services.ai.setKey(opts.aiKey ?? null);
+  }
   const app = Fastify({ logger: opts.logger ?? false, bodyLimit: 60 * 1024 * 1024 });
 
   const allowedHosts = new Set([`127.0.0.1:${opts.port}`, `localhost:${opts.port}`]);

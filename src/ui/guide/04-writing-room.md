@@ -24,7 +24,7 @@ The room has three columns and a row of links above the page.
 | **Left: the Binder** | Headed **Binder**. Your chapters and scenes in book order, with word counts and a small circle showing how far along each scene is. Below them, **Planned, not written yet** |
 | **Middle: the page** | The open scene: its title, your text, and a small line underneath with the word counts and **New chapter** |
 | **Right: the side panel** | Usually the **Scene plan** for the open scene. It can show **Read it back** or **Remind me** instead |
-| **Above the page: the links** | **Hide scene plan** (or **Show scene plan**), **Read it back**, **Remind me**, **Show in Narrative Zoom**, **I'm stuck**, **Ask about this scene**, **Writing Trail**, **Sprint** and **Focus** |
+| **Above the page: the links** | **Hide scene plan** (or **Show scene plan**), **Read it back**, **Remind me**, **Show in Narrative Zoom**, **I'm stuck**, <!--ai-->**Ask about this scene**, <!--/ai-->**Writing Trail**, **Sprint** and **Focus** |
 | **Top of the window** | The **Saved** indicator, beside the **Capture** button |
 
 If no scene is open, the page says *Choose a scene on the left, or add one, and start writing.* The scenes to choose from are in the Binder.
@@ -345,9 +345,9 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 
 ### Writing Room: kept for you to write or decide
 
-**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**. The collaborator may talk about a marked scene, but it never writes or decides that part for you. It is the same **Kept for you** mark that records and beats have, with the same choices; every choice is explained in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
+**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The collaborator may talk about a marked scene, but it never writes or decides that part for you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for you** mark that records and beats have, with the same choices; every choice is explained in [Kept for you: work only you will do](#kept-for-you-work-only-you-will-do).
 
-**Do you need it?** Only if you use the collaborator. Without it, the marker is simply a reminder to yourself above the title.
+**Do you need it?** <!--ai-->Only if you use the collaborator. Without it, the marker is simply a reminder to yourself above the title.<!--/ai--><!--noai Only if it helps you. The marker is a reminder to yourself above the title.-->
 
 **How to use it.** Open the dropdown and choose a marker; choose **Not marked** to clear it. The gray line under the dropdown explains the choice you picked, and the marker appears above the scene's title on the page.
 
@@ -357,7 +357,7 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 
 **What it is.** A checkbox: **This draft is settled: the page wins over the plan**. Tick it once the scene reads the way you want. From then on, where the page and the plan disagree, the page is the truth and the old plan becomes history.
 
-**Why it matters.** Plans change in the writing. Ticking this box tells Story Canon, and the collaborator, to believe the page.
+**Why it matters.** Plans change in the writing. Ticking this box tells Story Canon<!--ai-->, and the collaborator,<!--/ai--> to believe the page.
 
 **When to tick it.** When you have finished a draft of the scene you are happy with, not while you are still finding it.
 
@@ -502,15 +502,17 @@ While the door is closed (a setting that stops Story Canon judging your draft un
 
 **Example.** You are stuck in *The empty boat*. You click **I'm stuck**. The box opens at **4. Catalyst**, saying *"The empty boat" sits at this beat.* You read what a Catalyst does, type *Marisol finds Eli's old knife in the boat's locker*, and click **Save the sentence**. Now you know what the scene is for.
 
+<!--ai-->
 ### Writing Room: Ask about this scene
 
 **Ask about this scene** opens a new conversation with the collaborator, titled *About the scene (the scene's name)*, already focused on this scene, so the collaborator reads its plan. If the collaborator isn't turned on yet, the conversation says so, with a link to turn it on in Settings; nothing is sent anywhere until you do. See [Conversations and the collaborator](#conversations-and-the-collaborator).
 
 Asking leaves the page, so it is a detour: use **Return to Writing** to come back.
 
+<!--/ai-->
 ### Writing Room: detours and Return to Writing
 
-Writing gets interrupted. You check Ana's age in the Story Brain, look at a beat in Narrative Zoom, read a conversation. Each of these is a **detour**: a time you left the page while writing. Story Canon keeps a record of each one, called the **Writing Trail**, so stepping away never costs you your place.
+Writing gets interrupted. You check Ana's age in the Story Brain, look at a beat in Narrative Zoom, <!--ai-->read a conversation<!--/ai--><!--noai look something up in a document-->. Each of these is a **detour**: a time you left the page while writing. Story Canon keeps a record of each one, called the **Writing Trail**, so stepping away never costs you your place.
 
 **What counts as a detour.** Leaving the Writing Room for any other tab, while a scene is open, records a detour named for where you went, such as *Went to Story Brain*. These do not count:
 

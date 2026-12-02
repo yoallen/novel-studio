@@ -1,4 +1,5 @@
 import { KIND_LABELS } from '../core/templates';
+import { HAS_AI, HAS_CONVERSATIONS } from '../edition';
 import { Pages } from './Pages';
 import { slug } from './Help';
 import { KindTeach } from './Teach';
@@ -115,13 +116,13 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>
           <h1>Suggestions waiting</h1>
-          <p className="muted">A suggestion is an idea someone else offered: the collaborator, or a chat or document you brought in. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
+          <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the collaborator, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
           <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions waiting" pages={[
-            { title: `From the collaborator (${pending.length})`, filled: pending.length > 0, content: (<>
+            ...(HAS_AI ? [{ title: `From the collaborator (${pending.length})`, filled: pending.length > 0, content: (<>
           {pending.length === 0 ? <p className="muted small">None waiting.</p> : <Suggestions ctx={ctx} items={pending} onDone={() => void load()} />}
-            </>) },
+            </>) }] : []),
             { title: `From your planning documents (${slips.length})`, filled: slips.length > 0, content: (<>
-          <p className="muted small">These came in marked as suggestions ("Here's a suggestion") in a document or chat you brought in. Each sits on its record as a slip.</p>
+          <p className="muted small">These came in marked as suggestions ("Here's a suggestion") in {HAS_CONVERSATIONS ? 'a document or chat' : 'a document'} you brought in. Each sits on its record as a slip.</p>
           {slips.length === 0 ? <p className="muted small">None waiting.</p> : (
             <ul className="list">
               {slips.map((x) => (
