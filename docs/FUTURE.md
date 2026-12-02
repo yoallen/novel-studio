@@ -15,6 +15,8 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - Her copy keeps the AI and gets the updates she wants first. Once it is designed the way she likes, a second edition is made with no AI in it at all. That is the version to sell.
 - Build it as one codebase with two builds (an edition setting at build time), not a separate copy of the program, so every fix lands in both. The no-AI build leaves the collaborator code out of the installer entirely, not just hidden.
 - Honest wording: "nothing in here can write for you" or "no AI in the program." Not "made without AI": the program was built with AI help, and some teaching text was drafted with it (see below). Before selling, decide whether to rewrite that teaching text in her own words.
+- Test it now (Yolanda, 2026-12-01): build the no-AI edition and plan The Death of Sabrina Sawyer in it. Paused at her request; resume when she's ready. Open for her: names for both editions (separate programs, separate data, side by side), whether Conversations stays in the no-AI edition, and the first batch (proposed: spelling suggestions, rename hints, Beat choice in the scene plan, Start a new page here, About Story Canon; thesaurus maybe).
+- Her requests for it: right-click spelling suggestions (today Story Canon only underlines), and a dictionary and thesaurus like Word's (proposed: WordNet, offline, beside the page, Shift+F7). Mockups first.
 - Companion idea, not yet decided: an authorship record (Story Trail, earlier versions, daily counts, pasted or imported text marked as such), kept on the author's computer and shared only if she chooses.
 
 ## Later: series, companion novels and starter kits
