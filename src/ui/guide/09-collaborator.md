@@ -273,9 +273,9 @@ The heading says **Takes effect right away**. That means these choices are kept 
 
 **If the key is wrong**, the first question you ask shows: "Claude did not accept the API key. Check it in Settings. Your message is kept." Your question is saved in the conversation either way. Two other messages you may see: "Claude is busy right now. Try again in a minute. Your message is kept." and "The Sounding Board could not be reached. Check the internet connection. Your message is kept."
 
-### Use the Sounding Board for this novel
+### Use the Sounding Board with this novel
 
-Under the key is a tick box that reads **Use the Sounding Board for** and your novel's title, followed by "Story records you ask about are sent to Claude when you ask."
+Under the key is a tick box that reads **Use the Sounding Board with** and your novel's title. The line under it says: "When you ask about something, that record goes to Claude with your question."
 
 - **What it means:** ticking it is your permission for this one novel. It is the switch that lets anything about this book leave your computer.
 - **When it sends:** only when you click **Ask**. Story Canon never sends anything in the background.
@@ -477,7 +477,7 @@ While the door is closed, any question you ask about a scene (from a conversatio
 
 ## Turning the Sounding Board off, or never using AI at all
 
-**To turn it off for one novel:** open **Settings**, page **4 The Sounding Board**, and untick **Use the Sounding Board for** and your novel's title. It takes effect right away. Your conversations stay, word for word, and nothing more is sent. Tick it again any time.
+**To turn it off for one novel:** open **Settings**, page **4 The Sounding Board**, and untick **Use the Sounding Board with** and your novel's title. It takes effect right away. Your conversations stay, word for word, and nothing more is sent. Tick it again any time.
 
 **To turn it off for every novel:** click **Remove key** in the same section. The key belongs to you, not to one book, so removing it stops the Sounding Board in every novel until you add a key again.
 

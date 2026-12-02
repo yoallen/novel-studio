@@ -14,12 +14,12 @@ The page is headed **Settings for this novel**. That heading matters: most of wh
 
 1. **Novel setup**, in a shaded box, with the link **Open novel setup**. Novel setup is a separate page of questions about what kind of book this is: its genres, its story types, how the story is told, and your storytelling toolkit (the methods you build with). Your answers there decide which fields and tools Story Canon shows you. It is taught in [Your first hour: the Library and a new novel](#your-first-hour-the-library-and-a-new-novel).
 2. A line explaining how saving works on this page (see [Settings: Save settings, and sections that take effect right away](#settings-save-settings-and-sections-that-take-effect-right-away)).
-3. **The page tabs**: <!--ai-->eight<!--/ai--><!--noai six--> numbered pages, then **All pages** (next section).
+3. **The page tabs**: <!--ai-->eight<!--/ai--><!--noai seven--> numbered pages, then **All pages** (next section).
 4. The page you are on.
 5. A small line with the program's version number. You may be asked for it if you ever report a problem.
 6. At the very bottom of the window, the bar with **Save settings**.
 
-### Settings: the <!--ai-->eight<!--/ai--><!--noai six--> pages
+### Settings: the <!--ai-->eight<!--/ai--><!--noai seven--> pages
 
 Settings holds a lot, so it is laid out like a notebook with numbered pages, the same way a record is (see [Record pages: the numbered tabs](#record-pages-the-numbered-tabs)). One page shows at a time, with its number and name at the top.
 
@@ -29,6 +29,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | **2 Goals and focused efforts** | **Guidance and goals** (the guidance levels and your everyday goal), **A writing push**, and **Door closed** |
 | **3 Writing** | **Scene status steps** and **Words for decisions** |
 | **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
+| **4 The Sounding Board** | What the Sounding Board does, and the switch that turns it on <!--noai-line--> |
 | **5 About you** | The questions about you as a writer <!--ai-line--> |
 | **6 All my novels** | **For all my novels**: My craft shelf, My methods, and the stages a book can be in |
 | **7 Appearance** | Light, dark, or matching Windows |
@@ -61,7 +62,7 @@ Most of this page is kept only when you press **Save settings**. That button sit
 | **Saved at 3:25 PM.** | Your last press worked, at that time. |
 | **Not saved.** followed by a reason, in red | Something on the page can't be kept as it is, such as a push whose last day comes before its first. The reason says what and where. Nothing on the page was saved: fix that one thing and press **Save settings** again. |
 
-A few sections save the moment you change them, and their headings carry a small tag reading **Takes effect right away**: <!--ai-->**The Sounding Board**, <!--/ai-->**Appearance** and **Backups**. Two more act at once through their own buttons, with no need for **Save settings**: **Door closed** and **Your other computers**.
+A few sections save the moment you change them, and their headings carry a small tag reading **Takes effect right away**: <!--ai--><!--canon-->**The Sounding Board**, <!--/canon--><!--/ai-->**Appearance** and **Backups**. Two more act at once through their own buttons, with no need for **Save settings**: **Door closed** and **Your other computers**.
 
 **Why it is built this way.** Settings changes how the whole novel behaves. Waiting for one deliberate press means a stray keystroke in a box you scrolled past cannot quietly rename your statuses or change your goal.
 
@@ -277,21 +278,50 @@ Add your own, one per line, such as "Mine to research." Delete a line to remove 
 <!--ai-->
 ## Settings: the Sounding Board
 
-This section, page **4 The Sounding Board**, turns the Sounding Board on for this novel, holds your API key, says whether a scene's prose may be shared, and picks which Claude model answers. It is tagged **Takes effect right away**.
+This section, page **4 The Sounding Board**, turns the Sounding Board on for this novel, holds your API key, says whether a scene's prose may be shared, and picks which Claude model answers. <!--canon-->It is tagged **Takes effect right away**.<!--/canon--><!--mosaic Everything on it takes effect the moment you change it.
+
+In Mosaic & Ink the page opens with a small tag reading **On**. Until you add a key, the first line says "Add your Claude key, then choose the novels it works with."-->
 
 An **API key** is a long code from Anthropic, the company that makes Claude, that lets Story Canon ask Claude questions on your behalf. Each question is billed to your own key.
 
 In order, the section holds:
 
 - A box, **Claude API key**, and **Use this key**. Once a key is set, the box is replaced by "Your key is set." and a **Remove key** button. A faint line says where the key is kept: "The key is kept in Windows secure storage."
-- **Use the Sounding Board for** (your novel's title)**. Story records you ask about are sent to Claude when you ask.** Nothing is sent until this is ticked.
+- **Use the Sounding Board with** (your novel's title). The line under it says: "When you ask about something, that record goes to Claude with your question." Nothing is sent until this is ticked.
 - **Also share the prose of a scene when I ask about that scene.** This can only be ticked once the Sounding Board is on.
 - **Which Claude answers**: **Opus** (the most careful, slower, costs the most per question), **Sonnet** (a good everyday choice at a middle cost), **Haiku** (the fastest and least costly) or **Fable** (another model your key may reach; check its price with Anthropic first).
 
 If Windows cannot store the key securely, a message says the key works for now but you will need to enter it again next time.
 
-**Do most writers need it?** No. Every other part of Story Canon works without the Sounding Board. Each choice here is taught step by step in [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
+<!--mosaic At the bottom of the page is **Turn off the Sounding Board**, with the line "Your conversations stay in your library." Turning it off reopens the window on this page with every part of the Sounding Board put away again: **Ask about this**, **Conversations**, **About you** and its chapter in Help. Nothing is deleted. Your conversations, and the suggestions waiting in your Story Brain, are kept out of sight, and they are where you left them if you turn it back on.
 
+-->**Do most writers need it?** No. Every other part of Story Canon works without the Sounding Board. Each choice here is taught step by step in [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
+
+<!--/ai-->
+<!--noai ## Settings: the Sounding Board
+
+Page **4 The Sounding Board** is where you turn the Sounding Board on. It is off when Mosaic & Ink is first installed, and a small tag at the top of the page reads **Off**.
+
+**What it is.** A sounding board is the person you think out loud to. You talk; they listen, ask a question, push back a little; and you find your own answer by saying it. In Mosaic & Ink, the Sounding Board is an AI thinking partner (Claude, made by Anthropic) that does that for your story. Before it answers, it reads what you have already decided about your story, so you never explain the story twice. Its ideas arrive as suggestions, and you choose what stays.
+
+The page says what it does, under the heading *With the Sounding Board*: ask about any record, beat or scene right where you are; talk a stuck scene through; keep your decisions, guardrails and open questions in mind; offer ideas as suggestions; and bring in story conversations you had in Claude or ChatGPT. Under the list is one line: *Use it responsibly.*
+
+**Why it starts off.** Whether an AI belongs in your writing is your decision, and it should be one you make on purpose. So Mosaic & Ink comes with the Sounding Board put away. Everything else in the program works fully without it, and nothing in the program mentions it except this page.
+
+**To turn it on:**
+
+1. Click **Turn on the Sounding Board**. The note beside the button says it uses your own Claude key. A key is a long code from Anthropic that lets Mosaic & Ink ask Claude your questions; each question is billed to you.
+2. A box asks **Turn on the Sounding Board?** and lists where it will appear: **Ask about this** on records, beats and scenes; **Conversations** in Views; **About you** in Settings, so it knows how to talk with you; and **The Sounding Board** chapter in Help.
+3. Click **Turn it on**. The window reopens on this same page, now marked **On**. **Not now** closes the box and changes nothing.
+4. Add your key, and tick the novels it works with. The page walks you through both, and the Sounding Board chapter in Help teaches every choice.
+
+The switch is for the whole program, every novel in your library. Each novel then has its own tick box, so you can use the Sounding Board with one book and not another.
+
+**What people often get wrong.** Turning it on does not send anything anywhere, and it does not touch your pages, records or decisions. Nothing goes to Claude until you have added a key, ticked a novel, and asked a question yourself.
+
+**Example.** Three weeks into *The Keeper of Gull Point*, you are stuck on why the lighthouse keeper lies to her sister. You turn the Sounding Board on, add your key, and tick the novel. On the sister's record you click **Ask about this** and talk it through. Two answers in, you say the reason out loud yourself, and you write it into the record. That is the Sounding Board working. Now the other way: you turn it on, click **Ask about this** right away, and are told to tick the novel first. Nothing is broken; the tick box is the step that says which books it may read.
+-->
+<!--ai-->
 ## Settings: About you
 
 **About you**, page **5**, is the same set of questions Story Canon asks the first time you open it, in the Library. Every answer is optional. The gray line explains: it stays on this computer, goes to the Sounding Board only when you talk with it, and shapes nothing but how the Sounding Board speaks with you.

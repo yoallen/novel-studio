@@ -1,5 +1,4 @@
 // Bundles the desktop shell. STORY_EDITION=mosaic builds Mosaic & Ink; anything else builds Story Canon.
-// The edition is fixed into the bundle, so code for the other edition is dropped.
 import { build } from 'esbuild';
 import { copyFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -9,11 +8,8 @@ await build({
   entryPoints: ['electron/main.ts'],
   bundle: true, platform: 'node', format: 'esm', target: 'node22', packages: 'external',
   outfile: 'dist-electron/main.mjs',
-  // Folds the edition's plain true and false, so the other edition's code is left out.
-  minifySyntax: true,
-  define: { __HAS_AI__: edition === 'canon' ? 'true' : 'false' },
   plugins: [{
-    // Every import of src/edition.ts gets the build's own edition file, with plain true and false.
+    // Every import of src/edition.ts gets the build's own edition file.
     name: 'pick-edition',
     setup(b) {
       b.onResolve({ filter: /(^|\/)edition(\.js)?$/ }, (args) => {

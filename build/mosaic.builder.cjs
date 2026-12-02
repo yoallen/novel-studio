@@ -1,8 +1,7 @@
-// The installer for Mosaic & Ink, the edition with no AI in it. Built from the same code as Story Canon,
-// with STORY_EDITION=mosaic set for the window and the desktop shell.
+// The installer for Mosaic & Ink. Built from the same code as Story Canon, with STORY_EDITION=mosaic
+// set for the window and the desktop shell. The Sounding Board is in it, switched off until she turns it on.
 // It installs beside Story Canon as its own program: its own name, Start menu entry, data folder
-// (%APPDATA%\Mosaic & Ink) and port. The Claude SDK is left out of the installer entirely, and so is
-// the I Declare War starter book, which was built from AI conversations.
+// (%APPDATA%\Mosaic & Ink) and port. The I Declare War starter book is left out; it is Yolanda's own.
 const base = require('../package.json').build;
 
 module.exports = {
@@ -15,7 +14,6 @@ module.exports = {
   // spelled out. Everything she sees (Start menu, desktop, window, uninstall list) says Mosaic & Ink.
   executableName: 'Mosaic and Ink',
   extraMetadata: { name: 'mosaic-and-ink', productName: 'Mosaic & Ink' },
-  files: [...base.files, '!node_modules/@anthropic-ai/**'],
   extraResources: [],
   win: { ...base.win, artifactName: 'Mosaic-and-Ink-Setup-${version}.${ext}' },
   nsis: { ...base.nsis, shortcutName: 'Mosaic & Ink' },

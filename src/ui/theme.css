@@ -801,6 +801,13 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .settings-section.cols { padding-top: 1.25rem; }
 .settings-model { max-width: 66ch; margin: 0.75rem 0 1rem; }
 .saves-now { font-family: var(--ui); font-weight: 400; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 0.6em; letter-spacing: 0; }
+/* The Sounding Board's page: whether it is on, what it does, and the one line about using it. */
+.saves-now.board-state { font-size: 0.85rem; }
+#set-collab h3 { margin-top: 1.4rem; }
+.board-list { line-height: 1.7; }
+.board-line { font-family: var(--book); font-style: italic; color: var(--margin); margin: 1.2rem 0; }
+#set-collab .board-off { margin-top: 1.2rem; }
+#set-collab:has(.board-state) { padding-bottom: 1.4rem; }
 .save-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; margin: 2rem 0 0; padding: 0.8rem 0; background: var(--page); border-top: 1px solid var(--line-strong); }
 .save-bar-status { font-size: 0.9375rem; color: var(--muted); }
 .model-choice { border: 0; padding: 0; margin: 1rem 0 0; }

@@ -166,7 +166,7 @@ The novel has to be open in Story Canon, on a computer that shares through that 
 
 ### The Sounding Board says "not set up." What do I do?
 
-Add your Claude API key in **Settings**, on page **4 The Sounding Board**, click **Use this key**, and tick **Use the Sounding Board for** this novel. If it says "off for this novel," the key is there and only the tick is missing. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
+Add your Claude API key in **Settings**, on page **4 The Sounding Board**, click **Use this key**, and tick **Use the Sounding Board with** this novel. If it says "off for this novel," the key is there and only the tick is missing. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### Does the Sounding Board read my manuscript?
 
@@ -178,7 +178,7 @@ Yes, a little per question, billed by Anthropic to your own API key. Longer ques
 
 ### Does anything get sent anywhere without me knowing?
 
-No. Nothing goes to the Sounding Board until you have set a key, ticked **Use the Sounding Board for** this novel, and asked a question. There is no background sending. (Sharing between your own computers, if you turn it on, writes only to the folder you chose.) See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
+No. Nothing goes to the Sounding Board until you have set a key, ticked **Use the Sounding Board with** this novel, and asked a question. There is no background sending. (Sharing between your own computers, if you turn it on, writes only to the folder you chose.) See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### The Sounding Board raised a question I never asked. Did it change my story?
 

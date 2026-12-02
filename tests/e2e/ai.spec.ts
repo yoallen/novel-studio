@@ -16,8 +16,8 @@ test('the collaborator stays off until she turns it on; its suggestions wait for
   await section.getByRole('button', { name: 'Use this key' }).click();
   await expect(section.getByText('Your key is set.')).toBeVisible();
   await expect(section.getByLabel(/Also share the prose/)).toBeDisabled();
-  await section.getByLabel(/Use the Sounding Board for Collaborator Test/).click();
-  await expect(section.getByLabel(/Use the Sounding Board for Collaborator Test/)).toBeChecked();
+  await section.getByLabel(/Use the Sounding Board with Collaborator Test/).click();
+  await expect(section.getByLabel(/Use the Sounding Board with Collaborator Test/)).toBeChecked();
   await expect(section.getByLabel(/Also share the prose/)).toBeEnabled();
 
   await nav(page).getByRole('button', { name: /Conversations/ }).click();

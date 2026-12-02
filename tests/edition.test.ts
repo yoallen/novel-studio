@@ -1,4 +1,5 @@
-// Two programs from one codebase: Story Canon (with the collaborator) and Mosaic & Ink (no AI at all).
+// Two programs from one codebase: Story Canon (the Sounding Board always on) and Mosaic & Ink (built in,
+// switched off until the writer turns it on).
 // Each test loads the code fresh for one edition, the way each installer is built.
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -13,6 +14,7 @@ async function as(edition: 'canon' | 'mosaic') {
   vi.resetModules();
   process.env.STORY_EDITION = edition;
   return {
+    edition: await import('../src/edition.js'),
     brand: (await import('../src/brand.js')).BRAND,
     text: await import('../src/editionText.js'),
     app: await import('../src/server/app.js'),
@@ -46,33 +48,74 @@ describe('the two editions', () => {
     expect(deadLinks(chapters)).toEqual([]);
   });
 
-  it('Mosaic & Ink has its own name and line, and its guide never mentions an AI', async () => {
-    const { brand, text } = await as('mosaic');
+  it('Mosaic & Ink, switched off: its own name and line, and only Settings mentions the Sounding Board', async () => {
+    const { brand, text, edition } = await as('mosaic');
     expect(brand.name).toBe('Mosaic & Ink');
-    expect(brand.motto).toBe('. . . until the book is finished.');
+    expect(brand.motto).toBe('.\u00A0.\u00A0.\u00A0until the book is finished.');
+    expect(edition.HAS_AI).toBe(false);
     const chapters = guide(text.forEdition, ['09-collaborator.md']);
     const all = chapters.map(([, t]) => t).join('\n');
-    expect(all).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b|Story Canon|<!--|nothing gets lost|remembers\. You decide/);
+    expect(all).not.toMatch(/Story Canon|<!--|nothing gets lost|remembers\. You decide|About you \(page/);
+    for (const [f, t] of chapters) if (!f.startsWith('12-')) expect(t, f).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b/);
+    const settings = chapters.find(([f]) => f.startsWith('12-'))![1];
+    expect(settings).toContain('**Turn on the Sounding Board**');
+    expect(settings).toContain('seven numbered pages');
     expect(all).toContain('Welcome to Mosaic & Ink');
     expect(deadLinks(chapters)).toEqual([]);
   });
 
-  it('Mosaic & Ink renumbers the Settings pages the guide names', async () => {
-    const { text } = await as('mosaic');
-    expect(text.forEdition('page **8 Other computers and backups**, then **6 All my novels**')).toBe('page **6 Other computers and backups**, then **4 All my novels**');
+  it('Mosaic & Ink, switched on: the whole guide, in its own name', async () => {
+    const { text, edition } = await as('mosaic');
+    edition.setSoundingBoard(true);
+    const chapters = guide(text.forEdition, []);
+    const all = chapters.map(([, t]) => t).join('\n');
+    expect(all).not.toMatch(/Story Canon|<!--|nothing gets lost|remembers\. You decide/);
+    expect(all).toContain('. . . until the book is finished.');
+    expect(chapters.find(([f]) => f.startsWith('09-'))![1]).toContain('The Sounding Board');
+    expect(all).toContain('**Turn off the Sounding Board**');
+    expect(all).toContain('eight numbered pages');
+    expect(deadLinks(chapters)).toEqual([]);
   });
 
-  it('Mosaic & Ink serves no collaborator and takes in no chats', async () => {
+  it('With the Sounding Board off, the Settings pages after it move up one', async () => {
+    const { text } = await as('mosaic');
+    expect(text.forEdition('page **8 Other computers and backups**, then **6 All my novels**')).toBe('page **7 Other computers and backups**, then **5 All my novels**');
+  });
+
+  it('Mosaic & Ink answers as if the Sounding Board were absent until it is turned on, and remembers the switch', async () => {
     const { app: mod } = await as('mosaic');
     const dir = mkdtempSync(join(tmpdir(), 'ns-ed-'));
-    const { app } = await mod.buildApp({ dataPath: join(dir, 'db.sqlite3'), backupDir: join(dir, 'backups'), token: TOKEN, port: PORT });
+    const open = () => mod.buildApp({ dataPath: join(dir, 'db.sqlite3'), backupDir: join(dir, 'backups'), token: TOKEN, port: PORT });
+    const headers = { host: `127.0.0.1:${PORT}`, 'x-studio-token': TOKEN, 'content-type': 'application/json' };
+    let { app } = await open();
     try {
-      const headers = { host: `127.0.0.1:${PORT}`, 'x-studio-token': TOKEN, 'content-type': 'application/json' };
+      expect(JSON.parse((await app.inject({ method: 'GET', url: '/api/sounding-board', headers })).body)).toEqual({ on: false, switchable: true });
       const p = JSON.parse((await app.inject({ method: 'POST', url: '/api/projects', headers, payload: JSON.stringify({ title: 'The Death of Sabrina Sawyer' }) })).body);
       expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}/ai`, headers })).statusCode).toBe(404);
       expect((await app.inject({ method: 'PUT', url: '/api/ai/key', headers, payload: JSON.stringify({ key: 'x' }) })).statusCode).toBe(404);
       expect((await app.inject({ method: 'POST', url: `/api/projects/${p.id}/conversations/import-chat`, headers, payload: '{}' })).statusCode).toBe(404);
       expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}`, headers })).statusCode).toBe(200);
+
+      expect((await app.inject({ method: 'PUT', url: '/api/sounding-board', headers, payload: JSON.stringify({ on: true }) })).statusCode).toBe(200);
+      expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}/ai`, headers })).statusCode).toBe(200);
+      await app.close();
+      ({ app } = await open());
+      expect(JSON.parse((await app.inject({ method: 'GET', url: '/api/sounding-board', headers })).body).on).toBe(true);
+      expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}/ai`, headers })).statusCode).toBe(200);
+
+      expect((await app.inject({ method: 'PUT', url: '/api/sounding-board', headers, payload: JSON.stringify({ on: false }) })).statusCode).toBe(200);
+      expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}/ai`, headers })).statusCode).toBe(404);
+    } finally { await app.close(); rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('Story Canon has no switch: its Sounding Board is always there', async () => {
+    const { app: mod } = await as('canon');
+    const dir = mkdtempSync(join(tmpdir(), 'ns-ed-'));
+    const { app } = await mod.buildApp({ dataPath: join(dir, 'db.sqlite3'), backupDir: join(dir, 'backups'), token: TOKEN, port: PORT });
+    try {
+      const headers = { host: `127.0.0.1:${PORT}`, 'x-studio-token': TOKEN, 'content-type': 'application/json' };
+      expect(JSON.parse((await app.inject({ method: 'GET', url: '/api/sounding-board', headers })).body)).toEqual({ on: true, switchable: false });
+      expect((await app.inject({ method: 'PUT', url: '/api/sounding-board', headers, payload: JSON.stringify({ on: false }) })).statusCode).toBe(400);
     } finally { await app.close(); rmSync(dir, { recursive: true, force: true }); }
   });
 });

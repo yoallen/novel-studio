@@ -16,11 +16,11 @@ You do not need to have written a novel before. You do not need to plot in advan
 
 ## The one big idea: Story Canon remembers, you decide
 
-<!--ai-->When you open Story Canon, the first page shows its name, a short line under it (*Where your story takes shape, and nothing gets lost.*), a small flower ornament, and a motto in slanted type:
+<!--canon-->When you open Story Canon, the first page shows its name, a short line under it (*Where your story takes shape, and nothing gets lost.*), a small flower ornament, and a motto in slanted type:
 
 *Story Canon remembers. You decide.*
 
-That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.<!--/ai--><!--noai When you open Mosaic & Ink, the first page shows its name, a small flower ornament, and one line in slanted type:
+That motto is the whole program in two sentences. It says how the work is split between you and Story Canon.<!--/canon--><!--mosaic When you open Mosaic & Ink, the first page shows its name, a small flower ornament, and one line in slanted type:
 
 *. . . until the book is finished.*
 

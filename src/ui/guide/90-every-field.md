@@ -2112,7 +2112,7 @@ Example: Lands: the baker's mentor is secretly her father, and three small clues
 
 ## Story rules: every field
 
-A Story rule records something that must always be true in your book: how magic works, what a law allows, what a character can never do. Readers forgive almost anything except a story that breaks its own rules. Writing them down keeps you consistent across hundreds of pages, and the program<!--ai--> and collaborator<!--/ai--> can check against them.
+A Story rule records something that must always be true in your book: how magic works, what a law allows, what a character can never do. Readers forgive almost anything except a story that breaks its own rules. Writing them down keeps you consistent across hundreds of pages, and the program<!--ai--> and the Sounding Board<!--/ai--> can check against them.
 
 **When to use it.** Add one the moment you invent a limit or a law, especially in fantasy, mystery and science fiction.
 

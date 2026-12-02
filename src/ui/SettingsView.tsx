@@ -1,6 +1,6 @@
 import { Pages } from './Pages';
 import { BRAND } from '../brand';
-import { HAS_AI } from '../edition';
+import { HAS_AI, SOUNDING_BOARD_SWITCH } from '../edition';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { SyncSettings } from './SyncViews';
@@ -80,7 +80,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -194,7 +194,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         { title: 'About you', content: (<>
       <div id="set-about" className="settings-section">{about && <AboutYou value={about} onChange={setAbout} />}</div>
 
-        </>) }] : []),
+        </>) }] : SOUNDING_BOARD_SWITCH ? [{ title: 'The Sounding Board', content: <SoundingBoardOff /> }] : []),
         { title: 'All my novels', content: (<>
       <AuthorLevel ctx={ctx} books={books} setBooks={setBooks} stages={stages} setStages={setStages} />
 
@@ -257,15 +257,18 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
   if (!st) return null;
   return (
     <section className="section settings-section" id="set-collab" aria-label="The Sounding Board">
-      <h2>The Sounding Board <span className="saves-now">Takes effect right away</span></h2>
-      <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It never writes into your manuscript, and its suggestions wait for you. It uses your own Claude API key.</p>
+      {SOUNDING_BOARD_SWITCH
+        ? <><p style={{ marginTop: 0 }}><span className="saves-now board-state">On</span></p>{!st.keySet && <p>Add your Claude key, then choose the novels it works with.</p>}</>
+        : <><h2>The Sounding Board <span className="saves-now">Takes effect right away</span></h2>
+          <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It never writes into your manuscript, and its suggestions wait for you. It uses your own Claude API key.</p></>}
       {error && <div className="notice error" role="alert">{error}</div>}
       <div className="row">
         {st.keySet ? <span className="small">Your key is set.</span> : <input type="password" autoComplete="off" placeholder="Claude API key" value={key} onChange={(e) => setKey(e.target.value)} aria-label="Claude API key" style={{ maxWidth: 320 }} />}
         {st.keySet ? <button className="btn small" onClick={() => void saveKey(null)}>Remove key</button> : <button className="btn small" disabled={!key.trim()} onClick={() => void saveKey(key)}>Use this key</button>}
       </div>
       <p className="small faint">{(window as any).storyCanon?.isDesktop ? 'The key is kept in Windows secure storage.' : 'In this preview the key is kept only while the program is open.'}</p>
-      <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the Sounding Board for {ctx.project.title}. Story records you ask about are sent to Claude when you ask.</label>
+      <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the Sounding Board with {ctx.project.title}</label>
+      <p className="small muted" style={{ marginTop: 0 }}>When you ask about something, that record goes to Claude with your question.</p>
       <label className="row"><input type="checkbox" checked={st.shareManuscript} disabled={!st.enabled} onChange={(e) => void set({ shareManuscript: e.target.checked })} />Also share the prose of a scene when I ask about that scene</label>
       <fieldset className="model-choice">
         <legend>Which Claude answers</legend>
@@ -277,6 +280,57 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
           </label>
         ))}
       </fieldset>
+      {SOUNDING_BOARD_SWITCH && <div className="row board-off"><button className="btn link small" onClick={() => void turnSoundingBoard(false).catch((e) => setError(e.message))}>Turn off the Sounding Board</button><span className="small muted">Your conversations stay in your library.</span></div>}
+    </section>
+  );
+}
+
+// Turning the Sounding Board on or off changes what the whole program shows, so the window reopens
+// on this same Settings page with everything read afresh.
+async function turnSoundingBoard(on: boolean) {
+  await api.put('/api/sounding-board', { on });
+  try { sessionStorage.setItem('ns-open-view', 'settings'); } catch { /* ignore */ }
+  window.location.reload();
+}
+
+// Mosaic & Ink: the Sounding Board's page while it is off. What it does, and the switch.
+function SoundingBoardOff() {
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState('');
+  return (
+    <section className="section settings-section" id="set-collab" aria-label="The Sounding Board">
+      <p style={{ marginTop: 0 }}><span className="saves-now board-state">Off</span></p>
+      <p>Think your story out loud. The Sounding Board is an AI thinking partner that talks through a scene, a character or an open question with you, and it already knows what you have decided.</p>
+      <h3>With the Sounding Board</h3>
+      <ul className="small board-list">
+        <li>Ask about any record, beat or scene, right where you are.</li>
+        <li>Talk a stuck scene through until you see the way forward.</li>
+        <li>It keeps your decisions, guardrails and open questions in mind, so you never explain your story twice.</li>
+        <li>Its ideas arrive as suggestions. You choose what stays.</li>
+        <li>Bring in story conversations you had in Claude or ChatGPT.</li>
+      </ul>
+      <p className="board-line">Use it responsibly.</p>
+      {error && <div className="notice error" role="alert">{error}</div>}
+      <div className="row"><button className="btn" onClick={() => setAsking(true)}>Turn on the Sounding Board</button><span className="small muted">Uses your own Claude key.</span></div>
+      {asking && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="board-on-h" onKeyDown={(e) => { if (e.key === 'Escape') setAsking(false); }}>
+          <div className="dialog">
+            <h2 id="board-on-h">Turn on the Sounding Board?</h2>
+            <p>You will find it here:</p>
+            <ul className="board-list">
+              <li><strong>Ask about this</strong> on records, beats and scenes</li>
+              <li><strong>Conversations</strong> in Views</li>
+              <li><strong>About you</strong> in Settings, so it knows how to talk with you</li>
+              <li><strong>The Sounding Board</strong> chapter in Help</li>
+            </ul>
+            <p>Next, add your Claude key and choose the novels it works with.</p>
+            <div className="row">
+              <button className="btn write" autoFocus onClick={() => void turnSoundingBoard(true).catch((e) => { setAsking(false); setError(e.message); })}>Turn it on</button>
+              <button className="btn" onClick={() => setAsking(false)}>Not now</button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

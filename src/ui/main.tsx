@@ -11,8 +11,9 @@ import '@fontsource/libre-caslon-display/400.css';
 import '@fontsource/patrick-hand/400.css';
 import '@fontsource/just-another-hand/400.css';
 import './theme.css';
-import { App } from './App';
 import { BRAND } from '../brand';
+import { SOUNDING_BOARD_SWITCH, setSoundingBoard } from '../edition';
+import { api } from './api';
 
 document.title = BRAND.name;
 
@@ -21,4 +22,13 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
 } catch { /* per-viewer convenience only */ }
 
-createRoot(document.getElementById('root')!).render(<App />);
+// Mosaic & Ink reads its Sounding Board switch before any screen loads, so every screen, the guide and
+// the field teaching are read for it. Turning the switch reloads the window.
+async function start() {
+  if (SOUNDING_BOARD_SWITCH && api.hasToken()) {
+    try { setSoundingBoard((await api.get('/api/sounding-board')).on === true); } catch { /* stays off */ }
+  }
+  const { App } = await import('./App');
+  createRoot(document.getElementById('root')!).render(<App />);
+}
+void start();

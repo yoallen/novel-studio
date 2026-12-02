@@ -9,7 +9,7 @@ import { createServer } from 'node:net';
 import { basename, join } from 'node:path';
 import { buildApp } from '../src/server/app.js';
 import { BRAND } from '../src/brand.js';
-import { HAS_AI, EDITION_ID } from '../src/edition.js';
+import { EDITION_ID } from '../src/edition.js';
 
 app.setName(BRAND.name);
 // Each edition keeps its library in its own folder: %APPDATA%\Story Canon or %APPDATA%\Mosaic & Ink.
@@ -82,8 +82,8 @@ async function start() {
     token, port,
     staticDir: join(here, 'dist', 'ui'),
     seedDir: join(resources, 'seed'),
-    aiKey: HAS_AI ? readKey() : null,
-    onKeyChange: HAS_AI ? writeKey : undefined,
+    aiKey: readKey(),
+    onKeyChange: writeKey,
     desktop: true,
   });
   service = built.app;
