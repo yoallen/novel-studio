@@ -78,7 +78,8 @@ const MOSAIC_PHRASES: [RegExp | string, string][] = [
   ['(#still-open-on-a-record)', '(#im-not-sure-on-a-record)'],
   ['(#is-a-scenes-status-the-same-as-decided-or-developing)', '(#is-a-scenes-status-the-same-as-decided-or-thinking-about-it)'],
   // The tag.
-  ['| **Scene status steps** and **Words for decisions** |', "| **Scene status steps**, **I've got it** and **Words for decisions** |"],
+  ['| **Scene status steps**, **New on your pages** and **Words for decisions** |', "| **Scene status steps**, **New on your pages**, **I've got it** and **Words for decisions** |"],
+  ['on page 2, Still open, until', 'on page 2, Loose ends, until'],
   ['Many set pieces are worth marking **Mine to choreograph** in Kept for you.', "Many set pieces are worth tagging **I've got it**."],
   ['[Kept for you: work only you will do](#kept-for-you-work-only-you-will-do)', "[I've got it: work you will handle yourself](#ive-got-it-work-you-will-handle-yourself)"],
   ['marked as **kept for you** (a mark for work only you will do; see ', "tagged **I've got it** (see "],

@@ -9,7 +9,7 @@ import { SyncSettings } from './SyncViews';
 import { DoorSetting } from './Door';
 import type { Ctx } from './App';
 import { AboutYou } from './AboutYou';
-import { DEFAULT_STATUS_LABELS } from '../core/labels';
+import { DEFAULT_STATUS_LABELS, LOOSE_ENDS } from '../core/labels';
 
 const GUIDANCE: [string, string][] = [['quiet', 'Quiet: note concerns, never interrupt'], ['advisory', 'Advisory: small notices you can ignore'], ['deep', 'Deep: full detail on everything it notices']];
 const MODELS: [string, string, string][] = [
@@ -55,8 +55,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       if (stages != null && stages !== orig.stages) { await api.patch('/api/author-profile', { stages: stages.split('\n').map((x) => x.trim()).filter(Boolean) }); setOrig((o) => ({ ...o, stages })); }
       if (about != null && JSON.stringify(about) !== orig.about) { await api.patch('/api/author-profile', { about: { ...about, asked: true } }); setOrig((o) => ({ ...o, about: JSON.stringify(about) })); }
       if (title.trim() && title !== ctx.project.title) await api.patch(`/api/projects/${ctx.projectId}`, { title });
-      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach } = s;
-      await api.patch(`/api/projects/${ctx.projectId}/settings`, { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false });
+      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach, foundWhen } = s;
+      await api.patch(`/api/projects/${ctx.projectId}/settings`, { foundWhen, sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false });
       await ctx.refreshProject();
       setBase(JSON.stringify(s) + title);
       setSaved(`Saved at ${new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`);
@@ -82,7 +82,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ...(MOSAIC ? [['set-tag', "I've got it"]] as [string, string][] : []), ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-found', 'New on your pages'], ...(MOSAIC ? [['set-tag', "I've got it"]] as [string, string][] : []), ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -173,6 +173,17 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
           ))}
         </ul>
         <button className="btn small" onClick={() => { let label = 'New step', key = keyFor(label), n = 2; while (ladder.some((x) => x.key === key)) key = `${keyFor(label)}_${n++}`; setLadder([...ladder, { key, label, drafted: true }]); }}>Add a step</button>
+      </section>
+
+      <section className="section settings-section" id="set-found" aria-label="New on your pages">
+        <h2>New on your pages</h2>
+        <p>When do you want to see what {BRAND.name} found on your pages?</p>
+        <div className="found-when" role="radiogroup" aria-label="When to show what was found">
+          {([['scene', 'At the end of each scene'], ['chapter', 'At the end of each chapter'], ['session', 'At the end of each writing session'], ['look', 'Only when I look, on Where was I?']] as const).map(([k, l]) => (
+            <label key={k} className="row"><input type="radio" name="found-when" checked={(s.foundWhen ?? 'session') === k} onChange={() => setS({ ...s, foundWhen: k })} />{l}</label>
+          ))}
+        </div>
+        <p className="small muted">Whatever you choose, the list also waits on Where was I?, on page 2, {LOOSE_ENDS}, until you go through it.</p>
       </section>
 
       {MOSAIC && (

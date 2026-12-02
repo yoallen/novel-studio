@@ -126,12 +126,21 @@ export interface ProjectSettings {
   coach: boolean;
   /** Her own notes for the push coach, carried with the novel so they reach her other computer. */
   coachOwn: string[];
+  /** When to show what is new on her pages: at the end of each scene, chapter or writing session, or only when she looks. */
+  foundWhen: FoundWhen;
+  /** Words she said are not names; New on your pages never offers them again. */
+  notNames: string[];
+  /** When she last saw what was found on her pages. */
+  foundSeenAt: string | null;
   /** The beats she says she is writing in now, by id. null: Story Canon follows the scene she is writing. */
   writingNow: string[] | null;
 }
 
 const STORY_CANON_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
 // Mosaic & Ink: the tag's other two stages (its first is the owned label, I've got it).
+export type FoundWhen = 'scene' | 'chapter' | 'session' | 'look';
+const FOUND_WHEN: FoundWhen[] = ['scene', 'chapter', 'session', 'look'];
+
 export const DEFAULT_RESERVED_MARKERS = EDITION_ID === 'mosaic' ? ['On hold', "It's handled"] : STORY_CANON_MARKERS;
 /** A novel saved with Story Canon's starting words, opened in Mosaic & Ink, gets Mosaic & Ink's. Words she changed stay. */
 const sameList = (a: unknown, b: string[]) => Array.isArray(a) && a.length === b.length && a.every((x, i) => x === b[i]);
@@ -172,6 +181,9 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     dayGoals: s.dayGoals && typeof s.dayGoals === 'object' && !Array.isArray(s.dayGoals)
       ? Object.fromEntries(Object.entries(s.dayGoals).filter(([d, n]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(n) && (n as number) >= 0)) as Record<string, number>
       : {},
+    foundWhen: FOUND_WHEN.includes(s.foundWhen as FoundWhen) ? s.foundWhen as FoundWhen : 'session',
+    notNames: Array.isArray(s.notNames) ? s.notNames.filter((x): x is string => typeof x === 'string') : [],
+    foundSeenAt: typeof s.foundSeenAt === 'string' ? s.foundSeenAt : null,
     doorClosedUntil: typeof s.doorClosedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.doorClosedUntil) ? s.doorClosedUntil : null,
     coach: s.coach !== false,
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],

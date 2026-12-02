@@ -616,6 +616,60 @@ The box closes and your cursor is back on the page. A short line beside the Capt
 
 **Example.** Mid-sentence, you wonder whether Cyrus already knew the boat's name before Marisol told him. You press **Ctrl+Shift+N**, type the question, choose **A question I have** and **I need this to keep writing**, and press **Ctrl+Enter**. It now waits in the scene plan, on page 3 Notes, under Attached to this scene, marked *needed to keep writing*, and on Where was I? under **Questions still open**.
 
+## Writing Room: Add to Story Brain
+
+**What it is.** A way to put something that just came to you into the Story Brain without leaving the page. Choose the words on the page (a name you just made up, a place, a sentence about someone) and press **Ctrl+Shift+A**, or right-click the chosen words. A small box headed *Add to Story Brain* opens just under them, showing the words you chose.
+
+**Why it matters.** New things arrive while you write: a character you never planned, a fact about someone you already have, a turn in the plot. If you stop to file them, you lose the scene. If you don't, you lose the thing. This keeps both. Two clicks, and you are back in the sentence.
+
+**What the box offers:**
+
+| Choice | What it does |
+| --- | --- |
+| **New character:** *your words* | Makes a character record with that name. |
+| **New place or object:** *your words* | Asks **A place** or **An object**, then makes that record. |
+| **Add to a record I already have** | Type part of a record's name, choose the record, choose a field under **Which field?**, and click **Add it**. Your words go on that field. |
+| **A question or an idea** | Saves your words as **A question** or **An idea**, attached to this scene, the way Capture does. |
+| **Decide later** | Saves your words with your captured thoughts, to sort when you are not writing. |
+
+**New character** and **New place or object** appear only when the words you chose are short enough to be a name. **Back** returns to the first choices, and **Esc** closes the box without adding anything.
+
+**How it comes in.** Everything comes in as Developing, in pencil, never Decided. It is a discovery, not a decision, so nothing is locked in. A new record also remembers the scene where it began: on its page, beside **Kept for you**, a chip says *Began on the page in* and the scene's title. Words added to a field carry a note saying which scene they came from.
+
+While words are chosen, the line under the page says *Ctrl+Shift+A adds the chosen words to the Story Brain*. After you choose, a short line beside **Capture** says where your words went, such as *Marcus is a new character in your Story Brain.*, then fades.
+
+**The common mistake** is stopping to fill in the new record. Leave it as a name. It waits in the Story Brain, and you can give it a life when you are done writing for the day.
+
+**Example.** Halfway through the harbor scene, a dockhand named Tobias says something rude to Marisol. You never planned him. You choose *Tobias*, press **Ctrl+Shift+A**, click **New character: Tobias**, and keep writing. That night he is in your Characters list, beginning in "The harbor office." Now the other way: you open the Story Brain to make his record properly, and twenty minutes later you are still choosing his eye color while the scene goes cold.
+
+## Writing Room: New on your pages
+
+**What it is.** At a natural stop, the column beside the page shows what is on your pages and in no record yet. It is headed **New on your pages**, with a line saying where it looked, such as *Found in Scene 1, as you finished it.*
+
+**When it appears.** You choose in **Settings**, on page **3 Writing**, under **New on your pages** (see [Settings: New on your pages](#settings-new-on-your-pages)):
+
+- **At the end of each scene**: when you move to another scene, it shows what it found in the one you left.
+- **At the end of each chapter**: when you move into another chapter, it shows what it found in the chapter you left.
+- **At the end of each writing session**: when you next come into the Writing Room, it shows what it found since you last looked. This is where it starts.
+- **Only when I look, on Where was I?**: it never appears beside the page.
+
+It never appears during Focus or a sprint. Whatever you choose, everything it finds also waits on **Where was I?**, page **2 Still open**, under **New on your pages**.
+
+**What it finds.** It reads your pages right here on your computer:
+
+- **Names that match no record**, each with how many times it appears. A name counts as new when no record answers to it: not a record's name, not a first or last name on its own, not an alias. Ordinary words that happen to start a sentence, and days and months, are left out. Each name offers **Add as a character**, **A place or object** (then **A place** or **An object**), and **Not a name**. Not a name means it is never offered again in this novel.
+- **This scene**, at the end of a scene only: if it has no plan line or sits on no beat, it says so and offers **Write its plan line** and **Place it on a beat**.
+
+With two names or more, a button at the bottom adds them all as characters (**Add both names as characters**, or **Add all** and the number). **Later** puts the column back to the scene plan. When you have answered everything, the button says **Done** instead.
+
+**For every kind of writer.** "New" means on your pages and in no record, whatever you planned. If you plan first, it shows what surprised your plan. If you find the story as you write, it shows a lot, and that is the point: it is how your Story Brain fills in from your pages. Add them all, or leave them for later.
+
+**Do you need it?** It helps most when the story is moving faster than your notes. If you would rather not see it beside the page, choose **Only when I look, on Where was I?**.
+
+**The common mistake** is treating every name as a job. The man who sells Marisol her coffee may never matter again. Click **Not a name**, or simply leave it.
+
+**Example.** You finish the diner scene and click **Add scene**. The column beside the page says *Found in The diner, as you finished it.* and lists *Uncle Ray, once*. You click **Add as a character**, and he joins your Story Brain, remembering the diner as where he began. The scene has no plan line yet. You leave that for tomorrow and start the next one.
+
 ## Writing Room: when the program closed or two windows disagree
 
 These two boxes are rare. When one appears, the page will not take typing until you choose. That is on purpose: it means nothing can be overwritten by accident.
@@ -652,6 +706,7 @@ If the same scene is open in two Story Canon windows and you type in both, the s
 | --- | --- |
 | Ctrl+Shift+N | Capture a thought |
 | Ctrl+Shift+L | Leave a note for later, or turn the selected words into one |
+| Ctrl+Shift+A | Add the chosen words to the Story Brain |
 | Ctrl+Shift+F | Focus on or off |
 | Esc | Leave Focus |
 | Ctrl+Shift+W | Return to Writing, from anywhere in the book |

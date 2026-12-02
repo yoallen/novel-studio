@@ -317,6 +317,7 @@ Some records show a small rounded label (a **chip**) on the same line:
 
 - **Written by you, kept by you, placement open** on a kept line you saved from a conversation. It says who wrote the line, that you chose to keep it, and that it is not placed in a scene yet. If the Sounding Board wrote it, the chip names the Sounding Board instead of you. <!--ai-line-->
 - **Suggested by** *a name*, such as **Suggested by ChatGPT**, on a record an AI suggested. It reminds you that the whole record started as someone else's idea. <!--ai-line-->
+- **Began on the page in** *a scene's title*, on a record you added from the page. It says where the record was born. See [Writing Room: Add to Story Brain](#writing-room-add-to-story-brain).
 - **Brought from** *a novel's name* and a date, such as **Brought from I Declare War on October 21, 2026**, on a record you brought from another novel. See [Bringing a record from another novel](#bringing-a-record-from-another-novel).
 
 <!--ai-->

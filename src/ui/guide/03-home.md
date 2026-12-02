@@ -46,6 +46,7 @@ The page has two parts. The top part is always in view. Under it, the rest of th
 | **Latest decisions** | The last things you decided | Always |
 | **Thoughts waiting to be sorted** | Thoughts and ideas you saved but have not filed | Always |
 | **Detours still open** | Times you left the page and have not come back yet | Only when there are some |
+| **New on your pages** | Names on your pages that match no record yet | Only when there are some |
 
 These sit side by side in columns on a wide window, and one under another on a narrow one.
 
@@ -331,6 +332,14 @@ Under the list is a link, **Writing Trail**, to the full list of every detour, w
 **Looks wrong, but isn't.** Clicking **The Writing Room** in the list, or a scene, does not close a detour. Only Return to Writing does. If you went back to the page another way, the detour stays listed until your next Return to Writing. Nothing is wrong with your work; the list is only a record.
 
 **Why it helps.** "Where was I?" is hardest to answer after a detour that turned into an hour. The list shows you that you left, and the ribbon takes you straight back.
+
+## Where was I? New on your pages
+
+**What it is.** The last section on page **2 Still open**, headed **New on your pages**: every name on your pages, across the whole book, that matches no record yet. It is the same list the Writing Room shows beside the page at the moment you chose in Settings (see [Writing Room: New on your pages](#writing-room-new-on-your-pages)), and it waits here until you go through it.
+
+Each name shows how many times it appears, with **Add as a character**, **A place or object**, and **Not a name**. A name leaves the list once it has a record, or once you say it is not a name.
+
+**Example.** Back from a week away, you open Where was I? and turn to page **2 Still open**. Under **New on your pages** are *Tobias, 7 times* and *Harbor Street, twice*. You add Tobias as a character and Harbor Street as a place, and both lists are empty again.
 
 ## Where was I? This week
 

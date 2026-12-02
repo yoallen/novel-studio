@@ -1,6 +1,8 @@
 import { doorClosed } from '../core/goals';
 import { withoutLater } from '../core/later';
 import { LaterNotes } from './laterMarks';
+import { Extension } from '@tiptap/core';
+import { AddToBrain } from './AddToBrain';
 import { useEffect, useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -45,10 +47,15 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   // Where this scene sits in the book's pages. Read by the page plugin on every change.
   const pageInfo = useRef<PageInfo | null>(null);
   const [pageExt] = useState(() => PageSheets(pageInfo));
+  // Add to Story Brain: selected words, from Ctrl+Shift+A or a right-click on them.
+  const [chosen, setChosen] = useState(false);
+  const [adding, setAdding] = useState<{ text: string; at: { left: number; top: number } } | null>(null);
+  const openAdd = useRef<() => boolean>(() => false);
+  const [addExt] = useState(() => Extension.create({ name: 'addToBrain', addKeyboardShortcuts: () => ({ 'Mod-Shift-a': () => openAdd.current() }) }));
   const pageRef = useRef<HTMLDivElement>(null);
 
   const editor = useEditor({
-    extensions: [StarterKit.configure({ link: false }), Placeholder.configure({ placeholder: 'Write anything. A sentence counts.' }), LaterNotes, pageExt],
+    extensions: [StarterKit.configure({ link: false }), Placeholder.configure({ placeholder: 'Write anything. A sentence counts.' }), LaterNotes, pageExt, addExt],
     content: { type: 'doc', content: [] },
     editable: false,
     editorProps: {
@@ -77,6 +84,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
     onSelectionUpdate: ({ editor: ed }) => {
       const { from, to } = ed.state.selection;
       ctx.cursorRef.current = { from, to };
+      setChosen(from !== to);
       window.clearTimeout(cursorTimer.current);
       cursorTimer.current = window.setTimeout(() => {
         api.put(`/api/projects/${ctx.projectId}/writing-state`, { sceneId, cursor: { from, to }, view: { scrollTop: document.querySelector('.pagewrap')?.scrollTop ?? 0 } }).catch(() => {});
@@ -85,6 +93,26 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   });
 
   useEffect(() => { registerEditor(editor ?? null); return () => registerEditor(null); }, [editor]);
+
+  // The box opens just under the selected words, kept inside the window.
+  openAdd.current = () => {
+    if (!editor || !sceneId) return false;
+    const { from, to, empty } = editor.state.selection;
+    const text = editor.state.doc.textBetween(from, to, ' ', ' ').replace(/\[\[|\]\]/g, '').trim();
+    if (empty || !text) return false;
+    const end = editor.view.coordsAtPos(to);
+    const left = Math.max(12, Math.min(end.left - 40, window.innerWidth - 360));
+    const top = Math.min(end.bottom + 10, window.innerHeight - 380);
+    setAdding({ text: text.slice(0, 2000), at: { left, top } });
+    return true;
+  };
+  useEffect(() => {
+    const dom = editor?.view.dom;
+    if (!dom) return;
+    const onMenu = (e: MouseEvent) => { if (openAdd.current()) e.preventDefault(); };
+    dom.addEventListener('contextmenu', onMenu);
+    return () => dom.removeEventListener('contextmenu', onMenu);
+  }, [editor]);
 
   // Door closed or a sprint running: no red underlines on the page. Spelling waits for December.
   const hush = !!quiet || doorClosed(ctx.settings);
@@ -285,6 +313,10 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       <EditorContent editor={editor} />
       {place && lastPage != null && <div className="sheet-end" aria-hidden="true"><span className="sheet-fill" /><span className="sheet-foot">{lastPage}</span></div>}
 
+      {adding && (
+        <AddToBrain ctx={ctx} text={adding.text} at={adding.at} bornIn={sceneId ? { sceneId, title: titleRef.current || title || 'this scene' } : null}
+          onClose={() => { setAdding(null); editor?.commands.focus(); }} />
+      )}
       {recovery && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="rec-h"><div className="dialog">
           <h2 id="rec-h">Typing from {new Date(recovery.saved_at).toLocaleString()} was kept</h2>
@@ -312,7 +344,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
         <span className="wordline-row">
           {onNewChapter && <span className="wordline-new"><button className="btn link small" onClick={onNewChapter}>New chapter</button> <span className="faint">Ctrl+Shift+Enter</span></span>}
           <span className="grow">{target ? `Today's goal: ${target.toLocaleString()} words.` : ''}</span>
-          {!hush && <span className="faint">Ctrl+Shift+L leaves a note for later</span>}
+          {!hush && <span className="faint">{chosen ? 'Ctrl+Shift+A adds the chosen words to the Story Brain' : 'Ctrl+Shift+L leaves a note for later'}</span>}
         </span>
       </div>
     )}

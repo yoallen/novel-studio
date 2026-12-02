@@ -1,5 +1,6 @@
 import { BRAND } from '../brand';
 import { LOOSE_ENDS } from '../core/labels';
+import { FoundPanel, type FoundReport } from './FoundPanel';
 import { Pages } from './Pages';
 import { CoachCard } from './Coach';
 import { useEffect, useState } from 'react';
@@ -14,6 +15,9 @@ import { LaterList } from './LaterList';
 export function Home({ ctx }: { ctx: Ctx }) {
   const [w, setW] = useState<any>(null);
   const [week, setWeek] = useState<any>(null);
+  // New on your pages, for the whole book: it waits here until she goes through it.
+  const [found, setFound] = useState<FoundReport | null>(null);
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/found`).then((r: FoundReport) => setFound({ names: r.names, scene: null })).catch(() => setFound(null)); }, [ctx.projectId]);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -98,7 +102,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
       <LaterList ctx={ctx} limit={8} />
 
         </>) },
-        { title: LOOSE_ENDS, filled: w.openQuestions.length + w.decisions.length + w.recentCaptures.length + w.openTrail.length > 0, content: (
+        { title: LOOSE_ENDS, filled: w.openQuestions.length + w.decisions.length + w.recentCaptures.length + w.openTrail.length + (found?.names.length ?? 0) > 0, content: (<>
       <div className="cols where-cols">
         <section aria-labelledby="wq-h">
           <h3 id="wq-h">Questions still open</h3>
@@ -137,7 +141,15 @@ export function Home({ ctx }: { ctx: Ctx }) {
             <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>
           </section>
         )}
-      </div>) },
+      </div>
+      {found && found.names.length > 0 && (
+        <section aria-labelledby="wf-h" className="where-found">
+          <h3 id="wf-h">New on your pages</h3>
+          <p className="small muted">Names on your pages that match no record yet.</p>
+          <FoundPanel ctx={ctx} report={found} where="" list />
+        </section>
+      )}
+      </>) },
         { title: 'This week', filled: !!week && (week.netWords > 0 || week.decisionsMade > 0 || week.scenesTouched > 0), hidden: !week, content: week ? (
 
           <section aria-labelledby="ww-h">

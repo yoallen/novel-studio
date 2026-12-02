@@ -146,6 +146,8 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       importLabels: z.array(z.object({ label: z.string().min(1).max(80), status: z.enum(['established', 'developing', 'unanswered', 'illustrative', 'proposed', 'set_aside']) })).max(80).optional(),
       doorClosedUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
       coach: z.boolean().optional(),
+      foundWhen: z.enum(['scene', 'chapter', 'session', 'look']).optional(),
+      notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
       writingNow: z.array(z.string().max(64)).max(40).nullable().optional(),
     }).strict());
     return brain.updateSettings(params(req, P).id, b);
@@ -341,6 +343,14 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ text: z.string().max(2_000_000), kind: z.enum(['thought', 'question', 'idea']).optional(), urgency: z.enum(['now', 'later']).optional() }));
     return desk.captureForScene(params(req, P).id, b.text, b);
   });
+  // ----- New on your pages: what is on the page and in no record yet -----
+  app.get('/api/projects/:id/found', async (req) => {
+    const q = query(req, z.object({ scene: id.optional(), chapter: id.optional(), since: z.literal('1').optional() }));
+    const pid = params(req, P).id; brain.project(pid);
+    return svc.found.report(pid, { scene: q.scene, chapter: q.chapter, since: q.since === '1' });
+  });
+  app.post('/api/projects/:id/found/not-a-name', async (req) => svc.found.notAName(params(req, P).id, body(req, z.object({ name: z.string().min(1).max(120) })).name));
+  app.post('/api/projects/:id/found/seen', async (req) => svc.found.seen(params(req, P).id));
   app.get('/api/projects/:id/where-was-i', async (req) => desk.whereWasI(params(req, P).id));
   app.get('/api/projects/:id/next-action', async (req) => desk.nextWritingAction(params(req, P).id));
   app.get('/api/scenes/:id/ages', async (req) => svc.storytime.agesInScene(params(req, P).id));

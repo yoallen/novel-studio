@@ -27,7 +27,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | --- | --- |
 | **1 This novel** | **Title**, **Your name**, **Author name on this book**, **Target length in words**, **Words per page for page estimates**, and **Your next writing action** |
 | **2 Goals and focused efforts** | **Guidance and goals** (the guidance levels and your everyday goal), **A writing push**, and **Door closed** |
-| **3 Writing** | **Scene status steps** and **Words for decisions** |
+| **3 Writing** | **Scene status steps**, **New on your pages** and **Words for decisions** |
 | **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
 | **4 The Sounding Board** | What the Sounding Board does, and the switch that turns it on <!--noai-line--> |
 | **5 About you** | The questions about you as a writer <!--ai-line--> |
@@ -238,6 +238,12 @@ The rule: steps before the first one ticked **Counts as drafted** show an empty 
 **The common mistake** is ticking **Counts as drafted** on a planning step such as **Ready to draft**. The Binder would then show scenes with no prose as half written.
 
 **Example.** You like to read every finished scene aloud before calling it done. Click **Add a step**, rename "New step" to "Read aloud," and use **↑** to move it just after **Revised**. It is already ticked **Counts as drafted**. Save. Scenes at "Read aloud" show a full circle.
+
+## Settings: New on your pages
+
+**New on your pages** is on page **3 Writing**, under the status steps. It asks: "When do you want to see what Story Canon found on your pages?" The choices are **At the end of each scene**, **At the end of each chapter**, **At the end of each writing session** and **Only when I look, on Where was I?**. A gray line adds: "Whatever you choose, the list also waits on Where was I?, on page 2, Still open, until you go through it." It starts at the end of each writing session, and it is kept with **Save settings**.
+
+**Which to choose.** If you plan scene by scene, the end of each scene shows you right away what surprised the plan. If you write in long runs and find the story as you go, the end of a chapter or a session interrupts you least. What each choice does is taught in [Writing Room: New on your pages](#writing-room-new-on-your-pages).
 
 ## Settings: words for decisions
 

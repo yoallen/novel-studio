@@ -6,6 +6,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { Editor } from './Editor';
 import { ScenePanel } from './ScenePanel';
+import { FoundPanel, type FoundReport } from './FoundPanel';
 import { RemindMe } from './RemindMe';
 import { flushEditor, currentEditor } from './flush';
 import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
@@ -50,6 +51,36 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     if (focus) app?.setAttribute('data-focus', ''); else app?.removeAttribute('data-focus');
     return () => app?.removeAttribute('data-focus');
   }, [focus]);
+  // New on your pages: at the end of each scene, chapter or writing session, as she chose in Settings, the
+  // column beside the page shows what is on her pages and in no record yet. Never during Focus or a sprint.
+  const [found, setFound] = useState<{ report: FoundReport; where: string } | null>(null);
+  const prevScene = useRef<string | null>(null);
+  const askedSince = useRef(false);
+  const when: string = ctx.settings.foundWhen ?? 'session';
+  const sceneInfo = (id: string) => {
+    for (const c of outline?.chapters ?? []) for (const s of c.scenes) if (s.id === id) return { title: s.title as string, chapterId: c.id as string, chapterNo: c.number as number };
+    return null;
+  };
+  const show = (report: FoundReport, where: string) => { if (report.names.length || report.scene) setFound({ report, where }); };
+  useEffect(() => {
+    if (when !== 'session' || askedSince.current || ctx.sprinting) return;
+    askedSince.current = true;
+    api.get(`/api/projects/${ctx.projectId}/found?since=1`).then((r: FoundReport) => show({ names: r.names, scene: null }, 'Found on your pages since you last looked.')).catch(() => {});
+  }, [when, ctx.projectId, ctx.sprinting]);
+  useEffect(() => {
+    const prev = prevScene.current;
+    prevScene.current = sceneId;
+    if (!prev || !sceneId || prev === sceneId || ctx.sprinting || (when !== 'scene' && when !== 'chapter')) return;
+    const was = sceneInfo(prev), now = sceneInfo(sceneId);
+    // The scene she left is saved as the page closes; give that a moment before reading it.
+    const t = window.setTimeout(() => {
+      if (when === 'scene') api.get(`/api/projects/${ctx.projectId}/found?scene=${prev}`).then((r: FoundReport) => show(r, `Found in ${was?.title ?? 'the scene you left'}, as you finished it.`)).catch(() => {});
+      else if (was && now && was.chapterId !== now.chapterId) api.get(`/api/projects/${ctx.projectId}/found?chapter=${was.chapterId}`).then((r: FoundReport) => show({ names: r.names, scene: null }, `Found in Chapter ${was.chapterNo}, as you finished it.`)).catch(() => {});
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [sceneId]);
+  function doneFound() { setFound(null); api.post(`/api/projects/${ctx.projectId}/found/seen`).catch(() => {}); }
+
   // "Show in Narrative Zoom" for a scene that is not on the plan says so here, plainly.
   const [notOnPlan, setNotOnPlan] = useState(false);
   useEffect(() => setNotOnPlan(false), [sceneId]);
@@ -247,9 +278,12 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the chapter here</button><button className="btn" onClick={() => setSplit(null)}>Not now</button></div>
         </div></div>
       )}
-      {!quiet && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read it back"><ReadBack ctx={ctx} /></aside>}
-      {!quiet && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
-      {!quiet && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
+      {!quiet && found && sceneId && <aside className="panel" aria-label="New on your pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound}
+        onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
+        onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read it back"><ReadBack ctx={ctx} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
     </div>
   );
 }

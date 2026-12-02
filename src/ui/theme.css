@@ -807,6 +807,23 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .board-list { line-height: 1.7; }
 .board-line { font-family: var(--book); font-style: italic; color: var(--margin); margin: 1.2rem 0; }
 #set-collab .board-off { margin-top: 1.2rem; }
+/* Add to Story Brain: the small box under words chosen on the page. */
+.add-brain { position: fixed; z-index: 40; width: 330px; background: var(--page); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: 0 6px 24px rgba(40, 20, 60, 0.18); padding: 1rem 1.1rem; font-family: var(--ui); }
+.add-brain-head { margin: 0 0 0.2rem; font-family: var(--book); font-style: italic; color: var(--margin); }
+.add-brain-words { margin: 0 0 0.7rem; overflow-wrap: anywhere; }
+.add-brain-choices { display: grid; gap: 0.45rem; }
+.add-brain-choices > .btn { text-align: left; }
+.add-brain-choices > .btn.link { justify-self: start; }
+.add-brain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; max-height: 14rem; overflow: auto; }
+.add-brain-foot { margin: 0.8rem 0 0; }
+/* New on your pages: beside the page, and on Where was I?. */
+.found-pages h2 { margin-top: 0; }
+.found-where { margin-top: 0; }
+.found-names { list-style: none; margin: 0.6rem 0 1.2rem; padding: 0; display: grid; gap: 0.9rem; }
+.found-names .row { margin-top: 0.3rem; }
+.found-end { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.where-found { margin-top: 1.5rem; }
+.found-when { display: grid; gap: 0.55rem; margin: 0.6rem 0; }
 /* I've got it: the tag's three stages, each with its one line. */
 .tag-stages { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.4rem; margin: 0.4rem 0 0.5rem; }
 .tag-stages dt { font-weight: 700; font-family: var(--ui); }
