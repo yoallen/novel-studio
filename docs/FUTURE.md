@@ -219,6 +219,17 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - No absolute claims (her call, Dec 3): never "it never writes your book" or "impossible", which dares people to try. Say what it is built to do: "built to coach, not to write your book." The guide's section uses the same wording.
 - Today's rules already: never write or rewrite her manuscript; sample prose only when asked, labeled "One way it could be done"; never for anything kept for her to write.
 
+## Wanted, all four (Yolanda, 2026-12-03, by voice)
+
+- **Read Aloud** (her top pick): the program reads her own pages back to her, to hear rhythm, dialogue and jokes that don't land. Different from dictation. Her caveat: some AI voices are "just crazy" and she dislikes them, so the writer chooses from several voices, hears a sample of each first, and can set speed. Include the voices already on the computer (Windows has its own) alongside any others, so she always has a voice she likes.
+- **Beta Reader Inbox:** the beta reader round trip already listed below, made concrete: readers' comments come in and attach to the scene they're about, so revision shows "three readers got lost here" on the page.
+- **The Pitch Kit:** from the Story Brain, help her shape a logline, a synopsis and a blurb (agents, back cover). She writes them; the program keeps them in step as the book changes (it points out what has changed since she wrote them). Within the Sounding Board rule: it coaches, it doesn't write them.
+- **Series Memory:** the series and shared universes idea already listed under "Later" (her catalog has many worlds); the next book starts knowing the last.
+
+## Mosaic & Ink in jewel tones (Yolanda, 2026-12-03, by voice; idea)
+
+- She thinks she'll move Mosaic & Ink's colors toward the deep jewel tones of the Muses mosaic (purple, gold, crimson; maybe sapphire and emerald accents). Would set it apart from Story Canon's look. Try a few palettes side by side in the real window, mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
