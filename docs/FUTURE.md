@@ -191,6 +191,20 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - With the Sounding Board on, it could also read the pages for holes the records can't see (motive, cause and effect). Offered, never decided.
 - Belongs beside the self-editing pass (above) as the revision side of the program. Name, switch and design to settle with her. Mockup and her approval first.
 
+## The Café: Your Moods and Playlists (approved by Yolanda 2026-12-03; on hold at her request)
+
+- Mockups approved (moods-1-playlists, moods-2-builtin). Held: she wants to play with the program first and may add more.
+- The section becomes **Your Moods and Playlists**: a mood can be a feeling, a kind of music (Jazz) or a mix (General).
+- **Sounds Like** shows only with Built In music (it does nothing for playlists or her own folders). Its list: **A Little of Everything** (drifts across the feels), the five feels, then five new ones: Mysterious, Wistful, Hopeful, Dreamy, Somber. Record the new ones for her to hear before shipping.
+- Each row shows only its own source: the playlist link (streaming), the folder (My Music).
+- **Genres for Song Suggestions** on each mood (Sounding Board on): chips chosen from Music You Love; none means **All the music you love**.
+- Built-in music cannot play a genre; for genres, her own playlists and folders.
+
+## Plot Holes mockups (shown 2026-12-03; three questions open)
+
+- Mockups holes-1 to holes-3 shown: Second Draft Tools switch on Settings page 3; a Plot Holes page after Story Review in the Continuity Checks; groups Promises Not Kept, Knowledge and Time, People and Threads, From the Sounding Board.
+- Open for her: the switch's name (Second Draft Tools, Revision Tools, The Second Look); buttons on every item or only on the one clicked; inside the Continuity Checks or its own view.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
