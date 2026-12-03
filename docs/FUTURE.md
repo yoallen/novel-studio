@@ -216,6 +216,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - When it holds back, it says so plainly, the way a coach would (her words, Dec 3): "It looks like you're trying to get me to draft," or "it looks like you're trying to get me to write for you instead of thinking this through yourself." Kind and direct, never a scolding; then it hands the work back with questions that help the writer think it through.
 - The guide gets it with the build (her ask, Dec 3): on the Sounding Board's chapter, written for an excited new user, never as a warning. What it coaches freely, that the writing stays the writer's, what it says when a request starts to look like drafting, and that helping on many different problems never trips it.
 - It goes into her advertising and copy too (Dec 3): the promise that the writer writes the book. Copy and the guide say the same thing, in the same words.
+- No absolute claims (her call, Dec 3): never "it never writes your book" or "impossible", which dares people to try. Say what it is built to do: "built to coach, not to write your book." The guide's section uses the same wording.
 - Today's rules already: never write or rewrite her manuscript; sample prose only when asked, labeled "One way it could be done"; never for anything kept for her to write.
 
 ## Already approved, not yet built
