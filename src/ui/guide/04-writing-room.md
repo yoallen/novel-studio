@@ -662,6 +662,30 @@ It never appears during Focus or a sprint. Whatever you choose, everything it fi
 
 With two names or more, a button at the bottom adds them all as characters (**Add both names as characters**, or **Add all** and the number). **Later** puts the column back to the scene plan. When you have answered everything, the button says **Done** instead.
 
+<!--ai-->
+### Writing Room: what the Sounding Board finds on your pages
+
+**What it is.** If the Sounding Board is on for this novel and you have ticked **Also share the prose** in Settings, it reads the same pages at the same moment and adds what it finds to the column, below the names. While it reads, a line says *The Sounding Board is reading these pages. What it finds will wait here for you.* It reads each scene once: pages you haven't changed since it last read them are not read (or paid for) again.
+
+**What it offers.** Every one of these is a suggestion, and nothing changes until you choose. Each shows, in small type, the exact words on your page it came from, such as *From your pages, Scene 1: "the week the lamp went dark"*. Story Canon checks those words really are on your page before you see anything, so it can never offer something it imagined.
+
+| Heading in the column | What it is | Buttons |
+| --- | --- | --- |
+| **Whose Eyes Is Chapter 2 In?** | Asked only when you haven't said whose viewpoint a chapter is in. Until you answer, it offers nothing told as "I" from that chapter. | The characters your pages point to, and **Someone Else**; then **First Person**, **Second Person**, **Third Person Limited**, **Third Person Omniscient** or **Just the Name** |
+| **Your Pages Went Another Way** | Your pages do something different from what a record says, such as a different job for a character. Never called a mistake. | **Update the Plan**, **Keep the Plan**, **I'm Not Sure Yet** |
+| **Your Pages Answered These** | Something your records leave open, and your pages answer it. | **Record It**, **Not Yet** |
+| **Also on Your Pages** | A count of everything else: new characters, places and objects, other names for people you have, facts, beliefs, threads and questions. | **Go Through Them**, which opens **Suggestions Waiting** on its page **From Your Pages** |
+| **Mentioned in passing** | Brands, famous people, songs and the like: capitalized, but not part of your story. They are taken out of the names list above. | **None of These Are Names**, so none of them is offered again |
+
+**Update the Plan** writes your pages' version on the record, and the old one stays in its history. **Keep the Plan** changes nothing, and that difference is never raised again. **I'm Not Sure Yet** makes it a question in **Questions and ideas**, titled with the record's name and *the plan or the page?*, holding both versions and the words from your page.
+
+**How it knows whose eyes.** It never guesses. It reads what you set: the viewpoint on each chapter or scene (see [Viewpoint: whose eyes, and can we trust them](#viewpoint-whose-eyes-and-can-we-trust-them)), and **Narrates?** and **Viewpoint withheld until** on a character. Your answer to **Whose Eyes Is Chapter 2 In?** is saved in that same place, so it is asked once. A character's opinion of someone else is offered as that character's belief, on their own record, never as a fact about the other person. A character whose viewpoint you are holding back is never given thoughts; if something looks like a hint you planted, it asks you instead.
+
+**The common mistake** is reading **Your Pages Went Another Way** as a correction. Your pages often know better than your plan. Choose whichever is true for the book, and **I'm Not Sure Yet** when neither is yet.
+
+**Example.** In *The Keeper of Gull Point*, Cyrus Hale's record says he runs the ferry. Marisol's writer finishes a scene where he is behind the counter of the bait shop, and clicks **Add scene**. Under **Your Pages Went Another Way**: *For Cyrus Hale, Work, your plan says: Runs the ferry. Your pages: Runs the bait shop.* She clicks **Update the Plan**. Under **Also on Your Pages**: *1 new place, 1 other name for someone you have.* **Go Through Them** shows that Cyrus calls Marisol *Birdie*, and she clicks **Add to Also Called**.
+
+<!--/ai-->
 **For every kind of writer.** "New" means on your pages and in no record, whatever you planned. If you plan first, it shows what surprised your plan. If you find the story as you write, it shows a lot, and that is the point: it is how your Story Brain fills in from your pages. Add them all, or leave them for later.
 
 **Do you need it?** It helps most when the story is moving faster than your notes. If you would rather not see it beside the page, choose **Only when I look, on Where was I?**.

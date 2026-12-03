@@ -189,6 +189,8 @@ Scenes on the same day are sorted by **Time of day** when it uses words like daw
 2. A scene with no viewpoint of its own takes its chapter's.
 3. Person and tense fall back to the book's, from the story world or from what you chose in Novel setup.
 
+When the Sounding Board reads your pages, it reads the viewpoint from these same settings. If a chapter has none, it asks **Whose Eyes Is** (that chapter) **In?** beside the page, and saves your answer here. <!--ai-line-->
+
 ### What's on the Viewpoint page
 
 - **Book defaults:** one line with the book's person and tense, such as "Book defaults: Third person limited; past tense."

@@ -370,6 +370,8 @@ If the Sounding Board has suggested something for this record, a section headed 
 
 When you accept a fact, the record turns to the page where it landed, so you can see it in place, and its margin says *Suggested by* the Sounding Board *, accepted by you*.
 
+What the Sounding Board found on your pages about this record also waits here, with the words from your page under it and its own buttons (such as **Update the Plan** or **Add to Also Called**). They are the same as in [Suggestions Waiting: From Your Pages](#suggestions-waiting-from-your-pages).
+
 Suggestions that came in from your planning documents don't sit here. They sit in their own fields, as slips, right where they apply. Both kinds are gathered on one page: see [Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet).
 
 <!--/ai-->
@@ -918,6 +920,28 @@ The Characters list shows, for each person, how many facts are decided, developi
 So with McKee off, which is how most novels start, a character has ten pages, and **Inner life** is page 6, not 7. The numbers on your screen are the ones to trust.
 
 Groups with a teacher's name come from a writing method and appear only when that method is on in Novel setup; see [Turning on a writing method for characters](#turning-on-a-writing-method-for-characters). On a novel you haven't set up yet, the **Goals, motives and values** page ends with a gray line, *More places to write come with the methods you choose in Novel setup, such as goal and motive (Ingermanson) or the wound and its fallout*, with an **Open Novel setup** link.
+
+### Also Called: every other name a character goes by
+
+**Where:** on a character's first page, right after the gray box *About characters*.
+
+**What it is.** A table of every other name this person goes by, with three columns: **The Name**, **Who Uses It** and **How**. A nickname, a title, a pet name only one person uses, the way a whole town says it, or something one character says about them behind their back.
+
+**Why it matters.** Story Canon treats every name here as this character. The names list in **New on Your Pages** never offers them as someone new, and Read it back and the Cast know who is meant.<!--ai--> When the Sounding Board reads your pages, it knows them too, and when it finds a name you haven't listed, it offers it here.<!--/ai--> **Who Uses It** keeps a name where it belongs: a name only one character uses tells you something about the two of them.
+
+**How to use it.**
+
+1. Click **Add a Name** (or **Add Another Name** once there is one).
+2. Type it in **The Name**.
+3. In **Who Uses It**, choose a character, **Anyone, or no one in particular**, or **Someone else (write it in)**, which opens a box marked **Who** for a group such as *The neighbors*.
+4. In **How**, a few words on when or in what spirit, if you like.
+5. Click **Keep This Name**.
+
+To change or remove a name, click it in the table. The same boxes open, with **Remove It** beside **Keep This Name**. **Cancel** closes them.
+
+**The common mistake** is putting a passing insult here as if it were a name the character answers to. It belongs here only if you want Story Canon to know who it means. Say so in **How**: *Something he says about him*.
+
+**Example.** Marisol Vega's table: *Birdie*, used by Cyrus Hale, *Every morning, since she was six*; *The Keeper*, used by *The town*, *Behind her back*.
 
 ### Character page: Who they are
 
@@ -1688,11 +1712,12 @@ Click **Suggestions waiting** at the top of the left list.
 
 **When to use it.** After you bring in a <!--ai-->chat or a <!--/ai-->planning document, and whenever the count in the left list grows. You don't have to clear it before you write.
 
-The screen has two numbered pages, with page tabs like a record's, and **All pages** at the end of the row to see both at once: <!--ai-line-->
+The screen has three numbered pages, with page tabs like a record's, and **All pages** at the end of the row to see them all at once: <!--ai-line-->
 The screen has one numbered page, **From your planning documents**: <!--noai-line-->
 
 | Page tab | What is on it |
 | --- | --- |
+| **From Your Pages (N)** | What the Sounding Board found on pages you wrote <!--ai-line--> |
 | **From the Sounding Board (N)** | Ideas the Sounding Board offered in a conversation <!--ai-line--> |
 | **From your planning documents (N)** | Ideas that came in marked as suggestions in a document<!--ai--> or chat<!--/ai--> you brought in |
 
@@ -1700,6 +1725,22 @@ The number in each tab counts what is waiting on that page, and the page number 
 The number in the tab counts what is waiting, and the page number turns ink blue when anything is. <!--noai-line-->
 
 <!--ai-->
+### Suggestions Waiting: From Your Pages
+
+On the page **From Your Pages**: what the Sounding Board found on pages you wrote (see [Writing Room: what the Sounding Board finds on your pages](#writing-room-what-the-sounding-board-finds-on-your-pages)). **Go Through Them**, in the column beside the page, opens this page. Under the line *What the Sounding Board found on pages you wrote. Each one shows the words it came from.*, it is grouped under headings, each offer with the words from your page under it:
+
+| Heading | Buttons |
+| --- | --- |
+| **Your Pages Went Another Way** | **Update the Plan**, **Keep the Plan**, **I'm Not Sure Yet** |
+| **Your Pages Answered These** | **Record It**, **Not Yet** |
+| **New Characters**, **New Places**, **New Objects** | **Add This Character** (or **Place**, or **Object**), **Not Yet**, **No** |
+| **Other Names for People You Have** | **Add to Also Called**, **Not Yet**, **No** |
+| **Facts About What You Have** and **What Your Characters Believe** | <!--canon-->**Record It**, <!--/canon-->**I'll Think About It**, **Not Yet**, **No** |
+| **Threads** and **Questions** | **Add to Questions and Ideas**, **Not Yet**, **No** |
+| **Your Pages Did What the Plan Asks** | **Good to Know** |
+
+A new record remembers the scene where it began. A belief is kept on the record of the character who holds it, such as *What Cyrus Hale believes: About Marisol: she keeps the light for the tourists*, never as a fact about the other person. **I'll Think About It** keeps a fact in pencil. **No** and **Keep the Plan** are final: that offer is never made again.
+
 ### Suggestions from the Sounding Board
 
 On the page **From the Sounding Board**: ideas the Sounding Board offered during a conversation. A suggestion can be a fact for a field, a new record (it reads *New* followed by the kind and name), or a connection (it reads *Connect:* followed by the kind of connection). Each one shows, on a slip:

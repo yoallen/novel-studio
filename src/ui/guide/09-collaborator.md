@@ -371,7 +371,7 @@ All three land you in **Conversations** with the new conversation open. (**Ask a
 4. If you like, choose a record in **Focus on… (optional)**.
 5. Click **Ask**, or press **Ctrl+Enter**. The button reads **Thinking…** while you wait.
 
-Your question and the answer appear in the conversation. Your message is signed with the name you gave in **About you** (or, if that is empty, the name in Settings under **Your name**), and the answer is signed **Collaborator**.
+Your question and the answer appear in the conversation. Your message is signed with the name you gave in **About you** (or, if that is empty, the name in Settings under **Your name**), and the answer is signed **Sounding Board**.
 
 **If the Sounding Board is off**, the place where **Ask the Sounding Board** would be says "The Sounding Board is not set up" (or "is off for this novel"), with a link, **Turn it on in Settings**, and "Nothing is sent anywhere until you do." The link opens Settings at page **4 The Sounding Board**. Nothing is broken. It is waiting for your key or your tick.
 
@@ -449,7 +449,9 @@ After an answer that left suggestions, a note appears under the **Ask** button: 
 
 **Where:** **Story Brain**, the entry called **Suggestions waiting**, near the top of the list on the left (under **Questions and ideas** and **Choices ahead**). The number beside it counts what is waiting.
 
-The screen has two numbered pages, each with its count in the page tab. Suggestions from the Sounding Board sit on the page **From the Sounding Board**. Ideas that came in from a chat or document you brought in sit on the page **From your planning documents**. ([Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet) covers this list in full.)
+The screen has three numbered pages, each with its count in the page tab. What the Sounding Board found on your pages sits on the page **From Your Pages**. Suggestions it made in a conversation sit on the page **From the Sounding Board**. Ideas that came in from a chat or document you brought in sit on the page **From your planning documents**. ([Suggestions waiting: ideas you have not taken yet](#suggestions-waiting-ideas-you-have-not-taken-yet) covers this list in full.)
+
+When it reads your pages, what it finds waits on its own page, **From Your Pages** (see [Suggestions Waiting: From Your Pages](#suggestions-waiting-from-your-pages)).
 
 Each suggestion from the Sounding Board has these buttons:
 
