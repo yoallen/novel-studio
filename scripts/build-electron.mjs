@@ -4,6 +4,7 @@ import { copyFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const edition = process.env.STORY_EDITION === 'mosaic' ? 'mosaic' : 'canon';
+let picked = 0;
 await build({
   entryPoints: ['electron/main.ts'],
   bundle: true, platform: 'node', format: 'esm', target: 'node22', packages: 'external',
@@ -12,12 +13,16 @@ await build({
     // Every import of src/edition.ts gets the build's own edition file.
     name: 'pick-edition',
     setup(b) {
+      const same = (p) => p.replace(/\\/g, '/').toLowerCase();
       b.onResolve({ filter: /(^|\/)edition(\.js)?$/ }, (args) => {
         const target = resolve(args.resolveDir, args.path.replace(/\.js$/, '') + '.ts');
-        return target === resolve('src/edition.ts') ? { path: resolve(`src/edition.${edition}.ts`) } : undefined;
+        if (same(target) !== same(resolve('src/edition.ts'))) return undefined;
+        picked++;
+        return { path: resolve(`src/edition.${edition}.ts`) };
       });
     },
   }],
 });
+if (!picked) throw new Error(`The desktop shell was built without choosing its edition (${edition}).`);
 copyFileSync('electron/preload.cjs', 'dist-electron/preload.cjs');
 console.log(`Desktop shell built: ${edition}`);

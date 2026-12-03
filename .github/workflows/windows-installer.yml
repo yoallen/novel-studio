@@ -61,6 +61,12 @@ jobs:
         shell: bash
         run: npm version --no-git-tag-version --allow-same-version "0.1.${{ github.run_number }}"
       - run: npm run build:ui
+      # The window must be built as this edition. Only src/edition.ts (the file the build swaps out) reads
+      # STORY_EDITION, so finding that word in the window means the swap did not happen.
+      - name: Check the window is ${{ matrix.name }}
+        shell: bash
+        run: |
+          if grep -lq STORY_EDITION dist/ui/assets/*.js; then echo "The window was built without choosing its edition."; exit 1; fi
       - run: npm run build:electron
       - run: npx electron-builder ${{ matrix.config }} --win nsis --publish never
       # Install it the way she will, start it, and check that her library opens and the page is served.
