@@ -4,7 +4,7 @@ import { newNovel, open, editor, heroWrite, waitSaved, TOKEN } from './helpers';
 // Add to Story Brain from the page, and New on your pages (Yolanda, 2026-12-02).
 const H = { 'x-studio-token': TOKEN, 'content-type': 'application/json' };
 const shot = (name: string) => (process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/${name}.png` : undefined);
-const PAGE = 'Sabrina Sawyer died on a Tuesday, which was rude, because Tuesday was her day off. Marcus found her first. Marcus always found things first; it was the only talent his mother ever praised. He stood in the kitchen doorway and said her name twice, the way you knock on a door you already know is locked. Uncle Ray would want to know. Marcus did not want to be the one who told him.';
+const PAGE = 'Odette Lane died on a Tuesday, which was rude, because Tuesday was her day off. Marcus found her first. Marcus always found things first; it was the only talent his mother ever praised. He stood in the kitchen doorway and said her name twice, the way you knock on a door you already know is locked. Uncle Ray would want to know. Marcus did not want to be the one who told him.';
 
 test('words on the page go to the Story Brain, and what is new waits beside the page', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -53,7 +53,7 @@ test('words on the page go to the Story Brain, and what is new waits beside the 
   const list = page.locator('.where-found');
   await expect(list.getByText('Uncle Ray')).toBeVisible();
   if (shot('f-where')) { await list.scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('f-where') }); }
-  await expect(list.getByText('Sabrina Sawyer')).toBeVisible();
+  await expect(list.getByText('Odette Lane')).toBeVisible();
   await list.locator('li', { hasText: 'Uncle Ray' }).getByRole('button', { name: 'Not a name' }).click();
   await expect(list.getByText('Uncle Ray')).toHaveCount(0);
 

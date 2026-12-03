@@ -90,7 +90,7 @@ describe('the two editions', () => {
     let { app } = await open();
     try {
       expect(JSON.parse((await app.inject({ method: 'GET', url: '/api/sounding-board', headers })).body)).toEqual({ on: false, switchable: true });
-      const p = JSON.parse((await app.inject({ method: 'POST', url: '/api/projects', headers, payload: JSON.stringify({ title: 'The Death of Sabrina Sawyer' }) })).body);
+      const p = JSON.parse((await app.inject({ method: 'POST', url: '/api/projects', headers, payload: JSON.stringify({ title: 'The Lantern House' }) })).body);
       expect((await app.inject({ method: 'GET', url: `/api/projects/${p.id}/ai`, headers })).statusCode).toBe(404);
       expect((await app.inject({ method: 'PUT', url: '/api/ai/key', headers, payload: JSON.stringify({ key: 'x' }) })).statusCode).toBe(404);
       expect((await app.inject({ method: 'POST', url: `/api/projects/${p.id}/conversations/import-chat`, headers, payload: '{}' })).statusCode).toBe(404);
@@ -137,14 +137,14 @@ describe('the two editions', () => {
     try {
       const headers = { host: `127.0.0.1:${PORT}`, 'x-studio-token': TOKEN, 'content-type': 'application/json' };
       const call = async (method: 'GET' | 'POST' | 'PATCH', url: string, body?: unknown) => JSON.parse((await app.inject({ method, url, headers, payload: body === undefined ? undefined : JSON.stringify(body) })).body);
-      const p = await call('POST', '/api/projects', { title: 'The Death of Sabrina Sawyer' });
-      const bria = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Bria' });
-      const nina = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Nina' });
-      await call('PATCH', `/api/elements/${bria.id}`, { reserved: "I've got it" });
-      await call('PATCH', `/api/elements/${nina.id}`, { reserved: "It's handled" });
+      const p = await call('POST', '/api/projects', { title: 'The Lantern House' });
+      const dee = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Dee' });
+      const ettie = await call('POST', `/api/projects/${p.id}/elements`, { kind: 'character', title: 'Ettie' });
+      await call('PATCH', `/api/elements/${dee.id}`, { reserved: "I've got it" });
+      await call('PATCH', `/api/elements/${ettie.id}`, { reserved: "It's handled" });
       const list = await call('GET', `/api/projects/${p.id}/open-decisions`);
       const titles = (list.reserved ?? []).map((r: { title: string }) => r.title);
-      expect(titles).toEqual(['Bria']);
+      expect(titles).toEqual(['Dee']);
     } finally { await app.close(); rmSync(dir, { recursive: true, force: true }); }
   });
 });

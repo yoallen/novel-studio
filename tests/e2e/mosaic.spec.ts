@@ -16,24 +16,24 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await expect(page.getByText(/tell .* about you/i)).toHaveCount(0);
   if (shot('w-library')) await page.screenshot({ path: shot('w-library') });
 
-  await newNovel(page, 'The Death of Sabrina Sawyer');
+  await newNovel(page, 'The Lantern House');
   const views = page.getByRole('navigation', { name: 'Views' });
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
   await expect(page.getByRole('tab', { name: /Loose ends/ })).toBeVisible();
   if (shot('w-home')) await page.screenshot({ path: shot('w-home') });
 
   await heroWrite(page).click(); await editor(page).click();
-  await page.keyboard.insertText('Sabrina Sawyer died on a Tuesday, which was rude, because Tuesday was her day off.');
+  await page.keyboard.insertText('Odette Lane died on a Tuesday, which was rude, because Tuesday was her day off.');
   await waitSaved(page);
   await expect(page.getByRole('button', { name: 'Ask about this scene' })).toHaveCount(0);
   if (shot('w-writing')) await page.screenshot({ path: shot('w-writing') });
 
-  const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Death of Sabrina Sawyer').id;
+  const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Lantern House').id;
   await views.getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Characters/ }).click();
-  await page.getByLabel('New Character').fill('Bria');
+  await page.getByLabel('New Character').fill('Dee');
   await page.getByRole('button', { name: 'Add character' }).click();
-  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Bria');
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Dee');
   // Mosaic & Ink's words: a Tag, and the writer's own words for how settled an idea is.
   await expect(page.getByLabel('Tag')).toBeVisible();
   await expect(page.getByText('Thinking about it (pencil)')).toBeVisible();

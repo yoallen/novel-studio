@@ -7,11 +7,11 @@ import { WritingDesk } from '../src/core/writing.js';
 let env: ReturnType<typeof freshStore>;
 afterEach(() => env?.cleanup());
 
-const PAGE = 'Sabrina Sawyer died on a Tuesday, which was rude, because Tuesday was her day off. Marcus found her first. Marcus always found things first; it was the only talent his mother ever praised. He stood in the kitchen doorway and said her name twice. Uncle Ray would want to know. Marcus did not want to be the one who told him. The Kitchen was cold. When Marcus left, Ray stayed.';
+const PAGE = 'Odette Lane died on a Tuesday, which was rude, because Tuesday was her day off. Marcus found her first. Marcus always found things first; it was the only talent his mother ever praised. He stood in the kitchen doorway and said her name twice. Uncle Ray would want to know. Marcus did not want to be the one who told him. The Kitchen was cold. When Marcus left, Ray stayed.';
 
 function setup() {
   env = freshStore();
-  const p = env.brain.createProject('The Death of Sabrina Sawyer');
+  const p = env.brain.createProject('The Lantern House');
   const ch = env.ms.addChapter(p.id as string);
   const s = env.ms.addScene(ch.id as string, { title: 'The diner', text: PAGE });
   const found = new Found(env.store, env.brain, new WritingDesk(env.store, env.brain, env.ms));
@@ -21,14 +21,14 @@ function setup() {
 describe('New on your pages', () => {
   it('offers names that match no record, and leaves out ordinary words', () => {
     const { pid, found } = setup();
-    env.brain.createElement(pid, { kind: 'character', title: 'Sabrina Sawyer' });
+    env.brain.createElement(pid, { kind: 'character', title: 'Odette Lane' });
     const names = found.names(pid);
     expect(names.map((n) => [n.name, n.count])).toEqual([['Marcus', 4], ['Uncle Ray', 2]]);
   });
 
   it('never offers a word again once she says it is not a name, or once it has a record', () => {
     const { pid, found } = setup();
-    found.notAName(pid, 'Sabrina Sawyer');
+    found.notAName(pid, 'Odette Lane');
     env.brain.createElement(pid, { kind: 'character', title: 'Marcus Bell' });
     expect(found.names(pid).map((n) => n.name)).toEqual(['Uncle Ray']);
   });

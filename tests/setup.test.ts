@@ -149,14 +149,14 @@ describe('identity in her words, and the Ackerman and Puglisi thesauri', () => {
 
   it('a blank novel can be started from six answers, all kept in pencil', () => {
     const { su, ct } = setup();
-    const pid = su.createNovel('The Death of Sabrina Sawyer').id as string;
-    const r = su.plantSeed(pid, { name: 'Sabrina Sawyer', who: 'A woman who learned to thrive but never let herself feel it.', want: 'One week off, finally.', ending: 'She forgives every Sabrina, herself included.' });
+    const pid = su.createNovel('The Lantern House').id as string;
+    const r = su.plantSeed(pid, { name: 'Odette Lane', who: 'A lighthouse painter who never sits still.', want: 'One quiet winter.', ending: 'She paints the lamp lit.' });
     const lead = env.brain.field(r.characterId!, 'goal');
     expect(lead.current).toBeNull(); // nothing decided
-    expect(lead.possibilities.map((x) => x.value)).toContain('One week off, finally.');
-    expect(env.brain.element(r.characterId!).title).toBe('Sabrina Sawyer');
+    expect(lead.possibilities.map((x) => x.value)).toContain('One quiet winter.');
+    expect(env.brain.element(r.characterId!).title).toBe('Odette Lane');
     const world = ct.storyWorld(pid) as any;
-    expect(env.brain.field(world.id, 'ending').possibilities[0]!.value).toMatch(/forgives/);
+    expect(env.brain.field(world.id, 'ending').possibilities[0]!.value).toMatch(/lamp lit/);
     expect(env.brain.project(pid).profile.seedStart).toBe('planted');
   });
 });

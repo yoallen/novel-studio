@@ -8,7 +8,7 @@ const author = { kind: 'author' as const };
 
 function book() {
   env = freshStore();
-  const pid = env.brain.createProject('The Death of Sabrina Sawyer').id as string;
+  const pid = env.brain.createProject('The Lantern House').id as string;
   const t = new StoryTime(env.store, env.brain, env.ms);
   const ch = env.ms.addChapter(pid, 'One');
   const sc = env.ms.addScene(ch.id as string, { title: 'The line at intake' });
@@ -22,22 +22,22 @@ function book() {
 describe('ages, selves, reader response and the soundtrack', () => {
   it('works out each person\'s age in a scene from the scene\'s year; a younger self keeps her fixed age', () => {
     const { t, sc, plan, say, person, pid } = book();
-    const sabrina = person('Sabrina'), nina = person('Nina');
-    say(sabrina, 'born', '1970'); say(nina, 'fixed_age', '8'); say(plan, 'story_year', '2026', 'developing');
-    for (const id of [sabrina, nina]) env.brain.link(pid, { fromId: id, toId: plan, relation: 'appears_in' });
+    const odette = person('Odette'), ettie = person('Ettie');
+    say(odette, 'born', '1970'); say(ettie, 'fixed_age', '8'); say(plan, 'story_year', '2026', 'developing');
+    for (const id of [odette, ettie]) env.brain.link(pid, { fromId: id, toId: plan, relation: 'appears_in' });
     const r = t.agesInScene(sc.id as string);
     expect(r.year).toBe(2026);
-    expect(r.people.find((p) => p.title === 'Sabrina')!.age).toBe(56);
-    expect(r.people.find((p) => p.title === 'Nina')).toMatchObject({ age: 8, how: 'fixed' });
+    expect(r.people.find((p) => p.title === 'Odette')!.age).toBe(56);
+    expect(r.people.find((p) => p.title === 'Ettie')).toMatchObject({ age: 8, how: 'fixed' });
   });
 
   it('one person, several selves: each self lists the others, youngest first', () => {
     const { t, say, person, pid } = book();
-    const sabrina = person('Sabrina'), nina = person('Nina'), bria = person('Bria');
-    say(nina, 'fixed_age', '8'); say(bria, 'fixed_age', '17');
-    env.brain.link(pid, { fromId: bria, toId: sabrina, relation: 'same_person_as' });
-    env.brain.link(pid, { fromId: nina, toId: sabrina, relation: 'same_person_as' });
-    expect(t.character(sabrina).selves.map((x) => `${x.title} ${x.age}`)).toEqual(['Nina 8', 'Bria 17']);
+    const odette = person('Odette'), ettie = person('Ettie'), dee = person('Dee');
+    say(ettie, 'fixed_age', '8'); say(dee, 'fixed_age', '17');
+    env.brain.link(pid, { fromId: dee, toId: odette, relation: 'same_person_as' });
+    env.brain.link(pid, { fromId: ettie, toId: odette, relation: 'same_person_as' });
+    expect(t.character(odette).selves.map((x) => `${x.title} ${x.age}`)).toEqual(['Ettie 8', 'Dee 17']);
   });
 
   it('the reader response map gathers the tabs aimed at in each chapter, and names the chapters with none', () => {
