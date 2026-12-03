@@ -21,7 +21,7 @@ test('she brings two characters from an older novel into a clean one, chosen one
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Marisol Vega');
-  await page.getByRole('button', { name: 'Add character' }).click();
+  await page.getByRole('button', { name: 'Add Character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Marisol Vega');
   await page.getByRole('button', { name: /^Characters/i }).click();
 

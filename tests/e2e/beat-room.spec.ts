@@ -21,7 +21,7 @@ test('a beat names itself on every page, says how much room it takes, and teache
   await expect(page.getByText('1% to 10%, several scenes')).toBeVisible();
   if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-act-one.png` }); }
   await page.getByRole('button', { name: '4. Catalyst' }).click();
-  await expect(page.locator('.record-page-head').first()).toHaveText(/About this beat: Catalyst/);
+  await expect(page.locator('.record-page-head').first()).toHaveText(/About This Beat: Catalyst/);
   await expect(page.getByText('Scene type:')).toHaveCount(0);
   const room = page.locator('.beat-room').first();
   await expect(room).toContainText('A single-scene beat.');
@@ -30,7 +30,7 @@ test('a beat names itself on every page, says how much room it takes, and teache
   await expect(page.locator('.beat-room').nth(1)).toContainText('Story Canon is not affiliated with or endorsed by Jessica Brody or Save the Cat!');
   if (process.env.SHOT_DIR) { await room.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst.png` }); await page.locator('.beat-room').nth(1).scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst-brody.png` }); }
   await page.getByRole('tab', { name: /In This Book/i }).click();
-  await expect(page.locator('.record-page-head')).toHaveText(/In this book: Catalyst/);
+  await expect(page.locator('.record-page-head')).toHaveText(/In This Book: Catalyst/);
 
   await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button').first().click();
   await page.getByRole('button', { name: 'Act Two, first half' }).click();

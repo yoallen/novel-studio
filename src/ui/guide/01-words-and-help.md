@@ -61,7 +61,7 @@ A **record** is one thing in your story that gets its own page in the **Story Br
 
 ### Kind
 
-A **kind** is the sort of record something is. Character is a kind. Place is a kind. Clue is a kind. Each record belongs to exactly one kind, which you choose when you add it (for example with **Add character** in the Story Brain).
+A **kind** is the sort of record something is. Character is a kind. Place is a kind. Clue is a kind. Each record belongs to exactly one kind, which you choose when you add it (for example with **Add Character** in the Story Brain).
 
 - **Why it matters:** the kind decides what a record offers. A character asks about goals and fears; a place asks what it is like and who is usually there.
 - **Example:** Marisol and Cyrus Hale are both of the kind *Character*. The lighthouse is of the kind *Place*.

@@ -32,7 +32,7 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await views.getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Dee');
-  await page.getByRole('button', { name: 'Add character' }).click();
+  await page.getByRole('button', { name: 'Add Character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Dee');
   // Mosaic & Ink's words: a Tag, and the writer's own words for how settled an idea is.
   await expect(page.getByLabel('Tag')).toBeVisible();

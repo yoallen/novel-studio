@@ -34,6 +34,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const [els, setEls] = useState<any[]>([]);
   const [sel, setSel] = useState<Sel>(() => { try { const s = sessionStorage.getItem('ns-brain-sel'); return s ? JSON.parse(s) : { kind: 'kind', key: 'character' }; } catch { return { kind: 'kind', key: 'character' }; } });
   const [pending, setPending] = useState<any[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [slips, setSlips] = useState<any[]>([]);
   const [showAll, setShowAll] = useState(false);
   const [newKind, setNewKind] = useState('');
@@ -49,7 +50,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const load = useCallback(async () => {
     try {
       const [k, e, p, sl] = await Promise.all([api.get(`/api/projects/${ctx.projectId}/kinds`), api.get(`/api/projects/${ctx.projectId}/elements`), api.get(`/api/projects/${ctx.projectId}/proposals`), api.get(`/api/projects/${ctx.projectId}/proposed-facts`)]);
-      setKinds(k); setEls(e); setPending(p.filter((x: any) => x.status === 'pending' || x.status === 'deferred')); setSlips(sl);
+      setKinds(k); setEls(e); setPending(p.filter((x: any) => x.status === 'pending' || x.status === 'deferred')); setSlips(sl); setLoaded(true);
       api.get(`/api/projects/${ctx.projectId}/open-decisions`).then((m) => setChoicesCount(m.stillOpen.length + m.choosing.length)).catch(() => {});
     } catch (er) { setError((er as Error).message); }
   }, [ctx.projectId]);
@@ -123,7 +124,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         {sel.kind === 'suggestions' && (<>
           <h1>Suggestions Waiting</h1>
           <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the Sounding Board, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
-          <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions Waiting" pages={[
+          {loaded && <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions Waiting" startAtFilled pages={[
             ...(HAS_AI ? [{ title: `From Your Pages (${fromPages.length})`, filled: fromPages.length > 0, content: (<>
           <p className="muted small">What the Sounding Board found on pages you wrote. Each one shows the words it came from.</p>
           <PageOffersList ctx={ctx} items={fromPages} onDone={() => void load()} />
@@ -148,7 +149,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
             </ul>
           )}
             </>) },
-          ]} />
+          ]} />}
         </>)}
         {sel.kind === 'kind' && (
           <>
@@ -164,7 +165,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && (
             <form className="row" onSubmit={addElement} style={{ marginTop: '1.5rem' }}>
               <input type="text" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="A name is enough to start" aria-label={`New ${kindLabel(sel.key)?.label ?? 'item'}`} style={{ maxWidth: 360 }} />
-              <button className="btn" type="submit">Add {kindLabel(sel.key)?.label?.toLowerCase() ?? 'item'}</button>
+              <button className="btn" type="submit">Add {kindLabel(sel.key)?.label ?? 'Item'}</button>
             </form>)}
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && (
               <div className="bring-row">

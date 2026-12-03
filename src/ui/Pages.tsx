@@ -7,10 +7,10 @@ export function openAtPage(storeKey: string, index: number) { try { sessionStora
 
 export interface PageDef { title: string; content: React.ReactNode; filled?: boolean; hidden?: boolean }
 
-export function Pages({ storeKey, pages, label, compact }: { storeKey: string; pages: PageDef[]; label: string; compact?: boolean }) {
+export function Pages({ storeKey, pages, label, compact, startAtFilled }: { storeKey: string; pages: PageDef[]; label: string; compact?: boolean; /** Open on the first page with something on it, unless she chose a page. */ startAtFilled?: boolean }) {
   const shown = pages.filter((p) => !p.hidden);
   const key = `ns-pages:${storeKey}`;
-  const [no, setNoState] = useState<number | 'all'>(() => { try { const v = sessionStorage.getItem(key); return v === 'all' ? 'all' : v ? Number(v) : 0; } catch { return 0; } });
+  const [no, setNoState] = useState<number | 'all'>(() => { try { const v = sessionStorage.getItem(key); return v === 'all' ? 'all' : v ? Number(v) : startAtFilled ? Math.max(0, shown.findIndex((p) => p.filled)) : 0; } catch { return 0; } });
   const setNo = (n: number | 'all') => { setNoState(n); try { sessionStorage.setItem(key, String(n)); } catch { /* ignore */ } };
   const current = no === 'all' ? 'all' : Math.min(no, shown.length - 1);
   if (shown.length <= 1) return <>{shown[0]?.content}</>;

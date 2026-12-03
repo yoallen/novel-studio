@@ -36,7 +36,7 @@ test('Story Brain lists, answering a question, a readable connection, and the St
   // A place connects to a scene, read from the place: "is where ... happens".
   await kinds.getByRole('button', { name: /^Places/i }).click();
   await page.getByLabel('New Place').fill("Miss Francine's garden");
-  await page.getByRole('button', { name: 'Add place' }).click();
+  await page.getByRole('button', { name: 'Add Place' }).click();
   await page.getByRole('tab', { name: /Notes and Connections/i }).click();
   await page.getByLabel('Relationship').selectOption('located_at|back');
   await page.getByLabel('Connect To').selectOption({ label: 'Opening image' });

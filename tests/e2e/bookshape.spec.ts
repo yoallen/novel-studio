@@ -26,7 +26,7 @@ test('the book map and the push are separate: beats belong to the book, the push
   const map = page.locator('.book-map');
   await expect(map).toContainText('Midpoint');
   await expect(map).not.toContainText('writing here');
-  await expect(map.locator('.writing-now')).toContainText('Where Are You Writing?');
+  await expect(map.locator('.writing-now')).toContainText('Where are you writing?');
   // She says where she is: two beats at once, out of order.
   await map.getByRole('button', { name: 'Choose' }).click();
   const chooser = map.getByRole('group', { name: 'Where Are You Writing?' });
@@ -43,7 +43,7 @@ test('the book map and the push are separate: beats belong to the book, the push
     const sets = [['Debate', 'Break into Two'], ['Opening Image', 'Catalyst'], ['Fun and Games', 'Bad Guys Close In', 'Dark Night of the Soul', 'Final Image']];
     for (const [k, set] of sets.entries()) {
       await chooser.getByRole('button', { name: 'Let Story Canon follow my scenes' }).click();
-      await expect(map.locator('.writing-now')).toContainText('Where Are You Writing?');
+      await expect(map.locator('.writing-now')).toContainText('Where are you writing?');
       for (const b of set) await chooser.getByRole('button', { name: b, exact: true }).click();
       await page.waitForTimeout(300);
       await map.locator('svg').screenshot({ path: `${process.env.SHOT_DIR}/map-case-${k + 1}.png` });
@@ -52,7 +52,7 @@ test('the book map and the push are separate: beats belong to the book, the push
     for (const b of ['Debate', 'Finale']) await chooser.getByRole('button', { name: b, exact: true }).click();
   }
   await chooser.getByRole('button', { name: 'Let Story Canon follow my scenes' }).click();
-  await expect(map.locator('.writing-now')).toContainText('Where Are You Writing?');
+  await expect(map.locator('.writing-now')).toContainText('Where are you writing?');
   await chooser.getByRole('button', { name: 'Done' }).click();
 
   // The push: 40 of 100, on its own line, with no beat on it.

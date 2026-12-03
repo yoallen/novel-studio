@@ -71,7 +71,7 @@ test('the scene plan teaches its blanks, says Saved, and the circle follows the 
   await plan.getByLabel('Central Conflict').click();
   await expect(plan.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
   await plan.getByRole('tab', { name: /About It/i }).click();
-  await expect(plan).toContainText('Done: What this scene must do');
+  await expect(plan).toContainText('Done: What This Scene Must Do');
   // Kept for you: each marker says what it means.
   await plan.getByLabel('Kept for You to Write or Decide').selectOption('Mine to choreograph');
   await expect(plan).toContainText('You stage the movement');

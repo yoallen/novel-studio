@@ -146,7 +146,7 @@ Click a kind in the left list, and its list page opens on the right. From top to
    - on the right, in small gray type, how many facts on it are decided, developing and still open, such as *18 decided, 6 developing, 6 still open*;
    - under the name, a few telling facts in small type, such as *Narrative importance: main Role: Lead*. The label is gray and the fact is dark.
 5. **Records inside records.** A record that belongs inside another of the same kind sits indented under it (the Finale's five steps under the Finale beat). A record that belongs to a record of another kind names its owner first: each hidden move under Secret Operations starts with the name of the character who makes it.
-6. **The add box** at the bottom: a text box that says *A name is enough to start*, and a button named for the kind, such as **Add character** or **Add kept line**. (The Story World has no add box once it exists, because a book has only one.)
+6. **The add box** at the bottom: a text box that says *A name is enough to start*, and a button named for the kind, such as **Add Character** or **Add Kept Line**. (The Story World has no add box once it exists, because a book has only one.)
 7. **Bring From Another Novel**, under the add box, for copying records you choose from another novel on your shelf. See [Bringing a Record From Another Novel](#bringing-a-record-from-another-novel).
 
 *None yet.* in place of the rows means this kind has no records.
@@ -162,7 +162,7 @@ Click a kind in the left list, and its list page opens on the right. From top to
 1. Click the kind in the left list.
 2. Scroll to the bottom of the list page.
 3. Type a name in the box. A name is enough. You can fill in everything else later, or never.
-4. Click the button (**Add character**, **Add place** and so on).
+4. Click the button (**Add Character**, **Add Place** and so on).
 
 The new record's page opens right away, ready for you.
 
@@ -172,7 +172,7 @@ The new record's page opens right away, ready for you.
 
 **Adding a beat here.** On the Beats page, under the add box, a note says that a beat you add here joins the Board after the last beat, and that to change the beat sheet itself you use **My Methods**, with an **Open My Methods** link. **My Methods** is the screen where you build methods of your own, including their beats; it is where you change the beats of a beat sheet you made yourself. Choosing which beat sheet your novel uses, or switching to another, happens in Novel Setup or Narrative Zoom, as [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel) explains. Add a beat here only for a one-off turn in this book.
 
-**Example.** While drafting the harbor chapter, Marisol's writer realizes the ferry pilot will matter later. She clicks **Characters**, types "Tomás the ferry pilot" in the box, and clicks **Add character**. That's all. Three weeks later she connects him to the storm scene.
+**Example.** While drafting the harbor chapter, Marisol's writer realizes the ferry pilot will matter later. She clicks **Characters**, types "Tomás the ferry pilot" in the box, and clicks **Add Character**. That's all. Three weeks later she connects him to the storm scene.
 
 ### Bringing a Record From Another Novel
 
@@ -894,7 +894,7 @@ A character record holds everything you know about one person in your story: the
 ### Starting and Opening a Character
 
 - **To open a character:** click **Story Brain**, then **Characters** in the left list, then the character's name.
-- **To start one:** on the Characters list, type a name in the box at the bottom (*A name is enough to start*) and click **Add character**. The new record opens on its first page, **Who They Are**.
+- **To start one:** on the Characters list, type a name in the box at the bottom (*A name is enough to start*) and click **Add Character**. The new record opens on its first page, **Who They Are**.
 - **Plant the Seed**, offered on a brand-new novel's home page, also starts your lead character from a few short questions, all in pencil (see [Where Was I? Your Novel's Home Page](#where-was-i-your-novels-home-page)). Its answers land on the character as **Who They Are**, **Role** (*Lead*), **Goal**, **Conflict** and **What They Stand to Lose**, and its guess at the ending goes to the Story World.
 
 The Characters list shows, for each person, how many facts are decided, developing and still open, and a few telling facts such as *Narrative importance: main*.

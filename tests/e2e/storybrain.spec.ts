@@ -42,7 +42,7 @@ test('a character holds competing possibilities, decisions with history, and ide
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Kevin Wickley');
-  await page.getByRole('button', { name: 'Add character' }).click();
+  await page.getByRole('button', { name: 'Add Character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Kevin Wickley');
   await page.getByRole('button', { name: 'Identity' }).click();
   await expect(page.getByText('Not yet specified').first()).toBeVisible();

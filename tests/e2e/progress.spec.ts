@@ -38,6 +38,6 @@ test('drafting progress: a push and a daily goal, tracked day by day on Where wa
   await expect(today).toHaveAttribute('data-mark', 'ink');
   await expect(today).toHaveAttribute('aria-label', /7 words, goal met/);
   await expect(progress).toContainText('So Far7 of 50');
-  await expect(progress).toContainText('Days in a row1');
+  await expect(progress).toContainText('Days in a Row1');
   await expect(progress).toContainText('about 7 a day after today, 7 days left');
 });
