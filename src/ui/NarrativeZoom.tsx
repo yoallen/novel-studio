@@ -254,7 +254,7 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
           { title: 'Where It Sits', filled: !!view.placement.decided, content: (
       <div className="cols">
         <section><h3>Placement</h3>
-          {view.placement.decided ? <p className="small st fact-line" data-s="established">Decided: <button className="btn link small" style={{ padding: 0 }} onClick={() => go({ level: 'beat', id: view.placement.decided.beatId })}>{view.placement.decided.name}</button></p> : <p className="small muted">Not on a beat yet.</p>}
+          {view.placement.decided ? <p className="small st fact-line" data-s="established">Decided: <button className="btn link small" style={{ padding: 0 }} onClick={() => go({ level: 'beat', id: view.placement.decided.beatId })}>{view.placement.decided.name}</button></p> : <p className="small muted">Not on a Beat Yet.</p>}
           {view.placement.candidates.map((c: any) => <p key={c.statementId} className="small st" data-s="developing">Might go at <button className="btn link small" style={{ padding: 0 }} onClick={() => go({ level: 'beat', id: c.beatId })}>{c.name}</button></p>)}
         </section>
         {view.pov && <section><h3>Viewpoint</h3><button className="btn link" onClick={() => go(view.pov.node)}>{view.pov.label}</button></section>}
@@ -666,7 +666,7 @@ export function Stuck({ ctx, onClose, fromSceneId, onShowBeat }: { ctx: Ctx; onC
           {detail?.def?.description && <section className="stuck-teach"><h3 className="small">What This Beat Does</h3><p className="small" style={{ whiteSpace: 'pre-wrap' }}>{detail.def.description}</p></section>}
           {detail?.def?.example && <SheetExample text={detail.def.example} from={detail.def.exampleFrom} />}
           <label className="field" style={{ marginTop: '1rem' }}><span>One Sentence of What Happens at This Beat</span><input type="text" value={line} onChange={(e) => setLine(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void save()} /></label>
-          <div className="row"><button className="btn write" onClick={() => void save()}>Save the Sentence</button>{saved && <span role="status" className="small">Saved. That counts. It is on the beat {saved.name}, in pencil under "What it is (your plan)". {onShowBeat && <button className="btn link small" onClick={() => onShowBeat(saved.beatId)}>See It There</button>}</span>}</div>
+          <div className="row"><button className="btn write" onClick={() => void save()}>Save the Sentence</button>{saved && <span role="status" className="small">Saved. That counts. It is on the beat {saved.name}, in pencil under "What It Is (Your Plan)". {onShowBeat && <button className="btn link small" onClick={() => onShowBeat(saved.beatId)}>See It There</button>}</span>}</div>
           <div className="section small">
             <p className="muted">Or the next smallest step:</p>
             <div className="row"><button className="btn small" onClick={() => { onClose(); ctx.go('brain'); }}>Fill In One Line About a Character</button><button className="btn small" onClick={() => { onClose(); ctx.capture(); }}>Write one line in a narrator's voice, complaining about anything</button></div>

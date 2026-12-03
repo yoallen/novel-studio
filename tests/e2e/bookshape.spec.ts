@@ -20,7 +20,7 @@ test('the book map and the push are separate: beats belong to the book, the push
   await editor(page).click();
   await page.keyboard.type(Array.from({ length: 40 }, (_, i) => `w${i}`).join(' ') + '.');
   await waitSaved(page);
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
 
   // The map goes by where she is writing, never by word count: nothing is written in a beat yet, so all is pencil.
   const map = page.locator('.book-map');
@@ -34,8 +34,8 @@ test('the book map and the push are separate: beats belong to the book, the push
   await expect(map.locator('.writing-now')).toContainText('Writing now: Debate');
   await chooser.getByRole('button', { name: 'Finale' }).click();
   await expect(map.locator('.writing-now')).toContainText('Debate and Finale');
-  await expect(map.getByRole('img', { name: /Writing now: Debate and Finale/ })).toContainText('writing here');
-  await expect(map.getByRole('img', { name: /Writing now: Debate and Finale/ })).toContainText('and here');
+  await expect(map.getByRole('img', { name: /Writing now: Debate and Finale/i })).toContainText('writing here');
+  await expect(map.getByRole('img', { name: /Writing now: Debate and Finale/i })).toContainText('and here');
   if (process.env.SHOT_DIR) {
     await page.setViewportSize({ width: 1440, height: 1100 });
     await map.screenshot({ path: `${process.env.SHOT_DIR}/map-writing-now.png` });
@@ -56,7 +56,7 @@ test('the book map and the push are separate: beats belong to the book, the push
   await chooser.getByRole('button', { name: 'Done' }).click();
 
   // The push: 40 of 100, on its own line, with no beat on it.
-  const push = page.getByRole('img', { name: /^Nothing Push: 40 of 100 words/ });
+  const push = page.getByRole('img', { name: /^Nothing Push: 40 of 100 words/i });
   await expect(push).toContainText('halfway');
   await expect(push).toContainText('goal, 100 words');
   await expect(push).toContainText('you are here, day 2');
@@ -67,14 +67,14 @@ test('the book map and the push are separate: beats belong to the book, the push
   // A target length shows in the heading only; it never moves her on the map.
   await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { targetWords: 1000 } });
   await page.reload();
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
   await expect(map.locator('h3')).toHaveText('Your Book Map, 40 of 1,000 words');
   await expect(map).not.toContainText('writing here');
   // The map sits above Next.
   const mapTop = (await map.boundingBox())!.y, nextTop = (await page.locator('.hero').boundingBox())!.y;
   expect(mapTop).toBeLessThan(nextTop);
   await expect(page.locator('.tally')).toHaveCount(0);
-  await expect(page.getByRole('list', { name: /^Words each day/ }).getByRole('listitem')).toHaveCount(30);
+  await expect(page.getByRole('list', { name: /^Words each day/i }).getByRole('listitem')).toHaveCount(30);
   // One pen for the coach's titles; Caslon italic in plum for its sentences.
   expect(await page.locator('.coach-note h3').evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Just Another Hand');
   expect(await page.locator('.coach-body').last().evaluate((e) => getComputedStyle(e).fontStyle)).toBe('italic');
@@ -89,7 +89,7 @@ test('finishing a draft: a button she has to mean, the coach says so for a week,
   await editor(page).click();
   await page.keyboard.insertText('A short draft, finished whenever she says so.');
   await waitSaved(page);
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
   const map = page.locator('.book-map');
   // There from the day the book is made: Story Canon never guesses when a draft is done.
   await map.getByRole('button', { name: 'I Finished This Draft' }).click();
@@ -101,6 +101,6 @@ test('finishing a draft: a button she has to mean, the coach says so for a week,
   await map.getByRole('button', { name: "Yes, I'm Finished With This Draft" }).click();
   await expect(map.locator('.finished-note')).toContainText('You finished the first draft of Done Book');
   if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1100 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/finished.png` }); }
-  await page.getByRole('tab', { name: /The Shelf/ }).click();
+  await page.getByRole('tab', { name: /The Shelf/i }).click();
   await expect(page.locator('.ms-say')).toContainText('First draft finished');
 });

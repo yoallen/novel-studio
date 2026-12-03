@@ -20,7 +20,7 @@ test('setup groups: tense keeps one answer, and her own tone stays under Tone', 
   await page.getByRole('region', { name: 'Plant the Seed' }).getByRole('button', { name: 'Not Now' }).click();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Open Novel Setup' }).click();
-  await page.getByRole('tab', { name: /How the Story Is Told/ }).click();
+  await page.getByRole('tab', { name: /How the Story Is Told/i }).click();
   const told = page.getByRole('region', { name: 'Narrative Characteristics' });
   const tense = told.getByRole('group', { name: 'Tense' });
   await tense.getByLabel('Past Tense').click();
@@ -32,5 +32,5 @@ test('setup groups: tense keeps one answer, and her own tone stays under Tone', 
   await tone.getByRole('button', { name: 'Add Your Own' }).click();
   await tone.getByLabel('Your own tone').fill('Aching');
   await tone.getByRole('button', { name: 'Add', exact: true }).click();
-  await expect(tone.getByLabel(/Aching/)).toBeChecked();
+  await expect(tone.getByLabel(/Aching/i)).toBeChecked();
 });

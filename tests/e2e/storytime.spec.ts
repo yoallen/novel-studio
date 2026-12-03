@@ -8,9 +8,9 @@ test('interview a character, then see the reader response map and soundtrack', a
   await seed.getByLabel('Who Is This Story About?').fill('Carlton');
   await seed.getByRole('button', { name: 'Plant It' }).click();
   await page.getByText('Carlton', { exact: true }).first().click();
-  await page.getByRole('tab', { name: /Interview/ }).click();
+  await page.getByRole('tab', { name: /Interview/i }).click();
   const iv = page.getByRole('region', { name: 'Interview' });
-  await iv.getByRole('button', { name: /villain interview/ }).click();
+  await iv.getByRole('button', { name: /villain interview/i }).click();
   const q = iv.getByLabel('What makes you cry?');
   await q.fill('Nothing. I make other people cry.');
   await q.blur();
@@ -46,12 +46,12 @@ test('a scene with a year shows who is in it and how old', async ({ page, reques
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Where was I' }).click();
   await page.locator('.hero').getByRole('button', { name: 'Write' }).click();
   const plan = page.getByRole('complementary', { name: 'Scene Plan' });
-  await plan.getByRole('tab', { name: /About It/ }).click();
+  await plan.getByRole('tab', { name: /About It/i }).click();
   await plan.getByRole('combobox', { name: 'Viewpoint Character' }).selectOption({ label: 'Tabitha' });
-  await plan.getByRole('tab', { name: /The Plan/ }).click();
-  const year = plan.getByLabel(/^Year/);
+  await plan.getByRole('tab', { name: /The Plan/i }).click();
+  const year = plan.getByLabel(/^Year/i);
   await year.fill('2026');
   await year.blur();
-  await plan.getByRole('tab', { name: /About It/ }).click();
+  await plan.getByRole('tab', { name: /About It/i }).click();
   await expect(plan.getByRole('region', { name: 'Who Is Here, and How Old' })).toContainText('Tabitha, 50');
 });

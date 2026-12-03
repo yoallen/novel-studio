@@ -429,7 +429,7 @@ A brand-new second computer has no novels yet, so you cannot open Settings insid
 3. Scroll to **Your Other Computers**, below **Your Novels**.
 4. In **Call This Computer**, type a different name, such as *Office PC*.
 5. Click **Choose the Shared Folder** and pick **the same folder** you chose on the first computer (the folder you chose, not the **Story Canon shared** folder inside it).
-6. A message says "Sharing is on. Novels your other computer has shared appear in this Library under On your other computers. Bring each one here once, and from then on it stays one book on both computers."
+6. A message says "Sharing is on. Novels your other computer has shared appear in this Library under On Your Other Computers. Bring each one here once, and from then on it stays one book on both computers."
 7. Just above **Your Other Computers**, a list headed **On Your Other Computers** appears, with the line "Shared from another computer and not on this one yet. Bring one here and the two stay one book." Each novel shows its title, which computer shared it and when ("from Laptop, Tue 3:25 PM"), and **Bring to This Computer**.
 8. Click **Bring to This Computer** beside a novel. It says *Bringing it…*, then the novel opens. Do this once for each novel.
 

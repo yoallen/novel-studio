@@ -40,7 +40,7 @@ I'm keeping that for the book!  Anthony would be a notebook wielding fool too!
 test('a character holds competing possibilities, decisions with history, and identity that is never assumed (R-A-023, R-A-027, R-A-071)', async ({ page }) => {
   await newNovel(page, 'Brain One');
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Characters/ }).click();
+  await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Kevin Wickley');
   await page.getByRole('button', { name: 'Add character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Kevin Wickley');
@@ -48,13 +48,13 @@ test('a character holds competing possibilities, decisions with history, and ide
   await expect(page.getByText('Not yet specified').first()).toBeVisible();
 
   // A new arc asks what it is about, then opens on its own page to be filled in.
-  await page.getByRole('tab', { name: /Arc$/ }).click();
+  await page.getByRole('tab', { name: /Arc$/i }).click();
   await page.getByRole('button', { name: 'Add an Arc' }).click();
   await page.getByRole('button', { name: 'Add the Arc' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Kevin Wickley: arc 1');
   const lie = page.locator('div').filter({ has: page.getByText('Lie', { exact: true }) }).last();
   for (const v of ['If I let my guard down, I could lose everything again.', 'If I am not in control, everything I have worked for can be taken away.']) {
-    await page.locator('strong', { hasText: /^Lie$/ }).locator('..').getByRole('button', { name: 'Add' }).click();
+    await page.locator('strong', { hasText: /^Lie$/i }).locator('..').getByRole('button', { name: 'Add' }).click();
     await page.getByRole('textbox', { name: 'Lie', exact: true }).fill(v);
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByText(v)).toBeVisible();
@@ -64,10 +64,10 @@ test('a character holds competing possibilities, decisions with history, and ide
   await page.getByText('If I let my guard down').locator('..').getByRole('button', { name: 'Decide This' }).click();
   await expect(page.locator('.st[data-s="established"]', { hasText: 'If I let my guard down' })).toBeVisible();
   await expect(page.locator('.st[data-s="developing"]', { hasText: 'If I am not in control' })).toBeVisible();
-  await page.getByRole('button', { name: /Back to Kevin Wickley/ }).click();
+  await page.getByRole('button', { name: /Back to Kevin Wickley/i }).click();
   await expect(page.locator('.st[data-s="established"]', { hasText: 'If I let my guard down' })).toBeVisible();
 
-  await page.getByRole('tab', { name: /guardrails/ }).click();
+  await page.getByRole('tab', { name: /guardrails/i }).click();
   await page.getByRole('textbox', { name: 'Add a Guardrail' }).fill('Kevin is never written as a fool; the comedy is his pride, not his intelligence.');
   await page.getByRole('textbox', { name: 'Add a Guardrail' }).press('Enter');
   await expect(page.getByText('never written as a fool')).toBeVisible();
@@ -98,15 +98,15 @@ test('a conversation comes in word for word; a line is kept in one action and ha
 
   // The question the assistant raised waits apart from hers.
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Questions and Ideas/ }).click();
-  await page.getByRole('tab', { name: /^\d+\s*Questions an AI raised \(1\)$/ }).click();
+  await page.getByRole('button', { name: /^Questions and Ideas/i }).click();
+  await page.getByRole('tab', { name: /^\d+\s*Questions an AI raised \(1\)$/i }).click();
   await expect(page.getByRole('heading', { name: 'Questions an AI Raised' })).toBeVisible();
   await page.getByRole('button', { name: 'Make It One of My Questions' }).click();
   await expect(page.getByRole('heading', { name: 'Questions an AI Raised' })).toHaveCount(0);
 
   // The kept line knows where it came from.
-  await page.getByRole('button', { name: /^Kept Lines/ }).click();
-  await page.getByRole('button', { name: /First of all/ }).click();
+  await page.getByRole('button', { name: /^Kept Lines/i }).click();
+  await page.getByRole('button', { name: /First of all/i }).click();
   await expect(page.getByText('Written by CHATGPT, kept by you, placement open')).toBeVisible();
   await page.getByRole('button', { name: 'Where Did This Come From?' }).click();
   await expect(page.getByRole('dialog')).toContainText('Kevin, 10-14 evening, message 2, CHATGPT');
@@ -139,9 +139,9 @@ test('a suggestion waits until she answers it, and "not yet" keeps it waiting (R
   const anthony = await (await request.post(`/api/projects/${pid}/elements`, { headers: h, data: { kind: 'character', title: 'Anthony Vernon' } })).json();
   await request.post(`/api/projects/${pid}/proposals`, { headers: h, data: { origin: 'assistant', kind: 'statement', target: { elementId: anthony.id, field: 'humor' }, after: { value: 'Expressive, physical, the epitome of code-switching' } } });
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Suggestions waiting 1/ }).click();
+  await page.getByRole('button', { name: /^Suggestions waiting 1/i }).click();
   await page.getByRole('button', { name: 'Not Yet' }).click();
-  await page.getByRole('button', { name: /^Characters/ }).click();
+  await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByRole('button', { name: 'Anthony Vernon' }).click();
   await expect(page.getByText('you said not yet')).toBeVisible();
   await page.getByRole('button', { name: 'Accept as Decided' }).click();

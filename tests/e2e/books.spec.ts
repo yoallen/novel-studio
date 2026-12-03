@@ -15,18 +15,18 @@ test('several books at different stages; switching keeps each one\'s place; a dr
   await page.keyboard.type('Kevin said it was not his fault.');
   await waitSaved(page);
 
-  await page.getByRole('button', { name: /Book Drafting/ }).click();
-  await page.getByRole('menuitem', { name: /Book Plotting/ }).click();
-  await expect(page.getByRole('button', { name: /Book Plotting/ })).toBeVisible();
-  await page.getByRole('button', { name: /Book Plotting/ }).click();
-  await page.getByRole('menuitem', { name: /Book Drafting/ }).click();
+  await page.getByRole('button', { name: /Book Drafting/i }).click();
+  await page.getByRole('menuitem', { name: /Book Plotting/i }).click();
+  await expect(page.getByRole('button', { name: /Book Plotting/i })).toBeVisible();
+  await page.getByRole('button', { name: /Book Plotting/i }).click();
+  await page.getByRole('menuitem', { name: /Book Drafting/i }).click();
   await page.getByRole('button', { name: 'Return to Writing' }).or(heroWrite(page)).first().click();
   await expect(editor(page)).toContainText('not his fault');
 
   await nav(page).getByRole('button', { name: 'Where was I' }).click();
   await page.getByRole('button', { name: 'Drafts' }).click();
   await page.getByRole('button', { name: 'This Draft Is Done' }).click();
-  await page.getByRole('button', { name: /Keep first draft and start the next/ }).click();
+  await page.getByRole('button', { name: /Keep first draft and start the next/i }).click();
   await expect(page.getByRole('status')).toContainText('You are now in the second draft.');
   await page.getByRole('button', { name: 'Compare With Now' }).click();
   await expect(page.getByRole('region', { name: 'Comparison' })).toContainText('0 scenes changed');
@@ -41,7 +41,7 @@ test('several books at different stages; switching keeps each one\'s place; a dr
 test('a method of her own, from any teacher, with its own beats, becomes a novel\'s beat sheet', async ({ page }) => {
   await newNovel(page, 'Method Book');
   await nav(page).getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /All My Novels/ }).click();
+  await page.getByRole('tab', { name: /All My Novels/i }).click();
   await page.getByRole('button', { name: 'Open My Methods' }).click();
   await page.getByRole('button', { name: 'Make a Method of My Own' }).click();
   await page.getByLabel('Name', { exact: true }).fill('Fichtean Curve');
@@ -52,13 +52,13 @@ test('a method of her own, from any teacher, with its own beats, becomes a novel
   await page.getByRole('button', { name: 'Save This Method' }).click();
   await expect(page.getByRole('status')).toContainText('Fichtean Curve is saved.');
   await page.getByRole('button', { name: 'Novel Setup' }).click();
-  await page.getByRole('tab', { name: /My Storytelling Toolkit/ }).click();
+  await page.getByRole('tab', { name: /My Storytelling Toolkit/i }).click();
   const kit = page.getByRole('region', { name: 'Storytelling Toolkit' });
-  await kit.getByLabel(/Fichtean Curve/).click();
-  await expect(kit.getByLabel(/Fichtean Curve/)).toBeChecked();
+  await kit.getByLabel(/Fichtean Curve/i).click();
+  await expect(kit.getByLabel(/Fichtean Curve/i)).toBeChecked();
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Board' }).click();
-  await expect(page.getByRole('main').getByRole('button', { name: /First crisis/ })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('button', { name: /First crisis/i })).toBeVisible();
   // The strip above the page follows the new spine too.
-  await expect(page.getByRole('group', { name: /Story Strip/ }).getByRole('button', { name: 'First crisis' })).toBeAttached();
+  await expect(page.getByRole('group', { name: /Story Strip/i }).getByRole('button', { name: 'First crisis' })).toBeAttached();
 });

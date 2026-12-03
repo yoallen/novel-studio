@@ -21,13 +21,13 @@ test('viewpoint: a chapter viewpoint flows to its scenes; a second head is asked
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Viewpoint' }).click();
   await page.getByRole('combobox', { name: 'Viewpoint' }).first().selectOption({ label: 'Kevin' });
-  await expect(page.getByLabel('Viewpoint character for Scene 1')).toContainText('Kevin (from chapter)');
+  await expect(page.getByLabel('Viewpoint character for Scene 1')).toContainText('Kevin (From Chapter)');
   await page.getByLabel('Second viewpoint for Scene 1').selectOption({ label: 'Anthony' });
   await page.getByRole('tab', { name: 'Story Review' }).click();
-  await expect(page.getByText(/lists more than one viewpoint \(Kevin, Anthony\)/)).toBeVisible();
+  await expect(page.getByText(/lists more than one viewpoint \(Kevin, Anthony\)/i)).toBeVisible();
   await page.getByLabel('Your Reason').first().fill('The fence argument is the one scene shared on purpose.');
   await page.getByRole('button', { name: "It's Intentional" }).first().click();
-  await expect(page.getByText(/lists more than one viewpoint/).first()).toBeVisible();
+  await expect(page.getByText(/lists more than one viewpoint/i).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Your Answers' })).toBeVisible();
   await expect(page.getByText('Intentional: The fence argument is the one scene shared on purpose.')).toBeVisible();
   await expect(page.getByText('No open questions.')).toBeVisible();
@@ -55,7 +55,7 @@ test('continuity counts planned scene cards and a clue\'s own words, marks plann
   await expect(how).toContainText('Where It Comes From');
   await expect(page.getByRole('table', { name: 'Who Is Where' })).toContainText('Not on a Beat Yet');
   await expect(page.getByRole('button', { name: 'Kevin, in the scene (your records), The cruel exchange' })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /^\d+\s*The Bechdel test$/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^\d+\s*The Bechdel test$/i })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Setups and Payoffs' }).click();
   const row = page.getByRole('row').filter({ hasText: 'No grave marker' });
@@ -64,6 +64,6 @@ test('continuity counts planned scene cards and a clue\'s own words, marks plann
   await expect(row).toContainText('planned, no beat yet');
 
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /Secret Operations/ }).first().click();
+  await page.getByRole('button', { name: /Secret Operations/i }).first().click();
   await expect(page.getByRole('button', { name: 'Dumps fish guts' })).toBeVisible();
 });

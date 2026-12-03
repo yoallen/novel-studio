@@ -19,7 +19,7 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await newNovel(page, 'The Lantern House');
   const views = page.getByRole('navigation', { name: 'Views' });
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: /Loose Ends/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /Loose Ends/i })).toBeVisible();
   if (shot('w-home')) await page.screenshot({ path: shot('w-home') });
 
   await heroWrite(page).click(); await editor(page).click();
@@ -30,7 +30,7 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
 
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Lantern House').id;
   await views.getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Characters/ }).click();
+  await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Dee');
   await page.getByRole('button', { name: 'Add character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Dee');
@@ -42,16 +42,16 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   if (shot('w-record')) await page.screenshot({ path: shot('w-record') });
 
   await views.getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByRole('tab', { name: /About You/ })).toHaveCount(0);
-  await page.getByRole('tab', { name: /Writing/ }).click();
+  await expect(page.getByRole('tab', { name: /About You/i })).toHaveCount(0);
+  await page.getByRole('tab', { name: /Writing/i }).click();
   await expect(page.getByRole('heading', { name: "I've Got It" })).toBeVisible();
   await expect(page.getByText('Shown instead of "Thinking About It"')).toBeVisible();
   if (shot('w-tag-settings')) { await page.getByRole('heading', { name: "I've Got It" }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-tag-settings') }); }
-  await page.getByRole('tab', { name: /The Sounding Board/ }).click();
+  await page.getByRole('tab', { name: /The Sounding Board/i }).click();
   const board = page.locator('#set-collab');
   await expect(board.getByText('Off', { exact: true })).toBeVisible();
   await expect(board.getByText('Use it responsibly.')).toBeVisible();
-  await expect(page.getByText(/Mosaic & Ink, version/)).toBeVisible();
+  await expect(page.getByText(/Mosaic & Ink, version/i)).toBeVisible();
   if (shot('w-settings')) await page.screenshot({ path: shot('w-settings') });
 
   await views.getByRole('button', { name: 'Help' }).click();
@@ -69,7 +69,7 @@ test('Turning the Sounding Board on brings every part of it, and turning it off 
   await newNovel(page, 'The Sounding Board Test');
   const views = page.getByRole('navigation', { name: 'Views' });
   await views.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /The Sounding Board/ }).click();
+  await page.getByRole('tab', { name: /The Sounding Board/i }).click();
   await page.getByRole('button', { name: 'Turn On the Sounding Board' }).click();
   const ask = page.getByRole('dialog', { name: 'Turn On the Sounding Board?' });
   await expect(ask).toBeVisible();
@@ -83,8 +83,8 @@ test('Turning the Sounding Board on brings every part of it, and turning it off 
   const board = page.locator('#set-collab');
   await expect(board.getByText('On', { exact: true })).toBeVisible();
   await expect(board.getByLabel('Claude API Key')).toBeVisible();
-  await expect(board.getByLabel(/Use the Sounding Board with The Sounding Board Test/)).toBeVisible();
-  await expect(page.getByRole('tab', { name: /About You/ })).toBeVisible();
+  await expect(board.getByLabel(/Use the Sounding Board with The Sounding Board Test/i)).toBeVisible();
+  await expect(page.getByRole('tab', { name: /About You/i })).toBeVisible();
   await expect(views.getByRole('button', { name: 'Conversations' })).toBeVisible();
   if (shot('w-board-on')) { await board.getByRole('button', { name: 'Turn Off the Sounding Board' }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-board-on') }); }
   expect((await (await request.get('/api/sounding-board', { headers: H })).json()).on).toBe(true);
@@ -92,5 +92,5 @@ test('Turning the Sounding Board on brings every part of it, and turning it off 
   await board.getByRole('button', { name: 'Turn Off the Sounding Board' }).click();
   await expect(page.locator('#set-collab').getByText('Off', { exact: true })).toBeVisible();
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: /About You/ })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /About You/i })).toHaveCount(0);
 });

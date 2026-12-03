@@ -42,14 +42,14 @@ test('words on the page go to the Story Brain, and what is new waits beside the 
   await expect(found).toBeVisible({ timeout: 8000 });
   await expect(found.getByText('Uncle Ray')).toBeVisible();
   await expect(found.getByText('Marcus', { exact: true })).toHaveCount(0);
-  await expect(found.getByText(/no plan line/)).toBeVisible();
+  await expect(found.getByText(/no plan line/i)).toBeVisible();
   if (shot('f-found')) await page.screenshot({ path: shot('f-found') });
   await found.getByRole('button', { name: 'Later' }).click();
   await expect(found).toHaveCount(0);
 
   // It waits on Where was I?, page 2, until she goes through it.
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.getByRole('tab', { name: /Loose ends|Still open/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
+  await page.getByRole('tab', { name: /Loose ends|Still open/i }).click();
   const list = page.locator('.where-found');
   await expect(list.getByText('Uncle Ray')).toBeVisible();
   if (shot('f-where')) { await list.scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('f-where') }); }
@@ -59,7 +59,7 @@ test('words on the page go to the Story Brain, and what is new waits beside the 
 
   // The choice of when, on page 3 of Settings, remembers what she picked.
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /Writing/ }).click();
+  await page.getByRole('tab', { name: /Writing/i }).click();
   const when = page.getByRole('radiogroup', { name: 'When to Show What Was Found' });
   await expect(when.getByLabel('At the End of Each Scene')).toBeChecked();
   if (shot('f-settings')) { await when.scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('f-settings') }); }

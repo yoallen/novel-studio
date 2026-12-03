@@ -16,14 +16,14 @@ test('work done on the other computer comes in with one click, and the Surface s
     await newNovel(page, 'Shared Book');
     await heroWrite(page).click();
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    await page.getByRole('tab', { name: /Other Computers and Backups/i }).click();
     const sync = page.getByRole('region', { name: 'Your Other Computers' });
     await sync.getByLabel('Call This Computer').fill('Laptop');
     await sync.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
     await sync.getByRole('button', { name: 'Share Through This Folder' }).click();
     await expect(sync).toContainText('This computer is Laptop');
     await expect(sync).toContainText('No other computer has joined yet');
-    await expect(sync.getByRole('checkbox', { name: /Ask me before bringing in work/ })).toBeChecked();
+    await expect(sync.getByRole('checkbox', { name: /Ask me before bringing in work/i })).toBeChecked();
 
     // The Surface brings the novel in, writes a scene at lunch, and shares it.
     const store = new Store(join(surfaceDir, 'lib.sqlite3'));
@@ -73,7 +73,7 @@ test('when both computers changed a novel, she chooses the main version and the 
   try {
     await newNovel(page, 'Fork Book');
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    await page.getByRole('tab', { name: /Other Computers and Backups/i }).click();
     const box = page.getByRole('region', { name: 'Your Other Computers' });
     await box.getByLabel('Call This Computer').fill('Laptop');
     await box.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
@@ -114,7 +114,7 @@ test('notes from the road arrive from the shared folder', async ({ page }) => {
   try {
     await newNovel(page, 'Road Book');
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    await page.getByRole('tab', { name: /Other Computers and Backups/i }).click();
     const sync = page.getByRole('region', { name: 'Your Other Computers' });
     await sync.getByLabel('Call This Computer').fill('Laptop');
     await sync.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
@@ -130,7 +130,7 @@ test('notes from the road arrive from the shared folder', async ({ page }) => {
     await page.reload();
     await expect(page.getByRole('status').filter({ hasText: 'A note from the road came in' })).toBeVisible({ timeout: 15_000 });
     await views.getByRole('button', { name: 'Where was I' }).click();
-    await page.getByRole('tab', { name: /Still Open/ }).click();
+    await page.getByRole('tab', { name: /Still Open/i }).click();
     await expect(page.getByText('Francine names every tomato plant.')).toBeVisible();
     await page.reload();
     await views.getByRole('button', { name: 'Where was I' }).click();

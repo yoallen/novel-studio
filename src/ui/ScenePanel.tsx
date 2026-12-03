@@ -98,7 +98,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
         <section className="section from-card" aria-label="From the Card">
           <h3>From the Card</h3>
           <dl className="card-plan">
-            <div><dt>Beat</dt><dd>{c.card.beat ? c.card.beat.name : c.card.mightGo.length ? `Might go at ${c.card.mightGo.map((b: any) => b.name).join(' or ')}` : 'Not on a beat yet'}</dd></div>
+            <div><dt>Beat</dt><dd>{c.card.beat ? c.card.beat.name : c.card.mightGo.length ? `Might go at ${c.card.mightGo.map((b: any) => b.name).join(' or ')}` : 'Not on a Beat Yet'}</dd></div>
             {c.card.fields.map((f: any) => <div key={f.field}><dt>{f.label}</dt><dd>{valueText(f.value)}</dd></div>)}
           </dl>
           <button className="btn link small" onClick={openCard}>Open the Full Card</button>

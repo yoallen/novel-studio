@@ -163,7 +163,7 @@ If you write on two computers (say, a laptop at home and another at work), Story
 1. **Call This Computer**: a name, such as *Home* or *Work*, so the other computer can say where a book came from.
 2. **Choose the Shared Folder**: pick a folder both computers can see. (If your window cannot open a folder chooser, type the folder's path into the box instead and click **Share Through This Folder**.)
 
-Once sharing is on, a message says *Sharing is on. Novels your other computer has shared appear in this Library under On your other computers. Bring each one here once, and from then on it stays one book on both computers.* That list, **On Your Other Computers**, appears just under your shelf whenever the other computer has shared a novel this one does not have yet. Each line shows the title, which computer shared it and when, and **Bring to This Computer**. Click it, and the novel opens here. From then on the two computers keep it as one book.
+Once sharing is on, a message says *Sharing is on. Novels your other computer has shared appear in this Library under On Your Other Computers. Bring each one here once, and from then on it stays one book on both computers.* That list, **On Your Other Computers**, appears just under your shelf whenever the other computer has shared a novel this one does not have yet. Each line shows the title, which computer shared it and when, and **Bring to This Computer**. Click it, and the novel opens here. From then on the two computers keep it as one book.
 
 **The common mistake** is starting the same novel fresh on the second computer, or bringing it in from an archive, instead of using **Bring to This Computer**. That gives you two separate books that never stay in step.
 

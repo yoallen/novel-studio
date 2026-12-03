@@ -49,7 +49,7 @@ test('replace a name across her pages, see it first, and undo it in one step', a
   await page.getByRole('button', { name: 'Open Story Trail' }).click();
   const row = page.locator('.trail-row').filter({ hasText: 'Replaced "Ana" with "Ana Ruiz" in 3 places in 3 scenes' });
   await expect(row).toBeVisible();
-  await row.getByRole('button', { name: /^Undo/ }).click();
+  await row.getByRole('button', { name: /^Undo/i }).click();
   await expect(page.locator('.trail-row').filter({ hasText: 'Undid: Replaced "Ana"' })).toBeVisible();
 
   texts = await sceneTexts(request, pid);

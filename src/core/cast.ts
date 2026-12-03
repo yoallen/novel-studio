@@ -12,7 +12,7 @@ import { WritingDesk } from './writing.js';
 type How = 'pov' | 'planned' | 'named';
 export interface Place { key: string; index: number; title: string; sceneId: string | null; planId: string | null; chapter: { id: string; number: number; title: string } | null; act: string; beat: string | null; drafted: boolean; standing: Standing }
 
-const ACT_NAMES: Record<string, string> = { I: 'Act One', IIA: 'Act Two (first half)', IIB: 'Act Two (second half)', III: 'Act Three', none: 'Not on a beat yet' };
+const ACT_NAMES: Record<string, string> = { I: 'Act One', IIA: 'Act Two (First Half)', IIB: 'Act Two (Second Half)', III: 'Act Three', none: 'Not on a Beat Yet' };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WOMAN = /\b(woman|women|female|girl|lady|she|her|femme|trans woman)\b/i;
 

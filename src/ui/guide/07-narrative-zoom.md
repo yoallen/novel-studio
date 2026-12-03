@@ -321,7 +321,7 @@ Below the lists are two forms.
 
 **To place a card you already have:**
 
-1. Open **Choose a Card You Already Have…**. Cards with no spot are grouped first, under *Not on a beat yet*. Cards decided somewhere else follow, under *On another beat*.
+1. Open **Choose a Card You Already Have…**. Cards with no spot are grouped first, under *Not on a Beat Yet*. Cards decided somewhere else follow, under *On another beat*.
 2. In the next dropdown, choose **It Goes Here** or **It Might Go Here**.
 3. Click **Place It Here**.
 
@@ -479,7 +479,7 @@ At the very bottom of a beat page, under whichever page you are on: **Remove Thi
 Use it when your book deliberately skips a beat (some books have no separate B Story, for example).
 
 1. Click **Remove This Beat From the Novel**.
-2. Read the question that appears. It explains that your notes on the beat go to **Deleted** (the place where removed things wait and can be restored) and that cards placed on it go back to "Not on a beat yet".
+2. Read the question that appears. It explains that your notes on the beat go to **Deleted** (the place where removed things wait and can be restored) and that cards placed on it go back to "Not on a Beat Yet".
 3. Click **OK** to remove it, or **Cancel** to keep it.
 
 Nothing on the beat is lost. Your cards keep all their plans; they just lose their spot.
@@ -545,7 +545,7 @@ Because **The Page So Far** appears only once the card has a page, the number on
 
 This page shows how the card ties into the book:
 
-- **Placement:** "Decided: Catalyst" (click the beat to open it), or "Not on a beat yet." Below it, any "Might go at Fun and Games" lines, in pencil.
+- **Placement:** "Decided: Catalyst" (click the beat to open it), or "Not on a Beat Yet." Below it, any "Might go at Fun and Games" lines, in pencil.
 - **Viewpoint:** the scene's viewpoint character (the character whose eyes the reader sees the scene through), once its written scene has one.
 - **The plan:** a short summary of the plan fields you've filled in.
 - **How we got here:** "Before:" the card just before this one in reading order, and "Caused by" any card connected to this one with **causes**.

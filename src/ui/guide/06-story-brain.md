@@ -621,7 +621,7 @@ Beside a set-aside version is **Bring Back**. Click it to restore it as **Develo
 
 At the very bottom of every record, under its pages, is a small red **Delete** button. Click it, and Story Canon asks *Move "…" to Deleted? You can restore it from there.* Click **OK** to move the record to **Deleted** (a view that keeps everything you delete, ready to restore); click **Cancel** to keep it. A deleted record can be restored with everything on it.
 
-A beat has a different button instead: **Remove This Beat From the Novel**, with the note *Only if this book does not use it. Your scene cards stay.* Story Canon asks you to confirm, and explains that your notes on the beat go to Deleted and that scene cards placed on it go back to *Not on a beat yet*.
+A beat has a different button instead: **Remove This Beat From the Novel**, with the note *Only if this book does not use it. Your scene cards stay.* Story Canon asks you to confirm, and explains that your notes on the beat go to Deleted and that scene cards placed on it go back to *Not on a Beat Yet*.
 
 **The common mistake** is deleting a record to clear it out. Set aside the facts instead; see [Set aside](#set-aside-on-a-fact).
 

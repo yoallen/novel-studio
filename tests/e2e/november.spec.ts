@@ -22,7 +22,7 @@ test('notes for later: typed in the page, left out of the count, gathered on Whe
 
   await views(page).getByRole('button', { name: 'Where was I' }).click();
   const later = page.getByRole('region', { name: 'Left for Later' });
-  await expect(later).toContainText('Left for later (1)');
+  await expect(later).toContainText('Left for Later (1)');
   await later.getByRole('button', { name: 'what does she grow in October' }).click();
   await expect(editor(page)).toBeVisible();
   // The note is selected on the page, ready to answer.
@@ -33,7 +33,7 @@ test('notes for later: typed in the page, left out of the count, gathered on Whe
 test('a lighter day, then a sprint with nothing but the page', async ({ page }) => {
   await newNovel(page, 'Sprint Test');
   await views(page).getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /Goals and Focused Efforts/ }).click();
+  await page.getByRole('tab', { name: /Goals and Focused Efforts/i }).click();
   const push = page.getByRole('region', { name: 'A Writing Push' });
   await push.getByRole('button', { name: 'November, 50,000 Words' }).click();
   await push.getByLabel('Name It').fill('November');
@@ -54,7 +54,7 @@ test('a lighter day, then a sprint with nothing but the page', async ({ page }) 
   await expect(progress.getByRole('list', { name: 'Days You Set' })).toContainText('20 words');
 
   // Close the door from here.
-  await progress.getByRole('button', { name: /^Close the Door Through/ }).click();
+  await progress.getByRole('button', { name: /^Close the Door Through/i }).click();
   await expect(progress).toContainText('The door is closed through');
 
   await heroWrite(page).click();
@@ -73,7 +73,7 @@ test('a lighter day, then a sprint with nothing but the page', async ({ page }) 
   await dlg.getByRole('button', { name: 'Start the Sprint' }).click();
   await expect(page.locator('.app')).toHaveAttribute('data-sprint', 'true');
   await expect(page.getByRole('navigation', { name: 'Views' })).toBeHidden();
-  await expect(page.getByRole('group', { name: /^Story Strip/ })).toHaveCount(0);
+  await expect(page.getByRole('group', { name: /^Story Strip/i })).toHaveCount(0);
   await expect(page.locator('.binder')).toHaveCount(0);
   await expect(page.locator('.wordline')).toHaveCount(0);
   await expect(page.getByRole('timer')).toContainText('15 min');

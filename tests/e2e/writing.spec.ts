@@ -77,7 +77,7 @@ test('two windows on one scene: the stale save is refused and both versions are 
   await expect(b.getByRole('dialog')).toContainText('Window B words.');
   await b.getByRole('button', { name: 'Keep the Saved Version' }).click();
   await expect(editor(b)).toContainText('Window A words.');
-  await b.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /Notes/ }).click();
+  await b.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /Notes/i }).click();
   await b.getByRole('button', { name: 'Earlier Versions' }).click();
   await expect(b.getByRole('dialog')).toContainText('Earlier Versions');
   // Base, A's words, B's words (kept, not chosen) and the version she kept are all there.
@@ -118,12 +118,12 @@ test('a thought captured while writing keeps its exact words and waits beside th
   await page.getByText('I Need This to Keep Writing').click();
   await page.getByRole('button', { name: 'Save It' }).click();
   const panel = page.getByRole('complementary', { name: 'Scene Plan' });
-  await panel.getByRole('tab', { name: /Notes/ }).click();
+  await panel.getByRole('tab', { name: /Notes/i }).click();
   await expect(panel).toContainText('needed to keep writing');
   await expect(panel.locator('div[style*="pre-wrap"]').filter({ hasText: 'funeral' })).toHaveText(dictated);
   await page.getByRole('link', { name: 'Add Scene' }).or(page.getByRole('button', { name: 'Add Scene' })).first().click();
   await expect(page.getByRole('complementary', { name: 'Scene Plan' })).toContainText('Nothing open');
-  await page.getByRole('complementary', { name: 'Binder' }).getByRole('button', { name: /Scene 1/ }).click();
+  await page.getByRole('complementary', { name: 'Binder' }).getByRole('button', { name: /Scene 1/i }).click();
   await page.getByRole('button', { name: 'Answered' }).click();
   await expect(page.getByRole('complementary', { name: 'Scene Plan' })).toContainText('Nothing open');
 });
@@ -131,12 +131,12 @@ test('a thought captured while writing keeps its exact words and waits beside th
 test('the scene status steps are the author\'s own (R-B-026)', async ({ page }) => {
   await newNovel(page, 'Ladder');
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /Writing/ }).click();
+  await page.getByRole('tab', { name: /Writing/i }).click();
   await page.getByLabel('Step 7 name').fill('Polished');
   await page.getByRole('button', { name: 'Save Settings' }).click();
   await expect(page.getByRole('region', { name: 'Save Settings' }).getByRole('status')).toContainText('Saved at');
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await page.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /About It/ }).click();
+  await page.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /About It/i }).click();
   const status = page.getByRole('complementary', { name: 'Scene Plan' }).getByLabel('Status');
   await status.selectOption({ label: 'Polished' });
   await page.reload();

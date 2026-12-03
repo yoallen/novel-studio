@@ -85,7 +85,7 @@ test('a planning document keeps her labels; nothing goes in until she says so (R
   await nav(page).getByRole('button', { name: 'Import and Export' }).click();
   await page.getByRole('tab', { name: 'Your Documents' }).click();
   await page.getByRole('button', { name: 'Bible 10-13-26.docx' }).click();
-  await expect(page.getByText(/Marla Quinn's arc, lie: Example/)).toBeVisible();
+  await expect(page.getByText(/Marla Quinn's arc, lie: Example/i)).toBeVisible();
 });
 
 test('a novel can be set up first: genres, story types with ingredients, characteristics and toolkit (R-B-089 to R-B-093)', async ({ page }) => {
@@ -93,7 +93,7 @@ test('a novel can be set up first: genres, story types with ingredients, charact
   await page.getByLabel('Working Title').fill('Setup Test');
   await page.getByRole('button', { name: 'Set It Up First' }).click();
   await expect(page.getByRole('heading', { name: 'How Setup Test is set up' })).toBeVisible();
-  await page.getByRole('tab', { name: /Genres/ }).click();
+  await page.getByRole('tab', { name: /Genres/i }).click();
   const genres = page.getByRole('region', { name: 'Genres' });
   await genres.getByLabel('Comedy', { exact: true }).click();
   await expect(genres.getByLabel('Comedy role')).toBeVisible();
@@ -104,28 +104,28 @@ test('a novel can be set up first: genres, story types with ingredients, charact
   await genres.getByRole('button', { name: 'Add' }).click();
   await expect(genres.getByLabel('Neighborhood farce role')).toHaveValue('secondary');
   await expect(genres).toContainText('Is every clue the solution needs planted before the reveal?');
-  await page.getByRole('tab', { name: /Story Types/ }).click();
+  await page.getByRole('tab', { name: /Story Types/i }).click();
   const types = page.getByRole('region', { name: 'Story Types' });
   await types.getByLabel('Buddy Love', { exact: true }).click();
   await expect(types.getByRole('group', { name: 'Buddy Love ingredients' })).toContainText('A Counterpart');
-  await page.getByRole('tab', { name: /How the Story Is Told/ }).click();
-  await page.getByRole('region', { name: 'Narrative Characteristics' }).getByLabel(/Unreliable Narrator/).click();
-  await expect(page.getByRole('region', { name: 'Narrative Characteristics' }).getByLabel(/Unreliable Narrator/)).toBeChecked();
-  await page.getByRole('tab', { name: /My Storytelling Toolkit/ }).click();
+  await page.getByRole('tab', { name: /How the Story Is Told/i }).click();
+  await page.getByRole('region', { name: 'Narrative Characteristics' }).getByLabel(/Unreliable Narrator/i).click();
+  await expect(page.getByRole('region', { name: 'Narrative Characteristics' }).getByLabel(/Unreliable Narrator/i)).toBeChecked();
+  await page.getByRole('tab', { name: /My Storytelling Toolkit/i }).click();
   const kit = page.getByRole('region', { name: 'Storytelling Toolkit' });
-  await kit.getByLabel(/Save the Cat/).click();
+  await kit.getByLabel(/Save the Cat/i).click();
   await expect(page.getByRole('status')).toContainText('is now the beat sheet for this novel');
   await kit.getByLabel('How I Use It').fill('The spine.');
   await kit.getByLabel('How I Use It').blur();
-  await page.getByRole('tab', { name: /What Your Choices Switch On/ }).click();
+  await page.getByRole('tab', { name: /What Your Choices Switch On/i }).click();
   await expect(page.getByRole('region', { name: 'What Your Choices Switch On' })).toContainText('What the narrator believes');
   await page.reload();
   await expect(page.getByRole('button', { name: 'Set Up This Novel' })).toHaveCount(0);
   await nav(page).getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Open Novel Setup' }).click();
-  await page.getByRole('tab', { name: /Genres/ }).click();
+  await page.getByRole('tab', { name: /Genres/i }).click();
   await expect(page.getByRole('region', { name: 'Genres' }).getByLabel('Comedy role')).toHaveValue('primary');
-  await page.getByRole('tab', { name: /My Storytelling Toolkit/ }).click();
+  await page.getByRole('tab', { name: /My Storytelling Toolkit/i }).click();
   await expect(page.getByRole('region', { name: 'Storytelling Toolkit' }).getByLabel('How I Use It')).toHaveValue('The spine.');
 });
 
@@ -150,7 +150,7 @@ test("an editor's tracked changes come back and she decides each one (R-B-083)",
   const edited = await zip.generateAsync({ type: 'nodebuffer' });
   await page.getByLabel("My Editor's Changes").check();
   await page.getByLabel('File to Bring In').setInputFiles({ name: 'Editor Test edited.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: edited });
-  const region = page.getByRole('region', { name: /Changes in/ });
+  const region = page.getByRole('region', { name: /Changes in/i });
   await expect(region).toContainText('fault');
   await expect(region).toContainText('Ed');
   await region.getByRole('button', { name: 'Accept', exact: true }).click();

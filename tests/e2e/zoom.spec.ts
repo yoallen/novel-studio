@@ -15,7 +15,7 @@ test('zoom from the whole story to a scene and its page, and back, never losing 
   await page.getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '4. Catalyst' }).click();
   await expect(page.getByText('With the catlyst, we knock it all down.')).toBeVisible();
-  await page.getByRole('tab', { name: /Scenes Here/ }).click();
+  await page.getByRole('tab', { name: /Scenes Here/i }).click();
   await page.getByLabel('New Scene Card').fill('The fish guts');
   await page.getByRole('button', { name: 'Add Scene Card' }).click();
   await page.getByRole('button', { name: 'The fish guts' }).first().click();
@@ -29,7 +29,7 @@ test('zoom from the whole story to a scene and its page, and back, never losing 
   await page.keyboard.type('The smell hit Anthony before the sun did.');
   await page.getByRole('button', { name: 'Show in Narrative Zoom' }).click();
   await expect(page.getByRole('heading', { name: 'The fish guts' })).toBeVisible();
-  await page.getByRole('tab', { name: /The Page So Far/ }).click();
+  await page.getByRole('tab', { name: /The Page So Far/i }).click();
   await expect(page.getByText('The smell hit Anthony before the sun did.')).toBeVisible();
   await crumbs.getByRole('button', { name: 'Act One' }).click();
   await expect(page.getByRole('heading', { name: 'Act One' })).toBeVisible();
@@ -111,7 +111,7 @@ test("I'm stuck: one beat, its example, one sentence, and that counts (R-B-021, 
   await page.locator('.hero').getByRole('button', { name: 'Write' }).click();
   await page.getByRole('button', { name: "I'm Stuck" }).click();
   await expect(page.getByText('Read only this beat. Do not look at the others.')).toBeVisible();
-  await expect(page.getByText(/Jack Torrance is interviewing for a job/)).toBeVisible();
+  await expect(page.getByText(/Jack Torrance is interviewing for a job/i)).toBeVisible();
   await page.getByLabel('One Sentence of What Happens at This Beat').fill('Kevin waters the lawn like it owes him money.');
   await page.getByRole('button', { name: 'Save the Sentence' }).click();
   await expect(page.getByText('Saved. That counts.')).toBeVisible();
@@ -155,14 +155,14 @@ test('the overview shows the three worlds above their acts; a beat page credits 
   const ex = page.locator('.sheet-example');
   await expect(ex).toContainText('An example from the beat sheet, from The Shining by Stephen King');
   await expect(ex).toContainText('Jack Torrance is interviewing for a job');
-  await page.getByRole('tab', { name: /Scenes Here/ }).click();
+  await page.getByRole('tab', { name: /Scenes Here/i }).click();
   await page.getByLabel('A Card You Already Have').selectOption({ label: 'Kevin waters the lawn' });
   await page.getByRole('button', { name: 'Place It Here' }).click();
-  await expect(page.getByRole('tabpanel', { name: /Scenes Here/ }).getByRole('button', { name: 'Kevin waters the lawn' })).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: /Scenes Here/i }).getByRole('button', { name: 'Kevin waters the lawn' })).toBeVisible();
 
   await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '3. Setup' }).click();
-  await page.getByRole('tab', { name: /Questions for This Beat/ }).click();
+  await page.getByRole('tab', { name: /Questions for This Beat/i }).click();
   await expect(page.getByText('Six Things That Need Fixing')).toBeVisible();
   await expect(page.getByRole('heading', { name: "Save the Cat's Questions for This Beat" })).toBeVisible();
 });
@@ -175,7 +175,7 @@ test('a field of her own can go on just one beat (finding 60)', async ({ page, r
   await page.getByRole('tab', { name: 'Zoom' }).click();
   await page.getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '4. Catalyst' }).click();
-  await page.getByRole('tab', { name: /Notes and Connections/ }).click();
+  await page.getByRole('tab', { name: /Notes and Connections/i }).click();
   await page.getByLabel('New Field Name').fill('The phone call');
   await page.getByLabel('Just this beat').check();
   await page.getByRole('button', { name: 'Add Field' }).click();

@@ -268,7 +268,7 @@ The scene takes the card's place in the plan, the card's planning shows under **
 
 If the scene has a card in your plan with something on it, **From the Card** shows it:
 
-- **Beat:** the beat the card sits on, *Might go at* one or more beats, or *Not on a beat yet*.
+- **Beat:** the beat the card sits on, *Might go at* one or more beats, or *Not on a Beat Yet*.
 - **Every other field** filled in on the card that is not already among the plan's own fields, further down this page.
 - **Open the Full Card** opens the card in Narrative Zoom, where you can change any of it.
 

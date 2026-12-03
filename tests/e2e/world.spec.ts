@@ -7,10 +7,10 @@ test('fantasy opens the worldbuilding kit: kinds of beings, magic, world history
   await page.getByRole('region', { name: 'Plant the Seed' }).getByRole('button', { name: 'Not Now' }).click();
   const views = page.getByRole('navigation', { name: 'Views' });
   await views.getByRole('button', { name: 'Story Brain' }).click();
-  await expect(page.getByRole('button', { name: /Kinds of Beings/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Kinds of Beings/i })).toHaveCount(0);
   await views.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Open Novel Setup' }).click();
-  await page.getByRole('tab', { name: /Genres/ }).click();
+  await page.getByRole('tab', { name: /Genres/i }).click();
   await page.getByRole('region', { name: 'Genres' }).getByLabel('Fantasy', { exact: true }).click();
   await expect(page.getByRole('region', { name: 'Genres' }).getByLabel('Fantasy', { exact: true })).toBeChecked();
   await views.getByRole('button', { name: 'Story Brain' }).click();

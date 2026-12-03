@@ -12,7 +12,7 @@ async function pidOf(request: APIRequestContext, title: string) {
 test('Start writing opens the page, and the one sentence becomes the book\'s one sentence', async ({ page, request }) => {
   await open(page);
   await page.getByLabel('Working Title').fill('Garden Variety');
-  await page.getByLabel(/One sentence about it/).fill('A widowed beekeeper discovers her hives are carrying messages.');
+  await page.getByLabel(/One sentence about it/i).fill('A widowed beekeeper discovers her hives are carrying messages.');
   await page.getByRole('button', { name: 'Start Writing' }).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await expect(editor(page)).toBeFocused();
@@ -21,7 +21,7 @@ test('Start writing opens the page, and the one sentence becomes the book\'s one
   expect(setup.premise).toBe('A widowed beekeeper discovers her hives are carrying messages.');
   // It is not also filed as a loose thought.
   await nav(page).getByRole('button', { name: 'Where was I' }).click();
-  await page.getByRole('tab', { name: /Still Open/ }).click();
+  await page.getByRole('tab', { name: /Still Open/i }).click();
   await expect(page.getByRole('region', { name: 'Thoughts Waiting to Be Sorted' })).toContainText('Nothing waiting');
 });
 
@@ -29,7 +29,7 @@ test('Return to Writing waits until there is writing to return to', async ({ pag
   await open(page);
   await page.getByLabel('Working Title').fill('Nothing Yet');
   await page.getByRole('button', { name: 'Set It Up First' }).click();
-  await expect(page.getByRole('heading', { name: /How Nothing Yet is set up/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /How Nothing Yet is set up/i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Return to Writing' })).toHaveCount(0);
   await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
@@ -45,7 +45,7 @@ test('Where was I: questions and decisions open their record', async ({ page, re
   await request.post(`/api/elements/${kevin.id}/statements`, { headers: H, data: { field: 'want', value: 'To be right, once.', status: 'established' } });
   await page.reload();
   await nav(page).getByRole('button', { name: 'Where was I' }).click();
-  await page.getByRole('tab', { name: /Still Open/ }).click();
+  await page.getByRole('tab', { name: /Still Open/i }).click();
   const decisions = page.getByRole('region', { name: 'Latest Decisions' });
   await expect(decisions).toContainText('To be right, once.');
   await decisions.getByRole('button', { name: 'Kevin' }).click();
@@ -60,17 +60,17 @@ test('the scene plan teaches its blanks, says Saved, and the circle follows the 
   await heroWrite(page).click();
   const plan = page.getByRole('complementary', { name: 'Scene Plan' });
   await expect(plan).toContainText('saves by itself');
-  await expect(plan.getByText(/whether it is going well \(\+\) or badly \(-\)/)).toBeVisible();
+  await expect(plan.getByText(/whether it is going well \(\+\) or badly \(-\)/i)).toBeVisible();
   await expect(plan.getByLabel('What You Want the Reader to Feel')).toBeVisible();
   // Readiness uses the names of the blanks.
-  await plan.getByRole('tab', { name: /About It/ }).click();
-  await expect(plan).toContainText('Open: What this scene must do');
-  await plan.getByRole('tab', { name: /The Plan/ }).click();
+  await plan.getByRole('tab', { name: /About It/i }).click();
+  await expect(plan).toContainText('Open: What This Scene Must Do');
+  await plan.getByRole('tab', { name: /The Plan/i }).click();
   const must = plan.getByLabel('What This Scene Must Do');
   await must.fill('Show Kevin cannot let a slight go.');
   await plan.getByLabel('Central Conflict').click();
   await expect(plan.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
-  await plan.getByRole('tab', { name: /About It/ }).click();
+  await plan.getByRole('tab', { name: /About It/i }).click();
   await expect(plan).toContainText('Done: What this scene must do');
   // Kept for you: each marker says what it means.
   await plan.getByLabel('Kept for You to Write or Decide').selectOption('Mine to choreograph');
@@ -134,7 +134,7 @@ test("I'm stuck inside a planned scene starts at that scene's beat, and says whe
   const fromCard = page.getByRole('region', { name: 'From the Card' });
   await expect(fromCard).toContainText('Catalyst');
   await page.getByRole('button', { name: "I'm Stuck" }).click();
-  await expect(page.getByRole('heading', { name: /Catalyst/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Catalyst/i })).toBeVisible();
   await expect(page.getByText('"The fish guts" sits at this beat.')).toBeVisible();
   await page.getByLabel('One Sentence of What Happens at This Beat').fill('The smell arrives first.');
   await page.getByRole('button', { name: 'Save the Sentence' }).click();

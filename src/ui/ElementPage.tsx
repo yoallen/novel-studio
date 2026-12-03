@@ -311,7 +311,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
 
       {el.kind === 'beat' ? (
         <div className="row small remove-beat" style={{ marginTop: '2.5rem' }}>
-          <button className="btn small" onClick={() => { if (window.confirm(`Remove the beat "${el.title}" from this novel?\n\nYour notes on it go to Deleted, where you can restore them. Scene cards placed on it are kept and go back to "Not on a beat yet".`)) void api.del(`/api/elements/${el.id}`).then(onChanged); }}>Remove This Beat From the Novel</button>
+          <button className="btn small" onClick={() => { if (window.confirm(`Remove the beat "${el.title}" from this novel?\n\nYour notes on it go to Deleted, where you can restore them. Scene cards placed on it are kept and go back to "Not on a Beat Yet".`)) void api.del(`/api/elements/${el.id}`).then(onChanged); }}>Remove This Beat From the Novel</button>
           <span className="faint">Only if this book does not use it. Your scene cards stay.</span>
         </div>
       ) : (

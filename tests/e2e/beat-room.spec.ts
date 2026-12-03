@@ -29,7 +29,7 @@ test('a beat names itself on every page, says how much room it takes, and teache
   await expect(page.locator('.beat-room').nth(1)).toContainText('Questions to Check It');
   await expect(page.locator('.beat-room').nth(1)).toContainText('Story Canon is not affiliated with or endorsed by Jessica Brody or Save the Cat!');
   if (process.env.SHOT_DIR) { await room.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst.png` }); await page.locator('.beat-room').nth(1).scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst-brody.png` }); }
-  await page.getByRole('tab', { name: /In This Book/ }).click();
+  await page.getByRole('tab', { name: /In This Book/i }).click();
   await expect(page.locator('.record-page-head')).toHaveText(/In this book: Catalyst/);
 
   await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button').first().click();
@@ -42,5 +42,5 @@ test('a beat names itself on every page, says how much room it takes, and teache
   if (process.env.SHOT_DIR) { await fg.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-fun-and-games.png` }); }
 
   await page.getByRole('tab', { name: 'Story Review' }).click();
-  await expect(page.getByText(/Catalyst is a single-scene beat and holds 3 scene cards/)).toBeVisible();
+  await expect(page.getByText(/Catalyst is a single-scene beat and holds 3 scene cards/i)).toBeVisible();
 });

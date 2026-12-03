@@ -61,10 +61,10 @@ test('a planning chat shows only the conversation; tool steps and citation marke
 
   await page.getByRole('button', { name: 'Harvest' }).click();
   await expect(page.getByText('2 messages between YOLANDA and CHATGPT.')).toBeVisible();
-  await expect(page.getByText(/The harvest gathers what you caught/)).toBeVisible();
+  await expect(page.getByText(/The harvest gathers what you caught/i)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Lines you kept' }).locator('..')).toContainText('Here is how the POV works.');
   await page.getByRole('button', { name: 'Done, Back to Conversations' }).click();
-  await expect(page.getByText(/2 messages, 1 kept or marked, harvested/)).toBeVisible();
+  await expect(page.getByText(/2 messages, 1 kept or marked, harvested/i)).toBeVisible();
 });
 
 test('a new conversation explains each way to ask and groups what it can focus on (findings 150, 151, 154)', async ({ page }) => {

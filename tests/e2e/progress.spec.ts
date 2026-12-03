@@ -9,7 +9,7 @@ test('drafting progress: a push and a daily goal, tracked day by day on Where wa
   const day = (offset: number) => page.evaluate((o) => { const d = new Date(); d.setDate(d.getDate() + o); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }, offset);
 
   await views.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /Goals and Focused Efforts/ }).click();
+  await page.getByRole('tab', { name: /Goals and Focused Efforts/i }).click();
   const push = page.getByRole('region', { name: 'A Writing Push' });
   await push.getByRole('button', { name: 'November, 50,000 Words' }).click();
   await push.getByLabel('Name It').fill('The sprint');
@@ -24,7 +24,7 @@ test('drafting progress: a push and a daily goal, tracked day by day on Where wa
   const progress = page.getByRole('region', { name: 'The sprint' });
   // Two days in with nothing written: all 50 words are shared by the 8 days left, so 7 today.
   await expect(progress).toContainText("Today's share of The sprint is 7 words. You've written 0.");
-  await expect(progress.getByRole('list', { name: /^Words each day/ }).getByRole('listitem')).toHaveCount(10);
+  await expect(progress.getByRole('list', { name: /^Words each day/i }).getByRole('listitem')).toHaveCount(10);
 
   await heroWrite(page).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
@@ -37,7 +37,7 @@ test('drafting progress: a push and a daily goal, tracked day by day on Where wa
   const today = progress.locator('li[data-today]');
   await expect(today).toHaveAttribute('data-mark', 'ink');
   await expect(today).toHaveAttribute('aria-label', /7 words, goal met/);
-  await expect(progress).toContainText('So far7 of 50');
+  await expect(progress).toContainText('So Far7 of 50');
   await expect(progress).toContainText('Days in a row1');
   await expect(progress).toContainText('about 7 a day after today, 7 days left');
 });

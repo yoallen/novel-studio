@@ -9,8 +9,8 @@ test('the window never scrolls past the page: no blank cream area under Where wa
   await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { push: { name: 'P', start: t, end: t, words: 30 } } });
   await page.setViewportSize({ width: 1400, height: 700 });
   await page.reload();
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.getByRole('tab', { name: /Today/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
+  await page.getByRole('tab', { name: /Today/i }).click();
   await page.waitForTimeout(500);
   // The window itself never scrolls: only the page inside it does, so there is no blank cream below.
   for (const tab of [/Today/, /All Pages/, /Still Open/, /The Shelf/]) {
@@ -19,7 +19,7 @@ test('the window never scrolls past the page: no blank cream area under Where wa
     expect(await page.evaluate(() => document.scrollingElement!.scrollHeight - innerHeight), String(tab)).toBeLessThanOrEqual(1);
   }
   if (process.env.SHOT_DIR) {
-    await page.getByRole('tab', { name: /Today/ }).click();
+    await page.getByRole('tab', { name: /Today/i }).click();
     await page.evaluate(() => { for (const el of document.querySelectorAll('.scroll')) el.scrollTop = el.scrollHeight; window.scrollTo(0, 99999); });
     await page.screenshot({ path: `${process.env.SHOT_DIR}/today-bottom.png` });
   }

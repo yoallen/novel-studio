@@ -19,21 +19,21 @@ test('she brings two characters from an older novel into a clean one, chosen one
   // The clean new novel already has its own Marisol.
   await newNovel(page, 'The Keeper of Gull Point');
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Characters/ }).click();
+  await page.getByRole('button', { name: /^Characters/i }).click();
   await page.getByLabel('New Character').fill('Marisol Vega');
   await page.getByRole('button', { name: 'Add character' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Marisol Vega');
-  await page.getByRole('button', { name: /^Characters/ }).click();
+  await page.getByRole('button', { name: /^Characters/i }).click();
 
   await page.getByRole('button', { name: 'Bring From Another Novel' }).click();
   const dlg = page.getByRole('dialog', { name: 'Bring characters from another novel' });
   await dlg.getByLabel('From Which Novel?').selectOption({ label: 'I Declare War' });
   await expect(dlg.getByText('Cyrus Hale')).toBeVisible();
-  await expect(dlg.getByText(/^Already here: Marisol Vega\./)).toBeVisible();
+  await expect(dlg.getByText(/^Already here: Marisol Vega\./i)).toBeVisible();
   await expect(dlg.getByText('Connections stay behind, because the records they point to are in the other novel.')).toBeVisible();
   await expect(dlg.getByText('Port Ellery', { exact: true })).toHaveCount(0); // only records of the same kind
-  await dlg.getByRole('checkbox', { name: /Marisol Vega/ }).check();
-  await dlg.getByRole('checkbox', { name: /Ana Ruiz/ }).check();
+  await dlg.getByRole('checkbox', { name: /Marisol Vega/i }).check();
+  await dlg.getByRole('checkbox', { name: /Ana Ruiz/i }).check();
   await dlg.getByRole('button', { name: 'Bring 2 characters' }).click();
   await expect(dlg).toHaveCount(0);
 
@@ -43,7 +43,7 @@ test('she brings two characters from an older novel into a clean one, chosen one
   await expect(page.getByRole('heading', { name: 'Characters', level: 1 })).toBeVisible();
   await done.getByRole('button', { name: 'Marisol Vega' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Marisol Vega');
-  await expect(page.getByText(/^Brought from I Declare War on /)).toBeVisible();
+  await expect(page.getByText(/^Brought from I Declare War on /i)).toBeVisible();
   await expect(page.getByText('Protagonist')).toBeVisible();
   await expect(page.getByText('From I Declare War').first()).toBeVisible();
 

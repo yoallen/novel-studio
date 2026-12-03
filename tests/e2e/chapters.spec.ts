@@ -47,8 +47,8 @@ test('Split the chapter here, and undo it', async ({ page }) => {
   // One step in Story Trail puts it back whole.
   const nav = page.getByRole('navigation', { name: 'Views' });
   await nav.getByRole('button', { name: 'Story Trail' }).click();
-  await page.getByRole('button', { name: /^Undo: Split Chapter 1/ }).click();
-  await expect(page.getByText(/^Undone/).first()).toBeVisible();
+  await page.getByRole('button', { name: /^Undo: Split Chapter 1/i }).click();
+  await expect(page.getByText(/^Undone/i).first()).toBeVisible();
   await nav.getByRole('button', { name: 'The Writing Room' }).click();
   await expect.poll(() => chapterNames(page)).toEqual(['Chapter 1']);
   await expect(binder.locator('.scene-row .wc')).toHaveText('40');

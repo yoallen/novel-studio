@@ -32,11 +32,11 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   const found = page.getByRole('complementary', { name: 'New on Your Pages' });
   await expect(found).toBeVisible({ timeout: 8000 });
   await expect(found.getByRole('heading', { name: 'Your Pages Went Another Way' })).toBeVisible({ timeout: 8000 });
-  await expect(found.getByText(/your plan says: Runs the ferry/)).toBeVisible();
+  await expect(found.getByText(/your plan says: Runs the ferry/i)).toBeVisible();
   await expect(found.getByRole('heading', { name: 'Your Pages Answered These' })).toBeVisible();
-  await expect(found.getByText(/1 new place, 1 other name for someone you have, 1 belief one character holds, 1 thread/)).toBeVisible();
-  await expect(found.getByText(/Mentioned in passing, not people or places: Coleman\./)).toBeVisible();
-  await expect(found.getByRole('heading', { name: /Whose Eyes/ })).toHaveCount(0);
+  await expect(found.getByText(/1 new place, 1 other name for someone you have, 1 belief one character holds, 1 thread/i)).toBeVisible();
+  await expect(found.getByText(/Mentioned in passing, not people or places: Coleman\./i)).toBeVisible();
+  await expect(found.getByRole('heading', { name: /Whose Eyes/i })).toHaveCount(0);
   if (shot('pr1-panel')) await page.screenshot({ path: shot('pr1-panel') });
 
   // Keep the Plan changes nothing.
@@ -48,24 +48,24 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   // Go Through Them: everything else, grouped, with the words it came from.
   await found.getByRole('button', { name: 'Go Through Them' }).click();
   await expect(page.getByRole('heading', { name: 'Other Names for People You Have' })).toBeVisible();
-  await expect(page.getByText(/From your pages.*Morning, Birdie/)).toBeVisible();
+  await expect(page.getByText(/From your pages.*Morning, Birdie/i)).toBeVisible();
   await expect(page.getByText('What Abel Marsh believes: About Wren: she keeps the light for the tourists')).toBeVisible();
   if (shot('pr2-list')) await page.screenshot({ path: shot('pr2-list'), fullPage: true });
   await page.getByRole('button', { name: 'Add to Also Called' }).click();
   await expect(page.getByText("Added to Wren, Also Called.")).toBeVisible();
 
   // Also Called on Wren's record: Birdie, with Abel as the one who uses it. She adds one of her own.
-  await page.getByRole('button', { name: /^Characters/ }).first().click();
-  await page.getByRole('button', { name: /^Wren/ }).first().click();
+  await page.getByRole('button', { name: /^Characters/i }).first().click();
+  await page.getByRole('button', { name: /^Wren/i }).first().click();
   const also = page.getByRole('region', { name: 'Also Called' });
-  await expect(also.getByRole('row', { name: /Birdie Abel Marsh Every morning/ })).toBeVisible();
+  await expect(also.getByRole('row', { name: /Birdie Abel Marsh Every morning/i })).toBeVisible();
   await also.getByRole('button', { name: 'Add Another Name' }).click();
   await also.getByLabel('The Name').fill('The Keeper');
   await also.getByLabel('Who Uses It').selectOption({ label: 'Someone Else (Write It In)' });
   await also.getByLabel('Who', { exact: true }).fill('The town');
   await also.getByLabel('How').fill('Behind her back');
   await also.getByRole('button', { name: 'Keep This Name' }).click();
-  await expect(also.getByRole('row', { name: /The Keeper The town Behind her back/ })).toBeVisible();
+  await expect(also.getByRole('row', { name: /The Keeper The town Behind her back/i })).toBeVisible();
   await also.scrollIntoViewIfNeeded();
   if (shot('pr3-also')) await page.screenshot({ path: shot('pr3-also') });
   const ac = await (await request.get(`/api/elements/${wren}/also-called`, { headers: H })).json();
@@ -75,15 +75,15 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   const ch2 = (await (await request.post(`/api/projects/${pid}/chapters`, { headers: H, data: {} })).json()).id;
   await request.post(`/api/chapters/${ch2}/scenes`, { headers: H, data: { title: 'Sunday', text: CH2 } });
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await page.getByRole('button', { name: /Sunday/ }).first().click();
+  await page.getByRole('button', { name: /Sunday/i }).first().click();
   await page.waitForTimeout(500);
   await page.getByRole('button', { name: 'Add Scene' }).last().click();
   const f2 = page.getByRole('complementary', { name: 'New on Your Pages' });
-  await expect(f2.getByRole('heading', { name: /Whose Eyes Is .* In\?/ })).toBeVisible({ timeout: 8000 });
+  await expect(f2.getByRole('heading', { name: /Whose Eyes Is .* In\?/i })).toBeVisible({ timeout: 8000 });
   if (shot('pr4-eyes')) await page.screenshot({ path: shot('pr4-eyes') });
   await f2.getByRole('button', { name: 'Abel Marsh' }).click();
   await f2.getByRole('button', { name: 'Third Person Limited' }).click();
-  await expect(f2.getByRole('heading', { name: /Whose Eyes/ })).toHaveCount(0);
+  await expect(f2.getByRole('heading', { name: /Whose Eyes/i })).toHaveCount(0);
   const cov = await (await request.get(`/api/projects/${pid}/pov`, { headers: H })).json();
   expect(cov.chapters.find((c: any) => c.id === ch2).pov.id).toBe(abel);
 });

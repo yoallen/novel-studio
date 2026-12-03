@@ -90,7 +90,7 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
     setBusy(true);
     try {
       await api.put('/api/sync', { dir, name: name.trim() || undefined });
-      onMsg(projectId ? `Sharing is on. Your novels are in the shared folder now; install ${BRAND.name} on your other computer and choose the same folder there.` : 'Sharing is on. Novels your other computer has shared appear in this Library under On your other computers. Bring each one here once, and from then on it stays one book on both computers.');
+      onMsg(projectId ? `Sharing is on. Your novels are in the shared folder now; install ${BRAND.name} on your other computer and choose the same folder there.` : 'Sharing is on. Novels your other computer has shared appear in this Library under On Your Other Computers. Bring each one here once, and from then on it stays one book on both computers.');
       setTyped(''); await load(); onChanged?.();
     } catch (e) { onError((e as Error).message); } finally { setBusy(false); }
   }

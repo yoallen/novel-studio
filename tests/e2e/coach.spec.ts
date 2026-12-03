@@ -18,7 +18,7 @@ test('the push coach: the day and its note, the pace, and the next scene when st
   const card = (await (await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'The empty boat', beatId: beat('catalyst') } })).json()).id;
   await request.post(`/api/elements/${card}/statements`, { headers: H, data: { field: 'conflict', value: 'Marisol against the harbor board', status: 'established' } });
   await page.reload();
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
   const coach = page.locator('.coach');
   await expect(coach).toContainText('November, day 2 of 30');
   await expect(coach.locator('h3')).not.toBeEmpty();
@@ -30,7 +30,7 @@ test('the push coach: the day and its note, the pace, and the next scene when st
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/coach.png` });
   await coach.getByRole('button', { name: 'Write This Scene' }).click();
   await expect(page.getByRole('textbox').first()).toBeVisible();
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
   await page.locator('.coach').getByRole('button', { name: 'Turn Off the Coach' }).click();
   await expect(page.locator('.coach')).toHaveCount(0);
   const s = await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json();

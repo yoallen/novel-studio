@@ -22,9 +22,9 @@ test('the shelf page: the manuscript so far, and a shelf for every push; a push 
     el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
   }, Array.from({ length: 300 }, (_, i) => `p${i}`).join(' ') + '. ');
   await page.keyboard.insertText(Array.from({ length: 500 }, (_, i) => `w${i}`).join(' ') + '.'); await waitSaved(page);
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.getByRole('tab', { name: /The Shelf/ }).click();
-  await expect(page.getByRole('img', { name: /^Shelf One: 3 pages, 800 words/ })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
+  await page.getByRole('tab', { name: /The Shelf/i }).click();
+  await expect(page.getByRole('img', { name: /^Shelf One: 3 pages, 800 words/i })).toBeVisible();
   await expect(page.locator('.ms-say')).toContainText('3 pages');
   // The push she is in, day by day, on a shelf as long as the push; the finished ones as single books.
   const shelves = page.locator('.bookcase .shelf-drawing');
@@ -46,8 +46,8 @@ test('the shelf page: the manuscript so far, and a shelf for every push; a push 
   expect((await request.post(`/api/projects/${pid}/push/end`, { headers: H, data: {} })).ok()).toBe(true);
   await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { push: { name: 'Last Month', start: day(-30), end: day(-1), words: 3000 } } });
   await page.reload();
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.getByRole('tab', { name: /Today/ }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/i }).click();
+  await page.getByRole('tab', { name: /Today/i }).click();
   await expect(page.locator('.recap')).toContainText('Last Month is over.');
   await expect(page.locator('.push-line')).toHaveCount(0);
   if (process.env.SHOT_DIR) await page.locator('.drafting').screenshot({ path: `${process.env.SHOT_DIR}/recap.png` });
