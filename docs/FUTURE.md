@@ -184,6 +184,13 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Plain explanation at the top of the section; plain starting kinds for new novels; her I Declare War keeps its own words (settings are per novel). Fix: the hint pointing to About you while the Sounding Board is off.
 - BUILT (approved 2026-12-02): in Mosaic & Ink only; Story Canon keeps its words for I Declare War. Her names: Where was I?'s page Still open becomes **Loose ends**; the pencil button is **I'll think about it**.
 
+## Second drafts and beyond: a plot hole finder, switched on or off (Yolanda, 2026-12-03; future)
+
+- Her idea: features for editing, second drafts and beyond, starting with a plot hole finder. One switch turns them on or off; off by default while drafting (her no-critique-while-drafting rule), and a writer who wants them in the first draft turns them on.
+- Builds on what exists: the Continuity Checks already raise questions about timelines, viewpoint, who knows what, setups and payoffs, storylines and cast. The finder would gather what amounts to a hole across them, on the pages actually written: a setup never paid off, a question never answered, a character who knows something before learning it, a thread dropped, a person who vanishes, a time that doesn't add up, a promise to the reader never kept. Questions, never errors, as the checks do now.
+- With the Sounding Board on, it could also read the pages for holes the records can't see (motive, cause and effect). Offered, never decided.
+- Belongs beside the self-editing pass (above) as the revision side of the program. Name, switch and design to settle with her. Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
