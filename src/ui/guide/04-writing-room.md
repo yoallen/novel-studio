@@ -58,6 +58,8 @@ The page is the middle of the room, and the only part you truly need.
 - **Every word in the scene counts toward pages**, pasted words included, because pages describe the manuscript as it stands. Your daily count of words written still leaves pasted words out (see [Goals: What Counts as a Day's Words](#goals-what-counts-as-a-days-words)). The two numbers measure different things. Notes for later count toward neither.
 - **The word line rounds pages to the nearest half**: *about 2½ pages*, never *2.43 pages*, because a page count from words is an estimate, and a decimal would claim more precision than it has.
 
+**Clean paste.** Whatever you paste onto the page comes in clean. Text copied from a chat, a web page or another program can carry characters no one can see, such as zero-width spaces; Story Canon leaves them behind, so only your words arrive. Your punctuation stays exactly as you wrote it.
+
 **Why it works.** Writers, agents and editors all mean the same thing by "a 300-page manuscript": about 75,000 words in standard format. Counting the same way lets you think in pages the way the industry does, judge how long a scene or a chapter is running, and feel the distance you have covered. A page turning over is a small reward for showing up at the desk.
 
 **How it misleads, if you forget it is an estimate.**

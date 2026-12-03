@@ -54,3 +54,23 @@ describe('exports carry nothing that points to AI or the program', () => {
     }
   });
 });
+
+describe('clean text', () => {
+  it('removes invisible characters and odd spaces, and keeps her own punctuation and non-breaking spaces', async () => {
+    const { cleanText } = await import('../src/core/cleantext.js');
+    expect(cleanText('The​ rain fell.﻿ Mr. Hale—quietly…')).toBe('The rain fell. Mr. Hale—quietly…');
+  });
+  it('cleans what leaves in an export', async () => {
+    env = freshStore();
+    const pid = env.brain.createProject('Clean').id as string;
+    const st = new Structure(env.store, env.brain, env.ms);
+    const ct = new Continuity(env.store, env.brain, env.ms, st, new Ripple(env.store, env.brain, env.ms, st));
+    const ex = new Exporter(env.store, env.brain, env.ms, st, ct);
+    const c = env.ms.addChapter(pid);
+    env.ms.addScene(c.id as string, { title: 'One', text: 'The​ rain fell.' });
+    const r = await ex.export(pid, { format: 'txt', manuscript: true, sections: [], includePrivate: false, includeExamples: false, chapterHeading: 'number_title', options: {} });
+    const t = (r.data as Buffer).toString('utf8');
+    expect(t).toContain('The rain fell.');
+    expect(/[​ ]/.test(t)).toBe(false);
+  });
+});

@@ -2,6 +2,7 @@
 // Before: say what the format cannot keep. After: read the file back and check every chapter and every word is there (R-B-078).
 // Exporting never changes the novel. Private writing aids stay out unless she ticks them in.
 
+import { cleanText } from '../cleantext.js';
 import { EDITION_ID } from '../../edition.js';
 import { StoryTime } from '../storytime.js';
 import { Store, Row, ValidationError, newId } from '../store.js';
@@ -47,6 +48,13 @@ const DEFAULT_OPTIONS: WriteOptions = { sceneBreak: '* * *', sceneTitles: false,
 
 const words = (s: string) => (s.match(/[\p{L}\p{N}]+/gu) ?? []).length;
 const squash = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+function deepClean<T>(v: T): T {
+  if (typeof v === 'string') return cleanText(v) as T;
+  if (Array.isArray(v)) return v.map(deepClean) as T;
+  if (v && typeof v === 'object' && !Buffer.isBuffer(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepClean(x)])) as T;
+  return v;
+}
 
 export class Exporter {
   constructor(private store: Store, private brain: Brain, private ms: Manuscript, private structure: Structure, private continuity: Continuity) {}
@@ -196,7 +204,8 @@ export class Exporter {
   /** Build the file, then read it back and check it. */
   async export(projectId: string, req: ExportRequest) {
     if (!req.manuscript && !req.sections.length) throw new ValidationError('Choose the manuscript, at least one planning section, or both.');
-    const book = this.book(projectId, req);
+    // Clean text on the way out too: nothing invisible leaves in her files.
+    const book = deepClean(this.book(projectId, req));
     if (req.manuscript && !book.chapters.length && !book.extras.length) throw new ValidationError('There are no chapters to export yet.');
     const o: WriteOptions = { ...DEFAULT_OPTIONS, ...req.options };
     const safe = (book.title.replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'novel').slice(0, 80);

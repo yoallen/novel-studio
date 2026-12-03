@@ -1,3 +1,4 @@
+import { cleanText } from '../core/cleantext';
 import { tagWord } from '../core/labels';
 import { doorClosed } from '../core/goals';
 import { withoutLater } from '../core/later';
@@ -60,6 +61,9 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
     content: { type: 'doc', content: [] },
     editable: false,
     editorProps: {
+      // Clean paste: nothing invisible comes onto the page with what she pastes.
+      transformPastedText: (text) => cleanText(text),
+      transformPastedHTML: (html) => cleanText(html),
       handlePaste: (_view, _event, slice) => {
         const n = countWords(slice.content.textBetween(0, slice.content.size, '\n', ' '));
         const moved = Math.min(n, cutBank.current);
