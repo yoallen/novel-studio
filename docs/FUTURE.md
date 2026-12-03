@@ -233,7 +233,8 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 ## An interaction and polish pass: life, not just looks (Yolanda, 2026-12-03, by voice; plan)
 
 - Her words: the program is well put together but has "no wow... no movement... no spark... no glow" (not a fake glow) and nothing interactive; it doesn't look like a person built it, the way Scrivener does. Being web-built is fine (Notion, Figma feel alive); the difference is interaction.
-- What to change: things she can drag and rearrange (scenes, cards, panels she can resize); panels that slide rather than pop; a gentle answer when the cursor passes over something; fewer words on screen (teaching moves to the guide or a small "?" to open); one clear main action per screen; grouped settings instead of long stacked forms; a desk-tool feel rather than a centered web card; her own icons and button style instead of stock parts.
+- What she asked for: movement, spark, interaction, a look a person made.
+- Ideas to try (Claude's, not her rules; she corrected Dec 3 that she never asked to limit actions per screen): things she can drag and rearrange (scenes, cards, panels she can resize); panels that slide rather than pop; a gentle answer when the cursor passes over something; grouped settings instead of long stacked forms; a desk-tool feel rather than a centered web card; her own icons and button style instead of stock parts. No limit on how many actions a screen has, and the teaching stays in the program (she wants a program that teaches as you go).
 - Signature moments only Mosaic & Ink has, such as the mosaic filling in tile by tile as she writes. Purposeful motion, never decoration.
 - Start with a mockup of one screen reworked (Settings or the Writing Room) to compare side by side; ask her for two or three apps whose look she loves as a target. Goes with the jewel-tone palette idea above. Her approval before building.
 
