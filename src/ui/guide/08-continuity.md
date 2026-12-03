@@ -45,7 +45,7 @@ Many checks read **connections**. A connection is a link you draw between two re
 1. Open the record the sentence starts from (for a scene, open its scene card).
 2. Turn to its **Notes and Connections** page, the last one. (On a character, connections are on the **Their World and Their People** page instead.)
 3. Under **Connections**, find **Make a Connection**. Your record's name is already written at the start of the line.
-4. In the first dropdown, choose the connection word, such as **reveals**, **appears in** or **plants**. They are grouped by purpose: Cause and effect, Setups, clues and secrets, Who Knows What, Where and who, and so on.
+4. In the first dropdown, choose the connection word, such as **reveals**, **appears in** or **plants**. They are grouped by purpose: Cause and Effect, Setups, Clues and Secrets, Who Knows What, Where and Who, and so on.
 5. In the second dropdown (**Choose…**), choose the other record.
 6. Read the line under it, which starts **Reads:**, to check the sentence says what you mean.
 7. Click **Connect**.

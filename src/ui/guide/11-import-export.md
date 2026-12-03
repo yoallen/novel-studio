@@ -338,7 +338,7 @@ Click **Every Chapter** to go back to the whole book. The file's name says which
 | **Format** | The kind of file. See [Every Export Format](#every-export-format). |
 | **Chapter Headings** | How each chapter starts: **Number and title** ("Chapter 2: The Boat"), **Number only** ("Chapter 2"), or **Title only** ("The Boat"). The dropdown shows each style using one of your own chapter titles, or "Its Title" if your chapters have no titles of their own. A chapter with no title of its own just says "Chapter 2" in any style. |
 | **Between Scenes** | What prints where one scene ends and the next begins. It starts as `* * *`. Type anything up to twenty characters, such as `#`. |
-| **Title Page** | Adds a page with the title and the author name. Not offered for plain text, Markdown or Story Canon data files. The name is your pen name if you set one in Settings, under **Author name on this book** (see [Settings and Your Other Computers](#settings-and-your-other-computers)). |
+| **Title Page** | Adds a page with the title and the author name. Not offered for plain text, Markdown or Story Canon data files. The name is your pen name if you set one in Settings, under **Author Name on This Book** (see [Settings and Your Other Computers](#settings-and-your-other-computers)). |
 | **Manuscript format** | Double-spaced, 12 point, name and title in the header: the layout agents and editors expect. Offered for Word, Rich Text, OpenDocument and PDF. |
 | **Show Scene Titles** | Prints each scene's name above it. Off at first, since scene names are usually working labels. |
 

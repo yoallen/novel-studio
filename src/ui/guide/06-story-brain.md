@@ -139,7 +139,7 @@ Click a kind in the left list, and its list page opens on the right. From top to
 
 1. **The kind's name** as a large heading, such as *Characters* or *Kept Lines*.
 2. **A line about the kind, for some kinds.** Scene Cards, Acts, Sequences, Secret Operations and Notes get a sentence in a box that says what the kind is or where else it lives. Scene Cards, for example, say they live on the Board in Narrative Zoom, with an **Open Narrative Zoom** link. Beats get a line when some beats have smaller steps inside them.
-3. **The About fold-out**, such as *About characters: what they are and how to use them*. Click it to fold it open or shut. It says what the kind is, why it matters, when to use it, the common mistake, and an example. **Read the Full Chapter in Help** at its end opens the reference chapter at that kind. Once you fold it shut, it stays shut for that kind (here and on its records) until you open it again.
+3. **The About fold-out**, such as *About Characters: What They Are and How to Use Them*. Click it to fold it open or shut. It says what the kind is, why it matters, when to use it, the common mistake, and an example. **Read the Full Chapter in Help** at its end opens the reference chapter at that kind. Once you fold it shut, it stays shut for that kind (here and on its records) until you open it again.
 4. **The records**, one per row. Each row has:
    - the record's name as a link (click it to open the record);
    - its Kept for You mark, if it has one (see [Kept for You: Work Only You Will Do](#kept-for-you-work-only-you-will-do));
@@ -270,7 +270,7 @@ Under the name, on the left, is **Kept for You**, with a dropdown that says **No
 | **Mine to escalate** | You decide how it builds, and how big it gets before it breaks. |
 | **Mine to settle** | You decide the open question here. Suggestions wait; nothing is settled for you. |
 
-You can rename these markers, or add your own, in **Settings**, under **Words for Decisions**: the first marker is *The marker for what is yours to write or decide*, and the rest are in *Other markers for work you keep (one per line)*.
+You can rename these markers, or add your own, in **Settings**, under **Words for Decisions**: the first marker is *The Marker for What Is Yours to Write or Decide*, and the rest are in *Other markers for work you keep (one per line)*.
 
 **How to do it.** Click the **Kept for You** dropdown and choose a marker. To clear it, choose **Not Marked** again.
 
@@ -857,7 +857,7 @@ Two headings are special:
 At the end of the section is a box headed **Make a Connection**. It reads like a sentence, left to right.
 
 1. On the left is this record's name in bold, the start of the sentence.
-2. In the first dropdown, choose the connection word. The words are grouped under gray headings (*Cause and effect*, *Who Knows What* and so on). It starts on **relates to**.
+2. In the first dropdown, choose the connection word. The words are grouped under gray headings (*Cause and Effect*, *Who Knows What* and so on). It starts on **relates to**.
 3. In the second dropdown, choose the other record. Records are grouped by kind (Beats, Characters, Scene Cards and so on) and listed in name order within each kind.
 4. Read the line under the dropdowns. After **Reads:**, it shows the whole sentence in bold, such as **Marisol Vega appears in The empty boat**, and under it one line explaining the word. If the sentence reads wrong, change the word.
 5. Click **Connect**.
@@ -878,7 +878,7 @@ A few words read the same both ways (*relates to*, *is the same person as*) and 
 
 ### Which Connection Words There Are
 
-The dropdown in **Make a Connection** groups its words under gray headings: *Cause and effect* (such as **causes** and **depends on**), *Setups, clues and secrets* (**plants**, **pays off**, **reveals**), *Who Knows What* (**knows**, **suspects**), *Where and who* (**appears in**, **happens at**), *Echoes and sources*, *Music*, *Structure*, and *General* (**relates to**). The line under the dropdowns explains each word as you choose it, so you never need to learn them in advance. When you want the whole list, with what in Story Canon reads each word, see [Reference: Every Connection Word](#reference-every-connection-word).
+The dropdown in **Make a Connection** groups its words under gray headings: *Cause and Effect* (such as **causes** and **depends on**), *Setups, Clues and Secrets* (**plants**, **pays off**, **reveals**), *Who Knows What* (**knows**, **suspects**), *Where and Who* (**appears in**, **happens at**), *Echoes and Sources*, *Music*, *Structure*, and *General* (**relates to**). The line under the dropdowns explains each word as you choose it, so you never need to learn them in advance. When you want the whole list, with what in Story Canon reads each word, see [Reference: Every Connection Word](#reference-every-connection-word).
 
 ### The Inferred Chip
 

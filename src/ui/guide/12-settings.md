@@ -25,7 +25,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 
 | Page | What is on it |
 | --- | --- |
-| **1 This Novel** | **Title**, **Your Name**, **Author name on this book**, **Target Length in Words**, **Words Per Page for Page Estimates**, and **Your Next Writing Action** |
+| **1 This Novel** | **Title**, **Your Name**, **Author Name on This Book**, **Target Length in Words**, **Words Per Page for Page Estimates**, and **Your Next Writing Action** |
 | **2 Goals and Focused Efforts** | **Guidance and Goals** (the guidance levels and your everyday goal), **A Writing Push**, and **Door Closed** |
 | **3 Writing** | **Scene Status Steps**, **New on Your Pages** and **Words for Decisions** |
 | **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
@@ -99,7 +99,7 @@ This box is used for one thing: <!--noai-line-->
 
 ### Settings: Author Name on This Book
 
-The full label reads **Author name on this book (your pen name, if it has one)**. Whatever you type here is printed on the title page when you export. Leave it empty and your name from the box above is used; the empty box shows that name in gray as a hint. A gray line under it says: "Printed on the title page when you export. Leave it empty to use your name."
+The full label reads **Author Name on This Book (Your Pen Name, If It Has One)**. Whatever you type here is printed on the title page when you export. Leave it empty and your name from the box above is used; the empty box shows that name in gray as a hint. A gray line under it says: "Printed on the title page when you export. Leave it empty to use your name."
 
 **When to use it:** you publish cozy mysteries under one name and literary fiction under another. Each novel can carry its own. Most writers leave this empty.
 
@@ -273,7 +273,7 @@ Renaming changes only the word on screen. It never changes what the status means
 
 **Kept for You** is a mark you can put on any record or scene to say "this one is mine." You set it from the **Kept for You** dropdown near the top of a record, or the **Kept for You to Write or Decide** box in a scene's plan. The <!--ai-->Sounding Board never drafts anything carrying it, and the <!--/ai-->Story Brain lists everything marked this way under **Kept for You**.
 
-The box **The marker for what is yours to write or decide** holds the words of the main mark. It starts as your name followed by "it's on you now," for example "Dana, it's on you now." The name is filled in for you and follows your name if it changes. A gray line says where the name came from: "Your name, Dana, comes from About You and follows it if it changes" (or "from Your name above").
+The box **The Marker for What Is Yours to Write or Decide** holds the words of the main mark. It starts as your name followed by "it's on you now," for example "Dana, it's on you now." The name is filled in for you and follows your name if it changes. A gray line says where the name came from: "Your name, Dana, comes from About You and follows it if it changes" (or "from Your name above").
 
 **If the marker shows the wrong name, or none:** fix the name in **About You** (page 5) or in **Your Name** (page 1), and press **Save Settings**. If neither has a name, the marker simply reads "It's on you now," and the gray line says "Add your name in About You and it appears here."
 
@@ -349,7 +349,7 @@ The switch is for the whole program, every novel in your library. Each novel the
 | **How Do You Find Your Story?** | **I Plot First**, **I find the story as I write**, **Somewhere in Between**, or your own words. The Sounding Board fits its help to how you work. |
 | **How Long Have You Been Writing?** | Years, books finished, or "this is my first." |
 | **How Do You Like to Be Helped and Taught?** | For example, "teach the idea fully before you show me an example." |
-| **Anything that drains you, or that the Sounding Board should stay away from?** | Topics, kinds of feedback, anything. |
+| **Anything That Drains You, or That the Sounding Board Should Stay Away From?** | Topics, kinds of feedback, anything. |
 | **Anything Else About You as a Writer** | Whatever else you want it to know. |
 
 Here in Settings, these answers are kept with **Save Settings**. They belong to you, not to one novel, so every book uses them.

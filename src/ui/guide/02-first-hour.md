@@ -45,7 +45,7 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 | **How Do You Find Your Story?** | Click *I plot first*, *I find the story as I write* or *Somewhere in between*, or use your own words. |
 | **How Long Have You Been Writing?** | Years, books finished, or "this is my first." |
 | **How Do You Like to Be Helped and Taught?** | For example: "Teach the idea fully before you show me an example, and don't talk down to me." |
-| **Anything that drains you, or that the Sounding Board should stay away from?** | Topics, habits or tones you don't want. |
+| **Anything That Drains You, or That the Sounding Board Should Stay Away From?** | Topics, habits or tones you don't want. |
 | **Anything Else About You as a Writer** | Whatever else you would like it to know. |
 
 ### About You: Answering, Step by Step
@@ -58,7 +58,7 @@ Every answer is optional. Small suggestions appear under some boxes; click one t
 
 **Why it helps.** The Sounding Board reads these answers before every conversation. It calls you by your name, uses your pronouns, and adjusts how it explains things.
 
-**Your Name in other places.** **Settings** also has a **Your Name** box, on its page **1 This Novel**. When About You has a name, the line under that box says Story Canon calls you by the About You name. **Author name on this book** is separate again: it is the name printed on the title page when you export, so you can put a pen name there. Settings is taught in [Settings and Your Other Computers](#settings-and-your-other-computers).
+**Your Name in other places.** **Settings** also has a **Your Name** box, on its page **1 This Novel**. When About You has a name, the line under that box says Story Canon calls you by the About You name. **Author Name on This Book** is separate again: it is the name printed on the title page when you export, so you can put a pen name there. Settings is taught in [Settings and Your Other Computers](#settings-and-your-other-computers).
 
 **The common mistake** is skipping this because it feels like a form. It takes a minute, and it is the difference between a partner who talks over your head and one who talks to you.
 

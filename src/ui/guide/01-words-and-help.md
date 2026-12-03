@@ -271,7 +271,7 @@ These folds sit right where you need them, and none opens on its own.
 | --- | --- | --- |
 | What one field is for | **Why It Matters** | Under the field. It starts with how many books need the field (**Most books need this**, **Useful for many books** or **Only for some books**), then why it helps, **The common mistake** and an **Example**. **Less** folds it away. |
 | How two similar fields differ | **Not the same as its neighbors.** | A short note under one of the two fields, such as *Goal* and *What they think they want* |
-| What a kind of record is for | **About** fold, such as **About characters: what they are and how to use them** | At the top of a record's first page, and at the top of each list of records in the Story Brain. It is open the first time you meet each kind; click its heading to fold it, and it stays folded for that kind. |
+| What a kind of record is for | **About** fold, such as **About Characters: What They Are and How to Use Them** | At the top of a record's first page, and at the top of each list of records in the Story Brain. It is open the first time you meet each kind; click its heading to fold it, and it stays folded for that kind. |
 | Every field of one kind, in one place | **Read the Full Chapter in Help** | At the end of every **About** fold. It opens Help at the matching part of [Every Kind and Every Field](#every-kind-and-every-field), and the heading glows pink for a moment so you see where you landed. |
 | What a continuity check is telling you | **How This View Works** | At the top of each continuity check in Narrative Zoom. See [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks). |
 | Anything else | **F1**, then **Search the Guide** | Anywhere |

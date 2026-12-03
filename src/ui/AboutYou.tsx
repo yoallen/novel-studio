@@ -46,7 +46,7 @@ export function AboutYou({ first, onDone, value, onChange }: { first?: boolean; 
         <label className="field"><span>How Long Have You Been Writing?</span><input type="text" value={a.experience ?? ''} onChange={(e) => set('experience', e.target.value)} placeholder="Years, books finished, or this is my first" /></label>
       </div>
       <label className="field"><span>How Do You Like to Be Helped and Taught?</span><textarea rows={2} value={a.helpStyle ?? ''} onChange={(e) => set('helpStyle', e.target.value)} placeholder="For example: teach the idea fully before you show me an example, and don't talk down to me." /></label>
-      <label className="field"><span>Anything that drains you, or that the Sounding Board should stay away from?</span><textarea rows={2} value={a.avoid ?? ''} onChange={(e) => set('avoid', e.target.value)} /></label>
+      <label className="field"><span>Anything That Drains You, or That the Sounding Board Should Stay Away From?</span><textarea rows={2} value={a.avoid ?? ''} onChange={(e) => set('avoid', e.target.value)} /></label>
       <label className="field"><span>Anything Else About You as a Writer</span><textarea rows={2} value={a.more ?? ''} onChange={(e) => set('more', e.target.value)} /></label>
       {!controlled && <div className="row">
         <button className="btn write" onClick={() => void save(true)}>Save</button>

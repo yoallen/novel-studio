@@ -41,7 +41,7 @@ test('typing that never became a saved version is offered back after a crash, an
   const page2 = await page.context().newPage();
   await open(page2);
   await page2.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await expect(page2.getByRole('dialog')).toContainText('was kept');
+  await expect(page2.getByRole('dialog')).toContainText('Was Kept');
   await expect(page2.getByRole('dialog')).toContainText('before the power went out');
   await page2.getByRole('button', { name: 'Use the Kept Typing' }).click();
   await expect(editor(page2)).toContainText('Typed just before the power went out.');

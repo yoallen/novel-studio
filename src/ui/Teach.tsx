@@ -37,7 +37,7 @@ export function KindTeach({ kind, label, helpAnchor }: { kind: string; label: st
   const toggle = () => { const next = !open; setOpen(next); try { localStorage.setItem(key, next ? 'open' : 'closed'); } catch { /* ignore */ } };
   return (
     <section className="kind-teach" aria-label={`About ${label}`}>
-      <button type="button" className="kind-teach-head" aria-expanded={open} onClick={toggle}><span aria-hidden="true">{open ? '▾' : '▸'}</span> About {label.charAt(0).toLowerCase() + label.slice(1)}: what they are and how to use them</button>
+      <button type="button" className="kind-teach-head" aria-expanded={open} onClick={toggle}><span aria-hidden="true">{open ? '▾' : '▸'}</span> About {label}: What They Are and How to Use Them</button>
       {open && (
         <div className="teach-body">
           <p>{a.what} {a.why}</p>

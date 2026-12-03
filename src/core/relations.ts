@@ -10,7 +10,7 @@ export interface RelationInfo {
   about: string;
 }
 
-export const RELATION_GROUPS = ['Cause and effect', 'Setups, clues and secrets', 'Who knows what', 'Where and who', 'Echoes and sources', 'Music', 'Structure', 'General'] as const;
+export const RELATION_GROUPS = ['Cause and Effect', 'Setups, Clues and Secrets', 'Who Knows What', 'Where and Who', 'Echoes and Sources', 'Music', 'Structure', 'General'] as const;
 
 export const RELATION_INFO: RelationInfo[] = [
   { key: 'causes', group: 'Cause and Effect', forward: 'causes', back: 'is caused by', about: 'One thing makes the other happen.' },

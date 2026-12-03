@@ -105,8 +105,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         { title: 'This Novel', content: (<>
       <section className="cols settings-section" id="set-novel" aria-label="This Novel">
         <label className="field"><span>Title</span><input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className="field"><span>Your Name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About you (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About you (page 5).`}</small></label>
-        <label className="field"><span>Author name on this book (your pen name, if it has one)</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
+        <label className="field"><span>Your Name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About You (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About You (page 5).`}</small></label>
+        <label className="field"><span>Author Name on This Book (Your Pen Name, If It Has One)</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
         <label className="field"><span>Target Length in Words (Optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>
         <label className="field"><span>Words Per Page for Page Estimates</span><input type="text" value={(s.wordsPerPage as number[]).join(', ')} onChange={(e) => setS({ ...s, wordsPerPage: e.target.value.split(',').map((x) => Number(x.trim())).filter((n) => n > 0) })} /></label>
       </section>
@@ -208,7 +208,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
               <input type="text" value={s.statusLabels[k] ?? DEFAULT_STATUS_LABELS[k]} onChange={(e) => setS({ ...s, statusLabels: { ...s.statusLabels, [k]: e.target.value } })} /></label>
           ))}
           {!MOSAIC && (
-          <label className="field"><span>The marker for what is yours to write or decide</span><input type="text" value={fillName(s.ownedLabel)} onChange={(e) => setS({ ...s, ownedLabel: unfillName(e.target.value) })} /><small className="muted">{callName ? `Your name, ${callName}, comes from ${(about?.name ?? '').trim() ? 'About you' : 'Your name above'} and follows it if it changes.` : 'Add your name in About you and it appears here.'}</small></label>
+          <label className="field"><span>The Marker for What Is Yours to Write or Decide</span><input type="text" value={fillName(s.ownedLabel)} onChange={(e) => setS({ ...s, ownedLabel: unfillName(e.target.value) })} /><small className="muted">{callName ? `Your name, ${callName}, comes from ${(about?.name ?? '').trim() ? 'About You' : 'Your name above'} and follows it if it changes.` : 'Add your name in About You and it appears here.'}</small></label>
           )}
         </div>
         {!MOSAIC && (
