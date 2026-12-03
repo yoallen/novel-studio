@@ -272,7 +272,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.get('/api/scenes/:id', async (req) => ms.scene(params(req, P).id));
   app.patch('/api/scenes/:id', async (req) => {
-    const b = body(req, z.object({ title: z.string().max(300).optional(), status: z.string().max(40).optional(), povElementId: id.nullable().optional(), planElementId: id.nullable().optional(), confirmed: z.boolean().optional(), reserved: z.string().max(120).nullable().optional(), notes: z.string().max(200_000).optional(), expectVersion: z.number().int().optional() }));
+    const b = body(req, z.object({ title: z.string().max(300).optional(), status: z.string().max(40).optional(), povElementId: id.nullable().optional(), planElementId: id.nullable().optional(), confirmed: z.boolean().optional(), reserved: z.string().max(120).nullable().optional(), notes: z.string().max(200_000).optional(), cafeMood: z.string().max(40).nullable().optional(), expectVersion: z.number().int().optional() }));
     // Joining a scene to a card from the plan: the scene's own empty plan card, made automatically, goes to Deleted.
     const before = ms.scene(params(req, P).id);
     const old = before.plan_element_id as string | null;

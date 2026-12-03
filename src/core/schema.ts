@@ -440,4 +440,9 @@ CREATE TABLE draft_scenes (
     name: 'parts: a chapter can open a new part of the book',
     sql: `ALTER TABLE chapters ADD COLUMN part_title TEXT NOT NULL DEFAULT '';`,
   },
+  {
+    version: 8,
+    name: "The Café: a scene's mood",
+    sql: `ALTER TABLE scenes ADD COLUMN cafe_mood TEXT;`,
+  },
 ];

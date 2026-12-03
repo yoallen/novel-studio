@@ -317,7 +317,7 @@ export class Manuscript {
     });
   }
 
-  updateSceneMeta(id: string, patch: { title?: string; status?: string; povElementId?: string | null; planElementId?: string | null; confirmed?: boolean; reserved?: string | null; notes?: string }, expectVersion?: number, actor = 'author') {
+  updateSceneMeta(id: string, patch: { title?: string; status?: string; povElementId?: string | null; planElementId?: string | null; confirmed?: boolean; reserved?: string | null; notes?: string; cafeMood?: string | null }, expectVersion?: number, actor = 'author') {
     const s = this.projectOf('scenes', id);
     const row: Row = {};
     if (patch.title !== undefined) { if (!patch.title.trim()) throw new ValidationError('Scene title cannot be empty.'); row.title = patch.title.trim(); }
@@ -325,6 +325,7 @@ export class Manuscript {
     if (patch.confirmed !== undefined) row.confirmed = patch.confirmed ? 1 : 0;
     if (patch.reserved !== undefined) row.reserved = patch.reserved && patch.reserved.trim() ? patch.reserved.trim().slice(0, 120) : null;
     if (patch.notes !== undefined) row.notes = patch.notes;
+    if (patch.cafeMood !== undefined) row.cafe_mood = patch.cafeMood && patch.cafeMood.trim() ? patch.cafeMood.trim().slice(0, 40) : null;
     for (const [k, col] of [['povElementId', 'pov_element_id'], ['planElementId', 'plan_element_id']] as const) {
       const v = patch[k];
       if (v !== undefined) {
