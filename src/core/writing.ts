@@ -11,16 +11,16 @@ import { settingsOf } from './settings.js';
 
 /** Scene-plan fields shown beside the page (R-B-001). Stored as statements, so each keeps status and history. */
 export const PLAN_FIELDS = [
-  { field: 'purpose', label: 'What this scene must do', hint: 'The job it does for the book. If you cut it, what would the story lose?' },
-  { field: 'objective', label: "The viewpoint character's objective", hint: 'What the viewpoint character is trying to get or do here.' },
-  { field: 'conflict', label: 'Central conflict', hint: 'Who or what is in the way, and who wins.' },
-  { field: 'outcome', label: 'Intended outcome or change', hint: 'How things stand differently when the scene ends.' },
-  { field: 'reader_response', label: 'What you want the reader to feel', hint: 'Funny, shocking, profound, relatable, or your own word.' },
-  { field: 'value_start', label: 'Value at the start', hint: 'What matters to the character here, and whether it is going well (+) or badly (-). For example: Trust, +' },
-  { field: 'value_end', label: 'Value at the end', hint: 'The same value as the scene ends. A change from + to - (or back) is the scene turning. For example: Trust, -' },
-  { field: 'how_we_got_here', label: 'How we got here', hint: 'The causes: what earlier events lead to this scene, not only the scene before it.' },
-  { field: 'what_must_follow', label: 'What must follow', hint: 'The consequences: what has to happen later because of this scene.' },
-  { field: 'story_time', label: 'When (story time)', hint: 'When it happens, in your own words: the morning after the funeral, day 3 of the feud.' },
+  { field: 'purpose', label: 'What This Scene Must Do', hint: 'The job it does for the book. If you cut it, what would the story lose?' },
+  { field: 'objective', label: "The Viewpoint Character's Objective", hint: 'What the viewpoint character is trying to get or do here.' },
+  { field: 'conflict', label: 'Central Conflict', hint: 'Who or what is in the way, and who wins.' },
+  { field: 'outcome', label: 'Intended Outcome or Change', hint: 'How things stand differently when the scene ends.' },
+  { field: 'reader_response', label: 'What You Want the Reader to Feel', hint: 'Funny, shocking, profound, relatable, or your own word.' },
+  { field: 'value_start', label: 'Value at the Start', hint: 'What matters to the character here, and whether it is going well (+) or badly (-). For example: Trust, +' },
+  { field: 'value_end', label: 'Value at the End', hint: 'The same value as the scene ends. A change from + to - (or back) is the scene turning. For example: Trust, -' },
+  { field: 'how_we_got_here', label: 'How We Got Here', hint: 'The causes: what earlier events lead to this scene, not only the scene before it.' },
+  { field: 'what_must_follow', label: 'What Must Follow', hint: 'The consequences: what has to happen later because of this scene.' },
+  { field: 'story_time', label: 'When (Story Time)', hint: 'When it happens, in your own words: the morning after the funeral, day 3 of the feud.' },
   { field: 'story_year', label: 'Year', hint: "The calendar year as a number, such as 1987. With birth years on characters, it shows everyone's age here." },
   { field: 'location', label: 'Where', hint: 'Type a place, or pick one of your Places from the list as you type.' },
 ] as const;
@@ -64,12 +64,12 @@ export class WritingDesk {
     const valueOf = (f: string) => fields.find((x) => x.field === f)?.latest?.value;
     const has = (v: unknown) => v !== undefined && v !== null && String(v).trim() !== '';
     const readiness = [
-      { item: 'Viewpoint character', ok: !!s.pov_element_id },
+      { item: 'Viewpoint Character', ok: !!s.pov_element_id },
       { item: planLabel('purpose'), ok: has(valueOf('purpose')) },
       { item: planLabel('objective'), ok: has(valueOf('objective')) },
       { item: planLabel('conflict'), ok: has(valueOf('conflict')) },
       { item: planLabel('outcome'), ok: has(valueOf('outcome')) },
-      { item: `${planLabel('how_we_got_here')} or ${planLabel('what_must_follow').toLowerCase()}`, ok: has(valueOf('how_we_got_here')) || has(valueOf('what_must_follow')) || linked.some((l) => !['question', 'idea', 'thought', 'note'].includes(l.kind as string)) },
+      { item: `${planLabel('how_we_got_here')} or ${planLabel('what_must_follow')}`, ok: has(valueOf('how_we_got_here')) || has(valueOf('what_must_follow')) || linked.some((l) => !['question', 'idea', 'thought', 'note'].includes(l.kind as string)) },
     ];
     // A scene made from a card carries the card's own planning: its beat and anything else written on it.
     let card: { id: string; title: string; beat: { id: string; name: string } | null; mightGo: { id: string; name: string }[]; fields: { field: string; label: string; value: unknown }[] } | null = null;

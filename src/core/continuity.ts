@@ -24,7 +24,7 @@ export class Continuity {
     const found = this.brain.elements(projectId, { kind: 'storyworld' })[0];
     if (found) return found;
     if (!create) return null;
-    return this.brain.createElement(projectId, { kind: 'storyworld', title: 'Story world' }) as Row;
+    return this.brain.createElement(projectId, { kind: 'storyworld', title: 'Story World' }) as Row;
   }
 
   // ---------- viewpoint (R-C-041 to R-C-045) ----------

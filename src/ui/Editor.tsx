@@ -1,3 +1,4 @@
+import { tagWord } from '../core/labels';
 import { doorClosed } from '../core/goals';
 import { withoutLater } from '../core/later';
 import { LaterNotes } from './laterMarks';
@@ -270,7 +271,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       version.current = theirs.version; setConflict(null); await commit(); return;
     } else {
       const mine = latest.current;
-      const copy = await api.post(`/api/chapters/${scene.chapter_id}/scenes`, { title: `${scene.title} (my version)`, doc: mine, afterSceneId: sceneId });
+      const copy = await api.post(`/api/chapters/${scene.chapter_id}/scenes`, { title: `${scene.title} (My Version)`, doc: mine, afterSceneId: sceneId });
       version.current = theirs.version; committedJson.current = JSON.stringify(theirs.doc);
       editor.commands.setContent(theirs.doc, { emitUpdate: false }); latest.current = theirs.doc; dirty.current = false; ctx.setSaveState({ state: 'saved' });
       onChanged();
@@ -308,8 +309,8 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
     <div className="page" ref={pageRef} data-opening={opening || undefined} data-pages={place ? 'on' : undefined}>
       {error && <div className="notice error" role="alert">{error}</div>}
       {opening && <p className="opening" role="status">Opening the page…</p>}
-      {scene?.reserved && <p className="hers" style={{ marginBottom: '1rem' }}>{scene.reserved}</p>}
-      <input className="scene-title" aria-label="Scene title" disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
+      {scene?.reserved && <p className="hers" style={{ marginBottom: '1rem' }}>{tagWord(scene.reserved)}</p>}
+      <input className="scene-title" aria-label="Scene Title" disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
       <EditorContent editor={editor} />
       {place && lastPage != null && <div className="sheet-end" aria-hidden="true"><span className="sheet-fill" /><span className="sheet-foot">{lastPage}</span></div>}
 
@@ -319,21 +320,21 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       )}
       {recovery && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="rec-h"><div className="dialog">
-          <h2 id="rec-h">Typing from {new Date(recovery.saved_at).toLocaleString()} was kept</h2>
+          <h2 id="rec-h">Typing From {new Date(recovery.saved_at).toLocaleString()} was kept</h2>
           <p>The program closed before this typing became a saved version. Nothing has been lost. Choose which one to keep; the other stays in this scene's earlier versions.</p>
-          <h3>Kept typing</h3><blockquote className="tail">{recovery.text.slice(-600) || '(empty)'}</blockquote>
-          <div className="row"><button className="btn write" onClick={() => void useRecovered()}>Use the kept typing</button><button className="btn" onClick={() => void keepSaved()}>Keep the saved version</button></div>
+          <h3>Kept Typing</h3><blockquote className="tail">{recovery.text.slice(-600) || '(empty)'}</blockquote>
+          <div className="row"><button className="btn write" onClick={() => void useRecovered()}>Use the Kept Typing</button><button className="btn" onClick={() => void keepSaved()}>Keep the Saved Version</button></div>
         </div></div>
       )}
       {conflict && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="con-h"><div className="dialog">
-          <h2 id="con-h">This scene was changed in another window</h2>
+          <h2 id="con-h">This Scene Was Changed in Another Window</h2>
           <p>Nothing has been overwritten. Choose what to keep.</p>
-          <h3>The other window's version</h3><blockquote className="tail">{conflict.theirs?.text?.slice(-500) || '(empty)'}</blockquote>
+          <h3>The Other Window's Version</h3><blockquote className="tail">{conflict.theirs?.text?.slice(-500) || '(empty)'}</blockquote>
           <div className="row">
-            <button className="btn write" onClick={() => void resolveConflict('both')}>Keep both as separate scenes</button>
-            <button className="btn" onClick={() => void resolveConflict('mine')}>Keep this window's</button>
-            <button className="btn" onClick={() => void resolveConflict('theirs')}>Keep the other window's</button>
+            <button className="btn write" onClick={() => void resolveConflict('both')}>Keep Both as Separate Scenes</button>
+            <button className="btn" onClick={() => void resolveConflict('mine')}>Keep This Window's</button>
+            <button className="btn" onClick={() => void resolveConflict('theirs')}>Keep the Other Window's</button>
           </div>
         </div></div>
       )}
@@ -342,7 +343,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       <div className="wordline">
         <span className="wordline-counts">{place ? pageLine(place) : `${words.toLocaleString()} words in this scene`}</span>
         <span className="wordline-row">
-          {onNewChapter && <span className="wordline-new"><button className="btn link small" onClick={onNewChapter}>New chapter</button> <span className="faint">Ctrl+Shift+Enter</span></span>}
+          {onNewChapter && <span className="wordline-new"><button className="btn link small" onClick={onNewChapter}>New Chapter</button> <span className="faint">Ctrl+Shift+Enter</span></span>}
           <span className="grow">{target ? `Today's goal: ${target.toLocaleString()} words.` : ''}</span>
           {!hush && <span className="faint">{chosen ? 'Ctrl+Shift+A adds the chosen words to the Story Brain' : 'Ctrl+Shift+L leaves a note for later'}</span>}
         </span>

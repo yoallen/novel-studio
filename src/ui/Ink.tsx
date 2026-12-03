@@ -139,7 +139,7 @@ export function FinishedShelf({ shelves }: { shelves: Shelf[] }) {
   const r = rng('finished|board');
   return (
     <svg className="pen-drawing shelf-drawing finished-shelf" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Finished pushes: ${oldest.map((p) => `${p.name || 'Writing push'}, ${pushSaid(p)}`).join(' ')}`}>
-      <text className="pen-ink" x={ox - 14} y={34} fontSize={28}>Finished pushes</text>
+      <text className="pen-ink" x={ox - 14} y={34} fontSize={28}>Finished Pushes</text>
       {Array.from({ length: rows }, (_, k) => {
         const base = bases[k]!, end = ends[k]!, board = Math.max(end + 50, 220);
         return (
@@ -226,7 +226,7 @@ export function ShelfPage({ ctx }: { ctx: Ctx }) {
   return (
     <div className="shelf-page">
       <section aria-labelledby="ms-h" className="ms-so-far">
-        <h3 id="ms-h">The manuscript so far</h3>
+        <h3 id="ms-h">The Manuscript So Far</h3>
         <div className="ms-row">
           <Manuscript title={ctx.project?.title || 'Your novel'} author={authorOf(s)} words={words ?? 0} pages={pages} />
           <div className="ms-say">
@@ -238,7 +238,7 @@ export function ShelfPage({ ctx }: { ctx: Ctx }) {
         </div>
       </section>
       <section aria-labelledby="bc-h" className="bookcase">
-        <h3 id="bc-h">Your writing pushes</h3>
+        <h3 id="bc-h">Your Writing Pushes</h3>
         {shelves && shelves.length === 0 && <p className="muted">Your first writing push starts the first shelf. Set one in Settings, page 2 Goals and focused efforts.</p>}
         {running && <ShelfDrawing shelf={running} />}
         {ended.length > 0 && <FinishedShelf shelves={ended} />}

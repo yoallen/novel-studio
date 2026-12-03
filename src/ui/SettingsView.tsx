@@ -82,7 +82,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This novel'], ['set-goals', HAS_AI ? 'Guidance and goals' : 'Goals'], ['set-push', 'Writing push'], ['set-steps', 'Scene status steps'], ['set-found', 'New on your pages'], ...(MOSAIC ? [['set-tag', "I've got it"]] as [string, string][] : []), ['set-words', 'Words for decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About you']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For all my novels'], ['set-look', 'Appearance'], ['set-sync', 'Your other computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -93,55 +93,55 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="scroll"><div className="content">
-      <h1>Settings for this novel</h1>
+      <h1>Settings for This Novel</h1>
       <div className="notice" style={{ borderLeftColor: 'var(--struct)' }}>
-        <strong>Novel setup</strong>: genres, story types, how the story is told, and your storytelling toolkit. <button className="btn link small" onClick={() => ctx.go('setup')}>Open novel setup</button>
+        <strong>Novel Setup</strong>: genres, story types, how the story is told, and your storytelling toolkit. <button className="btn link small" onClick={() => ctx.go('setup')}>Open Novel Setup</button>
       </div>
-      <p className="small muted settings-model">Changes on this page are kept when you press <strong>Save settings</strong> at the bottom of the window. A few things take effect the moment you change them; those sections say so.</p>
+      <p className="small muted settings-model">Changes on this page are kept when you press <strong>Save Settings</strong> at the bottom of the window. A few things take effect the moment you change them; those sections say so.</p>
       {msg && <div className="notice" role="status">{msg}</div>}
       {error && <div className="notice error" role="alert">{error}</div>}
 
       <Pages storeKey={`settings:${ctx.projectId}`} label="Settings" pages={[
-        { title: 'This novel', content: (<>
-      <section className="cols settings-section" id="set-novel" aria-label="This novel">
+        { title: 'This Novel', content: (<>
+      <section className="cols settings-section" id="set-novel" aria-label="This Novel">
         <label className="field"><span>Title</span><input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className="field"><span>Your name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About you (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About you (page 5).`}</small></label>
+        <label className="field"><span>Your Name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About you (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About you (page 5).`}</small></label>
         <label className="field"><span>Author name on this book (your pen name, if it has one)</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
-        <label className="field"><span>Target length in words (optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>
-        <label className="field"><span>Words per page for page estimates</span><input type="text" value={(s.wordsPerPage as number[]).join(', ')} onChange={(e) => setS({ ...s, wordsPerPage: e.target.value.split(',').map((x) => Number(x.trim())).filter((n) => n > 0) })} /></label>
+        <label className="field"><span>Target Length in Words (Optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>
+        <label className="field"><span>Words Per Page for Page Estimates</span><input type="text" value={(s.wordsPerPage as number[]).join(', ')} onChange={(e) => setS({ ...s, wordsPerPage: e.target.value.split(',').map((x) => Number(x.trim())).filter((n) => n > 0) })} /></label>
       </section>
 
       <section className="section settings-section">
-        <h2>Your next writing action</h2>
+        <h2>Your Next Writing Action</h2>
         <p className="muted small">Leave empty and the program suggests one from where you left off.</p>
         <input type="text" value={s.nextWritingAction} onChange={(e) => setS({ ...s, nextWritingAction: e.target.value })} placeholder="For example: Draft the opening scene" />
       </section>
 
         </>) },
-        { title: 'Goals and focused efforts', content: (<>
-      <section className="section settings-section" id="set-goals" aria-label={HAS_AI ? 'Guidance and goals' : 'Goals'}>
-        <h2>{HAS_AI ? 'Guidance and goals' : 'Goals'}</h2>
+        { title: 'Goals and Focused Efforts', content: (<>
+      <section className="section settings-section" id="set-goals" aria-label={HAS_AI ? 'Guidance and Goals' : 'Goals'}>
+        <h2>{HAS_AI ? 'Guidance and Goals' : 'Goals'}</h2>
         {HAS_AI && <p className="small muted">How much the Sounding Board speaks up about concerns, while you draft and while you plan.</p>}
         <div className="cols">
-          {HAS_AI && <><label className="field"><span>Guidance while drafting</span>
+          {HAS_AI && <><label className="field"><span>Guidance While Drafting</span>
             <select value={s.guidanceWhileDrafting} onChange={(e) => setS({ ...s, guidanceWhileDrafting: e.target.value })}>
               {GUIDANCE.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select></label>
-          <label className="field"><span>Guidance while planning</span>
+          <label className="field"><span>Guidance While Planning</span>
             <select value={s.guidanceWhilePlanning} onChange={(e) => setS({ ...s, guidanceWhilePlanning: e.target.value })}>
               {GUIDANCE.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select></label></>}
-          <label className="field"><span>Everyday goal</span>
+          <label className="field"><span>Everyday Goal</span>
             <select value={s.goal.type} onChange={(e) => setS({ ...s, goal: { ...s.goal, type: e.target.value } })}>
-              <option value="none">No goals</option><option value="words">Words per day</option><option value="scenes">Scenes per week</option><option value="time">Minutes per day</option><option value="milestones">Milestones</option>
+              <option value="none">No Goals</option><option value="words">Words Per Day</option><option value="scenes">Scenes Per Week</option><option value="time">Minutes Per Day</option><option value="milestones">Milestones</option>
             </select><small className="muted">{GOAL_HELP[s.goal.type] ?? ''}</small></label>
-          {s.goal.type !== 'none' && s.goal.type !== 'milestones' && <label className="field"><span>Goal amount</span><input type="number" value={s.goal.target ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, target: e.target.value ? Number(e.target.value) : null } })} /></label>}
-          {s.goal.type === 'milestones' && <label className="field"><span>My milestones</span><textarea rows={3} value={s.goal.note ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, note: e.target.value } })} placeholder="One per line" /></label>}
+          {s.goal.type !== 'none' && s.goal.type !== 'milestones' && <label className="field"><span>Goal Amount</span><input type="number" value={s.goal.target ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, target: e.target.value ? Number(e.target.value) : null } })} /></label>}
+          {s.goal.type === 'milestones' && <label className="field"><span>My Milestones</span><textarea rows={3} value={s.goal.note ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, note: e.target.value } })} placeholder="One per line" /></label>}
         </div>
       </section>
 
       <section className="section settings-section" id="set-push" aria-labelledby="push-h">
-        <h2 id="push-h">A writing push</h2>
+        <h2 id="push-h">A Writing Push</h2>
         <p className="muted small">A stretch of days with a word goal: thirty days of focus, a month like November and 50,000 words, or any dates you choose. Where was I? shows how you are tracking, from two weeks before it starts.</p>
         <PushSettings ctx={ctx} s={s} setS={setS} onAction={(next) => {
           // A pause or an early end is saved at once; keep everything else she has typed and not saved.
@@ -159,27 +159,27 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         </>) },
         { title: 'Writing', content: (<>
       <section className="section settings-section" id="set-steps">
-        <h2>Scene status steps</h2>
+        <h2>Scene Status Steps</h2>
         <p className="muted small">Rename, add, reorder or remove steps. Tick "Counts as drafted" for steps where the scene has prose. In the binder, a scene before the first drafted step shows an empty circle, the first drafted step (Drafting) a half-filled one, and every step after it a full circle.</p>
         <ul className="list">
           {ladder.map((st, i) => (
             <li key={st.key + i} className="row">
               <input type="text" value={st.label} onChange={(e) => setLadder(ladder.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} style={{ maxWidth: 280 }} aria-label={`Step ${i + 1} name`} />
-              <label className="row small"><input type="checkbox" checked={!!st.drafted} onChange={(e) => setLadder(ladder.map((x, j) => (j === i ? { ...x, drafted: e.target.checked } : x)))} />Counts as drafted</label>
-              <button className="btn small" disabled={i === 0} onClick={() => { const l = [...ladder]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; setLadder(l); }} aria-label="Move up">↑</button>
-              <button className="btn small" disabled={i === ladder.length - 1} onClick={() => { const l = [...ladder]; [l[i + 1], l[i]] = [l[i], l[i + 1]]; setLadder(l); }} aria-label="Move down">↓</button>
+              <label className="row small"><input type="checkbox" checked={!!st.drafted} onChange={(e) => setLadder(ladder.map((x, j) => (j === i ? { ...x, drafted: e.target.checked } : x)))} />Counts as Drafted</label>
+              <button className="btn small" disabled={i === 0} onClick={() => { const l = [...ladder]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; setLadder(l); }} aria-label="Move Up">↑</button>
+              <button className="btn small" disabled={i === ladder.length - 1} onClick={() => { const l = [...ladder]; [l[i + 1], l[i]] = [l[i], l[i + 1]]; setLadder(l); }} aria-label="Move Down">↓</button>
               <button className="btn small" disabled={ladder.length < 2} onClick={() => setLadder(ladder.filter((_, j) => j !== i))}>Remove</button>
             </li>
           ))}
         </ul>
-        <button className="btn small" onClick={() => { let label = 'New step', key = keyFor(label), n = 2; while (ladder.some((x) => x.key === key)) key = `${keyFor(label)}_${n++}`; setLadder([...ladder, { key, label, drafted: true }]); }}>Add a step</button>
+        <button className="btn small" onClick={() => { let label = 'New Step', key = keyFor(label), n = 2; while (ladder.some((x) => x.key === key)) key = `${keyFor(label)}_${n++}`; setLadder([...ladder, { key, label, drafted: true }]); }}>Add a Step</button>
       </section>
 
-      <section className="section settings-section" id="set-found" aria-label="New on your pages">
-        <h2>New on your pages</h2>
+      <section className="section settings-section" id="set-found" aria-label="New on Your Pages">
+        <h2>New on Your Pages</h2>
         <p>When do you want to see what {BRAND.name} found on your pages?</p>
-        <div className="found-when" role="radiogroup" aria-label="When to show what was found">
-          {([['scene', 'At the end of each scene'], ['chapter', 'At the end of each chapter'], ['session', 'At the end of each writing session'], ['look', 'Only when I look, on Where was I?']] as const).map(([k, l]) => (
+        <div className="found-when" role="radiogroup" aria-label="When to Show What Was Found">
+          {([['scene', 'At the End of Each Scene'], ['chapter', 'At the End of Each Chapter'], ['session', 'At the end of each writing session'], ['look', 'Only when I look, on Where was I?']] as const).map(([k, l]) => (
             <label key={k} className="row"><input type="radio" name="found-when" checked={(s.foundWhen ?? 'session') === k} onChange={() => setS({ ...s, foundWhen: k })} />{l}</label>
           ))}
         </div>
@@ -187,24 +187,24 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       </section>
 
       {MOSAIC && (
-        <section className="section settings-section" id="set-tag" aria-label="I've got it">
-          <h2>I've got it</h2>
-          <p>Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under <strong>I've got it</strong>, so you always see what is waiting on you.{HAS_AI ? ' The Sounding Board can talk about tagged work with you, but never writes it.' : ''}</p>
+        <section className="section settings-section" id="set-tag" aria-label="I've Got It">
+          <h2>I've Got It</h2>
+          <p>Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under <strong>I've Got It</strong>, so you always see what is waiting on you.{HAS_AI ? ' The Sounding Board can talk about tagged work with you, but never writes it.' : ''}</p>
           <p>A tag moves through three stages as you work:</p>
           <dl className="tag-stages">
-            <dt>I've got it</dt><dd>Waiting on you.</dd>
-            <dt>On hold</dt><dd>Set aside for now.</dd>
-            <dt>It's handled</dt><dd>Done. It leaves the list, and the record remembers.</dd>
+            <dt>I've Got It</dt><dd>Waiting on you.</dd>
+            <dt>On Hold</dt><dd>Set aside for now.</dd>
+            <dt>It's Handled</dt><dd>Done. It leaves the list, and the record remembers.</dd>
           </dl>
         </section>
       )}
 
       <section className="section settings-section" id="set-words">
-        <h2>Words for decisions</h2>
+        <h2>Words for Decisions</h2>
         <p className="muted small">The words shown everywhere for how settled {MOSAIC ? 'an idea' : 'something'} is. Change any of them to your own.</p>
         <div className="cols">
           {(Object.keys(DEFAULT_STATUS_LABELS) as (keyof typeof DEFAULT_STATUS_LABELS)[]).map((k) => (
-            <label key={k} className="field"><span>Shown instead of "{DEFAULT_STATUS_LABELS[k]}"</span>
+            <label key={k} className="field"><span>Shown Instead of "{DEFAULT_STATUS_LABELS[k]}"</span>
               <input type="text" value={s.statusLabels[k] ?? DEFAULT_STATUS_LABELS[k]} onChange={(e) => setS({ ...s, statusLabels: { ...s.statusLabels, [k]: e.target.value } })} /></label>
           ))}
           {!MOSAIC && (
@@ -212,7 +212,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
           )}
         </div>
         {!MOSAIC && (
-        <label className="field"><span>Other markers for work you keep (one per line)</span><small className="muted" style={{ display: 'block', marginBottom: '0.3rem' }}>Different kinds of work you keep for yourself, such as Mine to build or Mine to choreograph. Marking a record or scene with one shows at a glance what kind of work waits for you there.</small>
+        <label className="field"><span>Other Markers for Work You Keep (One Per Line)</span><small className="muted" style={{ display: 'block', marginBottom: '0.3rem' }}>Different kinds of work you keep for yourself, such as Mine to build or Mine to choreograph. Marking a record or scene with one shows at a glance what kind of work waits for you there.</small>
           <textarea rows={4} value={(s.reservedMarkers as string[]).join('\n')} onChange={(e) => setS({ ...s, reservedMarkers: e.target.value.split('\n').map((x) => x.trim()).filter(Boolean) })} /></label>
         )}
       </section>
@@ -221,11 +221,11 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         ...(HAS_AI ? [{ title: 'The Sounding Board', content: (<>
       <AiSettings ctx={ctx} />
         </>) },
-        { title: 'About you', content: (<>
+        { title: 'About You', content: (<>
       <div id="set-about" className="settings-section">{about && <AboutYou value={about} onChange={setAbout} />}</div>
 
         </>) }] : SOUNDING_BOARD_SWITCH ? [{ title: 'The Sounding Board', content: <SoundingBoardOff /> }] : []),
-        { title: 'All my novels', content: (<>
+        { title: 'All My Novels', content: (<>
       <AuthorLevel ctx={ctx} books={books} setBooks={setBooks} stages={stages} setStages={setStages} />
 
         </>) },
@@ -238,7 +238,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       </section>
 
         </>) },
-        { title: 'Other computers and backups', content: (<>
+        { title: 'Other Computers and Backups', content: (<>
       <div id="set-sync" className="settings-section">
         <SyncSettings projectId={ctx.projectId} onMsg={setSyncMsg} onError={setError} />
         {syncMsg && <div className="notice" role="status">{syncMsg}</div>}
@@ -248,7 +248,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         <h2>Backups <span className="saves-now">Takes effect right away</span></h2>
         <p className="muted small">Backups are also made automatically while you work. An archive is one file with this whole novel and its history, which you can keep anywhere and bring back in from the Library.</p>
         <BackupPlace onMsg={setBackupMsg} onError={setError} />
-        <div className="row"><button className="btn" onClick={() => void snapshot()}>Make a backup now</button><button className="btn" onClick={() => void downloadArchive()}>Save an archive of this novel</button></div>
+        <div className="row"><button className="btn" onClick={() => void snapshot()}>Make a Backup Now</button><button className="btn" onClick={() => void downloadArchive()}>Save an Archive of This Novel</button></div>
         {backupMsg && <div className="notice" role="status" style={{ marginTop: '0.75rem' }}>{backupMsg}</div>}
       </section>
 
@@ -257,8 +257,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
 
       <p className="small faint" style={{ margin: '2rem 0 1rem' }}>{BRAND.name}, version {__APP_VERSION__}</p>
 
-      <div className="save-bar" role="region" aria-label="Save settings">
-        <button className="btn write" onClick={() => void save()}>Save settings</button>
+      <div className="save-bar" role="region" aria-label="Save Settings">
+        <button className="btn write" onClick={() => void save()}>Save Settings</button>
         {/* A save that was refused says so right here, beside the button, not only at the top of the page. */}
         {error
           ? <span role="alert" className="save-bar-status save-bar-error">Not saved. {error}</span>
@@ -293,15 +293,15 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
           <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It never writes into your manuscript, and its suggestions wait for you. It uses your own Claude API key.</p></>}
       {error && <div className="notice error" role="alert">{error}</div>}
       <div className="row">
-        {st.keySet ? <span className="small">Your key is set.</span> : <input type="password" autoComplete="off" placeholder="Claude API key" value={key} onChange={(e) => setKey(e.target.value)} aria-label="Claude API key" style={{ maxWidth: 320 }} />}
-        {st.keySet ? <button className="btn small" onClick={() => void saveKey(null)}>Remove key</button> : <button className="btn small" disabled={!key.trim()} onClick={() => void saveKey(key)}>Use this key</button>}
+        {st.keySet ? <span className="small">Your key is set.</span> : <input type="password" autoComplete="off" placeholder="Claude API key" value={key} onChange={(e) => setKey(e.target.value)} aria-label="Claude API Key" style={{ maxWidth: 320 }} />}
+        {st.keySet ? <button className="btn small" onClick={() => void saveKey(null)}>Remove Key</button> : <button className="btn small" disabled={!key.trim()} onClick={() => void saveKey(key)}>Use This Key</button>}
       </div>
       <p className="small faint">{(window as any).storyCanon?.isDesktop ? 'The key is kept in Windows secure storage.' : 'In this preview the key is kept only while the program is open.'}</p>
       <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the Sounding Board with {ctx.project.title}</label>
       <p className="small muted" style={{ marginTop: 0 }}>When you ask about something, that record goes to Claude with your question.</p>
       <label className="row"><input type="checkbox" checked={st.shareManuscript} disabled={!st.enabled} onChange={(e) => void set({ shareManuscript: e.target.checked })} />Also share the prose of a scene when I ask about that scene</label>
       <fieldset className="model-choice">
-        <legend>Which Claude answers</legend>
+        <legend>Which Claude Answers</legend>
         <p className="small muted">Each question is billed to your own key. Longer questions and longer answers cost more.</p>
         {MODELS.map(([m, name, help]) => (
           <label key={m} className="choice">
@@ -310,7 +310,7 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
           </label>
         ))}
       </fieldset>
-      {SOUNDING_BOARD_SWITCH && <div className="row board-off"><button className="btn link small" onClick={() => void turnSoundingBoard(false).catch((e) => setError(e.message))}>Turn off the Sounding Board</button><span className="small muted">Your conversations stay in your library.</span></div>}
+      {SOUNDING_BOARD_SWITCH && <div className="row board-off"><button className="btn link small" onClick={() => void turnSoundingBoard(false).catch((e) => setError(e.message))}>Turn Off the Sounding Board</button><span className="small muted">Your conversations stay in your library.</span></div>}
     </section>
   );
 }
@@ -341,11 +341,11 @@ function SoundingBoardOff() {
       </ul>
       <p className="board-line">Use it responsibly.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
-      <div className="row"><button className="btn" onClick={() => setAsking(true)}>Turn on the Sounding Board</button><span className="small muted">Uses your own Claude key.</span></div>
+      <div className="row"><button className="btn" onClick={() => setAsking(true)}>Turn On the Sounding Board</button><span className="small muted">Uses your own Claude key.</span></div>
       {asking && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="board-on-h" onKeyDown={(e) => { if (e.key === 'Escape') setAsking(false); }}>
           <div className="dialog">
-            <h2 id="board-on-h">Turn on the Sounding Board?</h2>
+            <h2 id="board-on-h">Turn On the Sounding Board?</h2>
             <p>You will find it here:</p>
             <ul className="board-list">
               <li><strong>Ask about this</strong> on records, beats and scenes</li>
@@ -355,8 +355,8 @@ function SoundingBoardOff() {
             </ul>
             <p>Next, add your Claude key and choose the novels it works with.</p>
             <div className="row">
-              <button className="btn write" autoFocus onClick={() => void turnSoundingBoard(true).catch((e) => { setAsking(false); setError(e.message); })}>Turn it on</button>
-              <button className="btn" onClick={() => setAsking(false)}>Not now</button>
+              <button className="btn write" autoFocus onClick={() => void turnSoundingBoard(true).catch((e) => { setAsking(false); setError(e.message); })}>Turn It On</button>
+              <button className="btn" onClick={() => setAsking(false)}>Not Now</button>
             </div>
           </div>
         </div>
@@ -369,29 +369,29 @@ function SoundingBoardOff() {
 function AuthorLevel({ ctx, books, setBooks, stages, setStages }: { ctx: Ctx; books: any[] | null; setBooks: (f: (b: any[] | null) => any[] | null) => void; stages: string | null; setStages: (s: string) => void }) {
   const set = (i: number, patch: any) => setBooks((b) => (b ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
   return (
-    <section className="section settings-section" id="set-all" aria-label="For all my novels">
-      <h2>For all my novels</h2>
-      <h3 className="small">My craft shelf</h3>
+    <section className="section settings-section" id="set-all" aria-label="For All My Novels">
+      <h2>For All My Novels</h2>
+      <h3 className="small">My Craft Shelf</h3>
       <p className="small muted">The books and teachers you learn from.{HAS_AI ? ' The Sounding Board starts here when it points you to where to learn more, by title and author only.' : ' Keep them here, with what you use each one for.'}</p>
       {books && (
-        <div role="group" aria-label="My craft shelf" className="craft-shelf">
-          <div className="shelf-row shelf-head" aria-hidden="true"><span>Title</span><span>Author</span><span>What I use it for</span><span /></div>
+        <div role="group" aria-label="My Craft Shelf" className="craft-shelf">
+          <div className="shelf-row shelf-head" aria-hidden="true"><span>Title</span><span>Author</span><span>What I Use It For</span><span /></div>
           {books.map((b, i) => (
             <div key={i} className="shelf-row">
               <input type="text" aria-label="Title" value={b.title} onChange={(e) => set(i, { title: e.target.value })} placeholder="Title" />
               <input type="text" aria-label="Author" value={b.author} onChange={(e) => set(i, { author: e.target.value })} placeholder="Author" />
-              <textarea rows={2} aria-label="I use it for" value={b.useFor} onChange={(e) => set(i, { useFor: e.target.value })} placeholder="What I use it for" />
+              <textarea rows={2} aria-label="I Use It For" value={b.useFor} onChange={(e) => set(i, { useFor: e.target.value })} placeholder="What I use it for" />
               <button className="btn link small" onClick={() => setBooks((x) => (x ?? []).filter((_, j) => j !== i))}>Remove</button>
             </div>
           ))}
-          <div className="row"><button className="btn small" onClick={() => setBooks((x) => [...(x ?? []), { title: '', author: '', useFor: '' }])}>Add a book</button></div>
+          <div className="row"><button className="btn small" onClick={() => setBooks((x) => [...(x ?? []), { title: '', author: '', useFor: '' }])}>Add a Book</button></div>
         </div>
       )}
-      <h3 className="small" style={{ marginTop: '1.5rem' }}>My methods</h3>
-      <p className="small muted">Methods from any teacher or book, with their own beats, questions and fields. <button className="btn link small" onClick={() => ctx.go('methods')}>Open my methods</button></p>
-      <h3 className="small" style={{ marginTop: '1.5rem' }}>Stages a book can be in</h3>
+      <h3 className="small" style={{ marginTop: '1.5rem' }}>My Methods</h3>
+      <p className="small muted">Methods from any teacher or book, with their own beats, questions and fields. <button className="btn link small" onClick={() => ctx.go('methods')}>Open My Methods</button></p>
+      <h3 className="small" style={{ marginTop: '1.5rem' }}>Stages a Book Can Be In</h3>
       <p className="small muted">The stages you choose from on each book's cover, one per line.</p>
-      <textarea rows={6} aria-label="Stages, one per line" value={stages ?? ''} onChange={(e) => setStages(e.target.value)} style={{ maxWidth: 360 }} />
+      <textarea rows={6} aria-label="Stages, One Per Line" value={stages ?? ''} onChange={(e) => setStages(e.target.value)} style={{ maxWidth: 360 }} />
     </section>
   );
 }
@@ -419,13 +419,13 @@ function BackupPlace({ onMsg, onError }: { onMsg: (m: string) => void; onError: 
     <div className="backup-place">
       <p className="small" style={{ margin: '0 0 0.4rem' }}><span className="muted">Backups go to</span> <code>{loc.dir}</code>{!loc.chosen && <span className="muted">, the usual place</span>}</p>
       <div className="row">
-        {desktop?.chooseFolder ? <button className="btn small" onClick={() => void choose()}>Choose a folder</button> : (
+        {desktop?.chooseFolder ? <button className="btn small" onClick={() => void choose()}>Choose a Folder</button> : (
           <>
-            <input type="text" aria-label="Backup folder" placeholder="A folder path, such as D:\\Backups" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ maxWidth: 360 }} />
-            <button className="btn small" disabled={!typed.trim()} onClick={() => void use(typed)}>Use this folder</button>
+            <input type="text" aria-label="Backup Folder" placeholder="A folder path, such as D:\\Backups" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ maxWidth: 360 }} />
+            <button className="btn small" disabled={!typed.trim()} onClick={() => void use(typed)}>Use This Folder</button>
           </>
         )}
-        {loc.chosen && <button className="btn link small" onClick={() => void use(null)}>Back to the usual place</button>}
+        {loc.chosen && <button className="btn link small" onClick={() => void use(null)}>Back to the Usual Place</button>}
       </div>
       <p className="small faint" style={{ margin: '0.3rem 0 0.8rem' }}>A second drive, a USB stick or a synced folder such as OneDrive keeps a copy safe even if this computer is not.</p>
     </div>
@@ -446,11 +446,11 @@ function OwnCoachNotes({ ctx }: { ctx: Ctx }) {
   }
   return (
     <div className="field" style={{ marginTop: '0.75rem' }}>
-      <span><b>Your own notes for the coach</b></span>
+      <span><b>Your Own Notes for the Coach</b></span>
       <p className="small muted" style={{ margin: '0.15rem 0 0.35rem' }}>One per line. A line that keeps you going, something a mentor told you, why this book matters. They mix in with the coach's notes on ordinary days, and they come with this novel to your other computer.</p>
-      <textarea rows={4} value={text} onChange={(e) => { setText(e.target.value); setMsg(''); }} aria-label="Your own notes for the coach" placeholder="For example: Finish the draft. Fix it later." />
+      <textarea rows={4} value={text} onChange={(e) => { setText(e.target.value); setMsg(''); }} aria-label="Your Own Notes for the Coach" placeholder="For example: Finish the draft. Fix it later." />
       <div className="row small" style={{ marginTop: '0.35rem' }}>
-        <button className="btn small" disabled={text === saved} onClick={() => void save()}>Save my notes</button>
+        <button className="btn small" disabled={text === saved} onClick={() => void save()}>Save My Notes</button>
         {msg && <span className="muted" role="status">{msg}</span>}
       </div>
     </div>
@@ -468,10 +468,10 @@ function PushFields({ p, set }: { p: any; set: (p: any) => void }) {
   const perDay = days > 0 && p.words ? Math.ceil(Number(p.words) / days) : 0;
   return (<>
     <div className="cols">
-      <label className="field"><span>Name it</span><input type="text" value={p.name} maxLength={60} onChange={(e) => set({ ...p, name: e.target.value })} placeholder="For example: Spring push" /></label>
-      <label className="field"><span>First day</span><input type="date" value={p.start} onChange={(e) => set({ ...p, start: e.target.value })} /></label>
-      <label className="field"><span>Last day</span><input type="date" value={p.end} onChange={(e) => set({ ...p, end: e.target.value })} /></label>
-      <label className="field"><span>Words to write in it</span><input type="number" value={p.words ?? ''} onChange={(e) => set({ ...p, words: e.target.value ? Number(e.target.value) : null })} /></label>
+      <label className="field"><span>Name It</span><input type="text" value={p.name} maxLength={60} onChange={(e) => set({ ...p, name: e.target.value })} placeholder="For example: Spring push" /></label>
+      <label className="field"><span>First Day</span><input type="date" value={p.start} onChange={(e) => set({ ...p, start: e.target.value })} /></label>
+      <label className="field"><span>Last Day</span><input type="date" value={p.end} onChange={(e) => set({ ...p, end: e.target.value })} /></label>
+      <label className="field"><span>Words to Write in It</span><input type="number" value={p.words ?? ''} onChange={(e) => set({ ...p, words: e.target.value ? Number(e.target.value) : null })} /></label>
     </div>
     <label className="small coach-check deadline-check"><input type="checkbox" checked={!!p.deadline} onChange={(e) => set({ ...p, deadline: e.target.checked })} /><span><b>This push has a real deadline</b> (a contest, a due date, November). Its end date stays put if you pause.</span></label>
     {perDay > 0 && <p className="small push-perday">That is about {perDay.toLocaleString()} words a day for {days} day{days === 1 ? '' : 's'}. It is your daily goal on those days only; the rest of the time, your everyday goal applies. If a day comes up short, the difference is shared by the days after it, and on Where was I? you can set a lighter day or a rest day ahead of time.</p>}
@@ -483,9 +483,9 @@ function PushStarts({ from, onPick }: { from: string; onPick: (p: any) => void }
   const y = Number(from.slice(0, 4)) + (from > `${from.slice(0, 4)}-11-01` ? 1 : 0);
   return (
     <div className="row small">
-      <button className="btn small" onClick={() => onPick({ name: 'Thirty days', start: from, end: plusDays(from, 29), words: 30000, deadline: false })}>30 days from {from === localDay() ? 'today' : longDate(from)}</button>
-      <button className="btn small" onClick={() => onPick({ name: 'November', start: `${y}-11-01`, end: `${y}-11-30`, words: 50000, deadline: true })}>November, 50,000 words</button>
-      <button className="btn small" onClick={() => onPick({ name: '', start: from, end: from, words: null, deadline: false })}>My own dates</button>
+      <button className="btn small" onClick={() => onPick({ name: 'Thirty Days', start: from, end: plusDays(from, 29), words: 30000, deadline: false })}>30 days from {from === localDay() ? 'today' : longDate(from)}</button>
+      <button className="btn small" onClick={() => onPick({ name: 'November', start: `${y}-11-01`, end: `${y}-11-30`, words: 50000, deadline: true })}>November, 50,000 Words</button>
+      <button className="btn small" onClick={() => onPick({ name: '', start: from, end: from, words: null, deadline: false })}>My Own Dates</button>
     </div>
   );
 }
@@ -529,43 +529,43 @@ function PushSettings({ ctx, s, setS, onAction }: { ctx: Ctx; s: any; setS: (x: 
   const nextFrom = p && !ended ? plusDays(p.end, 1) : today;
   return (<>
     {running && <>
-      <p className="settings-sub">The push you're in</p>
-      {pause && <div className="push-slip"><p className="pen-title">{name} is paused until {longDate(pause.back)}.</p><p className="small" style={{ margin: '4px 0 0' }}>Nothing is asked of you until then. <button className="btn link small" onClick={() => void act('resume', {})}>Come back now</button></p></div>}
+      <p className="settings-sub">The Push You're In</p>
+      {pause && <div className="push-slip"><p className="pen-title">{name} is paused until {longDate(pause.back)}.</p><p className="small" style={{ margin: '4px 0 0' }}>Nothing is asked of you until then. <button className="btn link small" onClick={() => void act('resume', {})}>Come Back Now</button></p></div>}
       <PushFields p={p} set={(x) => setS({ ...s, push: x })} />
       <p className="muted small">Changing these edits this push; fixing its name or moving its last day never makes a second book.</p>
       {mode === '' && <div className="row small">
-        {!pause && <button className="btn small" onClick={() => { setMode('pause'); setExtend(null); }}>Pause this push</button>}
-        <button className="btn small" onClick={() => setMode('end')}>End this push early</button>
+        {!pause && <button className="btn small" onClick={() => { setMode('pause'); setExtend(null); }}>Pause This Push</button>}
+        <button className="btn small" onClick={() => setMode('end')}>End This Push Early</button>
         <span className="grow" />
-        {!s.nextPush && <button className="btn link small" onClick={() => setS({ ...s, nextPush: { name: '', start: nextFrom, end: plusDays(nextFrom, 29), words: null, deadline: false } })}>Plan your next push</button>}
+        {!s.nextPush && <button className="btn link small" onClick={() => setS({ ...s, nextPush: { name: '', start: nextFrom, end: plusDays(nextFrom, 29), words: null, deadline: false } })}>Plan Your Next Push</button>}
       </div>}
       {mode === 'pause' && <div className="push-slip" role="group" aria-label={`Pause ${name}`}>
         <p className="pen-title">Pause {name}</p>
         <p className="coach-body">Stepping away is allowed. Coming back is the promise. Pick the day you'll be back.</p>
-        <label className="field" style={{ maxWidth: '16rem' }}><span>Back on</span><input type="date" value={back} min={plusDays(today, 1)} onChange={(e) => setBack(e.target.value)} /></label>
+        <label className="field" style={{ maxWidth: '16rem' }}><span>Back On</span><input type="date" value={back} min={plusDays(today, 1)} onChange={(e) => setBack(e.target.value)} /></label>
         <p className="small" style={{ margin: '0.6rem 0 0.2rem' }}><b>When you come back:</b></p>
         <label className="small push-choice"><input type="radio" name="push-end" checked={extendOn} onChange={() => setExtend(true)} /><span>{p.deadline ? 'Move the last day anyway' : 'Move the last day out by the days I pause, so I keep the full push'}{away > 0 ? <span className="muted"> (it would end {longDate(plusDays(p.end, away))})</span> : null}.</span></label>
         <label className="small push-choice"><input type="radio" name="push-end" checked={!extendOn} onChange={() => setExtend(false)} /><span>Keep the last day, {longDate(p.end)}, and share the words left over the days that remain.{p.deadline ? ' This push has a real deadline, so this is chosen for you.' : ''}</span></label>
         <p className="muted small" style={{ margin: '0.5rem 0 0' }}>While it's paused there is no daily goal and the coach stays quiet. Anything you write still counts toward the push.</p>
-        <div className="row small"><button className="btn small" disabled={!(back > today)} onClick={() => void act('pause', { back, extend: extendOn })}>Pause until {back > today ? longDate(back) : '...'}</button><button className="btn link small" onClick={() => setMode('')}>Never mind</button></div>
+        <div className="row small"><button className="btn small" disabled={!(back > today)} onClick={() => void act('pause', { back, extend: extendOn })}>Pause Until {back > today ? longDate(back) : '...'}</button><button className="btn link small" onClick={() => setMode('')}>Never Mind</button></div>
       </div>}
       {mode === 'end' && <div className="push-slip" role="group" aria-label={`End ${name} early`}>
         <p className="pen-title">End {name} early?</p>
         <p className="coach-body">Only end it if you need to. Needing a few days off is what a pause is for.</p>
         <p className="small" style={{ margin: '0.4rem 0' }}>{name} goes to your Finished shelf as it stands, marked ended early. Every word stays in your book.</p>
-        <div className="row small"><button className="btn small" onClick={() => void act('end', {})}>Yes, end this push</button><button className="btn link small" onClick={() => setMode('')}>Keep going</button>{!pause && <button className="btn link small" onClick={() => { setMode('pause'); setExtend(null); }}>Pause it instead</button>}</div>
+        <div className="row small"><button className="btn small" onClick={() => void act('end', {})}>Yes, End This Push</button><button className="btn link small" onClick={() => setMode('')}>Keep Going</button>{!pause && <button className="btn link small" onClick={() => { setMode('pause'); setExtend(null); }}>Pause It Instead</button>}</div>
       </div>}
       {s.nextPush && <>
-        <p className="settings-sub">Your next push</p>
+        <p className="settings-sub">Your Next Push</p>
         <p className="muted small">It begins on its own first day, after {name} ends.</p>
         <PushFields p={s.nextPush} set={(x) => setS({ ...s, nextPush: x })} />
-        <div className="row small"><button className="btn link small" onClick={() => setS({ ...s, nextPush: null })}>Don't plan a next push</button></div>
+        <div className="row small"><button className="btn link small" onClick={() => setS({ ...s, nextPush: null })}>Don't Plan a Next Push</button></div>
       </>}
     </>}
     {p && !running && !ended && <>
-      <p className="settings-sub">Your next push</p>
+      <p className="settings-sub">Your Next Push</p>
       <PushFields p={p} set={(x) => setS({ ...s, push: x })} />
-      <div className="row small"><button className="btn link small" onClick={() => setS({ ...s, push: null })}>Don't plan this push</button></div>
+      <div className="row small"><button className="btn link small" onClick={() => setS({ ...s, push: null })}>Don't Plan This Push</button></div>
     </>}
     {ended && <>
       <div className="push-slip"><p className="pen-title">{name} {shown.endedEarly ? 'ended early' : 'ended'} {longDate(shown.endedEarly ? shown.endedEarly.on : shown.end)}.</p>{endedSaid && <p className="pen-line">{endedSaid} It's on your Finished shelf.</p>}</div>

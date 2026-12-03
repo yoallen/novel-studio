@@ -1,5 +1,6 @@
 import { openAtPage } from './Pages';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { groupHeading } from '../core/groupnames';
 import { api } from './api';
 import type { Ctx } from './App';
 import { when, valueText, statusWord } from './status';
@@ -25,9 +26,9 @@ export function ConversationsView({ ctx }: { ctx: Ctx }) {
       <p className="muted">Every conversation is kept whole, word for word. What you keep from it links back to the exact message.</p>
       {error && <div className="notice error">{error}</div>}
       <div className="row" style={{ marginBottom: '1rem' }}>
-        <button className="btn" onClick={() => setFromExport(true)}>Bring in from a Claude or ChatGPT export</button>
-        <button className="btn" onClick={() => setImporting(true)}>Bring in a conversation</button>
-        <button className="btn" onClick={() => void api.post(`/api/projects/${ctx.projectId}/conversations`, { title: `Conversation, ${new Date().toLocaleDateString()}` }).then((c) => setOpenId(c.id)).catch((e) => setError(e.message))}>Start a new one</button>
+        <button className="btn" onClick={() => setFromExport(true)}>Bring In From a Claude or ChatGPT Export</button>
+        <button className="btn" onClick={() => setImporting(true)}>Bring In a Conversation</button>
+        <button className="btn" onClick={() => void api.post(`/api/projects/${ctx.projectId}/conversations`, { title: `Conversation, ${new Date().toLocaleDateString()}` }).then((c) => setOpenId(c.id)).catch((e) => setError(e.message))}>Start a New One</button>
       </div>
       {list && list.length === 0 && <p className="muted">None yet.</p>}
       <ul className="list">
@@ -52,27 +53,27 @@ function ImportDialog({ ctx, onClose, onDone }: { ctx: Ctx; onClose: () => void;
   async function file(f: File) { setText(await f.text()); if (!title) setTitle(f.name.replace(/\.(md|txt)$/i, '')); }
   async function go() {
     setError('');
-    try { setReport(await api.post(`/api/projects/${ctx.projectId}/conversations/import`, { title: title.trim() || 'Imported conversation', text })); }
+    try { setReport(await api.post(`/api/projects/${ctx.projectId}/conversations/import`, { title: title.trim() || 'Imported Conversation', text })); }
     catch (e) { setError((e as Error).message); }
   }
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="ci-h"><div className="dialog">
-      <h2 id="ci-h">Bring in a conversation</h2>
+      <h2 id="ci-h">Bring In a Conversation</h2>
       {error && <div className="notice error">{error}</div>}
       {!report ? (
         <>
           <p className="small muted">Paste it, or choose a saved .md or .txt file. Every message is kept exactly as written, with who said it and when, if the file says.</p>
           <label className="field"><span>Name</span><input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-          <label className="field"><span>The conversation</span><textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} /></label>
+          <label className="field"><span>The Conversation</span><textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} /></label>
           <input type="file" accept=".md,.txt,text/plain,text/markdown" onChange={(e) => e.target.files?.[0] && void file(e.target.files[0])} />
-          <div className="row" style={{ marginTop: '1rem' }}><button className="btn write" disabled={!text.trim()} onClick={() => void go()}>Bring it in</button><button className="btn" onClick={onClose}>Cancel</button></div>
+          <div className="row" style={{ marginTop: '1rem' }}><button className="btn write" disabled={!text.trim()} onClick={() => void go()}>Bring It In</button><button className="btn" onClick={onClose}>Cancel</button></div>
         </>
       ) : (
         <>
           <div className={'notice' + (report.complete ? '' : ' error')} role="status">
             {report.complete ? 'Everything was kept.' : 'Some text may not have been kept. Check the conversation before relying on it.'} {report.turnsStored} messages ({report.byAuthor} from you), {report.charactersKept.toLocaleString()} characters, read as {report.format}.{report.behindTheScenes ? ` ${report.behindTheScenes} of them ${report.behindTheScenes === 1 ? 'is a behind-the-scenes step' : 'are behind-the-scenes steps'} (tools, code, the app's notes to itself), kept but not shown as conversation.` : ''}
           </div>
-          <button className="btn write" onClick={() => onDone(report.conversation.id)}>Open it</button>
+          <button className="btn write" onClick={() => onDone(report.conversation.id)}>Open It</button>
         </>
       )}
     </div></div>
@@ -151,25 +152,25 @@ function ExportPicker({ ctx, onClose, onOpen }: { ctx: Ctx; onClose: () => void;
 
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="ex-h"><div className="dialog wide">
-      <h2 id="ex-h">Bring in from a Claude or ChatGPT export</h2>
+      <h2 id="ex-h">Bring In From a Claude or ChatGPT Export</h2>
       {error && <div className="notice error" role="alert">{error}</div>}
       {done.length > 0 && (
         <div className="notice" role="status">
-          <ul className="export-done">{done.map((d) => <li key={d.title + d.note}>{d.ok ? 'Everything kept' : 'Check this one'}: {d.id ? <button className="btn link" onClick={() => onOpen(d.id!)}>{d.title}</button> : d.title}, {d.note}.</li>)}</ul>
+          <ul className="export-done">{done.map((d) => <li key={d.title + d.note}>{d.ok ? 'Everything Kept' : 'Check This One'}: {d.id ? <button className="btn link" onClick={() => onOpen(d.id!)}>{d.title}</button> : d.title}, {d.note}.</li>)}</ul>
         </div>
       )}
       {!chats ? (
         <>
           <p className="small muted">Both apps can send you a copy of all your chats as a .zip file. Choose that file here, as it arrived (or the conversations.json inside it). It is read on this computer; only the chats you pick are added, each one word for word, with who said what and when.</p>
-          <input type="file" accept=".zip,.json,application/zip,application/json" aria-label="Choose the export file" onChange={(e) => e.target.files?.[0] && void pick(e.target.files[0])} />
+          <input type="file" accept=".zip,.json,application/zip,application/json" aria-label="Choose the Export File" onChange={(e) => e.target.files?.[0] && void pick(e.target.files[0])} />
           {reading && <p className="small muted" role="status">{reading}</p>}
         </>
       ) : (
         <>
           <p className="small muted">{chats.length.toLocaleString()} chats in this export{span ? `, started between ${span}` : ''}, newest first. Check the ones that belong to this novel. A chat started outside those dates is in a different export.</p>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A name, a character, a phrase" aria-label="Find chats by name or by what was said" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A name, a character, a phrase" aria-label="Find Chats by Name or by What Was Said" />
           {term && <p className="small muted" role="status" style={{ margin: '0.4rem 0 0' }}>{matching === 0 ? 'No chat mentions that.' : `${matching.toLocaleString()} chat${matching === 1 ? '' : 's'} with "${q.trim()}", names first, then the most mentions.`}</p>}
-          <ul className="export-list" aria-label="Chats in the export">
+          <ul className="export-list" aria-label="Chats in the Export">
             {shown.map(({ c, mentions }) => (
               <li key={c.origin}>
                 <label className="choice">
@@ -183,7 +184,7 @@ function ExportPicker({ ctx, onClose, onOpen }: { ctx: Ctx; onClose: () => void;
         </>
       )}
       <div className="row" style={{ marginTop: '1rem' }}>
-        {chats && <button className="btn write" disabled={!picked.size || !!busy} onClick={() => void bringIn()}>{picked.size ? `Bring in ${picked.size} chat${picked.size === 1 ? '' : 's'}` : 'Check a chat to bring in'}</button>}
+        {chats && <button className="btn write" disabled={!picked.size || !!busy} onClick={() => void bringIn()}>{picked.size ? `Bring In ${picked.size} Chat${picked.size === 1 ? '' : 's'}` : 'Check a Chat to Bring In'}</button>}
         <button className="btn" onClick={onClose} disabled={!!busy}>{done.length ? 'Done' : 'Cancel'}</button>
         {busy && <span className="small muted" role="status">{busy}</span>}
       </div>
@@ -309,20 +310,20 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
   if (!data) return <div className="content muted">{error || 'Opening…'}</div>;
   if (harvest) return <Harvest ctx={ctx} h={harvest} onBack={() => setHarvest(null)} onDone={async () => { await api.post(`/api/conversations/${id}/harvested`); onBack(); }} />;
 
-  const markLabel: Record<string, string> = { keep: 'Kept', possibility: 'Possibility', question: 'Question', idea: 'Idea', not_canon: 'Not canon' };
-  const who = (t: any) => speakerLabel(t.speaker_name) || (t.speaker_kind === 'author' ? 'You' : t.speaker_kind === 'assistant' ? 'Collaborator' : 'Pasted text');
+  const markLabel: Record<string, string> = { keep: 'Kept', possibility: 'Possibility', question: 'Question', idea: 'Idea', not_canon: 'Not Canon' };
+  const who = (t: any) => speakerLabel(t.speaker_name) || (t.speaker_kind === 'author' ? 'You' : t.speaker_kind === 'assistant' ? 'Collaborator' : 'Pasted Text');
   const linkTo = target.elementId ? [target.elementId] : [];
   const questionsRaised = lastSuggestions.filter((s) => s.kind === 'question').length;
   const otherSuggestions = lastSuggestions.length - questionsRaised;
   return (
     <div className="scroll" onMouseUp={onMouseUp}><div className="content conversation" style={{ maxWidth: 860, paddingBottom: sel ? '14rem' : undefined }}>
-      <div className="row"><button className="btn link small" onClick={onBack}>All conversations</button><span className="grow" /><button className="btn" onClick={() => void api.get(`/api/conversations/${id}/harvest`).then(setHarvest)}>Harvest</button></div>
+      <div className="row"><button className="btn link small" onClick={onBack}>All Conversations</button><span className="grow" /><button className="btn" onClick={() => void api.get(`/api/conversations/${id}/harvest`).then(setHarvest)}>Harvest</button></div>
       <h1>{data.conversation.title}</h1>
       <p className="muted small">{talkCount} message{talkCount === 1 ? '' : 's'}, kept word for word. Select any words to keep them, explore them, or mark them not canon.</p>
       {behindCount > 0 && (
         <p className="muted small" role="note">
           {behindCount} behind-the-scenes step{behindCount === 1 ? '' : 's'} (tools, code and the app's notes to itself) {behindCount === 1 ? 'is' : 'are'} kept too, {showBehind ? 'shown faintly' : 'out of sight'}, because {behindCount === 1 ? 'it is' : 'they are'} not conversation.{' '}
-          <button className="btn link small" aria-pressed={showBehind} onClick={() => setShowBehind((v) => !v)}>{showBehind ? 'Hide them' : 'Show them'}</button>
+          <button className="btn link small" aria-pressed={showBehind} onClick={() => setShowBehind((v) => !v)}>{showBehind ? 'Hide Them' : 'Show Them'}</button>
         </p>
       )}
       {error && <div className="notice error" role="alert">{error}</div>}
@@ -339,7 +340,7 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
             <div data-turn={t.id} className="turn-text" style={{ whiteSpace: 'pre-wrap', fontFamily: t.speaker_kind === 'author' ? 'var(--prose)' : 'var(--ui)', lineHeight: 1.65, borderLeft: t.speaker_kind === 'author' ? '3px solid var(--yours)' : '3px solid var(--line)', paddingLeft: '0.75rem', marginTop: '0.25rem' }}>{renderText(t.text, marks)}</div>
             {marks.length > 0 && (
               <div className="row small" style={{ marginTop: '0.3rem' }}>
-                {marks.map((m: any) => <span key={m.id} className="chip" title={m.quote}>{markLabel[m.kind]}: {m.quote.slice(0, 40)}{m.quote.length > 40 ? '…' : ''} <button className="btn link small" aria-label="Remove mark" onClick={() => void api.del(`/api/marks/${m.id}`).then(load)}>×</button></span>)}
+                {marks.map((m: any) => <span key={m.id} className="chip" title={m.quote}>{markLabel[m.kind]}: {m.quote.slice(0, 40)}{m.quote.length > 40 ? '…' : ''} <button className="btn link small" aria-label="Remove Mark" onClick={() => void api.del(`/api/marks/${m.id}`).then(load)}>×</button></span>)}
               </div>
             )}
           </section>
@@ -348,7 +349,7 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
       {aiStatus?.enabled && aiStatus?.keySet ? (
         <form onSubmit={askIt} className="section ask-form" aria-label="Ask the Sounding Board">
           <h2>Ask the Sounding Board</h2>
-          <div className="cols ask-modes" role="radiogroup" aria-label="How should it help">
+          <div className="cols ask-modes" role="radiogroup" aria-label="How Should It Help">
             {MODES.map(([k, label, hint]) => (
               <label key={k} className="choice">
                 <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} aria-labelledby={`mode-${k}`} aria-describedby={`mode-${k}-d`} />
@@ -357,51 +358,51 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
             ))}
           </div>
           <div className="row small ask-presets"><span className="muted">Start from:</span>{PRESETS.map(([label, m, text]) => <button key={label} type="button" className="btn link small" onClick={() => { setMode(m); setAsk(text); }}>{label}</button>)}</div>
-          <label className="field"><span>Your question</span><textarea rows={3} aria-label="Ask the Sounding Board" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void askIt(e as unknown as React.FormEvent); }} /></label>
+          <label className="field"><span>Your Question</span><textarea rows={3} aria-label="Ask the Sounding Board" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void askIt(e as unknown as React.FormEvent); }} /></label>
           <div className="row small">
-            <select value={about} onChange={(e) => setAbout(e.target.value)} style={{ maxWidth: 300 }} aria-label="Focus on"><option value="">Focus on… (optional)</option><RecordOptions all={all} kinds={kinds} /></select>
+            <select value={about} onChange={(e) => setAbout(e.target.value)} style={{ maxWidth: 300 }} aria-label="Focus On"><option value="">Focus on… (Optional)</option><RecordOptions all={all} kinds={kinds} /></select>
             <span className="grow" />
             <button className="btn write" type="submit" disabled={thinking || !ask.trim()}>{thinking ? 'Thinking…' : 'Ask'}</button>
           </div>
           {lastSuggestions.length > 0 && (
             <div className="notice small" role="status">
               {lastSuggestions.length === 1 ? 'One suggestion is' : `${lastSuggestions.length} suggestions are`} waiting for you. Nothing was decided.{' '}
-              <button type="button" className="btn link small" onClick={() => openBrain(ctx, 'suggestions')}>Look at {lastSuggestions.length === 1 ? 'it' : 'them'} in Suggestions waiting</button>
+              <button type="button" className="btn link small" onClick={() => openBrain(ctx, 'suggestions')}>Look at {lastSuggestions.length === 1 ? 'It' : 'Them'} in Suggestions Waiting</button>
             </div>
           )}
         </form>
       ) : (
-        <p className="small muted section">The Sounding Board is {aiStatus?.keySet ? 'off for this novel' : 'not set up'}. <button className="btn link small" onClick={() => { openAtPage(`settings:${ctx.projectId}`, 3); ctx.go('settings'); }}>Turn it on in Settings</button> when you are ready. Nothing is sent anywhere until you do.</p>
+        <p className="small muted section">The Sounding Board is {aiStatus?.keySet ? 'off for this novel' : 'not set up'}. <button className="btn link small" onClick={() => { openAtPage(`settings:${ctx.projectId}`, 3); ctx.go('settings'); }}>Turn It On in Settings</button> when you are ready. Nothing is sent anywhere until you do.</p>
       )}
       <form onSubmit={send} className="section">
-        <label className="field"><span>Add a message from elsewhere</span><textarea rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} /></label>
+        <label className="field"><span>Add a Message From Elsewhere</span><textarea rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} /></label>
         <p className="small muted" style={{ margin: '0 0 0.4rem' }}>Paste something said in another chat, an email or a note, so it sits in this conversation, word for word.</p>
-        <div className="row small"><label className="row"><input type="radio" name="speaker" checked={speaker === 'author'} onChange={() => setSpeaker('author')} />From me</label><label className="row"><input type="radio" name="speaker" checked={speaker === 'assistant'} onChange={() => setSpeaker('assistant')} />From an AI, such as ChatGPT</label><button className="btn" type="submit">Add</button></div>
+        <div className="row small"><label className="row"><input type="radio" name="speaker" checked={speaker === 'author'} onChange={() => setSpeaker('author')} />From Me</label><label className="row"><input type="radio" name="speaker" checked={speaker === 'assistant'} onChange={() => setSpeaker('assistant')} />From an AI, such as ChatGPT</label><button className="btn" type="submit">Add</button></div>
       </form>
 
       {sel && (
-        <div role="toolbar" aria-label="What to do with the selected words" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, background: 'var(--page)', borderTop: '1px solid var(--line-strong)', padding: '0.75rem 1rem', zIndex: 10 }}>
+        <div role="toolbar" aria-label="What to Do With the Selected Words" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, background: 'var(--page)', borderTop: '1px solid var(--line-strong)', padding: '0.75rem 1rem', zIndex: 10 }}>
           <div className="content" style={{ padding: 0, maxWidth: 860 }}>
             <div className="small muted" style={{ marginBottom: '0.4rem' }}>"{withoutMarkers(sel.quote.length > 160 ? sel.quote.slice(0, 157) + '…' : sel.quote)}"</div>
             <div className="row">
-              <button className="btn write" onClick={() => void act('keep', { linkTo })}>Keep this line</button>
-              <button className="btn" onClick={() => void act('capture', { kind: 'question', linkTo })}>It's a question</button>
-              <button className="btn" onClick={() => void act('capture', { kind: 'idea', linkTo })}>It's an idea</button>
-              <button className="btn" aria-pressed={asPossibility} onClick={() => setAsPossibility((v) => !v)}>Add as a possibility</button>
-              <button className="btn" onClick={() => void act('not-canon', { note })}>Not canon</button>
+              <button className="btn write" onClick={() => void act('keep', { linkTo })}>Keep This Line</button>
+              <button className="btn" onClick={() => void act('capture', { kind: 'question', linkTo })}>It's a Question</button>
+              <button className="btn" onClick={() => void act('capture', { kind: 'idea', linkTo })}>It's an Idea</button>
+              <button className="btn" aria-pressed={asPossibility} onClick={() => setAsPossibility((v) => !v)}>Add as a Possibility</button>
+              <button className="btn" onClick={() => void act('not-canon', { note })}>Not Canon</button>
               <button className="btn link" onClick={() => { setSel(null); setAsPossibility(false); }}>Cancel</button>
             </div>
             <div className="row small" style={{ marginTop: '0.5rem' }}>
-              <span className="muted">{asPossibility ? 'Add it in pencil to' : 'Link it to a record (optional)'}</span>
-              <select value={target.elementId} onChange={(e) => setTarget({ elementId: e.target.value, field: '' })} style={{ maxWidth: 260 }} aria-label={asPossibility ? 'Which record' : 'Link it to a record'}>
-                <option value="">{asPossibility ? 'Which record…' : 'No record'}</option><RecordOptions all={all} kinds={kinds} />
+              <span className="muted">{asPossibility ? 'Add It in Pencil To' : 'Link It to a Record (Optional)'}</span>
+              <select value={target.elementId} onChange={(e) => setTarget({ elementId: e.target.value, field: '' })} style={{ maxWidth: 260 }} aria-label={asPossibility ? 'Which Record' : 'Link It to a Record'}>
+                <option value="">{asPossibility ? 'Which Record…' : 'No Record'}</option><RecordOptions all={all} kinds={kinds} />
               </select>
               {asPossibility && (
                 <>
                   <select value={target.field} disabled={!target.elementId} onChange={(e) => setTarget({ ...target, field: e.target.value })} style={{ maxWidth: 240 }} aria-label="Field">
-                    <option value="">Which part…</option>{fields.map((f) => <option key={f.field} value={f.field}>{f.group}: {f.label}</option>)}
+                    <option value="">Which Part…</option>{fields.map((f) => <option key={f.field} value={f.field}>{groupHeading(f.group)}: {f.label}</option>)}
                   </select>
-                  <button className="btn write" disabled={!target.elementId || !target.field} onClick={() => void act('possibility', { elementId: target.elementId, field: target.field })}>Add it</button>
+                  <button className="btn write" disabled={!target.elementId || !target.field} onClick={() => void act('possibility', { elementId: target.elementId, field: target.field })}>Add It</button>
                 </>
               )}
             </div>
@@ -414,21 +415,21 @@ function Conversation({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
 }
 
 const MODES: [string, string, string][] = [
-  ['discuss', 'Talk it through', 'A creative partner who asks one question at a time.'],
-  ['teach', 'Teach it', 'A full explanation, with examples that work and examples that do not.'],
-  ['show', 'Show it', 'Two or three examples, each labeled "One way it could be done."'],
-  ['hand', 'Hand it to me', 'What is decided and what is open, then the writing comes back to you.'],
+  ['discuss', 'Talk It Through', 'A creative partner who asks one question at a time.'],
+  ['teach', 'Teach It', 'A full explanation, with examples that work and examples that do not.'],
+  ['show', 'Show It', 'Two or three examples, each labeled "One way it could be done."'],
+  ['hand', 'Hand It to Me', 'What is decided and what is open, then the writing comes back to you.'],
   ['critique', 'Critique', 'An honest read: what works, what does not yet, and why.'],
-  ['resources', 'Where to learn more', 'Books and teachers to look up, starting with your own shelf.'],
+  ['resources', 'Where to Learn More', 'Books and teachers to look up, starting with your own shelf.'],
 ];
 
 // Interpretive questions the program cannot check by itself; the answer is interpretation, labeled as such.
 const PRESETS: [string, string, string][] = [
-  ['Does this cause and effect convince?', 'critique', 'Look at the cause and effect around this. Where is a link only asserted, not earned? Separate what the records say from your interpretation.'],
-  ['Does what happens surprise the character?', 'critique', 'Where does what the character expects to happen part from what actually happens? Is that surprise big enough to matter?'],
-  ['Is this character deep enough?', 'critique', 'Question this character the way a demanding editor would: want versus need, the Lie, contradictions, what they would never do. Ask; do not fill in answers.'],
-  ['Do these voices sound different?', 'critique', 'Compare how these characters speak and think. Where would a reader confuse them?'],
-  ['Does the comedy escalate?', 'critique', 'Does each comic beat raise the stakes for the character, or does it repeat? Where could it build?'],
+  ['Does This Cause and Effect Convince?', 'critique', 'Look at the cause and effect around this. Where is a link only asserted, not earned? Separate what the records say from your interpretation.'],
+  ['Does What Happens Surprise the Character?', 'critique', 'Where does what the character expects to happen part from what actually happens? Is that surprise big enough to matter?'],
+  ['Is This Character Deep Enough?', 'critique', 'Question this character the way a demanding editor would: want versus need, the Lie, contradictions, what they would never do. Ask; do not fill in answers.'],
+  ['Do These Voices Sound Different?', 'critique', 'Compare how these characters speak and think. Where would a reader confuse them?'],
+  ['Does the Comedy Escalate?', 'critique', 'Does each comic beat raise the stakes for the character, or does it repeat? Where could it build?'],
 ];
 
 /**
@@ -473,7 +474,7 @@ function Harvest({ ctx, h, onBack, onDone }: { ctx: Ctx; h: any; onBack: () => v
   const questions = [...h.questions.map((m: any) => ({ id: m.id, text: m.quote, raised: false })), ...(h.raised ?? []).map((q: any) => ({ id: q.id, text: q.text, raised: true }))];
   return (
     <div className="scroll"><div className="content harvest">
-      <button className="btn link small" onClick={onBack}>Back to the conversation</button>
+      <button className="btn link small" onClick={onBack}>Back to the Conversation</button>
       <h1>Harvest: {h.conversation.title}</h1>
       <p className="muted">{h.turnCount} messages between {joinNames(h.speakers)}. The full conversation stays saved word for word. Nothing here was decided for you.</p>
       <p className="harvest-what">The harvest gathers what you caught in this conversation: lines you kept, possibilities, questions, ideas and what you set aside as not canon, plus anything the Sounding Board left for you. To catch more, go back and select words in any message.</p>
@@ -484,7 +485,7 @@ function Harvest({ ctx, h, onBack, onDone }: { ctx: Ctx; h: any; onBack: () => v
       <Section title="Not canon" items={h.notCanon} render={(m) => <span className="faint" style={{ textDecoration: 'line-through' }}>{withoutMarkers(m.quote)}</span>} />
       <Section title="What this touches" about="The characters, scenes and other records that what you caught is linked to, and the record this conversation was about. These are the places to look next." items={h.implicated} render={(e) => <span>{e.title} <span className="faint small">({String(e.kind).replace(/_/g, ' ')})</span></span>} />
       {h.pendingSuggestions.length > 0 && <Section title="Suggestions still waiting" items={h.pendingSuggestions} render={(p) => <span className="st" data-s="proposed">{valueText(p.after?.value ?? p.after)}</span>} />}
-      <div className="row harvest-done"><button className="btn write" onClick={() => void onDone().then(() => window.dispatchEvent(new Event('ns-return-to-writing')))}>Done, back to writing</button><button className="btn" onClick={() => void onDone()}>Done, back to conversations</button></div>
+      <div className="row harvest-done"><button className="btn write" onClick={() => void onDone().then(() => window.dispatchEvent(new Event('ns-return-to-writing')))}>Done, Back to Writing</button><button className="btn" onClick={() => void onDone()}>Done, Back to Conversations</button></div>
     </div></div>
   );
 }

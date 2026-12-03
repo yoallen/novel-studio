@@ -44,7 +44,7 @@ describe('novel setup (R-B-088 to R-B-095)', () => {
     const s = su.get(pid);
     expect(s.setup.genres.map((g) => g.name)).toEqual(['Comedy', 'Mystery', 'Neighborhood farce']);
     expect(s.setup.storyTypes.map((t) => t.key)).toEqual(['buddy_love', 'fool_triumphant']);
-    expect(s.ingredients[0]!.items.map((i) => i.label)).toEqual(['An incomplete hero', 'A counterpart', 'A complication']);
+    expect(s.ingredients[0]!.items.map((i) => i.label)).toEqual(['An Incomplete Hero', 'A Counterpart', 'A Complication']);
     const fields = env.brain.fieldsFor(pid, 'storyworld').map((f) => f.field);
     expect(fields).toContain('st_buddy_love_counterpart');
     su.update(pid, { genres: [{ key: 'comedy', name: 'Comedy', role: 'primary' }] });

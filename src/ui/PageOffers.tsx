@@ -105,14 +105,14 @@ function WhoseEyes({ ctx, n, onDone }: { ctx: Ctx; n: Narrator; onDone: () => vo
           {n.candidates.map((c) => <button key={c.id} className="btn small" onClick={() => setWho(c.id)}>{c.title}</button>)}
           {!other ? <button className="btn link small" onClick={() => setOther(true)}>Someone Else</button> : (
             <select aria-label="Someone Else" defaultValue="" onChange={(e) => e.target.value && setWho(e.target.value)}>
-              <option value="">Choose a character</option>
+              <option value="">Choose a Character</option>
               {chars.filter((c) => !n.candidates.some((x) => x.id === c.id)).map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
           )}
         </div>
       ) : (
         <>
-          <p className="small" style={{ margin: '0.4rem 0' }}>Told in</p>
+          <p className="small" style={{ margin: '0.4rem 0' }}>Told In</p>
           <div className="row">
             {/* The same four the book's setup offers, kept in the same words. */}
             {['First person', 'Second person', 'Third person limited', 'Third person omniscient'].map((x) => <button key={x} className="btn small" onClick={() => void save(x)}>{x.replace(/\b\w/g, (c) => c.toUpperCase())}</button>)}

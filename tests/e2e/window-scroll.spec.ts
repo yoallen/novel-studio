@@ -13,7 +13,7 @@ test('the window never scrolls past the page: no blank cream area under Where wa
   await page.getByRole('tab', { name: /Today/ }).click();
   await page.waitForTimeout(500);
   // The window itself never scrolls: only the page inside it does, so there is no blank cream below.
-  for (const tab of [/Today/, /All pages/, /Still open/, /The shelf/]) {
+  for (const tab of [/Today/, /All Pages/, /Still Open/, /The Shelf/]) {
     await page.getByRole('tab', { name: tab }).click();
     await page.waitForTimeout(200);
     expect(await page.evaluate(() => document.scrollingElement!.scrollHeight - innerHeight), String(tab)).toBeLessThanOrEqual(1);

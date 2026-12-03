@@ -19,13 +19,13 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await newNovel(page, 'The Lantern House');
   const views = page.getByRole('navigation', { name: 'Views' });
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: /Loose ends/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /Loose Ends/ })).toBeVisible();
   if (shot('w-home')) await page.screenshot({ path: shot('w-home') });
 
   await heroWrite(page).click(); await editor(page).click();
   await page.keyboard.insertText('Odette Lane died on a Tuesday, which was rude, because Tuesday was her day off.');
   await waitSaved(page);
-  await expect(page.getByRole('button', { name: 'Ask about this scene' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ask About This Scene' })).toHaveCount(0);
   if (shot('w-writing')) await page.screenshot({ path: shot('w-writing') });
 
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Lantern House').id;
@@ -38,15 +38,15 @@ test('Mosaic & Ink starts with the Sounding Board off, and no trace of it outsid
   await expect(page.getByLabel('Tag')).toBeVisible();
   await expect(page.getByText('Thinking about it (pencil)')).toBeVisible();
   await expect(page.getByText("I'm not sure (a blank line)")).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Ask about this' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ask About This' })).toHaveCount(0);
   if (shot('w-record')) await page.screenshot({ path: shot('w-record') });
 
   await views.getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByRole('tab', { name: /About you/ })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /About You/ })).toHaveCount(0);
   await page.getByRole('tab', { name: /Writing/ }).click();
-  await expect(page.getByRole('heading', { name: "I've got it" })).toBeVisible();
-  await expect(page.getByText('Shown instead of "Thinking about it"')).toBeVisible();
-  if (shot('w-tag-settings')) { await page.getByRole('heading', { name: "I've got it" }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-tag-settings') }); }
+  await expect(page.getByRole('heading', { name: "I've Got It" })).toBeVisible();
+  await expect(page.getByText('Shown instead of "Thinking About It"')).toBeVisible();
+  if (shot('w-tag-settings')) { await page.getByRole('heading', { name: "I've Got It" }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-tag-settings') }); }
   await page.getByRole('tab', { name: /The Sounding Board/ }).click();
   const board = page.locator('#set-collab');
   await expect(board.getByText('Off', { exact: true })).toBeVisible();
@@ -70,27 +70,27 @@ test('Turning the Sounding Board on brings every part of it, and turning it off 
   const views = page.getByRole('navigation', { name: 'Views' });
   await views.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('tab', { name: /The Sounding Board/ }).click();
-  await page.getByRole('button', { name: 'Turn on the Sounding Board' }).click();
-  const ask = page.getByRole('dialog', { name: 'Turn on the Sounding Board?' });
+  await page.getByRole('button', { name: 'Turn On the Sounding Board' }).click();
+  const ask = page.getByRole('dialog', { name: 'Turn On the Sounding Board?' });
   await expect(ask).toBeVisible();
   if (shot('w-board-ask')) await page.screenshot({ path: shot('w-board-ask') });
-  await ask.getByRole('button', { name: 'Not now' }).click();
+  await ask.getByRole('button', { name: 'Not Now' }).click();
   await expect(ask).toHaveCount(0);
-  await page.getByRole('button', { name: 'Turn on the Sounding Board' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Turn it on' }).click();
+  await page.getByRole('button', { name: 'Turn On the Sounding Board' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Turn It On' }).click();
 
   // The window reopens on the same page, now on, with everything in place.
   const board = page.locator('#set-collab');
   await expect(board.getByText('On', { exact: true })).toBeVisible();
-  await expect(board.getByLabel('Claude API key')).toBeVisible();
+  await expect(board.getByLabel('Claude API Key')).toBeVisible();
   await expect(board.getByLabel(/Use the Sounding Board with The Sounding Board Test/)).toBeVisible();
-  await expect(page.getByRole('tab', { name: /About you/ })).toBeVisible();
+  await expect(page.getByRole('tab', { name: /About You/ })).toBeVisible();
   await expect(views.getByRole('button', { name: 'Conversations' })).toBeVisible();
-  if (shot('w-board-on')) { await board.getByRole('button', { name: 'Turn off the Sounding Board' }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-board-on') }); }
+  if (shot('w-board-on')) { await board.getByRole('button', { name: 'Turn Off the Sounding Board' }).scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('w-board-on') }); }
   expect((await (await request.get('/api/sounding-board', { headers: H })).json()).on).toBe(true);
 
-  await board.getByRole('button', { name: 'Turn off the Sounding Board' }).click();
+  await board.getByRole('button', { name: 'Turn Off the Sounding Board' }).click();
   await expect(page.locator('#set-collab').getByText('Off', { exact: true })).toBeVisible();
   await expect(views.getByRole('button', { name: 'Conversations' })).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: /About you/ })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /About You/ })).toHaveCount(0);
 });

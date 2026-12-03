@@ -20,11 +20,11 @@ export function HowItWorks({ view, shows, from, todo }: { view: string; shows: R
   const [read, setRead] = useState(() => { try { return localStorage.getItem(key) === '1'; } catch { return false; } });
   return (
     <details className="how-it-works" data-read={read ? 'yes' : undefined} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open && !read) { try { localStorage.setItem(key, '1'); } catch { /* private window: fine */ } setRead(true); } }}>
-      <summary>How this view works</summary>
+      <summary>How This View Works</summary>
       <dl>
-        <dt>What it shows</dt><dd>{shows}</dd>
-        <dt>Where it comes from</dt><dd>{from}</dd>
-        <dt>What to do with it</dt><dd>{todo}</dd>
+        <dt>What It Shows</dt><dd>{shows}</dd>
+        <dt>Where It Comes From</dt><dd>{from}</dd>
+        <dt>What to Do With It</dt><dd>{todo}</dd>
       </dl>
     </details>
   );
@@ -57,20 +57,20 @@ export function Timelines({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpe
   const row = (r: any) => (
     <tr key={r.key}><td style={td}>{r.standing === 'unplaced' ? '' : r.narrative}</td><td style={td}>{r.planId ? <button className="btn link small" onClick={() => onOpen({ level: 'card', id: r.planId })}>{r.title}</button> : r.title} <Planned s={r.standing} />{(r.callsUp?.length || r.calledUpBy?.length) ? <div className="small faint">{r.callsUp.length ? `Calls up: ${r.callsUp.join('; ')}` : ''}{r.callsUp.length && r.calledUpBy.length ? '. ' : ''}{r.calledUpBy.length ? `Called up by: ${r.calledUpBy.join('; ')}` : ''}</div> : null}</td><td style={td}>{r.beat || <span className="faint">no beat</span>}</td><td style={td}>{v(r.when)}</td><td style={td}>{v(r.year ?? r.day ?? r.date)}</td><td style={td}>{v(r.time)}</td><td style={td}>{v(r.location)}</td><td style={td}>{v(r.season ?? r.weather)}</td></tr>
   );
-  const head = <thead><tr><th style={th}>Scene</th><th style={th}>Title</th><th style={th}>Beat</th><th style={th}>When</th><th style={th}>Year, day or date</th><th style={th}>Time</th><th style={th}>Where</th><th style={th}>Season, weather</th></tr></thead>;
+  const head = <thead><tr><th style={th}>Scene</th><th style={th}>Title</th><th style={th}>Beat</th><th style={th}>When</th><th style={th}>Year, Day or Date</th><th style={th}>Time</th><th style={th}>Where</th><th style={th}>Season, Weather</th></tr></thead>;
   return (
     <>
-      <h1>Two timelines</h1>
+      <h1>Two Timelines</h1>
       <HowItWorks view="timelines"
         shows="Every scene and scene card twice: once in the order the reader meets them, once in the order things happen in the story. Planned cards are marked."
         from={<>Each scene card's story time. "When" and "Year" are the same boxes as "When (story time)" and "Year" in the Writing Room. "Day in the story", "Date" and "Time of day" are on the card, under Story time.</>}
         todo='Give scenes a year, a day number or a date, and they line up in story order below. Words like "the next morning" show in the When column but cannot be sorted.' />
       <p className="muted small">The order the reader meets the story, and the order things actually happen. They can differ on purpose. Fill in a scene's story time on its card, or in the Writing Room beside the page.</p>
-      <Pages storeKey={`timelines:${ctx.projectId}`} label="Two timelines" pages={[
-        { title: 'In the order of the book', filled: true, content: (<>
+      <Pages storeKey={`timelines:${ctx.projectId}`} label="Two Timelines" pages={[
+        { title: 'In the Order of the Book', filled: true, content: (<>
       <div style={{ overflowX: 'auto' }}><table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}>{head}<tbody>{d.narrative.map(row)}</tbody></table></div>
         </>) },
-        { title: 'In the order things happen', filled: d.chronological.length > 0, content: (<>
+        { title: 'In the Order Things Happen', filled: d.chronological.length > 0, content: (<>
       {d.chronological.length === 0 ? <p className="muted small">No scene has a year, day or date yet.</p> : <div style={{ overflowX: 'auto' }}><table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}>{head}<tbody>{d.chronological.map(row)}</tbody></table></div>}
           {d.unplacedInTime > 0 && <p className="faint small">{d.unplacedInTime} scene{d.unplacedInTime === 1 ? ' has' : 's have'} no year, day or date yet, so {d.unplacedInTime === 1 ? 'it is' : 'they are'} not in story order.</p>}
         </>) },
@@ -100,7 +100,7 @@ export function Viewpoint({ ctx, tick, refresh }: { ctx: Ctx; tick: number; refr
         todo="Set a chapter's viewpoint once and let its scenes follow; change a single scene only where it differs. Viewpoint rules in the story world let the Story review ask about slips." />
       <div className="row" style={{ marginBottom: '0.5rem' }}>
         <span className="small muted grow">Book defaults: {d.defaults.person ?? 'person not set'}; {d.defaults.tense ? `${String(d.defaults.tense).toLowerCase()} tense` : 'tense not set'}.</span>
-        <button className="btn small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/storyworld`).then((w) => setWorld(w.id))}>Story world and viewpoint rules</button>
+        <button className="btn small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/storyworld`).then((w) => setWorld(w.id))}>Story World and Viewpoint Rules</button>
       </div>
       <p className="small muted" style={{ marginTop: 0, marginBottom: '1rem' }}>A scene's own viewpoint wins. It is the same setting as "Viewpoint character" in the Writing Room. Scenes without one take their chapter's.</p>
       {world && <section className="section"><ElementPage ctx={ctx} elementId={world} onOpen={() => {}} onChanged={refresh} /><button className="btn small" onClick={() => setWorld(null)}>Close</button></section>}
@@ -109,7 +109,7 @@ export function Viewpoint({ ctx, tick, refresh }: { ctx: Ctx; tick: number; refr
       {d.chapters.map((c: any) => (
         <section key={c.id} className="section">
           <div className="row"><h2 className="grow" style={{ fontSize: '1.05rem' }}>{c.title}</h2>
-            <label className="row small">Viewpoint <select value={c.pov?.id ?? ''} onChange={(ev) => setCh(c.id, { povElementId: ev.target.value || null })} style={{ width: 'auto' }}><option value="">None set</option>{chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}</select></label>
+            <label className="row small">Viewpoint <select value={c.pov?.id ?? ''} onChange={(ev) => setCh(c.id, { povElementId: ev.target.value || null })} style={{ width: 'auto' }}><option value="">None Set</option>{chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}</select></label>
           </div>
           <div style={{ overflowX: 'auto' }}>
           <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}>
@@ -119,16 +119,16 @@ export function Viewpoint({ ctx, tick, refresh }: { ctx: Ctx; tick: number; refr
               <th style={th}>Person{sub('first, third…')}</th>
               <th style={th}>Tense</th>
               <th style={th}>Reliability{sub('can the reader trust them?')}</th>
-              <th style={th}>Second viewpoint{sub('another character whose thoughts we hear here')}</th>
+              <th style={th}>Second Viewpoint{sub('another character whose thoughts we hear here')}</th>
             </tr></thead>
             <tbody>{c.scenes.map((s: any) => (
               <tr key={s.id}>
                 <td style={{ ...td, minWidth: '9em' }}><button className="btn link small" style={{ textAlign: 'left' }} onClick={() => ctx.openScene(s.id)}>{s.title}</button></td>
                 <td style={td}><select value={s.own?.povId ?? ''} onChange={(ev) => setWho(s, ev.target.value || null)} aria-label={`Viewpoint character for ${s.title}`} style={{ width: 'auto', maxWidth: '14em' }}>
-                  <option value="">{c.pov ? `${c.pov.title} (from chapter)` : 'Not set'}</option>{chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}</select></td>
+                  <option value="">{c.pov ? `${c.pov.title} (From Chapter)` : 'Not Set'}</option>{chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}</select></td>
                 <td style={td}><input type="text" defaultValue={s.own?.person ?? ''} placeholder={s.person ? 'Same as book' : ''} title={s.person ?? ''} aria-label={`Person for ${s.title}`} onBlur={(ev) => ev.target.value !== (s.own?.person ?? '') && setSc(s, { person: ev.target.value || undefined })} style={{ width: '15em' }} /></td>
                 <td style={td}><input type="text" defaultValue={s.own?.tense ?? ''} placeholder={s.tense ? 'Same as book' : ''} aria-label={`Tense for ${s.title}`} onBlur={(ev) => ev.target.value !== (s.own?.tense ?? '') && setSc(s, { tense: ev.target.value || undefined })} style={{ width: '8em' }} /></td>
-                <td style={td}><select value={s.reliability ?? ''} onChange={(ev) => setSc(s, { reliability: ev.target.value || undefined })} aria-label={`Reliability for ${s.title}`} style={{ width: 'auto' }}><option value="">Not set</option><option value="Reliable">Reliable</option><option value="Unreliable">Unreliable</option><option value="Selectively informed">Selectively informed</option></select></td>
+                <td style={td}><select value={s.reliability ?? ''} onChange={(ev) => setSc(s, { reliability: ev.target.value || undefined })} aria-label={`Reliability for ${s.title}`} style={{ width: 'auto' }}><option value="">Not Set</option><option value="Reliable">Reliable</option><option value="Unreliable">Unreliable</option><option value="Selectively informed">Selectively Informed</option></select></td>
                 <td style={td}><select value={s.also[0]?.id ?? ''} onChange={(ev) => setSc(s, { also: ev.target.value ? [ev.target.value] : [] })} aria-label={`Second viewpoint for ${s.title}`} style={{ width: 'auto' }}><option value="">None</option>{chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}</select></td>
               </tr>
             ))}</tbody>
@@ -149,14 +149,14 @@ export function Knowledge({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpe
   const at = (x: any) => `${x.standing === 'unplaced' ? 'planned card' : `scene ${x.index}`}, "${x.scene}"${x.standing === 'card' || x.standing === 'might' ? ' (planned)' : ''}`;
   return (
     <>
-      <h1>Who knows what, and when</h1>
+      <h1>Who Knows What, and When</h1>
       <HowItWorks view="knowledge"
         shows="Each secret or fact: the truth, when the reader meets it, and when each character learns it. Then the reader's view, scene by scene, including planned scene cards."
         from={<>Connections on your scenes and cards: a scene that "reveals" something, the characters who "appear in" it, and a character who "knows", "suspects" or "believes falsely". The scene card's "What the reader suspects" and "Visible or hidden story" fill the table.</>}
         todo="Look for a character acting on something they have not learned yet, or a reveal that lands before its setup. The secret operations log keeps the true order of what a schemer does behind everyone's back." />
       <p className="muted small">Built from what each scene reveals and who is in it. Mark a scene as revealing something in its connections ("reveals"), and a character's belief with "believes falsely" or "suspects".</p>
-      <Pages storeKey={`knowledge:${ctx.projectId}`} label="Who knows what" pages={[
-        { title: 'Secrets and who learns them', filled: k.d.events.length > 0, content: (<>
+      <Pages storeKey={`knowledge:${ctx.projectId}`} label="Who Knows What" pages={[
+        { title: 'Secrets and Who Learns Them', filled: k.d.events.length > 0, content: (<>
       {k.d.events.length === 0 ? <p className="muted">Nothing is revealed in any scene yet.</p> : k.d.events.map((ev: any) => (
         <section key={ev.id} className="section">
           <button className="btn link" style={{ fontWeight: 700 }} onClick={() => onOpen({ level: 'element', id: ev.id })}>{ev.title}</button>
@@ -169,19 +169,19 @@ export function Knowledge({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpe
         </section>
       ))}
         </>) },
-        { title: "The reader's view, scene by scene", filled: k.d.timeline.length > 0, content: (<>
+        { title: "The Reader's View, Scene by Scene", filled: k.d.timeline.length > 0, content: (<>
       <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}>
-        <thead><tr><th style={th}>Scene</th><th style={th}>Reader suspects</th><th style={th}>Revealed here</th><th style={th}>Who learns</th><th style={th}>Visible or hidden story<div className="faint small" style={{ fontWeight: 400 }}>what the characters believe, or what is really going on</div></th></tr></thead>
+        <thead><tr><th style={th}>Scene</th><th style={th}>Reader Suspects</th><th style={th}>Revealed Here</th><th style={th}>Who Learns</th><th style={th}>Visible or Hidden Story<div className="faint small" style={{ fontWeight: 400 }}>what the characters believe, or what is really going on</div></th></tr></thead>
         <tbody>{k.d.timeline.map((t: any) => <tr key={t.index}><td style={td}>{t.planId ? <button className="btn link small" onClick={() => onOpen({ level: 'card', id: t.planId })}>{num(t.index, t.standing)}{t.title}</button> : `${num(t.index, t.standing)}${t.title}`} <Planned s={t.standing} /></td><td style={td}>{v(t.readerSuspects)}</td><td style={td}>{t.reveals.join('; ') || <span className="faint">nothing</span>}</td><td style={td}>{t.learns.join('; ')}</td><td style={td}>{v(t.layer)}</td></tr>)}</tbody>
       </table>
         </>) },
-        { title: 'Secret operations (author only)', filled: !!(log.d && log.d.length), content: (<>
+        { title: 'Secret Operations (Author Only)', filled: !!(log.d && log.d.length), content: (<>
       {log.d && log.d.length > 0 && (
         <section className="section">
           <p className="muted small">The only place the real story lives in order. Never shown in viewpoint summaries.</p>
           {log.d.map((g: any, i: number) => (
             <div key={i}><h3>{g.actor?.title ?? 'Unassigned'}</h3>
-              <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}><thead><tr><th style={th}>When</th><th style={th}>The hidden move</th><th style={th}>What the others see</th><th style={th}>Who takes the blame</th></tr></thead>
+              <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}><thead><tr><th style={th}>When</th><th style={th}>The Hidden Move</th><th style={th}>What the Others See</th><th style={th}>Who Takes the Blame</th></tr></thead>
                 <tbody>{g.moves.map((m: any) => <tr key={m.id}><td style={td}>{v(m.when)}</td><td style={td}><button className="btn link small" onClick={() => onOpen({ level: 'element', id: m.id })}>{m.move ? valueText(m.move) : m.title}</button></td><td style={td}>{v(m.othersSee)}</td><td style={td}>{v(m.blame)}</td></tr>)}</tbody></table>
             </div>
           ))}
@@ -202,9 +202,9 @@ function AddHiddenMove({ ctx, onAdded }: { ctx: Ctx; onAdded: () => void }) {
   useEffect(() => { api.get(`/api/projects/${ctx.projectId}/elements?kind=character`).then(setChars).catch(() => {}); }, [ctx.projectId]);
   return (
     <form className="section row small" onSubmit={(e) => { e.preventDefault(); if (t.trim()) void api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'hidden_move', title: t, parentId: who || null }).then((m) => api.post(`/api/elements/${m.id}/statements`, { field: 'move', value: t, status: 'established' })).then(() => { setT(''); setDone('Added to the secret operations log.'); onAdded(); }); }}>
-      <strong>Log a hidden move</strong>
-      <select value={who} onChange={(e) => setWho(e.target.value)} style={{ width: 'auto' }} aria-label="Whose move"><option value="">Whose?</option>{chars.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select>
-      <input type="text" value={t} onChange={(e) => setT(e.target.value)} placeholder="What they secretly do" aria-label="The hidden move" style={{ maxWidth: 360 }} />
+      <strong>Log a Hidden Move</strong>
+      <select value={who} onChange={(e) => setWho(e.target.value)} style={{ width: 'auto' }} aria-label="Whose Move"><option value="">Whose?</option>{chars.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select>
+      <input type="text" value={t} onChange={(e) => setT(e.target.value)} placeholder="What they secretly do" aria-label="The Hidden Move" style={{ maxWidth: 360 }} />
       <button className="btn" type="submit">Add</button>{done && <span role="status">{done}</span>}
       <p className="faint small" style={{ flexBasis: '100%', margin: 0 }}>A hidden move is something a character does in secret that the others misread or blame on someone else. It is kept here and in the Story Brain under Secret operations, filed under that character.</p>
     </form>
@@ -234,17 +234,17 @@ export function Clues({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: O
   );
   return (
     <>
-      <h1>Setups and payoffs</h1>
+      <h1>Setups and Payoffs</h1>
       <HowItWorks view="clues"
         shows="Every clue: where it is planted, what it really means, where the truth comes out, and where it pays off."
         from={<>The clue's own page: "Where it is planted" and "Where it pays off", in your words. When those words name a scene card or a beat, it is shown under them. Scene connections count too: "plants", "reveals" and "pays off".</>}
         todo="Look for a payoff with nothing planted, and a clue you marked significant that never pays off. The Story review asks about both." />
       <p className="muted small">If it pays off later, it has to be here first. Fill in "Where it is planted" and "Where it pays off" on each clue, or connect a scene to a clue with "plants", "reveals" or "pays off".</p>
-      <Pages storeKey={`clues:${ctx.projectId}`} label="Setups and payoffs" pages={[
+      <Pages storeKey={`clues:${ctx.projectId}`} label="Setups and Payoffs" pages={[
         { title: 'Clues', filled: c.d.length > 0, content: (<>
       {c.d.length === 0 ? <p className="muted">No clues yet. Add one in the Story Brain under Clues.</p> : (
         <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.875rem' }}>
-          <thead><tr><th style={th}>What</th><th style={th}>Planted</th><th style={th}>What it really means</th><th style={{ ...th, minWidth: "9em" }}>Truth comes out<div className="faint small" style={{ fontWeight: 400 }}>scenes that reveal it</div></th><th style={th}>Pays off</th></tr></thead>
+          <thead><tr><th style={th}>What</th><th style={th}>Planted</th><th style={th}>What It Really Means</th><th style={{ ...th, minWidth: "9em" }}>Truth Comes Out<div className="faint small" style={{ fontWeight: 400 }}>scenes that reveal it</div></th><th style={th}>Pays Off</th></tr></thead>
           <tbody>{c.d.map((r: any) => <tr key={r.id}><td style={td}><button className="btn link small" onClick={() => onOpen({ level: 'element', id: r.id })}>{r.title}</button>{r.significant && <div className="faint">must pay off</div>}</td><td style={td}>{at(r.plants, r.plantedWords)}</td><td style={td}>{v(r.truth)}</td><td style={td}>{at(r.reveals)}</td><td style={td}>{at(r.payoffs, r.paidOffWords)}</td></tr>)}</tbody>
         </table>
       )}
@@ -303,20 +303,20 @@ export function Review({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: 
     <li key={f.key}>
       <div className="st" data-s={f.severity === 'note' ? 'developing' : 'unanswered'}>{f.message}</div>
       <div className="row small" style={{ marginTop: '0.3rem' }}>
-        <span className="faint">{f.evidence ? 'A fact from your records' : f.severity === 'note' ? 'An observation' : 'A question'}{f.rule ? `, ${f.rule}` : ''}</span>
+        <span className="faint">{f.evidence ? 'A Fact From Your Records' : f.severity === 'note' ? 'An Observation' : 'A Question'}{f.rule ? `, ${f.rule}` : ''}</span>
         {f.elements.slice(0, 3).map((e: any) => <button key={e.id} className="btn link small" onClick={() => onOpen({ level: 'element', id: e.id })}>{e.title}</button>)}
       </div>
       <div className="row small" style={{ marginTop: '0.3rem' }}>
-        <input type="text" value={notes[f.key] ?? (later ? f.note?.note ?? '' : '')} onChange={(e) => setNotes({ ...notes, [f.key]: e.target.value })} placeholder="Why it is this way (optional)" aria-label="Your reason" style={{ maxWidth: 360 }} />
-        <button className="btn small" onClick={() => respond(f, 'intentional')}>It's intentional</button>
-        {!later && <button className="btn small" onClick={() => respond(f, 'deferred')}>Not now</button>}
-        <button className="btn small" onClick={() => respond(f, 'resolved')}>I've dealt with it</button>
+        <input type="text" value={notes[f.key] ?? (later ? f.note?.note ?? '' : '')} onChange={(e) => setNotes({ ...notes, [f.key]: e.target.value })} placeholder="Why it is this way (optional)" aria-label="Your Reason" style={{ maxWidth: 360 }} />
+        <button className="btn small" onClick={() => respond(f, 'intentional')}>It's Intentional</button>
+        {!later && <button className="btn small" onClick={() => respond(f, 'deferred')}>Not Now</button>}
+        <button className="btn small" onClick={() => respond(f, 'resolved')}>I've Dealt With It</button>
       </div>
     </li>
   );
   return (
     <>
-      <h1>Story review</h1>
+      <h1>Story Review</h1>
       <HowItWorks view="review"
         shows="Every question the program can ask about your story right now, in one place, with the answers you have already given."
         from={<>Your records. It compares causes and effects across scenes and cards ("causes", "enables", "depends on"), beats on your beat sheet, viewpoint rules in your story world, clues marked significant, storylines, Ghost timing, and characters in two places at the same story time.</>}
@@ -329,8 +329,8 @@ export function Review({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: 
           <p className="small muted">Every check ran and none found anything to ask in what is recorded so far. More connections between scenes, cards placed on beats, story times and viewpoint rules give it more to compare.</p>
         </div>
       ) : <ul className="list">{r.open.map((f: any) => item(f))}</ul>}
-      {r.later.length > 0 && <section className="section"><h2>Set aside for later</h2><ul className="list">{r.later.map((f: any) => item(f, true))}</ul></section>}
-      {r.answered.length > 0 && <section className="section"><h2>Your answers</h2><ul className="list small">{r.answered.map((n: any) => <li key={n.id} className="row"><span className="grow">{n.finding_text}<br /><span className="faint">{n.status === 'intentional' ? 'Intentional' : 'Dealt with'}{n.note ? `: ${n.note}` : ''}</span></span><button className="btn small" onClick={() => void api.del(`/api/finding-notes/${n.id}`).then(load)}>Ask again</button></li>)}</ul></section>}
+      {r.later.length > 0 && <section className="section"><h2>Set Aside for Later</h2><ul className="list">{r.later.map((f: any) => item(f, true))}</ul></section>}
+      {r.answered.length > 0 && <section className="section"><h2>Your Answers</h2><ul className="list small">{r.answered.map((n: any) => <li key={n.id} className="row"><span className="grow">{n.finding_text}<br /><span className="faint">{n.status === 'intentional' ? 'Intentional' : 'Dealt With'}{n.note ? `: ${n.note}` : ''}</span></span><button className="btn small" onClick={() => void api.del(`/api/finding-notes/${n.id}`).then(load)}>Ask Again</button></li>)}</ul></section>}
     </>
   );
 }
@@ -341,15 +341,15 @@ export function Names({ ctx, tick }: { ctx: Ctx; tick: number }) {
   if (!d) return <p className="muted">{e || 'Reading the manuscript…'}</p>;
   return (
     <>
-      <h2>Names in the book</h2>
+      <h2>Names in the Book</h2>
       <HowItWorks view="names"
         shows="Every name your written scenes use, how often, in how many scenes, and which record it belongs to. Names that look like misspellings are listed first."
         from={<>The words on the page. A capitalized word in the middle of a sentence counts as a name. At the start of a sentence every word is capitalized, so there it counts only when it is a name from your records, such as a character, place or storyline.</>}
         todo='Check any "Spelled another way?" note. Give a name used often its own record, so the program can follow that person or place through the story.' />
       <p className="muted small">Every name the book uses, counted: capitalized words in the middle of a sentence, and names from your records wherever they appear. A name spelled two ways is easy to miss on the page and easy to catch here.</p>
       {d.variants.length > 0 && (
-        <section className="section" aria-label="Possible misspellings">
-          <h3>Spelled another way?</h3>
+        <section className="section" aria-label="Possible Misspellings">
+          <h3>Spelled Another Way?</h3>
           {d.variants.map((x: any) => (
             <div key={x.name} className="notice small">"{x.name}" appears {x.count} time{x.count === 1 ? '' : 's'}; {x.knownName ? 'your record says' : 'the book mostly says'} "{x.likely}". Intended?
               <span className="row" style={{ marginTop: '0.25rem' }}>{x.scenes.map((s: any) => <button key={s.id} className="btn link small" onClick={() => ctx.openScene(s.id)}>{s.title}</button>)}</span>
@@ -359,7 +359,7 @@ export function Names({ ctx, tick }: { ctx: Ctx; tick: number }) {
       )}
       {d.noRecord.length > 0 && (
         <section className="section">
-          <h3>Names with no record yet</h3>
+          <h3>Names With No Record Yet</h3>
           <p className="small muted">Used three times or more. A record lets the program follow them through the story.</p>
           <div className="row small">{d.noRecord.map((n: any) => <span key={n.name} className="chip">{n.name} ×{n.count}</span>)}</div>
         </section>
@@ -441,7 +441,7 @@ export function Pacing({ ctx, tick }: { ctx: Ctx; tick: number }) {
       </div>
       <p className="small faint">Bars are numbered in reading order; the table below names each one.{d.unwritten ? ` ${d.unwritten} scene card${d.unwritten === 1 ? ' is' : 's are'} not written yet, so ${d.unwritten === 1 ? 'it has' : 'they have'} no length to show.` : ''}</p>
       <details style={{ marginTop: '1rem' }}>
-        <summary className="small">As a table</summary>
+        <summary className="small">As a Table</summary>
         <table className="small" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead><tr><th style={th}>#</th><th style={th}>Scene</th><th style={th}>Chapter</th><th style={{ ...th, textAlign: 'right' }}>Words</th><th style={th}>Viewpoint</th><th style={th}>Beat</th><th style={th}>Turn</th><th style={{ ...th, textAlign: 'right' }}>Dialogue</th></tr></thead>
           <tbody>{rows.map((r) => (
@@ -475,7 +475,7 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
   const places: any[] = d.places;
   if (!places.length) return (
     <>
-      <h2>The cast across the story</h2>
+      <h2>The Cast Across the Story</h2>
       <p className="muted">No scenes or scene cards yet. Write a scene, or add scene cards on the Board, and each character shows up where you put them.</p>
     </>
   );
@@ -497,17 +497,17 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
   const headTitle = (p: any) => `${p.standing === 'unplaced' ? '' : `${p.index}. `}${p.title}${p.chapter ? `, Chapter ${p.chapter.number}` : ''}${p.beat ? `, ${p.beat}` : ''}${p.drafted ? '' : ` (${STANDING[p.standing]?.label ?? 'planned'})`}`;
   return (
     <>
-      <h2>The cast across the story</h2>
+      <h2>The Cast Across the Story</h2>
       <HowItWorks view="cast"
         shows="Each character as a row and every scene and scene card as a column, in reading order, with a mark wherever they are. Below the grid: who shares scenes, groups that keep meeting, every pair, and the Bechdel test."
         from={<>Your records ("appears in" on a scene card), each scene's viewpoint, and the character's name on the written page. Planned scene cards count too and are shaded, so you can see the cast of a book before it is written.</>}
         todo="Look for a character who vanishes for a long stretch, or two characters who never meet. Click a mark to open that scene or card." />
       <p className="muted small">Where each character is, scene by scene, from your records, the viewpoint, and their names on the page. Click a mark to open the scene.</p>
       {bResult && <p className="small muted">The Bechdel test asks whether two named women talk to each other about something other than a man. Right now: {bResult}. It has its own page below.</p>}
-      <Pages storeKey={`cast:${ctx.projectId}`} label="The cast" pages={[
-        { title: 'Across the story', filled: true, content: (<>
+      <Pages storeKey={`cast:${ctx.projectId}`} label="The Cast" pages={[
+        { title: 'Across the Story', filled: true, content: (<>
       {(quiet.length > 0 || absent.length > 0) && (
-        <section className="section" aria-label="Gone quiet">
+        <section className="section" aria-label="Gone Quiet">
           {quiet.map((n: any) => <div key={n.text} className="notice small">{n.text}</div>)}
           {absent.length > 0 && <p className="small muted inline-names">Not in any scene or card yet: {absent.map((r: any, i: number) => <span key={r.id}>{i ? ', ' : ''}<button className="btn link small" onClick={() => onOpen({ level: 'element', id: r.id })}>{r.title}</button></span>)}.</p>}
         </section>
@@ -518,7 +518,7 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
       </div>
       <p className="small faint" style={{ margin: '0.25rem 0 0' }}>Columns are scenes and scene cards in reading order, numbered. Hover a number for its title.</p>
       <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
-        <table className="cast-grid small" aria-label="Who is where">
+        <table className="cast-grid small" aria-label="Who Is Where">
           <thead>
             <tr><th />{places.map((p, i) => actStarts[i] ? <th key={p.key} colSpan={places.slice(i).findIndex((x, k) => k > 0 && x.act !== p.act) === -1 ? places.length - i : places.slice(i).findIndex((x, k) => k > 0 && x.act !== p.act)} className="act">{d.acts[p.act]}</th> : null)}</tr>
             <tr><th className="faint" style={{ textAlign: 'left', fontWeight: 400 }}>Scene</th>{places.map((p, i) => <th key={p.key} className={[actStarts[i] ? 'edge' : '', p.drafted ? '' : 'planned'].join(' ').trim()} title={headTitle(p)} aria-label={headTitle(p)}>{p.standing === 'unplaced' ? '·' : p.index}</th>)}</tr>
@@ -538,20 +538,20 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
       </div>
 
         </>) },
-        { title: 'Who is together', content: (<>
-      <section className="section" aria-label="Who is together">
+        { title: 'Who Is Together', content: (<>
+      <section className="section" aria-label="Who Is Together">
         <p className="small muted">Choose any two or more characters to see every scene they share. A relationship record can hold how things stand among them, for a pair, a family, a rivalry or a whole group.</p>
-        <div className="row small" role="group" aria-label="Choose characters">
+        <div className="row small" role="group" aria-label="Choose Characters">
           {d.rows.map((r: any) => <button key={r.id} className={'chip' + (pick.includes(r.id) ? ' on' : '')} aria-pressed={pick.includes(r.id)} onClick={() => setPick(pick.includes(r.id) ? pick.filter((x) => x !== r.id) : [...pick, r.id])}>{r.title}</button>)}
           {pick.length > 0 && <button className="btn link small" onClick={() => setPick([])}>Clear</button>}
         </div>
         <label className="row small" style={{ marginTop: '0.4rem' }}><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />Only scenes where no one else is there</label>
         {tog && (
-          <div style={{ marginTop: '0.5rem' }} role="region" aria-label="Scenes together">
+          <div style={{ marginTop: '0.5rem' }} role="region" aria-label="Scenes Together">
             <div className="row small">
               <strong className="grow">{names(tog.characters)}: {tog.scenes.length} scene{tog.scenes.length === 1 ? '' : 's'} together{only ? ', on their own' : ''}</strong>
               <span className="faint">{Object.entries(tog.byAct).map(([a, n]) => `${d.acts[a]} ${n}`).join(', ')}</span>
-              {tog.record ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: tog.record.id })}>Their relationship</button> : <button className="btn link small" onClick={() => void relate(...tog.characters)}>Make a relationship record</button>}
+              {tog.record ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: tog.record.id })}>Their Relationship</button> : <button className="btn link small" onClick={() => void relate(...tog.characters)}>Make a Relationship Record</button>}
             </div>
             {tog.scenes.length > 0 ? <ol className="small" style={{ margin: '0.3rem 0 0 1rem' }}>{tog.scenes.map((x: any) => <li key={x.place.key}><button className="btn link small" onClick={() => go(x.place)}>{x.place.title}</button> <span className="faint">{x.place.chapter ? `Chapter ${x.place.chapter.number}, ` : ''}{d.acts[x.place.act]}{x.alsoThere.length ? `; also there: ${x.alsoThere.join(', ')}` : ''}</span></li>)}</ol> : <p className="small faint">They are never all in one scene{only ? ' on their own' : ''} yet.</p>}
           </div>
@@ -559,9 +559,9 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
       </section>
 
         </>) },
-        { title: 'Groups that keep meeting', hidden: !(groups.d && groups.d.length > 0), filled: true, content: !(groups.d && groups.d.length > 0) ? null : (
+        { title: 'Groups That Keep Meeting', hidden: !(groups.d && groups.d.length > 0), filled: true, content: !(groups.d && groups.d.length > 0) ? null : (
 
-        <section className="section" aria-label="Groups that keep meeting">
+        <section className="section" aria-label="Groups That Keep Meeting">
           <p className="small muted">Three or more characters who share two or more scenes.</p>
           <ul className="list small">
             {groups.d.map((g: any) => {
@@ -571,8 +571,8 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
                   <div className="row">
                     <strong className="grow">{names(g.characters)}</strong>
                     <span>{g.scenes.length} scenes together</span>
-                    <button className="btn link small" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>{open === k ? 'Hide scenes' : 'Show scenes'}</button>
-                    {g.record ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: g.record.id })}>Their relationship</button> : <button className="btn link small" onClick={() => void relate(...g.characters)}>Make a relationship record</button>}
+                    <button className="btn link small" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>{open === k ? 'Hide Scenes' : 'Show Scenes'}</button>
+                    {g.record ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: g.record.id })}>Their Relationship</button> : <button className="btn link small" onClick={() => void relate(...g.characters)}>Make a Relationship Record</button>}
                   </div>
                   {open === k && sceneList(g.scenes)}
                 </li>
@@ -582,8 +582,8 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
         </section>
       
         ) },
-        { title: 'Two at a time', filled: !!pairs.d?.length, content: (<>
-      <section className="section" aria-label="Who meets whom">
+        { title: 'Two at a Time', filled: !!pairs.d?.length, content: (<>
+      <section className="section" aria-label="Who Meets Whom">
         <p className="small muted">Every pair that shares a scene, how often, and in which acts.</p>
         {!pairs.d ? <p className="muted small">…</p> : pairs.d.length === 0 ? <p className="small faint">No two characters share a scene yet.</p> : (
           <ul className="list small">
@@ -595,8 +595,8 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
                     <strong className="grow">{p.a.title} and {p.b.title}</strong>
                     <span>{p.together.length} scene{p.together.length === 1 ? '' : 's'} together</span>
                     <span className="faint">{Object.entries(p.byAct).map(([a, n]) => `${d.acts[a]} ${n}`).join(', ')}</span>
-                    {p.together.length > 0 && <button className="btn link small" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>{open === k ? 'Hide scenes' : 'Show scenes'}</button>}
-                    {p.relationship ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: p.relationship.id })}>Their relationship</button> : <button className="btn link small" onClick={() => void relate(p.a, p.b)}>Make a relationship record</button>}
+                    {p.together.length > 0 && <button className="btn link small" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>{open === k ? 'Hide Scenes' : 'Show Scenes'}</button>}
+                    {p.relationship ? <button className="btn link small" onClick={() => onOpen({ level: 'element', id: p.relationship.id })}>Their Relationship</button> : <button className="btn link small" onClick={() => void relate(p.a, p.b)}>Make a Relationship Record</button>}
                   </div>
                   {open === k && sceneList(p.together)}
                 </li>
@@ -607,8 +607,8 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
       </section>
 
         </>) },
-        { title: 'The Bechdel test', filled: bech.d?.result === 'passes', content: (<>
-      <section className="section" aria-label="Bechdel test">
+        { title: 'The Bechdel Test', filled: bech.d?.result === 'passes', content: (<>
+      <section className="section" aria-label="Bechdel Test">
         <p className="small muted">Does the story have at least two named women who talk to each other about something other than a man? The program finds the scenes where two or more women are together; only you can say what they talk about. Gender comes only from what you write on each character's page, never from a name.</p>
         {bech.d && (
           <>
@@ -620,8 +620,8 @@ export function Cast({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Op
                 <button className="btn link small grow" style={{ textAlign: 'left' }} onClick={() => go(s.place)}>{s.place.title}</button>
                 <span className="faint">{s.women.map((w: any) => w.title).join(', ')}</span>
                 <span role="group" aria-label={`Do they talk about something other than a man in ${s.place.title}?`} className="row">
-                  <button className={'btn small' + (s.answer === 'yes' ? ' write' : ' link')} aria-pressed={s.answer === 'yes'} onClick={() => void answer(s.place.key, s.answer === 'yes' ? null : 'yes')}>They do</button>
-                  <button className={'btn small' + (s.answer === 'no' ? '' : ' link')} aria-pressed={s.answer === 'no'} onClick={() => void answer(s.place.key, s.answer === 'no' ? null : 'no')}>Not here</button>
+                  <button className={'btn small' + (s.answer === 'yes' ? ' write' : ' link')} aria-pressed={s.answer === 'yes'} onClick={() => void answer(s.place.key, s.answer === 'yes' ? null : 'yes')}>They Do</button>
+                  <button className={'btn small' + (s.answer === 'no' ? '' : ' link')} aria-pressed={s.answer === 'no'} onClick={() => void answer(s.place.key, s.answer === 'no' ? null : 'no')}>Not Here</button>
                 </span>
               </div>
             ))}
@@ -644,7 +644,7 @@ export function ReaderMap({ ctx, tick }: { ctx: Ctx; tick: number }) {
   const all = [...new Set(['Profound', 'Funny', 'Relatable', 'Shocking', ...Object.keys(d.counts)])];
   return (
     <>
-      <h1>Reader response</h1>
+      <h1>Reader Response</h1>
       <HowItWorks view="reader"
         shows="Chapter by chapter, the colored tabs a reader would stick in the book: the spots they would want to find again."
         from={<>Each scene card's "What you want the reader to feel", under Reader response. A chapter shows the tabs of all its scenes.</>}
@@ -654,7 +654,7 @@ export function ReaderMap({ ctx, tick }: { ctx: Ctx; tick: number }) {
         {all.map((r) => <span key={r} className="row" style={{ gap: '0.35rem' }}><span className="tab-mark" style={{ background: RESPONSE_COLOR[r] ?? 'var(--line-strong)' }} />{r}: {d.counts[r] ?? 0} chapter{(d.counts[r] ?? 0) === 1 ? '' : 's'}</span>)}
       </div>
       {d.chapters.length === 0 ? <p className="muted small">No chapters yet.</p> : (
-        <ol className="reader-map" aria-label="Chapters and their tabs">
+        <ol className="reader-map" aria-label="Chapters and Their Tabs">
           {d.chapters.map((c: any) => (
             <li key={c.chapterId}>
               <span className="rm-num">{c.number}</span>

@@ -120,7 +120,7 @@ describe('the push coach', () => {
     type(s.id, 5200, '2026-11-03T15:00:00.000Z');
     const c = coach.today(pid, { tz: 'UTC', now: at('2026-11-03'), wpm: 20 }) as any;
     expect(c).toMatchObject({ phase: 'during', dayNo: 3 });
-    expect(c.milestone).toMatchObject({ title: 'The first tenth', words: 5000, when: 'today' });
+    expect(c.milestone).toMatchObject({ title: 'The First Tenth', words: 5000, when: 'today' });
     expect(c.next).toMatchObject({ words: 12500, toGo: 7300 });
     expect(c.pace.text).toContain('behind an even pace');
     st.applySaveTheCat(pid);

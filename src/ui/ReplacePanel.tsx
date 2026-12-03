@@ -75,15 +75,15 @@ export function ReplacePanel({ ctx, startWith }: { ctx: Ctx; startWith: string }
 
   return (
     <section className="section replace" aria-labelledby="replace-h">
-      <h2 id="replace-h">Replace in your pages</h2>
+      <h2 id="replace-h">Replace in Your Pages</h2>
       <p className="small muted">This changes only your pages, the scenes you wrote in the Writing Room. Story records, {HAS_CONVERSATIONS ? 'conversations and documents' : 'and documents you brought in'} stay as they are. You see every change below before anything moves.</p>
       <div className="row" style={{ alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <label className="field grow"><span>Find</span><input value={find} onChange={(e) => { setFind(e.target.value); setDone(null); }} /></label>
-        <label className="field grow"><span>Replace with</span><input value={repl} onChange={(e) => { setRepl(e.target.value); setDone(null); }} /></label>
+        <label className="field grow"><span>Replace With</span><input value={repl} onChange={(e) => { setRepl(e.target.value); setDone(null); }} /></label>
       </div>
       <div className="row small">
-        <label className="row"><input type="checkbox" checked={matchCase} onChange={(e) => setMatchCase(e.target.checked)} />Match case</label>
-        <label className="row" title="Finds Ana on its own, not inside Banana or Anabel."><input type="checkbox" checked={wholeWords} onChange={(e) => setWholeWords(e.target.checked)} />Whole words only</label>
+        <label className="row"><input type="checkbox" checked={matchCase} onChange={(e) => setMatchCase(e.target.checked)} />Match Case</label>
+        <label className="row" title="Finds Ana on its own, not inside Banana or Anabel."><input type="checkbox" checked={wholeWords} onChange={(e) => setWholeWords(e.target.checked)} />Whole Words Only</label>
       </div>
       {error && <div className="notice error" role="alert">{error}</div>}
       {done && (
@@ -98,8 +98,8 @@ export function ReplacePanel({ ctx, startWith }: { ctx: Ctx; startWith: string }
             <p className="small muted" aria-live="polite">{plural(preview.total, 'match', 'matches')} in {plural(preview.scenes.length, 'scene', 'scenes')}. {ticked.length} ticked. Nothing changes until you click the button.</p>
             <div className="row" style={{ marginBottom: '0.6rem' }}>
               <button className="btn write" disabled={busy || !ticked.length} onClick={() => void replaceNow()}>Replace {ticked.length} in {plural(tickedScenes, 'scene', 'scenes')}</button>
-              <button className="btn link small" onClick={() => setOff(new Set())}>Tick all</button>
-              <button className="btn link small" onClick={() => toggle(open.flatMap((s) => s.matches.map((m) => key(s, m))), false)}>Untick all</button>
+              <button className="btn link small" onClick={() => setOff(new Set())}>Tick All</button>
+              <button className="btn link small" onClick={() => toggle(open.flatMap((s) => s.matches.map((m) => key(s, m))), false)}>Untick All</button>
             </div>
             {chapters.map((c) => (
               <div key={c.number} className="replace-chapter">

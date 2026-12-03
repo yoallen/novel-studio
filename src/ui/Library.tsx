@@ -107,27 +107,27 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
         <section key={sd.file} className="section seed" aria-label={`${sd.title}, ready to bring in`}>
           <h2>{sd.title} is ready</h2>
           <p>Built from your planning documents and conversations. {Number(sd.counts.records).toLocaleString()} records, {Number(sd.counts.statements).toLocaleString()} facts, {Number(sd.counts.turns).toLocaleString()} conversation turns and {Number(sd.counts.passages).toLocaleString()} source passages.</p>
-          <p className="small"><strong>Already brought it in on another computer?</strong> Don't bring it in here. Turn on <button className="btn link small" style={{ padding: 0, minHeight: 0, verticalAlign: 'baseline' }} type="button" onClick={() => document.getElementById('other-computers')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Your other computers</button> below with the same shared folder, and the book comes over from there, as the same book.</p>
+          <p className="small"><strong>Already brought it in on another computer?</strong> Don't bring it in here. Turn on <button className="btn link small" style={{ padding: 0, minHeight: 0, verticalAlign: 'baseline' }} type="button" onClick={() => document.getElementById('other-computers')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Your Other Computers</button> below with the same shared folder, and the book comes over from there, as the same book.</p>
           <p className="small muted">Every fact keeps the status it has in your planning (decided, still developing, open, an example, or a suggestion you never accepted) and shows where it came from. Nothing was decided for you.</p>
           <div className="row">
-            <button className="btn write" disabled={!!opening} onClick={() => void openSeed(sd.file)}>{opening === sd.file ? 'Bringing it in…' : `Bring in ${sd.title}`}</button>
-            <button className="btn link" onClick={() => void api.post('/api/seeds/dismiss', { file: sd.file }).then(loadSeeds)}>Not now</button>
+            <button className="btn write" disabled={!!opening} onClick={() => void openSeed(sd.file)}>{opening === sd.file ? 'Bringing It In…' : `Bring In ${sd.title}`}</button>
+            <button className="btn link" onClick={() => void api.post('/api/seeds/dismiss', { file: sd.file }).then(loadSeeds)}>Not Now</button>
           </div>
         </section>
       ))}
       {laterSeeds.length > 0 && (
         <p className="small muted">You said "Not now" to {laterSeeds.map((x, i) => <span key={x.file}>{i ? ', ' : ''}<button className="btn link small" onClick={() => void api.post('/api/seeds/undismiss', { file: x.file }).then(loadSeeds)}>{x.title}</button></span>)}. Click a title to offer it again.</p>
       )}
-      <h2>Your novels</h2>
+      <h2>Your Novels</h2>
       {error && <div className="notice error" role="alert">{error}</div>}
       {projects && projects.length > 0 && (
-        <ul className="shelf" aria-label="Your novels">
+        <ul className="shelf" aria-label="Your Novels">
           {projects.map((p) => (
             <li key={p.id} className="book">
               <button className="book-title" onClick={() => onOpen(p.id)}>{p.title}</button>
               <div className="row small" style={{ gap: '0.4rem 0.75rem' }}>
                 <select aria-label={`Stage of ${p.title}`} value={p.stage ?? ''} onChange={(e) => void setStage(p.id, e.target.value)} style={{ width: 'auto' }}>
-                  <option value="" disabled>Choose a stage</option>
+                  <option value="" disabled>Choose a Stage</option>
                   {[...new Set([...(p.stage ? [p.stage] : []), ...stages])].map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
                 {p.draft.name !== p.stage && <span className="muted">{p.draft.name}</span>}
@@ -135,7 +135,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
                 {p.genres.length > 0 && <span className="faint">{p.genres.join(', ')}</span>}
               </div>
               <p className="small" style={{ margin: '0.35rem 0 0' }}><span className="faint">Next:</span> {p.next}</p>
-              <button className="btn link remove-book" aria-label={`Remove ${p.title} from the shelf`} onClick={() => void removeBook(p)}>Remove from shelf</button>
+              <button className="btn link remove-book" aria-label={`Remove ${p.title} from the shelf`} onClick={() => void removeBook(p)}>Remove From Shelf</button>
             </li>
           ))}
         </ul>
@@ -149,33 +149,33 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
       </div>
 
       <form onSubmit={create} className="section">
-        <h2>Start a novel</h2>
+        <h2>Start a Novel</h2>
         {formError && <div className="notice error" role="alert">{formError}</div>}
-        <label className="field"><span>Working title</span><input type="text" value={title} onChange={(e) => { setTitle(e.target.value); setFormError(''); }} /></label>
-        <label className="field"><span>One sentence about it, if you have one (optional)</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">It becomes the book's one sentence. You can change it any time in Novel setup.</small></label>
+        <label className="field"><span>Working Title</span><input type="text" value={title} onChange={(e) => { setTitle(e.target.value); setFormError(''); }} /></label>
+        <label className="field"><span>One Sentence About It, If You Have One (Optional)</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">It becomes the book's one sentence. You can change it any time in Novel setup.</small></label>
         <div className="row">
-          <button className="btn write" type="submit">Start writing</button>
-          <button className="btn" type="button" onClick={(e) => void create(e, 'setup')}>Set it up first</button>
-          <button className="btn link" type="button" onClick={(e) => void create(e, 'files')}>Start from a manuscript or story bible</button>
+          <button className="btn write" type="submit">Start Writing</button>
+          <button className="btn" type="button" onClick={(e) => void create(e, 'setup')}>Set It Up First</button>
+          <button className="btn link" type="button" onClick={(e) => void create(e, 'files')}>Start From a Manuscript or Story Bible</button>
         </div>
       </form>
 
       <div className="section">
-        <h2>Bring in an archive</h2>
+        <h2>Bring In an Archive</h2>
         <p className="muted small">Opens a {BRAND.name} archive file. You will see exactly what it contains before anything is added, and nothing already in your library is overwritten.</p>
         <input ref={fileRef} type="file" accept=".json,application/json" onChange={(e) => e.target.files?.[0] && void pickArchive(e.target.files[0])} />
       </div>
 
       {removed.length > 0 && (
-        <section className="section" aria-label="Removed novels">
-          <h2>Removed novels</h2>
+        <section className="section" aria-label="Removed Novels">
+          <h2>Removed Novels</h2>
           <p className="muted small">Taken off the shelf, with everything in them kept. Put one back and it returns exactly as it was.</p>
           <ul className="removed-books">
             {removed.map((r) => (
               <li key={r.id} className="row small">
                 <span>{r.title}</span>
                 <span className="faint">removed {new Date(r.removedAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                <button className="btn link small" aria-label={`Put ${r.title} back on the shelf`} onClick={() => void restoreBook(r.id)}>Put back on the shelf</button>
+                <button className="btn link small" aria-label={`Put ${r.title} back on the shelf`} onClick={() => void restoreBook(r.id)}>Put Back on the Shelf</button>
               </li>
             ))}
           </ul>
@@ -191,7 +191,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
             <p className="small muted">Contents: {Object.entries(plan.plan.counts).filter(([, n]) => (n as number) > 0).map(([t, n]) => `${n} ${t.replace(/_/g, ' ')}`).join(', ')}</p>
             <div className="row">
               {plan.plan.ok && plan.plan.mode === 'restore' && <button className="btn write" onClick={() => void doImport(false)}>Import</button>}
-              {plan.plan.ok && plan.plan.mode !== 'restore' && <button className="btn write" onClick={() => void doImport(true)}>Import as a separate copy</button>}
+              {plan.plan.ok && plan.plan.mode !== 'restore' && <button className="btn write" onClick={() => void doImport(true)}>Import as a Separate Copy</button>}
               <button className="btn" onClick={() => setPlan(null)}>Cancel</button>
             </div>
           </div>

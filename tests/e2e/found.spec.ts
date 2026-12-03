@@ -37,8 +37,8 @@ test('words on the page go to the Story Brain, and what is new waits beside the 
   expect(JSON.parse(marcus.attrs_json || '{}').born_in.title).toBeTruthy();
 
   // Leaving the scene shows what is still new on it.
-  await page.getByRole('button', { name: 'Add scene' }).click();
-  const found = page.getByRole('complementary', { name: 'New on your pages' });
+  await page.getByRole('button', { name: 'Add Scene' }).click();
+  const found = page.getByRole('complementary', { name: 'New on Your Pages' });
   await expect(found).toBeVisible({ timeout: 8000 });
   await expect(found.getByText('Uncle Ray')).toBeVisible();
   await expect(found.getByText('Marcus', { exact: true })).toHaveCount(0);
@@ -60,7 +60,7 @@ test('words on the page go to the Story Brain, and what is new waits beside the 
   // The choice of when, on page 3 of Settings, remembers what she picked.
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('tab', { name: /Writing/ }).click();
-  const when = page.getByRole('radiogroup', { name: 'When to show what was found' });
-  await expect(when.getByLabel('At the end of each scene')).toBeChecked();
+  const when = page.getByRole('radiogroup', { name: 'When to Show What Was Found' });
+  await expect(when.getByLabel('At the End of Each Scene')).toBeChecked();
   if (shot('f-settings')) { await when.scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('f-settings') }); }
 });

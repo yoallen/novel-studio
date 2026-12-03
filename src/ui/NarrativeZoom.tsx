@@ -1,3 +1,4 @@
+import { tagWord } from '../core/labels';
 import { BRAND } from '../brand';
 import { DoorNote } from './Door';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,8 +17,8 @@ type Node = { level: 'story' } | { level: 'act'; key: string } | { level: 'beat'
 type Tab = 'zoom' | 'board' | 'beats' | 'alternates' | 'timelines' | 'viewpoint' | 'knowledge' | 'clues' | 'storylines' | 'review' | 'pacing' | 'names' | 'cast' | 'reader' | 'soundtrack';
 export type ZoomRequest = { node: Node; nonce: number } | null;
 
-const VIEWS: [Tab, string][] = [['zoom', 'Zoom'], ['board', 'Board'], ['beats', 'Where beats fall'], ['alternates', 'Alternate structures']];
-const CHECKS: [Tab, string][] = [['timelines', 'Timelines'], ['viewpoint', 'Viewpoint'], ['knowledge', 'Who knows what'], ['clues', 'Setups and payoffs'], ['storylines', 'Storylines'], ['cast', 'Cast'], ['pacing', 'Pacing'], ['reader', 'Reader response'], ['soundtrack', 'Soundtrack'], ['names', 'Names'], ['review', 'Story review']];
+const VIEWS: [Tab, string][] = [['zoom', 'Zoom'], ['board', 'Board'], ['beats', 'Where Beats Fall'], ['alternates', 'Alternate Structures']];
+const CHECKS: [Tab, string][] = [['timelines', 'Timelines'], ['viewpoint', 'Viewpoint'], ['knowledge', 'Who Knows What'], ['clues', 'Setups and Payoffs'], ['storylines', 'Storylines'], ['cast', 'Cast'], ['pacing', 'Pacing'], ['reader', 'Reader Response'], ['soundtrack', 'Soundtrack'], ['names', 'Names'], ['review', 'Story Review']];
 
 /** The story strip above every page redraws when the structure changes here. */
 const structureChanged = () => { try { window.dispatchEvent(new Event('storycanon:structure')); } catch { /* ignore */ } };
@@ -52,10 +53,10 @@ export function NarrativeZoom({ ctx, request }: { ctx: Ctx; request: ZoomRequest
         <div className="row zoom-views" role="tablist" aria-label="Narrative Zoom">
           {VIEWS.map(tabBtn)}
           <span className="grow" />
-          <button className="btn small" onClick={ctx.openStuck}>I'm stuck</button>
+          <button className="btn small" onClick={ctx.openStuck}>I'm Stuck</button>
         </div>
         <div className="row zoom-checks" role="tablist" aria-label="Continuity">
-          <span className="zoom-checks-label">Continuity checks</span>
+          <span className="zoom-checks-label">Continuity Checks</span>
           {CHECKS.map(tabBtn)}
         </div>
       </div>
@@ -63,7 +64,7 @@ export function NarrativeZoom({ ctx, request }: { ctx: Ctx; request: ZoomRequest
       {tab === 'zoom' && view && (
         <>
           {(view.breadcrumb.length > 1 || showBack) && (
-            <nav aria-label="Where you are" className="row small zoom-crumbs">
+            <nav aria-label="Where You Are" className="row small zoom-crumbs">
               {view.breadcrumb.length > 1 && view.breadcrumb.map((c: any, i: number) => (
                 <span key={i} className="row" style={{ gap: '0.25rem' }}>
                   {i > 0 && <span className="faint">›</span>}
@@ -96,7 +97,7 @@ export function NarrativeZoom({ ctx, request }: { ctx: Ctx; request: ZoomRequest
   );
 }
 
-const SHEETS: [string, string][] = [['save_the_cat', 'Save the Cat (Brody for novels)'], ['heros_journey', "The Hero's Journey"], ['story_circle', 'Story Circle'], ['seven_point', 'Seven-Point Structure'], ['three_act', 'Three-Act Structure'], ['mckee_five', "McKee's Five Parts"]];
+const SHEETS: [string, string][] = [['save_the_cat', 'Save the Cat (Brody for Novels)'], ['heros_journey', "The Hero's Journey"], ['story_circle', 'Story Circle'], ['seven_point', 'Seven-Point Structure'], ['three_act', 'Three-Act Structure'], ['mckee_five', "McKee's Five Parts"]];
 function NoBeats({ ctx, refresh }: { ctx: Ctx; refresh: () => void }) {
   const [pick, setPick] = useState('save_the_cat');
   const [mine, setMine] = useState<[string, string][]>([]);
@@ -110,10 +111,10 @@ function NoBeats({ ctx, refresh }: { ctx: Ctx; refresh: () => void }) {
     <div className="notice">
       <p style={{ marginTop: 0 }}>This novel has no beat sheet. Frameworks are lenses you choose, never requirements. Your story works without one.</p>
       <div className="row">
-        <select aria-label="Beat sheet" value={pick} onChange={(e) => setPick(e.target.value)} style={{ width: 'auto' }}>
+        <select aria-label="Beat Sheet" value={pick} onChange={(e) => setPick(e.target.value)} style={{ width: 'auto' }}>
           {[...SHEETS, ...mine].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
-        <button className="btn" onClick={() => void use()}>Use this beat sheet</button>
+        <button className="btn" onClick={() => void use()}>Use This Beat Sheet</button>
         <span className="small muted">You can change it later in Novel setup.</span>
       </div>
     </div>
@@ -140,7 +141,7 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
       <li key={i} className="row">
         <button className="btn link" style={{ textAlign: 'left' }} onClick={() => go(c.node)}>{c.label}</button>
         {c.detail && <span className="faint small">{c.detail}</span>}
-        {c.drafted !== undefined && <span className="mark" data-d={c.drafted ? 'drafted' : 'idea'} title={c.drafted ? 'Has prose' : 'Not drafted yet'} />}
+        {c.drafted !== undefined && <span className="mark" data-d={c.drafted ? 'drafted' : 'idea'} title={c.drafted ? 'Has Prose' : 'Not Drafted Yet'} />}
         {c.cards && c.cards.length > 0 && <span className="small muted">{c.cards.map((x: any) => x.label).join('; ')}</span>}
       </li>
     ))}</ul>
@@ -161,7 +162,7 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
                 ...(w ? [<li key={`w-${w.key}`} className="world-band" data-world={w.key} aria-label={w.name}>
                   <div className="world-name">{w.name}</div>
                   <div className="world-meaning">{w.meaning}</div>
-                  <details className="world-more"><summary>Read the full description from the beat sheet</summary><p>{w.description}</p></details>
+                  <details className="world-more"><summary>Read the Full Description From the Beat Sheet</summary><p>{w.description}</p></details>
                 </li>] : []),
                 <li key={i} className="row act-row">
                   <button className="btn link" style={{ textAlign: 'left' }} onClick={() => go(c.node)}>{c.label}</button>
@@ -173,12 +174,12 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
         )}
         {view.hasBeats && view.worlds.length > 0 && (
           <section className="section worlds-explained">
-            <h2>The three worlds</h2>
+            <h2>The Three Worlds</h2>
             <p>In Save the Cat, the three acts are three states of being. Act One is the <strong>Thesis World</strong>: the hero's world before, who they are and what needs fixing. Act Two is the <strong>Antithesis World</strong>: the upside-down world they are thrown into. Act Three is the <strong>Synthesis World</strong>: a new self that combines the two.</p>
           </section>
         )}
         {view.unplaced.length > 0 && (
-          <section className="section"><h2>Scenes not on a beat yet</h2>
+          <section className="section"><h2>Scenes Not on a Beat Yet</h2>
             <p className="small muted">These cards have no spot yet. Open one and choose Move… to place it, or drag it on the Board.{view.mightOnly > 0 ? ` ${view.mightOnly} more ${view.mightOnly === 1 ? 'card might go' : 'cards might go'} on a beat; ${view.mightOnly === 1 ? 'it shows' : 'they show'} in pencil under ${view.mightOnly === 1 ? 'its' : 'their'} act.` : ''}</p>
             {list(view.unplaced, '')}
           </section>
@@ -216,9 +217,9 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
         <h1>{view.title}</h1>
         {view.place && <p className="small muted beat-where">At {view.place} of the book{view.length.basis === 'target' && words ? `, around word ${words[0].toLocaleString()}${words[1] !== words[0] ? ` to ${words[1].toLocaleString()}` : ''} of ${view.length.words.toLocaleString()}` : ''}.{l?.written && draftedWords > 0 && l.written.percent != null ? ` In your draft it starts ${l.written.percent}% of the way into what you have written.` : ''}</p>}
         <ElementPage ctx={ctx} elementId={view.node.id} embedded subject={view.title} onOpen={(id) => go({ level: 'element', id })} onChanged={refresh} leadPages={[
-          { title: 'About this beat', filled: true, content: (<>
+          { title: 'About This Beat', filled: true, content: (<>
         {d && (
-          <div className="beat-teach"><h2>What this beat really does</h2>
+          <div className="beat-teach"><h2>What This Beat Really Does</h2>
             <p style={{ whiteSpace: 'pre-wrap' }}>{d.description}</p>
             {d.window && <p className="small"><strong>Where it goes:</strong> {d.window}</p>}
             {d.sceneType && !d.brody?.size && <p className="small"><strong>Scene type:</strong> {d.sceneType}</p>}
@@ -228,11 +229,11 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
             {view.key === 'stasis_death' && view.parent && <p className="small">The six things that need fixing have their own list on <button className="btn link small" style={{ padding: 0 }} onClick={() => go(view.parent.node)}>{view.parent.label}</button>.</p>}
           </div>
         )}
-        {view.subBeats.length > 0 && <section className="section"><h2>Inside this beat</h2>{list(view.subBeats, '')}</section>}
+        {view.subBeats.length > 0 && <section className="section"><h2>Inside This Beat</h2>{list(view.subBeats, '')}</section>}
           </>) },
-          { title: 'Scenes here', filled: view.children.length > 0 || view.candidates.length > 0, content: (
+          { title: 'Scenes Here', filled: view.children.length > 0 || view.candidates.length > 0, content: (
             <section className="section">{list(view.children, 'No scenes placed here yet.')}
-              {view.candidates.length > 0 && <><h3 style={{ marginTop: '1rem' }}>Could go here</h3><ul className="list">{view.candidates.map((c: any, i: number) => <li key={i} className="st" data-s="developing"><button className="btn link" onClick={() => go(c.node)}>{c.label}</button></li>)}</ul></>}
+              {view.candidates.length > 0 && <><h3 style={{ marginTop: '1rem' }}>Could Go Here</h3><ul className="list">{view.candidates.map((c: any, i: number) => <li key={i} className="st" data-s="developing"><button className="btn link" onClick={() => go(c.node)}>{c.label}</button></li>)}</ul></>}
               <PlaceCard ctx={ctx} beatId={view.node.id} cards={view.others} onPlaced={refresh} />
               <AddCard ctx={ctx} beatId={view.node.id} onAdded={refresh} />
             </section>) },
@@ -244,20 +245,20 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
     <>
       <CardTitle title={view.title} id={view.node.id} onChanged={refresh} />
       <div className="row" style={{ marginBottom: '1rem' }}>
-        {view.scene ? <button className="btn write" onClick={() => ctx.openScene(view.scene.id)}>Open the page</button>
-          : <button className="btn write" onClick={() => void api.post(`/api/elements/${view.node.id}/write-scene`, {}).then((s) => ctx.openScene(s.id))}>Write this scene</button>}
+        {view.scene ? <button className="btn write" onClick={() => ctx.openScene(view.scene.id)}>Open the Page</button>
+          : <button className="btn write" onClick={() => void api.post(`/api/elements/${view.node.id}/write-scene`, {}).then((s) => ctx.openScene(s.id))}>Write This Scene</button>}
         <button className="btn" onClick={() => onMove({ kind: 'card', planId: view.node.id, title: view.title, beatId: view.placement.decided?.beatId ?? null })}>Move…</button>
         {view.position && <span className="small muted">Scene {view.position.index} of {view.position.of}</span>}
       </div>
       <ElementPage ctx={ctx} elementId={view.node.id} embedded onOpen={(id) => go({ level: 'element', id })} onChanged={refresh} leadPages={[
-          { title: 'Where it sits', filled: !!view.placement.decided, content: (
+          { title: 'Where It Sits', filled: !!view.placement.decided, content: (
       <div className="cols">
         <section><h3>Placement</h3>
           {view.placement.decided ? <p className="small st fact-line" data-s="established">Decided: <button className="btn link small" style={{ padding: 0 }} onClick={() => go({ level: 'beat', id: view.placement.decided.beatId })}>{view.placement.decided.name}</button></p> : <p className="small muted">Not on a beat yet.</p>}
           {view.placement.candidates.map((c: any) => <p key={c.statementId} className="small st" data-s="developing">Might go at <button className="btn link small" style={{ padding: 0 }} onClick={() => go({ level: 'beat', id: c.beatId })}>{c.name}</button></p>)}
         </section>
         {view.pov && <section><h3>Viewpoint</h3><button className="btn link" onClick={() => go(view.pov.node)}>{view.pov.label}</button></section>}
-        {view.fields.length > 0 && <section><h3>The plan</h3><ul className="list small">{view.fields.map((f: any) => <li key={f.field}><span className="muted">{f.label}:</span> {valueText(f.value)}</li>)}</ul></section>}
+        {view.fields.length > 0 && <section><h3>The Plan</h3><ul className="list small">{view.fields.map((f: any) => <li key={f.field}><span className="muted">{f.label}:</span> {valueText(f.value)}</li>)}</ul></section>}
         <Rel title="How we got here" items={[...(view.previous ? [{ ...view.previous, label: `Before: ${view.previous.label}` }] : []), ...view.causes.map((c: any) => ({ ...c, label: `Caused by ${c.label}` }))]} go={go} />
         <Rel title="What must follow" items={[...view.consequences.map((c: any) => ({ ...c, label: `Causes ${c.label}` })), ...(view.next ? [{ ...view.next, label: `Next: ${view.next.label}` }] : [])]} go={go} />
         <Rel title="In this scene" items={view.inScene} go={go} />
@@ -267,7 +268,7 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
         <Rel title="Depends on" items={view.dependsOn} go={go} />
       </div>
           ) },
-          ...(view.scene ? [{ title: 'The page so far', filled: view.scene.words > 0, content: <section className="section"><h3>The page</h3><blockquote className="tail">{view.scene.opening || 'Blank so far.'}{view.scene.opening?.length >= 400 ? '…' : ''}</blockquote><p className="small muted">{view.scene.words.toLocaleString()} words</p></section> }] : []),
+          ...(view.scene ? [{ title: 'The Page So Far', filled: view.scene.words > 0, content: <section className="section"><h3>The Page</h3><blockquote className="tail">{view.scene.opening || 'Blank so far.'}{view.scene.opening?.length >= 400 ? '…' : ''}</blockquote><p className="small muted">{view.scene.words.toLocaleString()} words</p></section> }] : []),
         ]} />
     </>
   );
@@ -277,12 +278,12 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
       <h1>{view.title}</h1>
       <p className="small muted">Followed through the story in order.</p>
       <ElementPage ctx={ctx} elementId={view.node.id} onOpen={(id) => go({ level: 'element', id })} onChanged={refresh} leadPages={[
-          { title: 'Across the story', filled: view.appearances.length > 0 || view.connections.length > 0, content: (<>
-      <section><h2>Where it appears</h2>
+          { title: 'Across the Story', filled: view.appearances.length > 0 || view.connections.length > 0, content: (<>
+      <section><h2>Where It Appears</h2>
         {view.appearances.length === 0 ? <p className="muted small">Not placed in any scene yet.</p> : <ul className="list">{view.appearances.map((a: any, i: number) => <li key={i} className="row"><span className="faint small">Scene {a.at} of {view.of}</span>{a.node ? <button className="btn link" onClick={() => go(a.node)}>{a.label}</button> : a.label}</li>)}</ul>}
       </section>
-      <section className="section"><h2>Connections, in story order</h2>
-        {view.connections.length === 0 ? <p className="muted small">No connections yet.</p> : <ul className="list">{view.connections.map((c: any, i: number) => <li key={i} className="row"><span className="faint small" style={{ minWidth: '5.5em' }}>{c.at ? `Scene ${c.at}` : 'Not placed'}</span><button className="btn link" onClick={() => go(c.node)}>{c.phrase}</button></li>)}</ul>}
+      <section className="section"><h2>Connections, in Story Order</h2>
+        {view.connections.length === 0 ? <p className="muted small">No connections yet.</p> : <ul className="list">{view.connections.map((c: any, i: number) => <li key={i} className="row"><span className="faint small" style={{ minWidth: '5.5em' }}>{c.at ? `Scene ${c.at}` : 'Not Placed'}</span><button className="btn link" onClick={() => go(c.node)}>{c.phrase}</button></li>)}</ul>}
       </section>
           </>) },
         ]} />
@@ -311,8 +312,8 @@ function Rel({ title, items, go }: { title: string; items: any[]; go: (n: Node) 
 }
 
 const SURE = <>
-  <option value="decide">It goes here</option>
-  <option value="candidate">It might go here</option>
+  <option value="decide">It Goes Here</option>
+  <option value="candidate">It Might Go Here</option>
 </>;
 
 /** Place a card she already has on this beat: the ones with no spot are listed first. */
@@ -324,13 +325,13 @@ function PlaceCard({ ctx, beatId, cards, onPlaced }: { ctx: Ctx; beatId: string;
   const free = cards.filter((c) => !c.placed), placed = cards.filter((c) => c.placed);
   return (
     <form className="row small place-card" onSubmit={(e) => { e.preventDefault(); if (id) void api.post(`/api/elements/${id}/place`, { beatId, mode }).then(() => { setId(''); setError(''); onPlaced(); }).catch((x) => setError(x.message)); }}>
-      <select value={id} onChange={(e) => setId(e.target.value)} aria-label="A card you already have" style={{ maxWidth: 320 }}>
-        <option value="">Choose a card you already have…</option>
-        {free.length > 0 && <optgroup label="Not on a beat yet">{free.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>}
-        {placed.length > 0 && <optgroup label="On another beat">{placed.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>}
+      <select value={id} onChange={(e) => setId(e.target.value)} aria-label="A Card You Already Have" style={{ maxWidth: 320 }}>
+        <option value="">Choose a Card You Already Have…</option>
+        {free.length > 0 && <optgroup label="Not on a Beat Yet">{free.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>}
+        {placed.length > 0 && <optgroup label="On Another Beat">{placed.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>}
       </select>
-      <select value={mode} onChange={(e) => setMode(e.target.value as 'decide' | 'candidate')} style={{ width: 'auto' }} aria-label="How sure, for a card you have">{SURE}</select>
-      <button className="btn" type="submit" disabled={!id}>Place it here</button>
+      <select value={mode} onChange={(e) => setMode(e.target.value as 'decide' | 'candidate')} style={{ width: 'auto' }} aria-label="How Sure, for a Card You Have">{SURE}</select>
+      <button className="btn" type="submit" disabled={!id}>Place It Here</button>
       {error && <span className="small" role="alert">{error}</span>}
     </form>
   );
@@ -341,9 +342,9 @@ function AddCard({ ctx, beatId, onAdded, compact }: { ctx: Ctx; beatId: string; 
   const [mode, setMode] = useState<'decide' | 'candidate'>('decide');
   return (
     <form className="row small" style={{ marginTop: '0.75rem' }} onSubmit={(e) => { e.preventDefault(); if (t.trim()) void api.post(`/api/projects/${ctx.projectId}/cards`, { title: t, beatId, mode }).then(() => { setT(''); onAdded(); }); }}>
-      <input type="text" value={t} onChange={(e) => setT(e.target.value)} placeholder={compact ? 'A new card' : 'Or a new scene, in a few words'} aria-label="New scene card" autoFocus={compact} style={{ maxWidth: compact ? '100%' : 320 }} />
-      {!compact && <select value={mode} onChange={(e) => setMode(e.target.value as 'decide' | 'candidate')} style={{ width: 'auto' }} aria-label="How sure">{SURE}</select>}
-      <button className="btn" type="submit">{compact ? 'Add' : 'Add scene card'}</button>
+      <input type="text" value={t} onChange={(e) => setT(e.target.value)} placeholder={compact ? 'A New Card' : 'Or a new scene, in a few words'} aria-label="New Scene Card" autoFocus={compact} style={{ maxWidth: compact ? '100%' : 320 }} />
+      {!compact && <select value={mode} onChange={(e) => setMode(e.target.value as 'decide' | 'candidate')} style={{ width: 'auto' }} aria-label="How Sure">{SURE}</select>}
+      <button className="btn" type="submit">{compact ? 'Add' : 'Add Scene Card'}</button>
     </form>
   );
 }
@@ -367,8 +368,8 @@ function Board({ ctx, tick, onMove, onOpen, refresh }: { ctx: Ctx; tick: number;
       </div>
       <CardMarks c={c} />
       {candidate && <div className="faint small">might go here</div>}
-      {c.reserved && <div className="hers">{c.reserved}</div>}
-      {place && <button className="btn small" style={{ marginTop: '0.3rem' }} onClick={() => onMove({ kind: 'card', planId: c.id, title: c.title, beatId: null })}>Place on a beat…</button>}
+      {c.reserved && <div className="hers">{tagWord(c.reserved)}</div>}
+      {place && <button className="btn small" style={{ marginTop: '0.3rem' }} onClick={() => onMove({ kind: 'card', planId: c.id, title: c.title, beatId: null })}>Place on a Beat…</button>}
     </div>
   );
   const drop = (beatId: string) => ({
@@ -380,7 +381,7 @@ function Board({ ctx, tick, onMove, onOpen, refresh }: { ctx: Ctx; tick: number;
   return (
     <>
       <p className="small muted">Drag a card onto a beat, or open a beat to add one. A card in pencil only might go there. Nothing moves until you have seen what the move would change.</p>
-      <details className="small board-teach"><summary>How the Board works: Snyder's cards and McKee's turn</summary><p>This is Blake Snyder's Board: four rows, one for each part of the story, with one card for each scene. Snyder aimed for about 10 cards a row, about 40 in all, to fill the road between the 15 beats. A novel often needs more, so treat 40 as a shape, not a quota. Each card should <strong>turn</strong>: Robert McKee teaches that every scene changes the charge of something at stake in a character's life, from plus to minus or minus to plus, and Snyder marks that turn on each card. Each card also carries a <strong>conflict</strong>, marked &gt;&lt;. Both come from the card's own fields: <em>Value at the start</em>, <em>Value at the end</em> and <em>The conflict</em>. With McKee on in Novel setup, each card also gets <em>The turn</em>: what turns the scene, and the gap between what the character expected and what happened.</p></details>
+      <details className="small board-teach"><summary>How the Board Works: Snyder's Cards and McKee's Turn</summary><p>This is Blake Snyder's Board: four rows, one for each part of the story, with one card for each scene. Snyder aimed for about 10 cards a row, about 40 in all, to fill the road between the 15 beats. A novel often needs more, so treat 40 as a shape, not a quota. Each card should <strong>turn</strong>: Robert McKee teaches that every scene changes the charge of something at stake in a character's life, from plus to minus or minus to plus, and Snyder marks that turn on each card. Each card also carries a <strong>conflict</strong>, marked &gt;&lt;. Both come from the card's own fields: <em>Value at the Start</em>, <em>Value at the End</em> and <em>The Conflict</em>. With McKee on in Novel setup, each card also gets <em>The Turn</em>: what turns the scene, and the gap between what the character expected and what happened.</p></details>
       {b.rows.map((r: any) => (
         <section key={r.act} className="board-act">
           <h2>{r.name} <span className="board-count">{r.count === 1 ? '1 card' : `${r.count ?? 0} cards`}{(r.count ?? 0) < 10 ? '. A full row is about 10.' : '.'}</span></h2>
@@ -405,7 +406,7 @@ function Board({ ctx, tick, onMove, onOpen, refresh }: { ctx: Ctx; tick: number;
         </section>
       ))}
       {(b.unspotted ?? b.unplaced).length > 0 && (
-        <section className="board-act"><h2>Not on a beat yet</h2>
+        <section className="board-act"><h2>Not on a Beat Yet</h2>
           <p className="small muted">Cards with no spot yet. Drag one onto a beat above, or choose Place on a beat.</p>
           <div className="row" style={{ alignItems: 'stretch' }}>{(b.unspotted ?? b.unplaced).map((c: any) => <div key={c.id} style={{ width: 210 }}>{card(c, false, true)}</div>)}</div>
         </section>
@@ -451,14 +452,14 @@ function Beats({ ctx, tick, refresh, onOpen }: { ctx: Ctx; tick: number; refresh
   }
   return (
     <>
-      <h1>Where beats fall</h1>
+      <h1>Where Beats Fall</h1>
       <p className="muted">Where each beat lands in a book of your length. This page shows the numbers; to place a scene on a beat, open the beat or use the Board.</p>
       {!hasTarget && (
         <div className="notice">
           <p style={{ marginTop: 0 }}>Your book has no target length yet, so only the percentages are shown. Set one to see the word and page where each beat lands.</p>
           <form className="row" onSubmit={(e) => { e.preventDefault(); void setIt(); }}>
-            <label className="row small">Target length <input type="text" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="For example: 90000" aria-label="Target length in words" style={{ width: '10rem' }} /> words</label>
-            <button className="btn" type="submit" disabled={!target.replace(/[^0-9]/g, '')}>Set the target</button>
+            <label className="row small">Target Length <input type="text" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="For example: 90000" aria-label="Target Length in Words" style={{ width: '10rem' }} /> words</label>
+            <button className="btn" type="submit" disabled={!target.replace(/[^0-9]/g, '')}>Set the Target</button>
           </form>
           {error && <p className="small" role="alert">{error}</p>}
         </div>
@@ -475,9 +476,9 @@ function Beats({ ctx, tick, refresh, onOpen }: { ctx: Ctx; tick: number; refresh
           <thead><tr>
             <th>Beat</th>
             <th>Where</th>
-            {hasTarget && <th>Around word</th>}
+            {hasTarget && <th>Around Word</th>}
             {hasTarget && <th>Page</th>}
-            <th>Drafted so far</th>
+            <th>Drafted So Far</th>
           </tr></thead>
           <tbody>{lm.beats.map((b: any) => {
             const a = b.at[p.key];
@@ -505,7 +506,7 @@ function BeatOptions({ beats, disabled }: { beats: any[]; disabled?: string | nu
   return <>{acts.map(([k, n]) => {
     const here = beats.filter((b) => b.act === k);
     if (!here.length) return null;
-    return <optgroup key={k} label={n}>{here.map((b) => <option key={b.id} value={b.id} disabled={b.id === disabled}>{b.parentId ? `   ${b.name} (a step inside ${nameOf(b.parentId)})` : `${b.number ? `${b.number}. ` : ''}${b.name}`}</option>)}</optgroup>;
+    return <optgroup key={k} label={n}>{here.map((b) => <option key={b.id} value={b.id} disabled={b.id === disabled}>{b.parentId ? `   ${b.name} (A Step Inside ${nameOf(b.parentId)})` : `${b.number ? `${b.number}. ` : ''}${b.name}`}</option>)}</optgroup>;
   })}</>;
 }
 
@@ -522,39 +523,39 @@ function MoveDialog({ ctx, move, onClose, onDone }: { ctx: Ctx; move: any; onClo
   useEffect(() => { if (!to || sure !== 'decide') { setP(null); return; } api.post(`/api/projects/${ctx.projectId}/ripple/preview`, { op }).then(setP).catch((e) => setError(e.message)); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [to, sure]);
   async function commit() { try { await api.post(`/api/projects/${ctx.projectId}/ripple/commit`, { op }); onDone(); } catch (e) { setError((e as Error).message); } }
   async function maybe() { try { await api.post(`/api/elements/${move.planId}/place`, { beatId: to, mode: 'candidate' }); onDone(); } catch (e) { setError((e as Error).message); } }
-  async function saveAlt() { try { await api.post(`/api/projects/${ctx.projectId}/alternates`, { name: altName || `${move.title} moved`, ops: [op] }); onDone(); } catch (e) { setError((e as Error).message); } }
+  async function saveAlt() { try { await api.post(`/api/projects/${ctx.projectId}/alternates`, { name: altName || `${move.title} Moved`, ops: [op] }); onDone(); } catch (e) { setError((e as Error).message); } }
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="mv-h" onKeyDown={(e) => e.key === 'Escape' && onClose()}><div className="dialog" style={{ width: 'min(760px, 94vw)' }}>
-      <h2 id="mv-h">{move.beatId ? `Move "${move.title}"` : `Place "${move.title}" on a beat`}</h2>
+      <h2 id="mv-h">{move.beatId ? `Move "${move.title}"` : `Place "${move.title}" on a Beat`}</h2>
       {error && <div className="notice error">{error}</div>}
       <label className="field"><span>To</span>
-        <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Move to beat"><option value="">Choose a beat…</option><BeatOptions beats={beats} disabled={move.beatId} /></select>
+        <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Move to Beat"><option value="">Choose a Beat…</option><BeatOptions beats={beats} disabled={move.beatId} /></select>
       </label>
       <p className="faint small" style={{ marginTop: '-0.5rem' }}>Beats without a number are smaller steps inside a numbered beat, such as Stasis = Death inside Setup. Open one in Zoom to read what it is for.</p>
-      <fieldset className="row small sure-choice" aria-label="How sure">
-        <label className="choice-pill"><input type="radio" name="sure" checked={sure === 'decide'} onChange={() => setSure('decide')} />It goes here (decided)</label>
-        <label className="choice-pill"><input type="radio" name="sure" checked={sure === 'candidate'} onChange={() => setSure('candidate')} />It might go here</label>
+      <fieldset className="row small sure-choice" aria-label="How Sure">
+        <label className="choice-pill"><input type="radio" name="sure" checked={sure === 'decide'} onChange={() => setSure('decide')} />It Goes Here (Decided)</label>
+        <label className="choice-pill"><input type="radio" name="sure" checked={sure === 'candidate'} onChange={() => setSure('candidate')} />It Might Go Here</label>
       </fieldset>
       <p className="faint small">The checks only count decided cards, so a "might" never raises a problem. A card can be a "might" on several beats while you decide.</p>
       {to && sure === 'candidate' && (
         <div className="row" style={{ marginTop: '1rem' }}>
-          <button className="btn write" onClick={() => void maybe()}>Mark it as might go here</button>
-          <button className="btn link" onClick={onClose}>Leave it</button>
+          <button className="btn write" onClick={() => void maybe()}>Mark It as Might Go Here</button>
+          <button className="btn link" onClick={onClose}>Leave It</button>
         </div>
       )}
       {p && sure === 'decide' && (
         <div aria-live="polite">
           <p className="small muted">Nothing has changed yet. This is what the move would do.</p>
-          <h3>Questions it would raise</h3>
+          <h3>Questions It Would Raise</h3>
           {p.newQuestions.length === 0 ? <p className="small">None.</p> : <ul className="list">{p.newQuestions.map((q: any) => <li key={q.key} className="st" data-s="unanswered">{q.message}</li>)}</ul>}
-          {p.settled.length > 0 && <><h3>Questions it would settle</h3><ul className="list">{p.settled.map((q: any) => <li key={q.key} className="st" data-s="established">{q.message}</li>)}</ul></>}
-          {p.moves.length > 0 && <><h3>What moves with it</h3><ul className="list small">{p.moves.map((m: any) => <li key={m.id}>{m.title}: {m.from ? `${m.from.beat ?? 'scene ' + m.from.position}` : 'not placed'} → {m.to ? `${m.to.beat ?? 'scene ' + m.to.position}` : 'not placed'}</li>)}</ul></>}
-          {p.touches.length > 0 && <><h3>What it touches</h3><ul className="list small">{p.touches.map((t: any) => <li key={t.id}>{t.path} <span className="faint">({t.strength})</span></li>)}</ul></>}
+          {p.settled.length > 0 && <><h3>Questions It Would Settle</h3><ul className="list">{p.settled.map((q: any) => <li key={q.key} className="st" data-s="established">{q.message}</li>)}</ul></>}
+          {p.moves.length > 0 && <><h3>What Moves With It</h3><ul className="list small">{p.moves.map((m: any) => <li key={m.id}>{m.title}: {m.from ? `${m.from.beat ?? 'scene ' + m.from.position}` : 'not placed'} → {m.to ? `${m.to.beat ?? 'scene ' + m.to.position}` : 'not placed'}</li>)}</ul></>}
+          {p.touches.length > 0 && <><h3>What It Touches</h3><ul className="list small">{p.touches.map((t: any) => <li key={t.id}>{t.path} <span className="faint">({t.strength})</span></li>)}</ul></>}
           <div className="row" style={{ marginTop: '1rem' }}>
-            <button className="btn write" onClick={() => void commit()}>Make this move</button>
-            <input type="text" value={altName} onChange={(e) => setAltName(e.target.value)} placeholder="Name for an alternate" aria-label="Alternate name" style={{ maxWidth: 220 }} />
-            <button className="btn" onClick={() => void saveAlt()}>Save as an alternate</button>
-            <button className="btn link" onClick={onClose}>Leave it</button>
+            <button className="btn write" onClick={() => void commit()}>Make This Move</button>
+            <input type="text" value={altName} onChange={(e) => setAltName(e.target.value)} placeholder="Name for an alternate" aria-label="Alternate Name" style={{ maxWidth: 220 }} />
+            <button className="btn" onClick={() => void saveAlt()}>Save as an Alternate</button>
+            <button className="btn link" onClick={onClose}>Leave It</button>
           </div>
           <p className="faint small">A move is one step in the Story Trail. You can undo it there.</p>
         </div>
@@ -571,7 +572,7 @@ function Alternates({ ctx, tick, refresh }: { ctx: Ctx; tick: number; refresh: (
   useEffect(() => { api.get(`/api/projects/${ctx.projectId}/alternates`).then(setList).catch((e) => setError(e.message)); }, [ctx.projectId, tick]);
   return (
     <>
-      <h1>Alternate structures</h1>
+      <h1>Alternate Structures</h1>
       <p className="muted">Try another shape for the story without losing the one you have. Compare, then adopt it or let it go. Your current structure stays untouched until you adopt.</p>
       {error && <div className="notice error">{error}</div>}
       {list && list.length === 0 && <p className="muted">None yet. Start one below, or choose "Save as an alternate" when you move a card.</p>}
@@ -580,7 +581,7 @@ function Alternates({ ctx, tick, refresh }: { ctx: Ctx; tick: number; refresh: (
           <div className="row"><strong className="grow">{a.name}</strong>
             <button className="btn small" onClick={() => void api.get(`/api/alternates/${a.id}/compare`).then(setCmp).catch((e) => setError(e.message))}>Compare</button>
             <button className="btn small" onClick={() => void api.post(`/api/alternates/${a.id}/adopt`).then(() => { setCmp(null); refresh(); }).catch((e) => setError(e.message))}>Adopt</button>
-            <button className="btn small" onClick={() => void api.del(`/api/alternates/${a.id}`).then(() => { setCmp(null); refresh(); })}>Let it go</button>
+            <button className="btn small" onClick={() => void api.del(`/api/alternates/${a.id}`).then(() => { setCmp(null); refresh(); })}>Let It Go</button>
           </div>
           {cmp?.alternate?.id === a.id && (
             <div style={{ marginTop: '0.5rem' }}>
@@ -614,13 +615,13 @@ function StartAlternate({ ctx, onSaved, onError }: { ctx: Ctx; onSaved: () => vo
   const c = cards.find((x) => x.id === card);
   return (
     <section className="section">
-      <h2>Start an alternate</h2>
+      <h2>Start an Alternate</h2>
       <p className="small muted">Its first step: one card on a different beat. Nothing in your story changes.</p>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); if (card && beat) void api.post(`/api/projects/${ctx.projectId}/alternates`, { name: name.trim() || `${c?.title ?? 'A card'} moved`, ops: [{ type: 'moveCard', planId: card, beatId: beat }] }).then(() => { setCard(''); setBeat(''); setName(''); onSaved(); }).catch((x) => onError(x.message)); }}>
-        <select value={card} onChange={(e) => setCard(e.target.value)} aria-label="Card to move in the alternate" style={{ maxWidth: 280 }}><option value="">Choose a card…</option>{cards.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
-        <select value={beat} onChange={(e) => setBeat(e.target.value)} aria-label="Beat in the alternate" style={{ maxWidth: 280 }}><option value="">Choose a beat…</option><BeatOptions beats={beats} disabled={c?.placements?.decided?.beatId} /></select>
-        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name for the alternate" aria-label="New alternate name" style={{ maxWidth: 220 }} />
-        <button className="btn" type="submit" disabled={!card || !beat}>Save as an alternate</button>
+      <form className="row" onSubmit={(e) => { e.preventDefault(); if (card && beat) void api.post(`/api/projects/${ctx.projectId}/alternates`, { name: name.trim() || `${c?.title ?? 'A card'} Moved`, ops: [{ type: 'moveCard', planId: card, beatId: beat }] }).then(() => { setCard(''); setBeat(''); setName(''); onSaved(); }).catch((x) => onError(x.message)); }}>
+        <select value={card} onChange={(e) => setCard(e.target.value)} aria-label="Card to Move in the Alternate" style={{ maxWidth: 280 }}><option value="">Choose a Card…</option>{cards.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
+        <select value={beat} onChange={(e) => setBeat(e.target.value)} aria-label="Beat in the Alternate" style={{ maxWidth: 280 }}><option value="">Choose a Beat…</option><BeatOptions beats={beats} disabled={c?.placements?.decided?.beatId} /></select>
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name for the alternate" aria-label="New Alternate Name" style={{ maxWidth: 220 }} />
+        <button className="btn" type="submit" disabled={!card || !beat}>Save as an Alternate</button>
       </form>
     </section>
   );
@@ -658,22 +659,22 @@ export function Stuck({ ctx, onClose, fromSceneId, onShowBeat }: { ctx: Ctx; onC
   }
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="st-h" onKeyDown={(e) => e.key === 'Escape' && onClose()}><div className="dialog stuck">
-      {beats.length === 0 ? <><h2 id="st-h">Start here</h2><p>Write one sentence of anything. It counts.</p><button className="btn" onClick={() => { onClose(); ctx.capture(); }}>Write one sentence</button></> : (
+      {beats.length === 0 ? <><h2 id="st-h">Start Here</h2><p>Write one sentence of anything. It counts.</p><button className="btn" onClick={() => { onClose(); ctx.capture(); }}>Write One Sentence</button></> : (
         <>
           <p className="small muted">{scene && b?.id === scene.beatId ? `"${scene.title}" sits at this beat. ` : ''}Read only this beat. Do not look at the others.</p>
           <h2 id="st-h">{b?.number}. {b?.name}</h2>
-          {detail?.def?.description && <section className="stuck-teach"><h3 className="small">What this beat does</h3><p className="small" style={{ whiteSpace: 'pre-wrap' }}>{detail.def.description}</p></section>}
+          {detail?.def?.description && <section className="stuck-teach"><h3 className="small">What This Beat Does</h3><p className="small" style={{ whiteSpace: 'pre-wrap' }}>{detail.def.description}</p></section>}
           {detail?.def?.example && <SheetExample text={detail.def.example} from={detail.def.exampleFrom} />}
-          <label className="field" style={{ marginTop: '1rem' }}><span>One sentence of what happens at this beat</span><input type="text" value={line} onChange={(e) => setLine(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void save()} /></label>
-          <div className="row"><button className="btn write" onClick={() => void save()}>Save the sentence</button>{saved && <span role="status" className="small">Saved. That counts. It is on the beat {saved.name}, in pencil under "What it is (your plan)". {onShowBeat && <button className="btn link small" onClick={() => onShowBeat(saved.beatId)}>See it there</button>}</span>}</div>
+          <label className="field" style={{ marginTop: '1rem' }}><span>One Sentence of What Happens at This Beat</span><input type="text" value={line} onChange={(e) => setLine(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void save()} /></label>
+          <div className="row"><button className="btn write" onClick={() => void save()}>Save the Sentence</button>{saved && <span role="status" className="small">Saved. That counts. It is on the beat {saved.name}, in pencil under "What it is (your plan)". {onShowBeat && <button className="btn link small" onClick={() => onShowBeat(saved.beatId)}>See It There</button>}</span>}</div>
           <div className="section small">
             <p className="muted">Or the next smallest step:</p>
-            <div className="row"><button className="btn small" onClick={() => { onClose(); ctx.go('brain'); }}>Fill in one line about a character</button><button className="btn small" onClick={() => { onClose(); ctx.capture(); }}>Write one line in a narrator's voice, complaining about anything</button></div>
+            <div className="row"><button className="btn small" onClick={() => { onClose(); ctx.go('brain'); }}>Fill In One Line About a Character</button><button className="btn small" onClick={() => { onClose(); ctx.capture(); }}>Write one line in a narrator's voice, complaining about anything</button></div>
           </div>
           <div className="row" style={{ marginTop: '1rem' }}>
             <button className="btn link" onClick={onClose}>Close</button>
             <span className="grow" />
-            <label className="row small faint">A different beat <select value={i} onChange={(e) => setI(Number(e.target.value))} style={{ width: 'auto' }} aria-label="Which beat">{beats.map((x, j) => <option key={x.id} value={j}>{x.number}. {x.name}</option>)}</select></label>
+            <label className="row small faint">A Different Beat <select value={i} onChange={(e) => setI(Number(e.target.value))} style={{ width: 'auto' }} aria-label="Which Beat">{beats.map((x, j) => <option key={x.id} value={j}>{x.number}. {x.name}</option>)}</select></label>
           </div>
         </>
       )}
@@ -691,10 +692,10 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
     <>
       {b.size && (
         <section className="beat-room">
-          <h2>How much room it takes</h2>
+          <h2>How Much Room It Takes</h2>
           {b.size === 'single'
             ? <p><strong>A single-scene beat.</strong> One scene or one chapter: one piece of information. It is an action, a hinge the story turns on.</p>
-            : <p><strong>A multi-scene beat.</strong> It spans several scenes or chapters{b.range ? `, from ${pct(b.range[0])} to ${pct(b.range[1])} of the book` : ''}: a stretch where the hero lives with what just happened.{room?.words ? ` At your target of ${n(room.target)} words, that is about ${n(room.words)} words${room.scenes ? `: roughly ${room.scenes} scenes at your usual length of ${n(room.usual)} words` : ''}.` : ''}</p>}
+            : <p><strong>A multi-scene beat.</strong> It Spans Several Scenes or Chapters{b.range ? `, from ${pct(b.range[0])} to ${pct(b.range[1])} of the book` : ''}: a stretch where the hero lives with what just happened.{room?.words ? ` At your target of ${n(room.target)} words, that is about ${n(room.words)} words${room.scenes ? `: roughly ${room.scenes} scenes at your usual length of ${n(room.usual)} words` : ''}.` : ''}</p>}
           {b.size === 'multi' && room?.words && !room.scenes && <p className="small muted">Once you have written a few scenes, {BRAND.name} also says how many scenes that comes to at your usual length.</p>}
           {b.size === 'multi' && room && !room.words && <p className="small muted">Set a target length in Settings, and {BRAND.name} works out how many words this stretch comes to, and roughly how many scenes.</p>}
           {room && (
@@ -706,12 +707,12 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
         </section>
       )}
       <section className="beat-room">
-        <h2>Going deeper</h2>
+        <h2>Going Deeper</h2>
         <p className="small"><strong>What it does:</strong> {b.does}</p>
         <p className="small"><strong>Where it usually falls:</strong> {b.goes}</p>
         {b.teach.map((t: string, i: number) => <p key={i}>{t}</p>)}
         {b.checklist.length > 0 && (<>
-          <h3 className="small">Questions to check it</h3>
+          <h3 className="small">Questions to Check It</h3>
           <ul className="small">{b.checklist.map((q: string, i: number) => <li key={i}>{q}</li>)}</ul>
         </>)}
         <p className="small faint">Drawn from Jessica Brody's <em>Save the Cat! Writes a Novel</em>, in {BRAND.name}'s own words. {BRAND.name} is not affiliated with or endorsed by Jessica Brody or Save the Cat!</p>

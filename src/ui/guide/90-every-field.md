@@ -1,12 +1,12 @@
-# Every kind and every field
+# Every Kind and Every Field
 
-This chapter explains every kind of record in the Story Brain and every field on it: what it is, why it matters, whether most books need it, the common mistake, and an example. It is the same teaching you see when you click **Why it matters** under a field, gathered in one place so you can read it straight through or look one up.
+This chapter explains every kind of record in the Story Brain and every field on it: what it is, why it matters, whether most books need it, the common mistake, and an example. It is the same teaching you see when you click **Why It Matters** under a field, gathered in one place so you can read it straight through or look one up.
 
 **Every field is optional.** A field is a place to put what you know when you know it. An empty field is never a mistake, and no book needs all of them. The labels "Most books need this", "Useful for many books" and "Only for some books" are there to help you choose where to spend your time.
 
-**Kinds that only some books use** (such as Magic and powers, or Languages) appear when you switch on worldbuilding for a book in Novel setup.
+**Kinds that only some books use** (such as Magic and Powers, or Languages) appear when you switch on worldbuilding for a book in Novel Setup.
 
-## Characters: every field
+## Characters: Every Field
 
 A Character record holds everything you know about one person (or being) in your story: their role, their wants, their wounds, how they look and sound, and how they change. Readers fall in love with people, not plots. A record lets you see a character whole, keep details consistent across a long draft, and connect them to their arcs, relationships and scenes. When you forget whether her eyes are gray or what she fears, the record remembers.
 
@@ -16,7 +16,7 @@ A Character record holds everything you know about one person (or being) in your
 
 **Example.** Rosa, a baker who feeds the whole street and never lets anyone feed her. Her goal is to win the county pie contest and keep the shop open. Her wound is watching the bank turn her mother away. By the last page she lets her neighbors carry the ovens in.
 
-### Characters: Role in the story
+### Characters: Role in the Story
 
 *The basics of this character's job in the book: who they are, how central they are, whether they narrate, and what they stand to lose. Fill these first.*
 
@@ -62,7 +62,7 @@ The common mistake: Writing the plot outcome instead of the person. "She wins th
 
 Example: Lands: "A man who keeps the light burning for strangers, not for a ghost." Fails: "He fixes the lighthouse."
 
-### Characters: Goal and motive (Ingermanson)
+### Characters: Goal and Motive (Ingermanson)
 
 *Randy Ingermanson's character questions: goal, ambition, values, conflict and epiphany. Together they give a character a direction, a reason and a change.*
 
@@ -88,7 +88,7 @@ Example: Lands: "Nothing is more important than loyalty to my brother" and "Noth
 
 **Conflict.** From Randy Ingermanson: what stands between the character and the goal. It can be a person, a force, a circumstance or something inside them. Most books need this. Conflict is what makes a goal hard, and hard is what makes it interesting. It creates scenes, because every attempt meets resistance. Without it, the character gets what they want on page ten.
 
-How it differs: What blocks the goal, in a line. What works against them (McKee) breaks the opposition into inner, personal and wider forces.
+How it differs: What blocks the goal, in a line. What Works Against Them (McKee) breaks the opposition into inner, personal and wider forces.
 
 The common mistake: Choosing conflict that can be solved with one phone call. If one honest conversation would end the problem, the reader gets impatient.
 
@@ -100,7 +100,7 @@ The common mistake: Stating it as a moral the character announces. An epiphany i
 
 Example: Lands: the keeper hands the light's keys to his apprentice and walks to town for the first time in years. Fails: the keeper says, "I've learned that life goes on."
 
-### Characters: What works against them (McKee, forces of antagonism)
+### Characters: What Works Against Them (McKee, Forces of Antagonism)
 
 *From Robert McKee: the value at stake in the character's story and the forces that push on it, from inside, from people close to them, and from the wider world, down to the value's darkest form.*
 
@@ -112,7 +112,7 @@ Example: Lands: the baker's value is independence; the bank, her own pride and h
 
 **Inner force.** From Robert McKee: what inside the character works against them. A fear, a habit, a flaw, a belief. Most books need this. Inner forces make a character complicit in their own trouble, which makes them human. Readers forgive outer obstacles but stay up late for a person fighting herself. Without an inner force, the conflict is all weather and no climate.
 
-How it differs: One of three layers of opposition. Conflict, under Goal and motive, is the single obstacle in a line.
+How it differs: One of three layers of opposition. Conflict, under Goal and Motive, is the single obstacle in a line.
 
 The common mistake: Naming an inner force that never actually costs them a scene. It has to make them do the wrong thing at least once.
 
@@ -140,7 +140,7 @@ Example: Lands: the baker's independence twists into cutting off everyone who ev
 
 *Who this character is in the world: gender, pronouns, orientation, race, heritage, age, faith, culture, disability, work and family. Fill what matters to this person and this book; leaving something unsaid is a choice too.*
 
-**Gender identity.** This character's gender identity, in your own words. Useful for many books. It shapes how the world treats them and how they move through it. Story Canon uses it for checks like the Bechdel test (do two women talk to each other about something other than a man?), so the program never guesses from a name.
+**Gender identity.** This character's gender identity, in your own words. Useful for many books. It shapes how the world treats them and how they move through it. Story Canon uses it for checks like the Bechdel Test (do two women talk to each other about something other than a man?), so the program never guesses from a name.
 
 The common mistake: Leaving it out and letting the program, or a reader, assume. Or treating it as a plot twist rather than part of a whole person.
 
@@ -230,7 +230,7 @@ The common mistake: Listing names without the relationships. Who calls whom? Who
 
 Example: Lands: "Two brothers; she talks to the younger every Sunday and hasn't spoken to the older since the will." Fails: "Two brothers."
 
-### Characters: Beyond human
+### Characters: Beyond Human
 
 *For characters who are not simply human. Link them to their kind's record for what their people share, and note their own powers and limits here.*
 
@@ -304,7 +304,7 @@ The common mistake: Describing every outfit. Choose the clothes that say somethi
 
 Example: Lands: "Her father's old flannel shirts over everything, even to church." Fails: a paragraph on brand names that tells us nothing about her.
 
-### Characters: Language and voice
+### Characters: Language and Voice
 
 *What languages they speak, how they sound, and what they say again and again. These keep dialogue recognizable.*
 
@@ -316,7 +316,7 @@ Example: Lands: "Spanish at home, English at school, and her grandmother's Zapot
 
 **Accent and how they sound.** How this character sounds: accent, rhythm, pitch, and the words they choose. Useful for many books. Rhythm and word choice carry a voice better than spelled-out dialect. Readers hear the character without tripping over apostrophes.
 
-How it differs: The sound of their speech. Voice, under Depth lenses, is the whole of how they talk and think.
+How it differs: The sound of their speech. Voice, under Depth Lenses, is the whole of how they talk and think.
 
 The common mistake: Writing dialect phonetically ("Ah'm gwine"). It's hard to read and often turns into caricature.
 
@@ -400,7 +400,7 @@ The common mistake: Giving a fear the story never tests.
 
 Example: Lands: "Afraid of being needed and failing," and the story puts a sick child in her care. Fails: "Afraid of spiders," and there are no spiders.
 
-**Wounds.** Old hurts this character still carries: losses, betrayals, humiliations. For the single defining one, use the Wound and its fallout group. Useful for many books. Wounds explain behavior that would otherwise seem odd. They make readers patient with a character's flaws. Angela Ackerman and Becca Puglisi's Emotional Wound Thesaurus is a strong guide to how wounds shape a person.
+**Wounds.** Old hurts this character still carries: losses, betrayals, humiliations. For the single defining one, use the Wound and Its Fallout group. Useful for many books. Wounds explain behavior that would otherwise seem odd. They make readers patient with a character's flaws. Angela Ackerman and Becca Puglisi's Emotional Wound Thesaurus is a strong guide to how wounds shape a person.
 
 How it differs: Every old hurt they carry. The arc's Ghost is the single event behind one arc's Lie.
 
@@ -422,7 +422,7 @@ The common mistake: Listing beliefs that never meet a challenge.
 
 Example: Lands: "Believes family is the only people you can trust," and her brother betrays her. Fails: "Believes in hard work."
 
-### Characters: Wound and its fallout (Ackerman and Puglisi)
+### Characters: Wound and Its Fallout (Ackerman and Puglisi)
 
 *One defining wound traced through its effects: the event (K.M. Weiland's Ghost), what they came to believe, what they fear, how they guard against it, and what sets it off. Angela Ackerman and Becca Puglisi's Emotional Wound Thesaurus is a strong companion here.*
 
@@ -464,7 +464,7 @@ The common mistake: Using triggers only for drama, without consequences.
 
 Example: Lands: "A man in a suit saying "I'm sorry, there's nothing I can do."" Fails: "Banks," which is too broad to stage.
 
-### Characters: Traits and flaws (Ackerman and Puglisi)
+### Characters: Traits and Flaws (Ackerman and Puglisi)
 
 *Good qualities and flaws, each tied to where it came from and what it costs, so they can be shown rather than named.*
 
@@ -480,7 +480,7 @@ The common mistake: Choosing flaws that are actually strengths in disguise, or t
 
 Example: Lands: "Stubborn: protects her from being talked out of what she knows. Costs her the bank loan and her sister's trust." Fails: "Stubborn," with no cost.
 
-### Characters: Depth lenses
+### Characters: Depth Lenses
 
 *Questions that test whether a character is alive beyond their plot function: their wants, their behavior under pressure, their voice, and whether they make things happen.*
 
@@ -512,7 +512,7 @@ Example: Lands: "Treats every small problem like a military campaign." Fails: "S
 
 **Voice.** How this character sounds in thought and speech: vocabulary, rhythm, what they notice, how they joke. Most books need this. Voice makes a character recognizable without a dialogue tag. It also shows their education, mood and mind.
 
-How it differs: How they sound as a whole. Language and voice holds the pieces: the languages they speak, their accent, and their sayings.
+How it differs: How they sound as a whole. Language and Voice holds the pieces: the languages they speak, their accent, and their sayings.
 
 The common mistake: Using dialect as a shortcut. Voice lives in word choice, sentence length and attention, not spelling.
 
@@ -530,7 +530,7 @@ The common mistake: Mistaking activity for agency. Running from danger is a reac
 
 Example: Lands: "She calls the newspaper herself and exposes the bank." Fails: "A reporter happens to find the documents."
 
-### Characters: Contradiction layers
+### Characters: Contradiction Layers
 
 *The gaps between public and private self, and between what they do and why. Complex characters live in these gaps.*
 
@@ -568,7 +568,7 @@ The common mistake: Useful when it helps you hold a character. The mistake is bo
 
 Example: Lands: "Like my aunt Dee: the way she laughs at funerals." Fails: "Like Sherlock Holmes," and the character becomes a detective with a violin.
 
-### Characters: Writing aids (private)
+### Characters: Writing Aids (Private)
 
 *Tools just for you: an actor's voice, a song or a playlist that puts you back inside this character. Never shown as part of the book.*
 
@@ -592,11 +592,11 @@ The common mistake: Helpful if music moves you. The mistake is spending more tim
 
 Example: Lands: three songs, one for before, during and after her loss. Fails: sixty songs and no chapters.
 
-### Characters: Other facts
+### Characters: Other Facts
 
 *Facts that came in from your planning without a place of their own, and anything that fits nowhere else. Kept here, last, so the page above stays in order.*
 
-**Other facts about them.** A catch-all list for anything true about this character that has no field of its own: a birthday, a car, an allergy, the name of a childhood dog. Useful for many books. Small facts are where continuity errors hide. Write them once and the dog stays named Biscuit in chapter three and chapter thirty.
+**Other Facts about them.** A catch-all list for anything true about this character that has no field of its own: a birthday, a car, an allergy, the name of a childhood dog. Useful for many books. Small facts are where continuity errors hide. Write them once and the dog stays named Biscuit in chapter three and chapter thirty.
 
 How it differs: A catch-all. A fact that has its own place on this page is easier to find there.
 
@@ -604,7 +604,7 @@ The common mistake: Letting it become the whole character. If a fact shapes who 
 
 Example: Lands: "Drives a 1994 pickup with no working radio. Allergic to shellfish. Left-handed." Fails: "Afraid of water since her brother drowned," which belongs in Wounds.
 
-## Arcs: every field
+## Arcs: Every Field
 
 An Arc record tracks one way a character changes over the story: the value at stake, the false belief they start with, the truth they reach, and the tests in between. Arcs are what make readers care about the ending. A plot can resolve, but if the character doesn't change (or refuses to), the book feels empty. K.M. Weiland's framework of Lie, Want, Need, Ghost and Truth gives you a clear way to build that change step by step.
 
@@ -636,7 +636,7 @@ The common mistake: Making every test a success. A character should fail some te
 
 Example: Lands: she refuses help from her sister (fails), then accepts a loan from her rival (passes), then backslides when the oven breaks. Fails: one scene where she suddenly understands.
 
-**Who they are at the end.** Who this character is at the end of this arc. Most books need this. It names the destination. Every test should point toward it, or away from it if the arc is Negative.
+**Who They Are at the end.** Who this character is at the end of this arc. Most books need this. It names the destination. Every test should point toward it, or away from it if the arc is Negative.
 
 The common mistake: Writing the plot outcome instead of the inner state.
 
@@ -648,7 +648,7 @@ The common mistake: Leaving loose ends by accident. Decide which ones you mean.
 
 Example: Lands: "She still hasn't forgiven her mother. That stays open on purpose." Fails: a subplot about her mother that simply disappears.
 
-### Arcs: Lie and truth (Weiland)
+### Arcs: Lie and Truth (Weiland)
 
 *K.M. Weiland's arc framework: the Ghost (the wound), the Lie it created, the Want the Lie chases, the Need that would heal it, and the Truth that replaces the Lie.*
 
@@ -686,7 +686,7 @@ The common mistake: Making the Truth a slogan. It should be the exact answer to 
 
 Example: Lands: Lie, "If people knew me, they would leave." Truth, "The people who stay are the ones who know me." Fails: "Love conquers all."
 
-## Relationships: every field
+## Relationships: Every Field
 
 A Relationship record tracks what is between two characters: where they stand, what is underneath, and what is private to them. Many books are really about relationships: love stories, family sagas, rivalries. Even in plot-driven books, readers care about how people treat each other. A record lets you track how trust, power and closeness change, and keeps their private language consistent.
 
@@ -696,7 +696,7 @@ A Relationship record tracks what is between two characters: where they stand, w
 
 **Example.** Two rival florists, June and Marisol, both want the cathedral contract. Underneath, they both want their mothers' shops to survive. June secretly sends Marisol customers. By the end they share a storefront.
 
-### Relationships: Where they stand
+### Relationships: Where They Stand
 
 *Gauges of the relationship right now: trust, respect, closeness, resentment, dependence, rivalry and power. A word or a short line is enough, such as "high, and slipping." Add a new entry as it changes, and mark when each is true.*
 
@@ -776,13 +776,13 @@ The common mistake: Assumptions so flimsy that one question would clear them up.
 
 Example: Lands: "She thinks he left town for money; he left to care for his dying father." Fails: "She thinks he doesn't like cake."
 
-**Who knows what the other does not.** Who knows something the other doesn't. One entry per secret or gap. Useful for many books. Unequal information creates dramatic irony (the reader knows more than a character) and suspense. It shapes every scene between them.
+**Who Knows What the other does not.** Who knows something the other doesn't. One entry per secret or gap. Useful for many books. Unequal information creates dramatic irony (the reader knows more than a character) and suspense. It shapes every scene between them.
 
 The common mistake: Losing track of who knows what, so a character reacts to news they never heard.
 
 Example: Lands: "She knows the bakery is closing; her son doesn't." Fails: he mentions the closing in a scene before anyone tells him.
 
-### Relationships: Between them
+### Relationships: Between Them
 
 *The private texture of the bond: names and words only they use.*
 
@@ -798,7 +798,7 @@ The common mistake: Most useful for close relationships: siblings, longtime coup
 
 Example: Lands: "Biscuit means 'I'm not okay but don't ask.'" Fails: a private word explained in narration every time it appears.
 
-## Interviews: every field
+## Interviews: Every Field
 
 An Interview record holds one question you ask a character and their answer in their own voice. Interviewing a character helps you find their voice and discover things you didn't plan. Speaking their answer aloud tests whether you truly know them.
 
@@ -824,7 +824,7 @@ The common mistake: Skipping the test. Many writers find their character's voice
 
 Example: Lands: "Yes, it held," and you heard her clearly. Fails: "It fell apart," which tells you to spend more time in her voice before drafting.
 
-## Beats: every field
+## Beats: Every Field
 
 A beat is one of the turning points in a story structure, such as the Save the Cat beats Blake Snyder named and Jessica Brody adapted for novels: Catalyst, Break into Two, Midpoint, All Is Lost, Finale and the rest. This record holds what that turn must do in your book and your plan for it. Beats give the book a skeleton. Each marks a place where the story must change direction, so the middle doesn't sag and the ending has something to pay off.
 
@@ -834,11 +834,11 @@ A beat is one of the turning points in a story structure, such as the Save the C
 
 **Example.** A lighthouse keeper's Catalyst: an empty boat washes onto her rocks. Lands: from that morning she can't go back to her quiet routine. Fails: she reports the boat, and her life goes on as before. The event happened. The turn didn't.
 
-### Beats: In this book
+### Beats: In This Book
 
 *What this beat does in your novel and how you plan to do it: its job, your event, the options you're weighing, and three checks (disaster, discovery or win; caused by the hero; how much page space it takes).*
 
-**What this beat does in this book.** The turn this beat must deliver in your book: what is different for the hero, or the story, once it's over. Think of it as the beat's job description. Most books need this. Deciding the job first lets you leave the event open while knowing exactly what any event here must accomplish. Without it, you pick scenes because they're exciting, not because they do the work, and the structure quietly falls apart.
+**What This Beat Does in this book.** The turn this beat must deliver in your book: what is different for the hero, or the story, once it's over. Think of it as the beat's job description. Most books need this. Deciding the job first lets you leave the event open while knowing exactly what any event here must accomplish. Without it, you pick scenes because they're exciting, not because they do the work, and the structure quietly falls apart.
 
 The common mistake: Writing the generic definition ("the hero commits to the new world") instead of what this beat does in this book.
 
@@ -880,7 +880,7 @@ The common mistake: Getting the size wrong in either direction. A hinge stretche
 
 Example: Lands: the Catalyst is one scene (the dog wrecks the garden and the war is on), and Fun and Games runs many chapters of escalating pranks. Fails: the Catalyst dawns on Kevin over three chapters, and Fun and Games is one prank.
 
-### Beats: Save the Cat's questions for this beat (Save the Cat)
+### Beats: Save the Cat's Questions for This Beat (Save the Cat)
 
 *Extra fields that only certain Save the Cat beats carry, such as the theme line for Theme Stated, home, work and play for the Setup, or the whiff of death for All Is Lost. They come from Blake Snyder and Jessica Brody, and they appear only on the beats they belong to.*
 
@@ -944,7 +944,7 @@ The common mistake: Ending on plot resolution with no picture of change, or show
 
 Example: Lands: the book opens with the baker eating alone at the counter and closes with three generations at one table. Fails: the last page is the lease signing.
 
-## Scene cards: every field
+## Scene Cards: Every Field
 
 A scene card is your plan for one scene: what it must do, whose goal drives it, what stands in the way, and how it turns. It can also hold the scene's time, place, atmosphere, emotion and what the reader knows. The scene is the unit of change in a novel. Robert McKee teaches that every scene turns a value from positive to negative or the reverse. A card lets you check that a scene earns its place before you write it, and spot the one that only marks time.
 
@@ -954,7 +954,7 @@ A scene card is your plan for one scene: what it must do, whose goal drives it, 
 
 **Example.** Two rival florists set up for the same wedding. Her goal: finish the arch before he arrives. He arrives early, charms the planner and takes the best corner. Value: confident (+) to humiliated (-). Every line of the scene serves that turn.
 
-### Scene cards: The scene
+### Scene Cards: The Scene
 
 *The core of the card: the scene's job, the viewpoint character's goal, the conflict, the outcome, and the value charge at start and end. It draws on Dwight Swain's scene structure and Robert McKee's idea that a scene turns a value.*
 
@@ -994,9 +994,9 @@ The common mistake: Turning the value by announcing it ("now she felt hopeless")
 
 Example: Lands: trust (-), when one sister finds the other's letter to a lawyer. Fails: they finish planning, as close as when they started.
 
-### Scene cards: The turn (McKee)
+### Scene Cards: The Turn (McKee)
 
-*Robert McKee's tools for the moment a scene changes: what turns it, whether that is an action or a revelation, and the gap between what the character expected and what happened. They appear when McKee (Story) is on in Novel setup.*
+*Robert McKee's tools for the moment a scene changes: what turns it, whether that is an action or a revelation, and the gap between what the character expected and what happened. They appear when McKee (Story) is on in Novel Setup.*
 
 **What turns it.** The exact moment the value at stake in this scene changes charge, from plus to minus or minus to plus. Useful for many books. McKee's rule is that a scene that does not turn is a non-event. Naming the turning point proves the scene does something, and tells you where in the scene to put your strongest writing.
 
@@ -1016,13 +1016,13 @@ The common mistake: Writing what the reader expects, not what the character does
 
 Example: Lands: She expects the harbor board to vote to wait one more season. Fails: She expects trouble.
 
-**What happened instead (the gap).** What actually happened instead, and how far it is from what the character expected. Useful for many books. McKee calls this the gap. When the world answers differently from what the character expected, they must reach deeper, take a bigger risk, and the story moves forward. Scenes without a gap feel predictable even when they are busy.
+**What Happened instead (the gap).** What actually happened instead, and how far it is from what the character expected. Useful for many books. McKee calls this the gap. When the world answers differently from what the character expected, they must reach deeper, take a bigger risk, and the story moves forward. Scenes without a gap feel predictable even when they are busy.
 
 The common mistake: A gap that is only bad luck. The best gaps come from the forces against the character, or from the character's own flaw.
 
 Example: Lands: The board votes to automate the light at once, and Cyrus casts the deciding vote. Fails: It rains, so the meeting is postponed.
 
-### Scene cards: Around it
+### Scene Cards: Around It
 
 *How this scene connects to its neighbors: what led here, what it forces next, when and where it happens, and whether it lands as a disaster, discovery or win.*
 
@@ -1056,7 +1056,7 @@ The common mistake: Calling a discovery a win. Learning who poisoned the hives i
 
 Example: Lands: a discovery, then a disaster in the next scene. Fails: four wins in a row before the Midpoint.
 
-### Scene cards: Story time
+### Scene Cards: Story Time
 
 *Your story's internal clock for this scene: day, date, year, time of day and the gap since the last scene. It keeps ages, seasons and travel times consistent.*
 
@@ -1090,7 +1090,7 @@ The common mistake: Skipping time without telling the reader, or letting feeling
 
 Example: Lands: "Two weeks later," and she has stopped calling. Fails: a month has passed and she's still crying in the same way.
 
-### Scene cards: Atmosphere
+### Scene Cards: Atmosphere
 
 *The physical and emotional climate of the scene, and how the setting itself acts on the plot.*
 
@@ -1130,7 +1130,7 @@ The common mistake: Describing a setting at length that never affects anything.
 
 Example: Lands: the power is out, the walk-in is warming, and she has four hours to save the order. Fails: a storm described for a page while everyone stays dry.
 
-### Scene cards: What the reader knows
+### Scene Cards: What the Reader Knows
 
 *What the reader suspects by the end, and whether this scene shows the visible story or the hidden one. Most useful in mysteries, thrillers and any book with a secret.*
 
@@ -1146,7 +1146,7 @@ The common mistake: Letting the hidden story stall for long stretches, so the re
 
 Example: Visible: the sisters plan the reunion at the family house. Hidden: the older sister has already sold it.
 
-### Scene cards: Scene and sequel (Swain)
+### Scene Cards: Scene and Sequel (Swain)
 
 *Dwight Swain's pattern: a scene (goal, conflict, disaster) is followed by a sequel (reaction, dilemma, decision), and the decision becomes the next scene's goal.*
 
@@ -1174,7 +1174,7 @@ The common mistake: A decision the next scene ignores.
 
 Example: Lands: she'll go to the co-op tonight, so the next scene is the meeting. Fails: she decides, and the next chapter follows another thread with no follow-up.
 
-### Scene cards: Emotion on the page (Ackerman and Puglisi)
+### Scene Cards: Emotion on the Page (Ackerman and Puglisi)
 
 *How the viewpoint character's emotion shows: in the body, inside, in her thoughts, and in what she tries to hide. It follows the categories Angela Ackerman and Becca Puglisi use in their Emotion Thesaurus.*
 
@@ -1208,7 +1208,7 @@ The common mistake: Hiding it so well the reader misses it too, or so poorly it 
 
 Example: Lands: she laughs at his joke a beat too loud, and her hand stays clamped on the counter. Fails: "She hid her jealousy perfectly," and the reader never sees a crack.
 
-### Scene cards: Narrator and truth
+### Scene Cards: Narrator and Truth
 
 *For narrators who are wrong, lying or blind to something: what the narrator believes here, set against what is actually true.*
 
@@ -1224,7 +1224,7 @@ The common mistake: Hiding the truth with no clues at all, so the twist feels li
 
 Example: Lands: he left to protect her from the man he owed, and the scene shows him checking the window twice. Fails: no sign of it until the last chapter.
 
-### Scene cards: Who tells it
+### Scene Cards: Who Tells It
 
 *For scenes where the voice we seem to hear isn't the real teller, and where the reader finds out.*
 
@@ -1246,7 +1246,7 @@ The common mistake: Revealing so early it does nothing, or never revealing it, s
 
 Example: Lands: at All Is Lost, when the reader most needs to know whom to trust. Fails: in an epilogue, after every question is settled.
 
-### Scene cards: Timeline strand
+### Scene Cards: Timeline Strand
 
 *For books with more than one timeline: which strand this scene belongs to.*
 
@@ -1256,7 +1256,7 @@ The common mistake: Letting one strand run long without a turn, so readers skim 
 
 Example: "1962: the lighthouse" and "Now: the sale." Each strand turns on the same secret in the logbook.
 
-### Scene cards: Callbacks
+### Scene Cards: Callbacks
 
 *Running gags and callbacks that return in this scene, so each return can twist a little further.*
 
@@ -1266,7 +1266,7 @@ The common mistake: Repeating the gag exactly, so it wears out.
 
 Example: Lands: his shop sign falls; next time he nails it up; at the wedding it falls on him. Fails: the sign falls the same way four times.
 
-### Scene cards: Reader response
+### Scene Cards: Reader Response
 
 *The feeling you want the reader to come away with from this scene.*
 
@@ -1276,7 +1276,7 @@ The common mistake: Aiming for every response at once, or for none.
 
 Example: Lands: Funny for the collapsing cake, Shocking for the letter at the end. Fails: a chapter that only moves people between rooms.
 
-### Scene cards: Heat
+### Scene Cards: Heat
 
 *For romance and any book with intimate scenes: how far this scene goes on the page and what it changes between the characters.*
 
@@ -1292,7 +1292,7 @@ The common mistake: Writing the scene as a reward with no consequence.
 
 Example: Lands: after their night she shows him the ledger she has hidden from everyone. Fails: the next morning they're exactly where they were.
 
-## Events: every field
+## Events: Every Field
 
 An event is something that happens in the story world, on the page or offstage, now or in the backstory. The record separates what the event must accomplish from how it happens, and keeps track of what really happened and who knows it. Separating the job from the staging lets you commit to what the story needs while the details stay open. Tracking truth and knowledge keeps secrets straight across the whole book: who saw what, who is lying, and what the reader has been told.
 
@@ -1302,7 +1302,7 @@ An event is something that happens in the story world, on the page or offstage, 
 
 **Example.** The bakery fire. Job: force the baker to accept her sister's help. Possible executions: a faulty oven, or arson. Truth: the sister's husband set it. Who knows: only him, until late in the book. Reader: suspects the chain.
 
-### Events: What it does
+### Events: What It Does
 
 *The event's dramatic job: what it has to change in the story.*
 
@@ -1312,7 +1312,7 @@ The common mistake: Describing the event instead of its job.
 
 Example: Lands: "Separates the sisters just when they most need each other." Fails: "A fire."
 
-### Events: How it happens
+### Events: How It Happens
 
 *The possible stagings, kept side by side until you choose.*
 
@@ -1326,13 +1326,13 @@ Example: Job: the keeper is cut off from the mainland. Options: the radio dies, 
 
 *Where the event sits on your story clock, which can differ from when the reader learns of it.*
 
-**When it happens in the story.** When the event happens in the story world. That can be very different from when the reader learns about it. Useful for many books. Pinning the time keeps cause and effect straight, especially for backstory and offstage events.
+**When It Happens in the story.** When the event happens in the story world. That can be very different from when the reader learns about it. Useful for many books. Pinning the time keeps cause and effect straight, especially for backstory and offstage events.
 
 The common mistake: Leaving backstory events undated, then contradicting yourself about ages or order.
 
 Example: "Spring 1987, two months before the father's death."
 
-### Events: Truth and knowledge
+### Events: Truth and Knowledge
 
 *What really happened, who knows it and when, what the reader knows, and whether the event belongs to the visible story or the hidden one.*
 
@@ -1360,7 +1360,7 @@ The common mistake: Hidden events that never leave a trace in the visible story,
 
 Example: Visible: an accidental fire. Hidden: arson. The visible story shows a gas can missing from the shed.
 
-## Reveals: every field
+## Reveals: Every Field
 
 A reveal is the moment a hidden truth comes out, to a character, to the reader, or to both. The record holds what the reveal must do, how it could happen, when, and who learns what. A strong reveal makes the reader look backward: earlier scenes take on a new meaning. It should feel surprising and, looking back, inevitable. That only works if the truth was planted fairly before.
 
@@ -1370,7 +1370,7 @@ A reveal is the moment a hidden truth comes out, to a character, to the reader, 
 
 **Example.** The baker learns her sister's husband set the fire. Lands: the reader remembers his singed sleeve in chapter 4 and his talk of debt, and everything clicks. Fails: he confesses out of nowhere, and nothing earlier supports it.
 
-### Reveals: What it does
+### Reveals: What It Does
 
 *The reveal's dramatic job: what it changes in the story when the truth comes out.*
 
@@ -1380,7 +1380,7 @@ The common mistake: Treating the reveal as the payoff itself, with nothing chang
 
 Example: Lands: "Turns the baker against the one person she was learning to trust." Fails: "We find out who started the fire."
 
-### Reveals: How it happens
+### Reveals: How It Happens
 
 *The possible ways the truth could surface, kept side by side until you choose.*
 
@@ -1394,13 +1394,13 @@ Example: Options: the husband confesses; she finds the receipt for the fuel; the
 
 *Where the reveal sits in the story, which is usually much later than the event it reveals.*
 
-**When it happens in the story.** When the reveal happens in the story, which is separate from when the original event happened. Useful for many books. Placement decides the reveal's force. The same truth lands as a Midpoint turn, an All Is Lost blow or a Finale key, depending on where you put it.
+**When It Happens in the story.** When the reveal happens in the story, which is separate from when the original event happened. Useful for many books. Placement decides the reveal's force. The same truth lands as a Midpoint turn, an All Is Lost blow or a Finale key, depending on where you put it.
 
 The common mistake: Holding it so long the reader has guessed it and grown impatient.
 
 Example: "Day 40, the night before the reopening."
 
-### Reveals: Truth and knowledge
+### Reveals: Truth and Knowledge
 
 *The exact truth revealed, who learns it here and who already knew, what the reader knew going in, and whether the hidden story now surfaces.*
 
@@ -1428,7 +1428,7 @@ The common mistake: Surfacing the whole hidden story at once, leaving nothing fo
 
 Example: This reveal surfaces the arson. The insurance fraud stays hidden until the Finale.
 
-## Clues: every field
+## Clues: Every Field
 
 A clue is a detail you plant that points toward a hidden truth. The record holds what it really means, where it's planted, where it pays off, what readers may mistake it for, and whether it's a false trail on purpose. Clues are what make a reveal feel fair. A careful reader should be able to look back and see the truth was there. In a mystery that fairness is the contract; in any book it's what makes a twist satisfying instead of arbitrary.
 
@@ -1456,7 +1456,7 @@ Example: Lands: the missing gas can is marked significant and pays off at the re
 
 **Where it is planted.** Each place the clue appears before the reveal. A clue planted more than once is easier for a reader to recall later. Most books need this. Tracking plantings lets you confirm each one comes before the reveal and that the clue gets enough weight.
 
-How it differs: Write it in your words: the Setups and payoffs check reads it and shows the scene cards and beats whose names it mentions. A Connection (is planted in, pays off in) ties it to one exact scene card.
+How it differs: Write it in your words: the Setups and Payoffs check reads it and shows the scene cards and beats whose names it mentions. A Connection (is planted in, pays off in) ties it to one exact scene card.
 
 The common mistake: Planting it only once, in a busy scene, so no reader remembers it.
 
@@ -1464,7 +1464,7 @@ Example: Lands: the sleeve in chapter 4, the smell of fuel on his jacket in chap
 
 **Where it pays off.** Where the clue pays off: where its meaning becomes clear. Most books need this. A clue that never pays off frustrates readers. Pairing plant and payoff makes gaps easy to find.
 
-How it differs: Write it in your words: the Setups and payoffs check reads it and shows the scene cards and beats whose names it mentions. A Connection (is planted in, pays off in) ties it to one exact scene card.
+How it differs: Write it in your words: the Setups and Payoffs check reads it and shows the scene cards and beats whose names it mentions. A Connection (is planted in, pays off in) ties it to one exact scene card.
 
 The common mistake: Paying it off in narration nobody notices, so the reader never feels the click.
 
@@ -1476,7 +1476,7 @@ The common mistake: Giving no cover, so the clue shouts its meaning.
 
 Example: Lands: everyone assumes he burned the sleeve at the barbecue. Fails: there's no other reason a sleeve would be burned.
 
-### Clues: Red herring
+### Clues: Red Herring
 
 *For clues that are false trails on purpose: whether this one is, and what it draws attention away from.*
 
@@ -1492,7 +1492,7 @@ The common mistake: A herring that distracts from nothing in particular, so it o
 
 Example: Lands: the manager's visit happens in the same scene as the husband's singed sleeve, so the reader watches the manager. Fails: the herring and the real clue are fifty pages apart.
 
-## Payoffs: every field
+## Payoffs: Every Field
 
 A payoff is the later moment that rewards something set up earlier: a skill, an object, a line, a promise. Setup and payoff work as a pair; the idea is often called Chekhov's gun, after the playwright's advice that a gun shown early should be fired later. Payoffs make a story feel designed. When an early detail returns with new force, the reader feels the book was going somewhere all along. Unpaid setups feel like broken promises.
 
@@ -1536,7 +1536,7 @@ The common mistake: A setup that announces itself, so the reader sees the payoff
 
 Example: Lands: the lesson reads as a tender memory of her father. Fails: "Someday this code might save a life," he says.
 
-### Payoffs: Red herring
+### Payoffs: Red Herring
 
 *For setups that are false on purpose, built to make the reader expect a payoff that doesn't come, and what that misdirection hides.*
 
@@ -1552,7 +1552,7 @@ The common mistake: Misdirection that points nowhere useful, so it only adds noi
 
 Example: Lands: the flare gun gets the attention while she taps the code in the background. Fails: the flare gun and the code never appear near each other.
 
-## Storylines: every field
+## Storylines: Every Field
 
 A storyline is one thread of plot running through the book. Blake Snyder calls the main plot the A story and the second thread, often the relationship that carries the theme, the B story. A book can have more. Threads give a book texture and let one plot comment on another. Tracking each one shows where it stands, so threads don't vanish for a hundred pages or end without resolution.
 
@@ -1602,9 +1602,9 @@ The common mistake: Raising a question with a strong hook and never answering it
 
 Example: Lands: "Will the sisters ever bake together again?" answered in the Final Image. Fails: the first chapter hints at a family recipe that is never revealed.
 
-## Set pieces: every field
+## Set Pieces: Every Field
 
-A set piece is a big, memorable sequence, the scene readers describe to friends: the storm rescue, the wedding disaster, the chase across the market. Set pieces are where the premise pays off on the page. They draw several threads together and give the book its peaks. A book with none can feel flat even if every scene works.
+A set piece is a big, memorable sequence, the scene readers describe to friends: the storm rescue, the wedding disaster, the chase across the market. Set Pieces are where the premise pays off on the page. They draw several threads together and give the book its peaks. A book with none can feel flat even if every scene works.
 
 **When to use it.** While outlining, often early, since a striking set piece can be a seed for the whole book. Return to it to make sure it does a story job, not just a show.
 
@@ -1612,7 +1612,7 @@ A set piece is a big, memorable sequence, the scene readers describe to friends:
 
 **Example.** The wedding where both rival florists' arrangements collapse during the vows. Lands: they have to work together in front of everyone, which turns the B story. Fails: it's funny, and the next chapter they're exactly as they were.
 
-### Set pieces: Set piece
+### Set Pieces: Set Piece
 
 *What the sequence does for the story, which storylines it moves, and whether it lives on one card or across a sequence of scenes.*
 
@@ -1634,7 +1634,7 @@ The common mistake: Cramming a sequence into one scene so it feels rushed, or st
 
 Example: Lands: the storm rescue is a sequence: the warning, the launch, the search, the return. Fails: all four in two pages.
 
-## Secret operations: every field
+## Secret Operations: Every Field
 
 A hidden move is something a character does in secret, offstage, that drives the plot while others don't see it. Together these make up the secret operations: the hidden story under the visible one. When a character is secretly acting, the visible story has causes the reader can feel but not see. Tracking the moves keeps the hidden story logical, so the eventual reveal holds up when readers look back.
 
@@ -1644,7 +1644,7 @@ A hidden move is something a character does in secret, offstage, that drives the
 
 **Example.** The sister's husband secretly takes out a loan against the shop. Others see him working late and think he's helping. Lands: at the reveal, every late night makes sense. Fails: the loan appears only in the confession.
 
-### Secret operations: The move
+### Secret Operations: The Move
 
 *When the move happens, what it is, what the others see and how they misread it, and who takes the blame.*
 
@@ -1672,7 +1672,7 @@ The common mistake: Blaming a character with no reason to be suspected, so the m
 
 Example: Lands: the baker blames the chain for the debt and refuses their help. Fails: she blames a stranger introduced that chapter.
 
-## Kept lines: every field
+## Kept Lines: Every Field
 
 A kept line is a line of dialogue or prose you want to use somewhere in the book but haven't placed yet. Good lines come at odd times: in the shower, while drafting another chapter. Keeping them in one place means they aren't lost, and you can choose the moment they'll land hardest.
 
@@ -1682,7 +1682,7 @@ A kept line is a line of dialogue or prose you want to use somewhere in the book
 
 **Example.** "You can't fix a recipe by shouting at the oven." Lands: the baker's mother says it in a flashback, and the baker says it to her daughter in the last chapter. Fails: it's dropped into an argument where it reads as a joke.
 
-### Kept lines: The line
+### Kept Lines: The Line
 
 *Who says it and how it's delivered.*
 
@@ -1698,7 +1698,7 @@ The common mistake: Stacking adverbs ("she said bitterly") instead of showing de
 
 Example: Lands: she says it without looking up, still wiping the counter. Fails: "she said, sadly and angrily."
 
-### Kept lines: Where it goes
+### Kept Lines: Where It Goes
 
 *Possible places the line could go. Keeping a line does not place it.*
 
@@ -1710,7 +1710,7 @@ The common mistake: Placing it at the first chance instead of the best one.
 
 Example: Candidates: the opening scene, the All Is Lost, the Final Image. Lands: saved for the Final Image, where it echoes. Fails: used in chapter 1, then nothing to echo.
 
-## Motifs: every field
+## Motifs: Every Field
 
 A motif is a recurring image, object, sound or phrase that gathers meaning each time it returns: a lighthouse beam, a cracked bowl, a song on the radio. Motifs carry meaning without stating it. When an image returns changed, the reader feels the story's change in one quick picture. That's especially valuable in literary and upmarket fiction.
 
@@ -1730,7 +1730,7 @@ The common mistake: Writing one fixed meaning ("the bowl means grief") and never
 
 Example: Lands: the beam means duty at the start, a trap in the middle and a welcome at the end. Fails: the beam means hope on every page.
 
-## Themes: every field
+## Themes: Every Field
 
 A Theme record holds an idea your story explores: what it is about underneath what happens. Theme is what the reader carries away. When you name it, you can test scenes against it and give your characters opposing answers to the same question, which is where theme becomes drama instead of a lecture.
 
@@ -1742,7 +1742,7 @@ A Theme record holds an idea your story explores: what it is about underneath wh
 
 **Description.** The theme in a sentence or a question, and how the story explores it. So you can check scenes against it and keep the argument alive on both sides.
 
-## Values: every field
+## Values: Every Field
 
 A Value record names something a character or the story treats as precious: freedom, loyalty, safety, truth. Robert McKee's idea is that every scene turns a value from positive to negative or the reverse. Naming the values lets you see what is at stake in each scene and whether it changed.
 
@@ -1754,7 +1754,7 @@ A Value record names something a character or the story treats as precious: free
 
 **Description.** The value in a few words and how it is tested in the story. So you can see what each scene puts at risk.
 
-## Questions I have: every field
+## Questions I Have: Every Field
 
 A question is something about your story you haven't answered yet: why a character would do that, how a plot point could work, what the ending should be. Open questions are part of writing. Keeping them as records means they're not lost in a notebook, and you can work through them with possible answers and the assumptions behind them, without committing too soon.
 
@@ -1764,7 +1764,7 @@ A question is something about your story you haven't answered yet: why a charact
 
 **Example.** "Why doesn't the keeper just leave the island?" Possible answers: duty, fear, a promise to her father. Assumption: that leaving is easy. Lands: questioning that, you realize the causeway floods, so leaving is really a choice to risk drowning.
 
-### Questions I have: Thinking it through
+### Questions I Have: Thinking It Through
 
 *Possible answers, the assumptions hiding behind the question, and the answer once you decide it.*
 
@@ -1786,7 +1786,7 @@ The common mistake: Answering here and forgetting to carry the answer into the r
 
 Example: Lands: "She stays because her father's ashes are in the lamp room," then updated on the keeper's character record. Fails: answered here, and her record still says she stays out of duty.
 
-## Things and ideas I'm thinking about: every field
+## Things and Ideas I'm Thinking About: Every Field
 
 An idea is a possibility you're thinking about but haven't committed to: a twist, a character, a setting, a scene, a line of inquiry. Ideas need somewhere to wait. Keeping them as records means you can weigh what each would change and where it might fit before letting it into the canon.
 
@@ -1796,7 +1796,7 @@ An idea is a possibility you're thinking about but haven't committed to: a twist
 
 **Example.** Idea: the stranger is the keeper's half brother. Lands: you note it would change her father's arc and the stranger's motive, and might fit at the Midpoint. Fails: you add it to chapter 12 and later find it contradicts chapter 3.
 
-### Things and ideas I'm thinking about: Thinking it through
+### Things and Ideas I'm Thinking About: Thinking It Through
 
 *What the idea might change if you used it, and where in the story it might fit.*
 
@@ -1812,7 +1812,7 @@ The common mistake: Fitting it wherever you happen to be drafting.
 
 Example: Candidates: the Midpoint, All Is Lost, the Final Image. Lands: at All Is Lost it doubles the blow. Fails: in chapter 2, before the reader cares.
 
-## Captured thoughts: every field
+## Captured Thoughts: Every Field
 
 A Captured thought is anything you saved with Capture: an idea, a line, a worry, a question. Ideas arrive at bad times. Capture keeps them exactly as you said or typed them, so you can keep writing and sort them later.
 
@@ -1824,7 +1824,7 @@ A Captured thought is anything you saved with Capture: an idea, a line, a worry,
 
 **Description.** The thought, exactly as captured. So nothing you thought of is lost or reworded.
 
-## Notes: every field
+## Notes: Every Field
 
 A Note is a free-form record for anything that doesn't fit another kind. Not everything is a character or a beat. Notes keep the leftovers inside the novel, where search can find them.
 
@@ -1836,7 +1836,7 @@ A Note is a free-form record for anything that doesn't fit another kind. Not eve
 
 **Description.** Anything you want to keep. So it's with the novel and searchable.
 
-## Objects: every field
+## Objects: Every Field
 
 An Object record holds one thing in your story that matters: a ring, a letter, a car, a recipe card. Objects carry meaning the reader can see and touch. A thing that keeps coming back (and changes hands, breaks, or is finally used) can show a change in a character without a word of explanation.
 
@@ -1848,7 +1848,7 @@ An Object record holds one thing in your story that matters: a ring, a letter, a
 
 **Description.** What the object is, what it looks like, who has it, and what it means. So it stays consistent, and so you can track where it is and what it means each time it appears.
 
-## Places: every field
+## Places: Every Field
 
 A Place record holds one location in your story: a kitchen, a harbor town, a whole city, or a world on the far side of a door. It keeps what the place is like and what it does to the people in it. Readers live in your places for hundreds of pages. A place you know well gives you details that stay consistent, moods that shift on purpose, and pressure on your characters (a small town where everyone talks, a city too big to be found in). A place you only half know turns into a gray stage where people stand and talk.
 
@@ -1890,7 +1890,7 @@ Example: "The diner at 6 a.m.: two retired cops at the counter, the night nurse 
 
 Example: The porch light that buzzes before it comes on. By the last chapter someone has fixed it.
 
-**What it means to the story.** Why the story happens here and not somewhere else: what this place stands for, to the people in it and to the book. Useful for many books. A place that means something does work in every scene set there. It can stand for safety, shame, or the life someone wants.
+**What It Means to the story.** Why the story happens here and not somewhere else: what this place stands for, to the people in it and to the book. Useful for many books. A place that means something does work in every scene set there. It can stand for safety, shame, or the life someone wants.
 
 Example: The garden is the one thing the widow next door still controls. Every scene there is about control.
 
@@ -1952,7 +1952,7 @@ The common mistake: Using only sight. Readers already picture what things look l
 
 Example: Lands: "Low tide smells like rot and salt. The church bell is always four minutes late." Fails: "It smells nice and is pretty quiet."
 
-### Places: Between worlds
+### Places: Between Worlds
 
 *For stories with more than one world, such as portal fantasy or a hidden magical world inside ours. These fields track which world a place belongs to, where the doors are, and what crossing costs.*
 
@@ -1974,9 +1974,9 @@ The common mistake: Inventing the cost and then never charging it. If crossing c
 
 Example: Lands: "Each crossing takes one name from your memory. She has already forgotten her sister's." Fails: "You can cross whenever you want."
 
-## Story world: every field
+## Story World: Every Field
 
-The Story world record holds the facts that cover the whole book: when it happens, how long it lasts, how it is told, and what it is about at its core. There is one of these per project. These are the decisions every scene leans on. Viewpoint and tense shape every sentence. The one-sentence and one-paragraph summaries, the moral premise and the controlling idea keep the book pointed at one meaning. When these are vague, chapters drift, and the ending feels like it belongs to a different book.
+The Story World record holds the facts that cover the whole book: when it happens, how long it lasts, how it is told, and what it is about at its core. There is one of these per project. These are the decisions every scene leans on. Viewpoint and tense shape every sentence. The one-sentence and one-paragraph summaries, the moral premise and the controlling idea keep the book pointed at one meaning. When these are vague, chapters drift, and the ending feels like it belongs to a different book.
 
 **When to use it.** Fill what you can at the very start, even as guesses, and revise as the draft teaches you. Return here when a scene feels aimless or when you need to explain your book to someone in one breath.
 
@@ -1984,9 +1984,9 @@ The Story world record holds the facts that cover the whole book: when it happen
 
 **Example.** A writer starts a novel about two rival florists with only a hunch: "pride ruins them, generosity saves them." That hunch becomes the moral premise, and it tells her the ending: one florist gives the other her best customer.
 
-### Story world: The heart of the book (Ingermanson, the Snowflake)
+### Story World: The Heart of the Book (Ingermanson, the Snowflake)
 
-*The heart of the book in compressed form. The one sentence and one paragraph come from Randy Ingermanson's Snowflake Method, which grows a novel outward from a single sentence.*
+*The Heart of the Book in compressed form. The one sentence and one paragraph come from Randy Ingermanson's Snowflake Method, which grows a novel outward from a single sentence.*
 
 **The one sentence.** One sentence of about twenty-five words that captures the whole book. Randy Ingermanson's Snowflake Method starts here. Blake Snyder adds that a strong logline carries irony: a built-in contradiction that makes the premise intriguing. Most books need this. If you can say the book in one sentence, you know what it is about, and the draft stays on course.
 
@@ -2006,7 +2006,7 @@ The common mistake: Refusing to guess until the draft is finished, which often p
 
 Example: "She keeps the lighthouse but loses the man." Even as a guess (marked Developing), this tells you the book needs to make both the lighthouse and the man precious.
 
-### Story world: Moral premise (Williams)
+### Story World: Moral Premise (Williams)
 
 *From Stanley D. Williams's moral premise: the theme stated as an equation, where a vice leads to defeat and a virtue leads to success. It helps every subplot argue the same truth.*
 
@@ -2028,17 +2028,17 @@ The common mistake: Writing a sermon. The premise guides you; the story should p
 
 Example: "Keeping score leads to loneliness, but giving without counting leads to belonging." The two florists then embody each half until one changes.
 
-### Story world: Controlling idea (McKee)
+### Story World: Controlling Idea (McKee)
 
 *From Robert McKee: the meaning of the story in one sentence, naming the value at stake and the cause that changes it.*
 
-**Controlling idea.** Robert McKee's controlling idea: the meaning of the story in one sentence, naming the value at the end (love, justice, life) and the cause that brought it there. A value is something characters care about that can swing positive or negative. Useful for many books. It forces you to say both what happens to the value and why. That cause is your theme in action, and it keeps the climax honest.
+**Controlling Idea.** Robert McKee's controlling idea: the meaning of the story in one sentence, naming the value at the end (love, justice, life) and the cause that brought it there. A value is something characters care about that can swing positive or negative. Useful for many books. It forces you to say both what happens to the value and why. That cause is your theme in action, and it keeps the climax honest.
 
 The common mistake: Naming only a topic ("grief") instead of a value and a cause.
 
 Example: Lands: "Love returns when we stop guarding our old wounds." Fails: "This book is about love."
 
-### Story world: Time
+### Story World: Time
 
 *When the story happens and how long it lasts. These fields anchor the calendar so dates, seasons and ages stay consistent.*
 
@@ -2060,7 +2060,7 @@ The common mistake: Describing a mood that never touches the characters. The atm
 
 Example: "The whole island is waiting to hear if the ferry company will cut service. Every conversation circles back to it."
 
-**How long the story lasts.** How much story time passes from the first page to the last: a weekend, a season, a year, a lifetime. Most books need this. Duration sets pace and pressure. A short span creates urgency. A long one allows slow change, but needs clear markers so readers do not lose track.
+**How Long the story lasts.** How much story time passes from the first page to the last: a weekend, a season, a year, a lifetime. Most books need this. Duration sets pace and pressure. A short span creates urgency. A long one allows slow change, but needs clear markers so readers do not lose track.
 
 The common mistake: Never deciding, so the timeline stretches or shrinks to fit each scene and the reader cannot tell if a day or a month has passed.
 
@@ -2070,9 +2070,9 @@ Example: Lands: "Eleven days, from the funeral to the reading of the will." Fail
 
 The common mistake: Using real calendar dates when the story's own count would be clearer, or using no count and losing track of time.
 
-Example: "Day of the siege." Scene cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle.
+Example: "Day of the siege." Scene Cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle.
 
-### Story world: Viewpoint
+### Story World: Viewpoint
 
 *How the story is told: whose eyes we see through, in which grammatical person and tense, and what rule governs switching. These are decisions about every sentence in the book.*
 
@@ -2100,17 +2100,17 @@ The common mistake: Slipping between tenses without meaning to, especially durin
 
 Example: "Past tense throughout, except the prologue, which is present tense because it happens after the ending." A deliberate exception, written down.
 
-### Story world: Knowledge
+### Story World: Knowledge
 
 *Whether the book keeps a secret from the reader. Turning this on lets Story Canon track what the reader knows versus what is true.*
 
-**Does this book hide a truth from the reader?.** Whether your book keeps a significant truth from the reader on purpose, to reveal later. Your answer reminds you<!--ai--> and the Sounding Board<!--/ai-->; the Who knows what view in Narrative Zoom, which tracks what the reader knows versus what is really happening, is always there for you to use. Only for some books. Mysteries, thrillers and twist stories depend on managing what the reader knows. Tracking the gap keeps clues fair and the reveal satisfying instead of cheap.
+**Does this book hide a truth from the reader?.** Whether your book keeps a significant truth from the reader on purpose, to reveal later. Your answer reminds you<!--ai--> and the Sounding Board<!--/ai-->; the Who Knows What view in Narrative Zoom, which tracks what the reader knows versus what is really happening, is always there for you to use. Only for some books. Mysteries, thrillers and twist stories depend on managing what the reader knows. Tracking the gap keeps clues fair and the reveal satisfying instead of cheap.
 
 The common mistake: Hiding a truth by having a viewpoint character simply not think about it, which readers feel as a cheat.
 
 Example: Lands: the baker's mentor is secretly her father, and three small clues are planted before the reveal. Fails: the truth appears from nowhere in the last chapter.
 
-## Story rules: every field
+## Story Rules: Every Field
 
 A Story rule records something that must always be true in your book: how magic works, what a law allows, what a character can never do. Readers forgive almost anything except a story that breaks its own rules. Writing them down keeps you consistent across hundreds of pages, and the program<!--ai--> and the Sounding Board<!--/ai--> can check against them.
 
@@ -2122,7 +2122,7 @@ A Story rule records something that must always be true in your book: how magic 
 
 **Description.** The rule, stated plainly, and any exceptions you've decided. So every scene obeys it, and you notice before a scene breaks it.
 
-## Research: every field
+## Research: Every Field
 
 A Research record holds something you looked up: a fact, a source, a detail of a job or a place. Research is easy to lose and hard to find again. Keeping it with the novel means the detail you need in November is one search away, with where you found it.
 
@@ -2134,7 +2134,7 @@ A Research record holds something you looked up: a fact, a source, a detail of a
 
 **Description.** What you found, and where you found it. So you can trust it later and check the source again.
 
-## Guardrails: every field
+## Guardrails: Every Field
 
 A Guardrail is something that must stay true about a character or the story.<!--ai--> The Sounding Board checks every suggestion against it.<!--/ai--><!--noai  You check your pages against it when you revise.--> Guardrails protect the decisions you care about most from drift<!--ai-->, your own and the Sounding Board's<!--/ai-->. They are how you say: whatever else changes, not this.
 
@@ -2146,7 +2146,7 @@ A Guardrail is something that must stay true about a character or the story.<!--
 
 **Description.** The thing that must stay true, in one sentence. So nothing quietly breaks it.
 
-## Soundtrack: every field
+## Soundtrack: Every Field
 
 A Song record holds one piece of music that matters in your story: a song a character loves, one that plays at a key moment, or one that defines an era. Together they form your book's soundtrack. Music carries memory and emotion faster than description. A single title can bring back a first dance, a dead parent's car, a summer. Keeping songs in records lets you reuse them on purpose, so a song heard happily in chapter two can wound in chapter twenty.
 
@@ -2156,7 +2156,7 @@ A Song record holds one piece of music that matters in your story: a song a char
 
 **Example.** A widow hears the song from her wedding on a grocery store speaker and leaves her cart in the aisle. You never quote a line. The title and her reaction do all the work.
 
-### Soundtrack: The song
+### Soundtrack: The Song
 
 *The facts about the song and the job it does in your story. Titles and artists can be named freely; lyrics should not be quoted.*
 
@@ -2184,7 +2184,7 @@ The common mistake: Playing a song once and never again, wasting its power to re
 
 Example: "Chapter 2 at the county fair, happy. Chapter 19 at the hospital, on someone else's radio." The second time hits because of the first.
 
-## Acts: every field
+## Acts: Every Field
 
 An Act is one of the large movements of your story. Most beat sheets use three acts, with the second split in two. Acts give you the big shape: the world before, the upside-down middle, and the change at the end. Knowing which act a scene is in tells you what job it has.
 
@@ -2196,7 +2196,7 @@ An Act is one of the large movements of your story. Most beat sheets use three a
 
 **Description.** Notes about this act. So you can see its job at a glance.
 
-## Sequences: every field
+## Sequences: Every Field
 
 A Sequence is a run of scenes that together make one movement, such as a chase, a courtship or a heist. Some stories think best in sequences of eight or so, each with its own rise and turn. Naming them helps pacing in long books.
 
@@ -2208,7 +2208,7 @@ A Sequence is a run of scenes that together make one movement, such as a chase, 
 
 **Description.** Notes about this sequence. So you can see where it starts, turns and ends.
 
-## Kinds of beings: every field
+## Kinds of Beings: Every Field
 
 A Kind of being record describes one non-human kind in your story: a species, a race of spirits, a breed of monster, an alien people. It covers what they are, what they can do, and how they live with others. Readers need to understand a kind of being well enough to fear it, love it, or predict it. Clear abilities and, even more, clear limits let you build suspense and fair solutions. A being that can do anything removes all danger from a scene.
 
@@ -2218,7 +2218,7 @@ A Kind of being record describes one non-human kind in your story: a species, a 
 
 **Example.** The river folk can breathe water and outswim any boat, but they cannot cross running water downstream of a bridge. A hunted child learns to run across bridges, and suddenly every chase has a rule.
 
-### Kinds of beings: The kind
+### Kinds of Beings: The Kind
 
 *What this kind of being is: its nature, origin, body, lifespan, abilities and limits. These are the facts that control what they can do on the page.*
 
@@ -2258,7 +2258,7 @@ The common mistake: Revealing a weakness at the exact moment the hero needs it. 
 
 Example: Lands: "Cannot enter a home uninvited," shown in chapter three, used in chapter twenty. Fails: in the climax, they suddenly turn out to be allergic to copper.
 
-### Kinds of beings: Among others
+### Kinds of Beings: Among Others
 
 *How this kind relates to humans and to each other. These fields turn a creature into a people, with attitudes, misunderstandings and a society.*
 
@@ -2280,7 +2280,7 @@ The common mistake: Showing only how they treat humans, as if they have no lives
 
 Example: "They live in pairs, never alone. One who loses a partner is considered dead by the others, even though she still walks."
 
-## Magic and powers: every field
+## Magic and Powers: Every Field
 
 A Magic or power record describes one system of magic, power, or extraordinary ability in your world: where it comes from, who can use it, what it costs, and what it can never do. Magic that follows rules can solve problems satisfyingly, because readers understood the rules before the solution came. Magic without rules can create wonder or dread, but it cannot fairly rescue anyone. A real cost turns every use into a choice, which is where drama lives.
 
@@ -2290,7 +2290,7 @@ A Magic or power record describes one system of magic, power, or extraordinary a
 
 **Example.** A gardener can make anything grow, but each plant she forces takes a day off her own life. She keeps a tally on the shed wall. When her daughter's garden fails, the reader knows exactly what helping would cost.
 
-### Magic and powers: The power
+### Magic and Powers: The Power
 
 *The rules of this magic or ability: source, users, cost, limits, misuse, how it shows, and who knows of it. Clear rules here let magic create tension and fair solutions.*
 
@@ -2318,7 +2318,7 @@ The common mistake: Bending a limit at the climax to save the day. That breaks t
 
 Example: Lands: "It cannot bring back the dead," established early, so the hero must accept a loss instead of undoing it. Fails: "It can do almost anything."
 
-**What happens when it is misused.** What happens when the power is used wrongly, too much, or for the wrong reasons. Useful for many books. Misuse gives you villains, warnings and temptations. It shows the danger of power before your hero feels tempted.
+**What Happens when it is misused.** What happens when the power is used wrongly, too much, or for the wrong reasons. Useful for many books. Misuse gives you villains, warnings and temptations. It shows the danger of power before your hero feels tempted.
 
 The common mistake: Having no consequence for misuse, so the villain's choices cost nothing.
 
@@ -2336,7 +2336,7 @@ The common mistake: Forgetting who knows, so characters react to magic in ways t
 
 Example: "Only the three keepers of the archive know. Everyone else thinks the fires are bad wiring."
 
-## Cultures and peoples: every field
+## Cultures and Peoples: Every Field
 
 A Culture record describes one people or community in your story: their customs, values, taboos, food, dress, celebrations and way of speaking. It can be an invented people or a real community you are portraying. Culture explains why characters act the way they do. Two characters from different cultures can disagree without either being wrong, and that kind of conflict is rich. Specific customs make a world feel lived in rather than painted.
 
@@ -2346,7 +2346,7 @@ A Culture record describes one people or community in your story: their customs,
 
 **Example.** In one coastal town, refusing a second cup of tea is an insult. A newcomer baker refuses, and spends half the book wondering why no one will buy her bread.
 
-### Cultures and peoples: The people
+### Cultures and Peoples: The People
 
 *The customs, values and daily textures of this culture. Values come first, because customs, taboos and celebrations usually grow from what a people care about most.*
 
@@ -2398,7 +2398,7 @@ The common mistake: Writing heavy phonetic dialect that is hard to read. A few c
 
 Example: Lands: "They never say no directly. They say 'we'll see.'" Fails: whole pages of misspelled words meant to show an accent.
 
-## Factions and institutions: every field
+## Factions and Institutions: Every Field
 
 A Faction record describes one organized group in your story: a gang, a church, a company, a guild, a family business, a government office. It tracks what the group wants and how it gets it. Groups create pressure that no single villain can. A faction keeps acting when its leader is offstage, has resources and rules, and can split or betray. Knowing what a faction wants tells you how it will react to anything your hero does.
 
@@ -2408,7 +2408,7 @@ A Faction record describes one organized group in your story: a gang, a church, 
 
 **Example.** The town's garden club wants to keep Main Street pretty for tourists. That reasonable goal makes them the enemy of a florist who sells from a van, and they have the mayor's ear.
 
-### Factions and institutions: The group
+### Factions and Institutions: The Group
 
 *What the group wants, who leads it, what it controls, where it sits in the web of power, how it acts, and what it hides. These fields make a group a force with a will.*
 
@@ -2448,7 +2448,7 @@ The common mistake: Revealing secrets with no setup. Plant a hint before the rev
 
 Example: "The club's treasurer has been quietly paying off the leader's gambling debts from club funds."
 
-## Beliefs and faiths: every field
+## Beliefs and Faiths: Every Field
 
 A Belief record describes one religion, faith, philosophy or spiritual tradition in your story: what believers hold true, how they practice it, who speaks for it, and how it shapes ordinary life. Belief shapes how characters judge right and wrong, what they fear and what comforts them. A faith gives you ritual scenes, inner conflict when doubt creeps in, and outer conflict between believers. It is one of the deepest motives a character can have.
 
@@ -2458,7 +2458,7 @@ A Belief record describes one religion, faith, philosophy or spiritual tradition
 
 **Example.** A lighthouse keeper's people believe the sea keeps the souls of the drowned. When a survivor washes up, some see a miracle and others see a theft from the sea.
 
-### Beliefs and faiths: The faith
+### Beliefs and Faiths: The Faith
 
 *What believers hold true and how it touches their lives: the powers they honor, their rituals, their leaders, their doubters and their daily habits.*
 
@@ -2498,7 +2498,7 @@ The common mistake: Showing faith only in temple scenes, as if it vanished the r
 
 Example: "No one whistles on a boat. Children learn it before they learn to swim."
 
-## Languages: every field
+## Languages: Every Field
 
 A Language record describes one language or dialect in your story, real or invented: how it sounds, how names are formed, key words and their meanings, and who speaks it. A consistent language makes names feel like they belong to one people, and a few chosen words add texture without slowing the reader. Knowing who speaks it and how well creates moments of misunderstanding, secrecy and belonging.
 
@@ -2508,7 +2508,7 @@ A Language record describes one language or dialect in your story, real or inven
 
 **Example.** A family switches to their grandmother's language whenever they argue, so the new son-in-law knows a fight is happening without knowing what it is about. Three words are all the reader needs.
 
-### Languages: The language
+### Languages: The Language
 
 *The sound, naming patterns, vocabulary and speakers of this language. These keep invented names and words consistent across the whole book.*
 
@@ -2536,7 +2536,7 @@ The common mistake: Letting every character understand everything when the plot 
 
 Example: "The grandmother is fluent; her son understands but will not speak it; her granddaughter knows only the swear words."
 
-## Sources and retellings: every field
+## Sources and Retellings: Every Field
 
 A Source record holds the original story your book retells or draws from: a myth, a fairy tale, a legend, a classic novel, a folk tradition. It tracks what the original says and how your version differs. A retelling succeeds by its changes. Readers who know the original enjoy watching you keep, bend and break it. Writing down exactly what you keep and change keeps your version purposeful. It also helps you check whether the source is free to use and how to treat a living tradition with respect.
 
@@ -2546,7 +2546,7 @@ A Source record holds the original story your book retells or draws from: a myth
 
 **Example.** A retelling of a selkie legend keeps the stolen sealskin but changes who holds it: the wife hides it herself, so the story becomes about why she chose to stay.
 
-### Sources and retellings: The original
+### Sources and Retellings: The Original
 
 *The facts about the source: where it comes from, what happens in it, and whether it is free to use. Accuracy here protects you legally and creatively.*
 
@@ -2556,7 +2556,7 @@ The common mistake: Treating one popular version as the only one, when older or 
 
 Example: "A Scottish selkie legend, in the version where the husband hides the skin in the rafters."
 
-**What happens in the original.** A summary of what happens in the original, in your own words. Most books need this. This is your reference point. Every change you make is measured against it, and you need it clear to know what readers will expect.
+**What Happens in the original.** A summary of what happens in the original, in your own words. Most books need this. This is your reference point. Every change you make is measured against it, and you need it clear to know what readers will expect.
 
 The common mistake: Working from a vague memory of the original and then being caught by readers who know it well.
 
@@ -2568,7 +2568,7 @@ The common mistake: Assuming a story is free because it feels old, or borrowing 
 
 Example: An old fairy tale is free to retell. A recent film's added sidekick and new ending are not.
 
-### Sources and retellings: Your version
+### Sources and Retellings: Your Version
 
 *Your choices as the reteller: what you keep, what you change and why, and how you honor where the story came from.*
 
@@ -2590,7 +2590,7 @@ The common mistake: Treating a living faith or culture's stories as free decorat
 
 Example: "I read three versions collected by members of the community, and two readers from that tradition will review the draft."
 
-## In-world documents: every field
+## In-World Documents: Every Field
 
 An In-world document record holds one piece of writing that exists inside your story: a letter, diary, newspaper clipping, will, text message, report or map note. It may be shown to the reader or only described. Documents let you bring in another voice, another time, or a piece of evidence without a viewpoint character explaining it. They can deliver clues, contradict a narrator, or reveal what a character could never say aloud. Tracking who wrote them and whether they can be trusted keeps clues fair.
 
@@ -2600,7 +2600,7 @@ An In-world document record holds one piece of writing that exists inside your s
 
 **Example.** A baker finds her late mother's recipe card with one ingredient crossed out and another written in a stranger's hand. One card raises the question that drives the whole book.
 
-### In-world documents: The document
+### In-World Documents: The Document
 
 *The facts about this piece of in-world writing: its form, author, date, contents, reliability, and where it appears in your book.*
 
@@ -2634,13 +2634,13 @@ The common mistake: Forgetting a document was a lie and later treating its conte
 
 Example: "Partly reliable: the dates are real, but he lies about who was with him." The reader can catch the lie with an earlier clue.
 
-**Where it appears in the book.** Where the document appears in the book: which chapter, scene or beat, and whether it is shown in full or summarized. Useful for many books. Placement controls when the reader learns. The same letter can be a setup in chapter two or a twist in chapter thirty.
+**Where It Appears in the book.** Where the document appears in the book: which chapter, scene or beat, and whether it is shown in full or summarized. Useful for many books. Placement controls when the reader learns. The same letter can be a setup in chapter two or a twist in chapter thirty.
 
 The common mistake: Placing documents wherever there is room rather than where the information does the most work.
 
 Example: "Opens Part Three, right after the midpoint, so readers hold it in mind while the hero walks into the trap."
 
-## World history: every field
+## World History: Every Field
 
 An Era record holds one period of your world's history: a war, a golden age, a plague year, the founding of a town, the night everything changed. Together, eras form your world's timeline. History is why the present is the way it is. Old wars explain current grudges; a lost golden age explains a people's pride or grief. When you know your world's past, characters carry it in their habits, fears and loyalties, and the world feels older than the first page.
 
@@ -2650,7 +2650,7 @@ An Era record holds one period of your world's history: a war, a golden age, a p
 
 **Example.** Fifty years ago, the bridge collapsed with a school bus on it. Today the town has no bridge, a ferry, and a memorial no one looks at. Every character's route to work carries that day.
 
-### World history: The era
+### World History: The Era
 
 *When the period was, what happened, what it left behind, and who remembers it. These fields connect your world's past to the present of your story.*
 

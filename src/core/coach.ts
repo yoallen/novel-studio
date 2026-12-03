@@ -30,14 +30,14 @@ export const EVENTS = ['restday', 'comeback', 'bigday', 'streak', 'behind', 'ahe
 
 /** Milestones as shares of the push goal, with what each one means for the book. */
 export const MILESTONES: { share: number; title: string; body: string }[] = [
-  { share: 0.1, title: 'The first tenth', body: 'Getting the engine to turn over is the hardest part of any push, and yours is turning. Keep it running.' },
+  { share: 0.1, title: 'The First Tenth', body: 'Getting the engine to turn over is the hardest part of any push, and yours is turning. Keep it running.' },
   // Milestones are shares of the push, not of the book: a push may be a whole short novel or one stretch of a long one,
   // so none of them names a beat. Where she is in the story comes from her own plan.
-  { share: 0.25, title: 'A quarter of the way', body: 'The start-up cost is paid. From here it\'s about rhythm, not inspiration. Show up at your usual time and let the work be ordinary.' },
+  { share: 0.25, title: 'A Quarter of the Way', body: 'The start-up cost is paid. From here it\'s about rhythm, not inspiration. Show up at your usual time and let the work be ordinary.' },
   { share: 0.5, title: 'Halfway', body: 'Everything left is less than what you\'ve already written. This is also where pushes get skipped to death, one quiet day at a time. Not this one.' },
-  { share: 0.75, title: 'Three quarters', body: 'You can see the finish from here, and that\'s exactly when people start to coast. Don\'t. Finish the way you started.' },
-  { share: 0.9, title: 'Ninety percent', body: 'You can finish this on ordinary days. No heroics needed, just no disappearing either.' },
-  { share: 1, title: 'You reached your goal', body: 'You said you were going to do it, and you did! Well done. Go celebrate. Then come back later. Your book is waiting for you.' },
+  { share: 0.75, title: 'Three Quarters', body: 'You can see the finish from here, and that\'s exactly when people start to coast. Don\'t. Finish the way you started.' },
+  { share: 0.9, title: 'Ninety Percent', body: 'You can finish this on ordinary days. No heroics needed, just no disappearing either.' },
+  { share: 1, title: 'You Reached Your Goal', body: 'You said you were going to do it, and you did! Well done. Go celebrate. Then come back later. Your book is waiting for you.' },
 ];
 
 /** The phase of day i (0-based) of a push n days long. */
@@ -165,7 +165,7 @@ export class Coach {
   private choose(projectId: string, day: string, kind: string, calendar: string, pushStart: string): { note: CoachNote; spotlight: Spotlight | null } {
     const log = this.log();
     const byId = new Map(this.library.notes.map((n) => [n.id, n]));
-    const own = this.ownNotes(projectId).map((text) => ({ id: `own-${hash(text).toString(36)}`, kind: 'own', title: 'In your own words', body: text } as CoachNote));
+    const own = this.ownNotes(projectId).map((text) => ({ id: `own-${hash(text).toString(36)}`, kind: 'own', title: 'In Your Own Words', body: text } as CoachNote));
     own.forEach((n) => byId.set(n.id, n));
     const spotById = new Map(this.library.spotlights.map((s) => [s.id, s]));
     const kept = log.find((e) => e.project === projectId && e.day === day);

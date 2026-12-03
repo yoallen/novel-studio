@@ -15,7 +15,7 @@ test('I Declare War comes in from her planning, statuses and sources intact', as
   await page.getByRole('button', { name: 'Characters' }).or(page.getByText('Characters', { exact: true })).first().click();
   await page.getByText('Kevin Wickley', { exact: true }).first().click();
   // A record is a notebook of pages; All pages shows every one of them at once.
-  await page.getByRole('tab', { name: 'All pages' }).click();
+  await page.getByRole('tab', { name: 'All Pages' }).click();
   // Her working Lie is still developing, not decided; the outdated 10-15 version is kept only as set aside.
   const lie = page.getByText('"If I let my guard down, I could lose everything again."').first();
   await expect(lie).toBeVisible();
@@ -24,15 +24,15 @@ test('I Declare War comes in from her planning, statuses and sources intact', as
 
   // Where a fact came from: the register row, and the moment in the conversation.
   const fact = page.locator('.st').filter({ hasText: 'Exaggeration: Kevin exaggerates' }).first();
-  await fact.getByRole('button', { name: 'Where did this come from?' }).click();
-  const dlg = page.getByRole('dialog', { name: 'Where this came from' });
+  await fact.getByRole('button', { name: 'Where Did This Come From?' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Where This Came From' });
   await expect(dlg).toContainText('I Declare War story data register, CK-009');
-  await expect(dlg).toContainText('In the conversation');
+  await expect(dlg).toContainText('In the Conversation');
   await expect(dlg).toContainText('Story Map Planning');
   await dlg.getByRole('button', { name: 'Close' }).click();
 
   // Once it is in, the Library no longer offers it.
   await page.getByRole('button', { name: 'Library' }).click();
   await expect(page.getByRole('region', { name: 'I Declare War, ready to bring in' })).toHaveCount(0);
-  await expect(page.getByRole('list', { name: 'Your novels' })).toContainText('I Declare War');
+  await expect(page.getByRole('list', { name: 'Your Novels' })).toContainText('I Declare War');
 });

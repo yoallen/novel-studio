@@ -25,10 +25,10 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   await waitSaved(page);
   const outline = await (await request.get(`/api/projects/${pid}/outline`, { headers: H })).json();
   const ch1 = outline.chapters[0].id;
-  await request.patch(`/api/chapters/${ch1}/pov`, { headers: H, data: { povElementId: wren, pov: { person: 'First person' } } });
+  await request.patch(`/api/chapters/${ch1}/pov`, { headers: H, data: { povElementId: wren, pov: { person: 'First Person' } } });
 
   // Leaving the scene: the names it found, and what the Sounding Board found.
-  await page.getByRole('button', { name: 'Add scene' }).click();
+  await page.getByRole('button', { name: 'Add Scene' }).click();
   const found = page.getByRole('complementary', { name: 'New on Your Pages' });
   await expect(found).toBeVisible({ timeout: 8000 });
   await expect(found.getByRole('heading', { name: 'Your Pages Went Another Way' })).toBeVisible({ timeout: 8000 });
@@ -61,7 +61,7 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   await expect(also.getByRole('row', { name: /Birdie Abel Marsh Every morning/ })).toBeVisible();
   await also.getByRole('button', { name: 'Add Another Name' }).click();
   await also.getByLabel('The Name').fill('The Keeper');
-  await also.getByLabel('Who Uses It').selectOption({ label: 'Someone else (write it in)' });
+  await also.getByLabel('Who Uses It').selectOption({ label: 'Someone Else (Write It In)' });
   await also.getByLabel('Who', { exact: true }).fill('The town');
   await also.getByLabel('How').fill('Behind her back');
   await also.getByRole('button', { name: 'Keep This Name' }).click();
@@ -77,7 +77,7 @@ test('the Sounding Board reads new pages and its offers wait for her', async ({ 
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
   await page.getByRole('button', { name: /Sunday/ }).first().click();
   await page.waitForTimeout(500);
-  await page.getByRole('button', { name: 'Add scene' }).last().click();
+  await page.getByRole('button', { name: 'Add Scene' }).last().click();
   const f2 = page.getByRole('complementary', { name: 'New on Your Pages' });
   await expect(f2.getByRole('heading', { name: /Whose Eyes Is .* In\?/ })).toBeVisible({ timeout: 8000 });
   if (shot('pr4-eyes')) await page.screenshot({ path: shot('pr4-eyes') });

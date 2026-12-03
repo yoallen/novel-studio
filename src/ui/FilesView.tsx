@@ -14,8 +14,8 @@ export function FilesView({ ctx }: { ctx: Ctx }) {
   useEffect(() => { try { sessionStorage.setItem('ns-files-tab', tab); } catch { /* ignore */ } }, [tab]);
   return (
     <div className="scroll"><div className="content" style={{ maxWidth: 1040 }}>
-      <div className="row" role="tablist" aria-label="Import and export" style={{ marginBottom: '1rem' }}>
-        {([['in', 'Bring something in'], ['out', 'Send something out'], ['documents', 'Your documents']] as [Tab, string][]).map(([k, l]) => (
+      <div className="row" role="tablist" aria-label="Import and Export" style={{ marginBottom: '1rem' }}>
+        {([['in', 'Bring Something In'], ['out', 'Send Something Out'], ['documents', 'Your Documents']] as [Tab, string][]).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={'btn small' + (tab === k ? '' : ' link')} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -62,16 +62,16 @@ function ImportPanel({ ctx, onOpenDocument }: { ctx: Ctx; onOpenDocument: (sourc
   const pending = list.filter((x) => x.status === 'pending');
   return (
     <>
-      <h1>Bring something in</h1>
+      <h1>Bring Something In</h1>
       <p className="muted">Nothing goes into your novel until you have looked it over. Your words come in exactly as written, and every planning passage keeps a link back to the page it came from.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       <section className="section">
-        <div role="radiogroup" aria-label="What is it" className="cols" style={{ gap: '0.75rem 1.5rem' }}>
+        <div role="radiogroup" aria-label="What Is It" className="cols" style={{ gap: '0.75rem 1.5rem' }}>
           {([
-            ['manuscript', 'Chapters of my manuscript', 'Word, RTF, Markdown, OpenDocument or plain text. Chapters and scenes are proposed for you to check.'],
-            ['document', 'A planning document', 'A story bible, an archive of decisions, character notes. Labels you gave things, like Decided or Still open, are kept just as you wrote them.'],
-            ['sheet', 'A plotting spreadsheet', 'Your beat sheet in Excel. Where it puts each beat is saved as another way to place your beats, beside Save the Cat, so you can switch between them.'],
-            ['roundtrip', "My editor's changes", 'A Word file you exported from here, revised with Track Changes. You decide each change.'],
+            ['manuscript', 'Chapters of My Manuscript', 'Word, RTF, Markdown, OpenDocument or plain text. Chapters and scenes are proposed for you to check.'],
+            ['document', 'A Planning Document', 'A story bible, an archive of decisions, character notes. Labels you gave things, like Decided or Still open, are kept just as you wrote them.'],
+            ['sheet', 'A Plotting Spreadsheet', 'Your beat sheet in Excel. Where it puts each beat is saved as another way to place your beats, beside Save the Cat, so you can switch between them.'],
+            ['roundtrip', "My Editor's Changes", 'A Word file you exported from here, revised with Track Changes. You decide each change.'],
           ] as const).map(([k, title, sub]) => (
             <label key={k} className="choice">
               <input type="radio" name="import-kind" checked={kind === k} onChange={() => setKind(k)} />
@@ -88,12 +88,12 @@ function ImportPanel({ ctx, onOpenDocument }: { ctx: Ctx; onOpenDocument: (sourc
         )}
         <label className="btn write" style={{ marginTop: '1rem', display: 'inline-block' }} aria-disabled={busy}>
           {busy ? 'Reading the file…' : 'Choose a file'}
-          <input type="file" hidden disabled={busy} aria-label="File to bring in" accept={kind === 'sheet' ? '.xlsx' : kind === 'roundtrip' ? '.docx' : kind === 'document' ? '.docx,.rtf,.md,.txt,.odt' : '.docx,.rtf,.md,.markdown,.txt,.odt'} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
+          <input type="file" hidden disabled={busy} aria-label="File to Bring In" accept={kind === 'sheet' ? '.xlsx' : kind === 'roundtrip' ? '.docx' : kind === 'document' ? '.docx,.rtf,.md,.txt,.odt' : '.docx,.rtf,.md,.markdown,.txt,.odt'} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
       </section>
       {pending.length > 0 && (
         <section className="section">
-          <h2>Waiting for you to look over</h2>
+          <h2>Waiting for You to Look Over</h2>
           {pending.map((x) => <div key={x.id} className="row"><button className="btn link" onClick={() => setOpenId(x.id)}>{x.name}</button><span className="small faint">{kindName(x.kind)}, {when(x.created_at)}</span></div>)}
         </section>
       )}
@@ -101,7 +101,7 @@ function ImportPanel({ ctx, onOpenDocument }: { ctx: Ctx; onOpenDocument: (sourc
         <section className="section">
           <h2>Done</h2>
           {list.filter((x) => x.status !== 'pending').slice(0, 20).map((x) => (
-            <div key={x.id} className="row small"><span>{x.name}</span><span className="faint">{kindName(x.kind)}, {doneWord(x)}</span>{x.report?.verified === false && <span className="chip">not confirmed</span>}{x.kind === 'document' && x.source_id && <button className="btn link small" onClick={() => onOpenDocument(x.source_id)} aria-label={`Open ${x.name} in Your documents`}>Open it</button>}</div>
+            <div key={x.id} className="row small"><span>{x.name}</span><span className="faint">{kindName(x.kind)}, {doneWord(x)}</span>{x.report?.verified === false && <span className="chip">not confirmed</span>}{x.kind === 'document' && x.source_id && <button className="btn link small" onClick={() => onOpenDocument(x.source_id)} aria-label={`Open ${x.name} in Your documents`}>Open It</button>}</div>
           ))}
         </section>
       )}
@@ -133,7 +133,7 @@ function ImportReview({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
   if (done) return <ImportDone ctx={ctx} r={done} onBack={onBack} />;
   return (
     <>
-      <button className="btn link small" onClick={onBack}>All imports</button>
+      <button className="btn link small" onClick={onBack}>All Imports</button>
       <h1>{r.name}</h1>
       {error && <div className="notice error" role="alert">{error}</div>}
       {(r.report?.warnings ?? []).map((w: string) => <div key={w} className="notice small">{w}</div>)}
@@ -142,10 +142,10 @@ function ImportReview({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
       {r.kind === 'sheet' && <SheetReview plan={r.plan} edit={edit} />}
       {r.kind === 'roundtrip' && <RoundtripReview ctx={ctx} r={r} edit={edit} />}
       <div className="row" style={{ position: 'sticky', bottom: 0, background: 'var(--page)', padding: '0.75rem 0', borderTop: '1px solid var(--line)', marginTop: '1rem' }}>
-        <button className="btn write" onClick={() => void apply()} disabled={r.status !== 'pending'}>{r.kind === 'manuscript' ? 'Add these chapters to my novel' : r.kind === 'sheet' ? (r.plan.asMethod ? 'Make it my beat sheet' : 'Use this sheet') : r.kind === 'roundtrip' ? 'Make my decisions' : 'Add the checked passages'}</button>
+        <button className="btn write" onClick={() => void apply()} disabled={r.status !== 'pending'}>{r.kind === 'manuscript' ? 'Add These Chapters to My Novel' : r.kind === 'sheet' ? (r.plan.asMethod ? 'Make It My Beat Sheet' : 'Use This Sheet') : r.kind === 'roundtrip' ? 'Make My Decisions' : 'Add the Checked Passages'}</button>
         <span className="small muted">One step. You can undo it from the Story Trail.</span>
         <span className="grow" />
-        <button className="btn link small" onClick={() => void discard()}>Don't import this</button>
+        <button className="btn link small" onClick={() => void discard()}>Don't Import This</button>
       </div>
     </>
   );
@@ -182,7 +182,7 @@ function ImportDone({ ctx, r, onBack }: { ctx: Ctx; r: any; onBack: () => void }
         {(r.kind === 'manuscript' || r.kind === 'roundtrip') && <button className="btn write" onClick={() => ctx.go('write')}>Go to the Writing Room</button>}
         {r.kind === 'document' && <button className="btn write" onClick={() => ctx.go('brain')}>Open the Story Brain</button>}
         {r.kind === 'sheet' && <button className="btn write" onClick={() => ctx.go('zoom')}>Open Narrative Zoom</button>}
-        <button className="btn link" onClick={onBack}>Bring in something else</button>
+        <button className="btn link" onClick={onBack}>Bring In Something Else</button>
       </div>
     </>
   );
@@ -203,7 +203,7 @@ function ManuscriptReview({ ctx, plan, edit }: { ctx: Ctx; plan: any; edit: (e: 
           <li key={c.key} className="section" style={{ opacity: c.include ? 1 : 0.55, borderLeft: '3px solid var(--line-strong)', paddingLeft: '0.75rem' }}>
             <div className="row">
               <input type="checkbox" checked={c.include} onChange={(e) => void edit({ chapters: { [c.key]: { include: e.target.checked } } })} aria-label={`Include ${c.title}`} />
-              <input type="text" defaultValue={c.title} aria-label="Chapter title" onBlur={(e) => { if (e.target.value !== c.title) void edit({ chapters: { [c.key]: { title: e.target.value } } }); }} style={{ fontWeight: 700, maxWidth: 420 }} />
+              <input type="text" defaultValue={c.title} aria-label="Chapter Title" onBlur={(e) => { if (e.target.value !== c.title) void edit({ chapters: { [c.key]: { title: e.target.value } } }); }} style={{ fontWeight: 700, maxWidth: 420 }} />
               {ci > 0 && <label className="row small"><input type="checkbox" checked={c.joinPrevious} onChange={(e) => void edit({ chapters: { [c.key]: { joinPrevious: e.target.checked } } })} />Part of the chapter before</label>}
               {c.note && <span className="small faint">{c.note}</span>}
             </div>
@@ -211,7 +211,7 @@ function ManuscriptReview({ ctx, plan, edit }: { ctx: Ctx; plan: any; edit: (e: 
               {c.scenes.map((s: any, si: number) => (
                 <li key={s.key} className="row small" style={{ opacity: s.include ? 1 : 0.55, alignItems: 'baseline' }}>
                   <input type="checkbox" checked={s.include} onChange={(e) => void edit({ scenes: { [s.key]: { include: e.target.checked } } })} aria-label={`Include ${s.title}`} />
-                  <input type="text" defaultValue={s.title} aria-label="Scene title" onBlur={(e) => { if (e.target.value !== s.title) void edit({ scenes: { [s.key]: { title: e.target.value } } }); }} style={{ maxWidth: 220 }} />
+                  <input type="text" defaultValue={s.title} aria-label="Scene Title" onBlur={(e) => { if (e.target.value !== s.title) void edit({ scenes: { [s.key]: { title: e.target.value } } }); }} style={{ maxWidth: 220 }} />
                   <span className="faint">{s.words.toLocaleString()} words</span>
                   <span className="muted grow" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'var(--prose)' }}>{firstLine(s)}</span>
                   {si > 0 && <label className="row"><input type="checkbox" checked={s.joinPrevious} onChange={(e) => void edit({ scenes: { [s.key]: { joinPrevious: e.target.checked } } })} />Same scene as before</label>}
@@ -254,15 +254,15 @@ function DocumentReview({ ctx, r, edit }: { ctx: Ctx; r: any; edit: (e: Record<s
       {plan.findings.map((f: string) => <div key={f} className="notice small">{f}</div>)}
       {plan.newElements.length > 0 && (
         <section className="section">
-          <h2>New records it would make</h2>
+          <h2>New Records It Would Make</h2>
           {plan.newElements.map((n: any) => (
             <div key={n.key} className="row small"><span className="chip">{n.kind === 'set_piece' ? 'Set piece' : n.kind === 'character' ? 'Character' : n.kind}</span>
-              <input type="text" defaultValue={n.title} aria-label="New record name" onBlur={(e) => { if (e.target.value.trim() && e.target.value !== n.title) void edit({ newElements: { [n.key]: { title: e.target.value.trim() } } }); }} style={{ maxWidth: 320 }} />
+              <input type="text" defaultValue={n.title} aria-label="New Record Name" onBlur={(e) => { if (e.target.value.trim() && e.target.value !== n.title) void edit({ newElements: { [n.key]: { title: e.target.value.trim() } } }); }} style={{ maxWidth: 320 }} />
             </div>
           ))}
         </section>
       )}
-      <div className="row small" role="tablist" aria-label="Which passages">
+      <div className="row small" role="tablist" aria-label="Which Passages">
         {([['placed', `Going in (${counts.placed})`], ['left', `Staying in the document (${counts.left})`], ['all', 'All']] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={show === k} className={'btn small' + (show === k ? '' : ' link')} onClick={() => setShow(k)}>{l}</button>
         ))}
@@ -276,7 +276,7 @@ function DocumentReview({ ctx, r, edit }: { ctx: Ctx; r: any; edit: (e: Record<s
             const fields = (k && fieldsByKind[k]) || [];
             return (
               <div key={it.id} className="row" style={{ alignItems: 'flex-start', borderTop: '1px solid var(--line)', padding: '0.5rem 0', opacity: it.already ? 0.6 : 1 }}>
-                <input type="checkbox" checked={it.include} disabled={it.already} onChange={(e) => void edit({ items: { [it.id]: { include: e.target.checked } } })} aria-label="Include this passage" style={{ marginTop: '0.3em' }} />
+                <input type="checkbox" checked={it.include} disabled={it.already} onChange={(e) => void edit({ items: { [it.id]: { include: e.target.checked } } })} aria-label="Include This Passage" style={{ marginTop: '0.3em' }} />
                 <div className="grow" style={{ minWidth: 0 }}>
                   <div className="small faint">{it.path.slice(1).join(' > ')}</div>
                   <div style={{ fontFamily: 'var(--prose)', whiteSpace: 'pre-wrap' }}>{it.label && <strong>{it.label}. </strong>}{it.text.length > 420 ? it.text.slice(0, 417) + '…' : it.text || <span className="faint">(an open slot, no text)</span>}</div>
@@ -284,20 +284,20 @@ function DocumentReview({ ctx, r, edit }: { ctx: Ctx; r: any; edit: (e: Record<s
                   {!it.already && (
                     <div className="row small" style={{ marginTop: '0.3rem' }}>
                       <select aria-label="Status" value={it.status} onChange={(e) => void edit({ items: { [it.id]: { status: e.target.value } } })} style={{ width: 'auto' }}>
-                        {it.status === 'unlabeled' && <option value="unlabeled">No label</option>}
+                        {it.status === 'unlabeled' && <option value="unlabeled">No Label</option>}
                         {statusOptions.map((s) => <option key={s} value={s}>{statusWord(ctx.settings, s)}</option>)}
                       </select>
                       <span>into</span>
                       <select aria-label="Record" value={it.elementId ?? (it.newElement ? `new:${it.newElement.key}` : it.beatKey ? `beat:${it.beatKey}` : '')} style={{ width: 'auto', maxWidth: 240 }}
                         onChange={(e) => { const v = e.target.value; if (!v.includes(':')) void edit({ items: { [it.id]: { elementId: v || null, include: !!v && it.include } } }); }}>
-                        <option value="">Stays in the document</option>
+                        <option value="">Stays in the Document</option>
                         {it.newElement && <option value={`new:${it.newElement.key}`}>{it.newElement.title} (new)</option>}
                         {it.beatKey && !it.elementId && <option value={`beat:${it.beatKey}`}>{it.path[it.path.length - 1]} (beat)</option>}
                         {els.map((e) => <option key={e.id} value={e.id}>{e.title}</option>)}
                       </select>
                       {it.arc && <span className="faint">arc</span>}
                       <select aria-label="Field" value={it.field ?? ''} onChange={(e) => void edit({ items: { [it.id]: { field: e.target.value || null } } })} style={{ width: 'auto', maxWidth: 220 }}>
-                        <option value="">Which part…</option>
+                        <option value="">Which Part…</option>
                         {it.field && !fields.some((f: any) => f.field === it.field) && <option value={it.field}>{it.field.replace(/_/g, ' ')}</option>}
                         {fields.map((f: any) => <option key={f.field} value={f.field}>{f.label}</option>)}
                       </select>
@@ -327,7 +327,7 @@ function RoundtripReview({ ctx, r, edit }: { ctx: Ctx; r: any; edit: (e: Record<
       {changed.map((s: any) => (
         <section key={s.sceneId} className="section" aria-label={`Changes in ${s.title}`}>
           <div className="row"><h2 style={{ margin: 0 }} className="grow">{s.title}</h2><span className="small faint">{s.chapter}</span>
-            {s.groups.length > 0 && <><button className="btn small" onClick={() => void set(s.sceneId, { all: 'accept' })}>Accept all</button><button className="btn link small" onClick={() => void set(s.sceneId, { all: 'reject' })}>Turn all down</button></>}
+            {s.groups.length > 0 && <><button className="btn small" onClick={() => void set(s.sceneId, { all: 'accept' })}>Accept All</button><button className="btn link small" onClick={() => void set(s.sceneId, { all: 'reject' })}>Turn All Down</button></>}
           </div>
           {s.status === 'diverged' && <div className="notice small">You have changed this scene since you exported it. The editor's changes were made to the earlier text.</div>}
           {s.groups.map((g: any) => (
@@ -338,13 +338,13 @@ function RoundtripReview({ ctx, r, edit }: { ctx: Ctx; r: any; edit: (e: Record<
               </div>
               <div className="row small" role="group" aria-label="Decision">
                 <button className={'btn small' + (g.decision === 'accept' ? ' write' : '')} aria-pressed={g.decision === 'accept'} onClick={() => void set(s.sceneId, { decisions: { [g.id]: g.decision === 'accept' ? null : 'accept' } })}>Accept</button>
-                <button className={'btn small' + (g.decision === 'reject' ? '' : ' link')} aria-pressed={g.decision === 'reject'} onClick={() => void set(s.sceneId, { decisions: { [g.id]: g.decision === 'reject' ? null : 'reject' } })}>Turn down</button>
+                <button className={'btn small' + (g.decision === 'reject' ? '' : ' link')} aria-pressed={g.decision === 'reject'} onClick={() => void set(s.sceneId, { decisions: { [g.id]: g.decision === 'reject' ? null : 'reject' } })}>Turn Down</button>
               </div>
             </div>
           ))}
           {(s.status === 'untracked' || s.status === 'diverged') && s.editorText && (
             <details style={{ marginTop: '0.5rem' }} open={s.status === 'untracked'}>
-              <summary className="small">Compare the editor's text with yours</summary>
+              <summary className="small">Compare the Editor's Text With Yours</summary>
               <p className="small muted"><span className="diff"><span className="removed">Struck</span></span> is only in yours; <span className="diff"><span className="added">highlighted</span></span> is only in the editor's.</p>
               <div className="diff" style={{ maxHeight: '40vh', overflow: 'auto', border: '1px solid var(--line)', padding: '0.6rem', borderRadius: 'var(--r-sm)', fontFamily: 'var(--prose)', whiteSpace: 'pre-wrap' }}>
                 {diffWords(s.appText, s.editorText).map((p: any, i: number) => <span key={i} className={p.kind === 'same' ? '' : p.kind}>{p.text}</span>)}
@@ -375,13 +375,13 @@ function SheetReview({ plan, edit }: { plan: any; edit: (e: Record<string, unkno
       <p className="muted">{read.beats.filter((b: any) => b.key).length} of {read.beats.length} rows matched your Save the Cat beats. The descriptions and "where it goes" notes stay with each beat as your own teaching.</p>
       {read.flags.map((f: string) => <div key={f} className="notice small">{f}</div>)}
       <div className="row small" style={{ marginBottom: '0.75rem' }}>
-        {read.densities.length > 1 && <span role="radiogroup" aria-label="Words per page" className="row">Use the numbers at {read.densities.map((w: number) => <label key={w} className="row"><input type="radio" checked={plan.density === w} onChange={() => void edit({ density: w })} />{w} words per page</label>)}</span>}
+        {read.densities.length > 1 && <span role="radiogroup" aria-label="Words Per Page" className="row">Use the numbers at {read.densities.map((w: number) => <label key={w} className="row"><input type="radio" checked={plan.density === w} onChange={() => void edit({ density: w })} />{w} words per page</label>)}</span>}
         <label className="row"><input type="checkbox" checked={plan.useCorrections} onChange={(e) => void edit({ useCorrections: e.target.checked })} />Use the suggested corrections for flagged numbers</label>
         <label className="row"><input type="checkbox" checked={plan.keepGuidance} onChange={(e) => void edit({ keepGuidance: e.target.checked })} />Keep each beat's description</label>
       </div>
-      <label className="field" style={{ maxWidth: 420 }}><span>Name for this placement choice</span><input type="text" defaultValue={plan.profileName} onBlur={(e) => { if (e.target.value !== plan.profileName) void edit({ profileName: e.target.value }); }} /></label>
+      <label className="field" style={{ maxWidth: 420 }}><span>Name for This Placement Choice</span><input type="text" defaultValue={plan.profileName} onBlur={(e) => { if (e.target.value !== plan.profileName) void edit({ profileName: e.target.value }); }} /></label>
       <table className="small" style={{ width: '100%', borderCollapse: 'collapse' }}>
-        <thead><tr><th style={{ textAlign: 'left' }}>Row in the sheet</th><th style={{ textAlign: 'left' }}>Beat</th><th style={{ textAlign: 'right' }}>Words ({d} per page)</th><th style={{ textAlign: 'left' }}>Notes</th></tr></thead>
+        <thead><tr><th style={{ textAlign: 'left' }}>Row in the Sheet</th><th style={{ textAlign: 'left' }}>Beat</th><th style={{ textAlign: 'right' }}>Words ({d} per page)</th><th style={{ textAlign: 'left' }}>Notes</th></tr></thead>
         <tbody>
           {read.beats.map((b: any) => {
             const corr = plan.corrections[`${b.row}@${d}`];
@@ -423,13 +423,13 @@ async function download(r: { filename: string; mime: string; data: string }): Pr
 /** Where the file went, in one sentence, with a way to find it or save it again. */
 function SavedNote({ saved, onAgain }: { saved: Saved; onAgain: () => void }) {
   const desktop = (window as any).storyCanon;
-  if (saved.where === 'desktop') return <div className="saved-where">Saved to <strong className="path">{saved.path}</strong>. {desktop?.showFile && <button className="btn link small" onClick={() => void desktop.showFile(saved.path)}>Show it in its folder</button>}</div>;
-  if (saved.where === 'cancelled') return <div className="saved-where">The file was made but not saved, because the save window was closed. <button className="btn link small" onClick={onAgain}>Save it</button></div>;
-  return <div className="saved-where">Your browser saved it where downloads go, usually the Downloads folder. <button className="btn link small" onClick={onAgain}>Save it again</button></div>;
+  if (saved.where === 'desktop') return <div className="saved-where">Saved to <strong className="path">{saved.path}</strong>. {desktop?.showFile && <button className="btn link small" onClick={() => void desktop.showFile(saved.path)}>Show It in Its Folder</button>}</div>;
+  if (saved.where === 'cancelled') return <div className="saved-where">The file was made but not saved, because the save window was closed. <button className="btn link small" onClick={onAgain}>Save It</button></div>;
+  return <div className="saved-where">Your browser saved it where downloads go, usually the Downloads folder. <button className="btn link small" onClick={onAgain}>Save It Again</button></div>;
 }
 
-const SECTIONS: [string, string][] = [['characters', 'Character profiles'], ['beats', 'Beat sheet'], ['places', 'Places'], ['set_pieces', 'Set pieces'], ['open_decisions', 'Open decisions'], ['setups_payoffs', 'Setups and payoffs'], ['timeline', 'Timeline'], ['soundtrack', 'Soundtrack'], ['all_records', 'Every other record']];
-const FORMATS: [string, string][] = [['docx', 'Word (.docx)'], ['pdf', 'PDF'], ['epub', 'E-book (.epub)'], ['odt', 'OpenDocument (.odt)'], ['rtf', 'Rich Text (.rtf)'], ['md', 'Markdown (.md)'], ['txt', 'Plain text (.txt)'], ['html', 'Web page (.html)'], ['json', `${BRAND.name} data (.json), for other programs`]];
+const SECTIONS: [string, string][] = [['characters', 'Character Profiles'], ['beats', 'Beat Sheet'], ['places', 'Places'], ['set_pieces', 'Set Pieces'], ['open_decisions', 'Open Decisions'], ['setups_payoffs', 'Setups and Payoffs'], ['timeline', 'Timeline'], ['soundtrack', 'Soundtrack'], ['all_records', 'Every Other Record']];
+const FORMATS: [string, string][] = [['docx', 'Word (.docx)'], ['pdf', 'PDF'], ['epub', 'E-Book (.epub)'], ['odt', 'OpenDocument (.odt)'], ['rtf', 'Rich Text (.rtf)'], ['md', 'Markdown (.md)'], ['txt', 'Plain Text (.txt)'], ['html', 'Web Page (.html)'], ['json', `${BRAND.name} data (.json), for other programs`]];
 
 function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [presets, setPresets] = useState<any[]>([]);
@@ -486,14 +486,14 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
   const sampleN = sample?.number ?? 2, sampleT = sample?.title ?? 'Its Title';
   return (
     <>
-      <h1>Send something out</h1>
+      <h1>Send Something Out</h1>
       <p className="muted">Exporting never changes your novel. Each file is read back after it is made and checked against your chapters, word for word.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
-      <Pages storeKey={`export:${ctx.projectId}`} label="Send something out" pages={[
-        { title: 'Your book and records', filled: true, content: (<>
+      <Pages storeKey={`export:${ctx.projectId}`} label="Send Something Out" pages={[
+        { title: 'Your Book and Records', filled: true, content: (<>
       <section className="section">
-        <h2>Start from</h2>
-        <div className="cols" style={{ gap: '0.5rem 1.5rem' }} role="radiogroup" aria-label="Export presets">
+        <h2>Start From</h2>
+        <div className="cols" style={{ gap: '0.5rem 1.5rem' }} role="radiogroup" aria-label="Export Presets">
           {presets.map((p) => (
             <label key={p.key} className="choice">
               <input type="radio" name="preset" checked={preset === p.key} onChange={() => choose(p)} />
@@ -504,24 +504,24 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
       </section>
       <div className="cols export-cols">
         <section>
-          <h2>What goes in</h2>
-          <label className="row"><input type="checkbox" checked={req.manuscript} onChange={(e) => set({ manuscript: e.target.checked })} />The manuscript</label>
+          <h2>What Goes In</h2>
+          <label className="row"><input type="checkbox" checked={req.manuscript} onChange={(e) => set({ manuscript: e.target.checked })} />The Manuscript</label>
           {req.manuscript && kept.length > 0 && (
             <label className="row small" style={{ paddingLeft: '1.6rem' }}>Version
               <select aria-label="Version" value={req.draftId ?? ''} onChange={(e) => set({ draftId: e.target.value || null, chapterIds: null })} style={{ width: 'auto' }}>
-                <option value="">The book as it is now</option>
+                <option value="">The Book as It Is Now</option>
                 {kept.map((d) => <option key={d.id} value={d.id}>{d.name}, as kept</option>)}
               </select>
             </label>
           )}
           {req.manuscript && !req.draftId && outline.length > 0 && (
             <div style={{ paddingLeft: '1.6rem', maxHeight: 220, overflow: 'auto' }}>
-              <div role="radiogroup" aria-label="Which chapters" className="row small">
-                <label className="row"><input type="radio" name="which-chapters" checked={!req.chapterIds} onChange={() => set({ chapterIds: null })} />Every chapter</label>
-                <label className="row"><input type="radio" name="which-chapters" checked={!!req.chapterIds} onChange={() => set({ chapterIds: outline.map((c) => c.id) })} />Only the chapters I pick</label>
+              <div role="radiogroup" aria-label="Which Chapters" className="row small">
+                <label className="row"><input type="radio" name="which-chapters" checked={!req.chapterIds} onChange={() => set({ chapterIds: null })} />Every Chapter</label>
+                <label className="row"><input type="radio" name="which-chapters" checked={!!req.chapterIds} onChange={() => set({ chapterIds: outline.map((c) => c.id) })} />Only the Chapters I Pick</label>
               </div>
               {req.chapterIds && (
-                <fieldset className="chapter-pick" aria-label="Chapters to include">
+                <fieldset className="chapter-pick" aria-label="Chapters to Include">
                   <legend className="small muted">Untick any chapter to leave it out.</legend>
                   {outline.map((c) => (
                     <label key={c.id} className="row small"><input type="checkbox" checked={chosen.has(c.id)} onChange={(e) => { const s = new Set(chosen); if (e.target.checked) s.add(c.id); else s.delete(c.id); set({ chapterIds: outline.map((x) => x.id).filter((x) => s.has(x)) }); }} />{c.number}. {c.title}</label>
@@ -541,30 +541,30 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           )}
         </section>
         <section>
-          <h2>How it looks</h2>
+          <h2>How It Looks</h2>
           <label className="field"><span>Format</span><select aria-label="Format" value={req.format} onChange={(e) => set({ format: e.target.value })}>{FORMATS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
           {req.manuscript && (
-            <label className="field"><span>Chapter headings</span><select aria-label="Chapter headings" aria-describedby="heading-hint" value={req.chapterHeading} onChange={(e) => set({ chapterHeading: e.target.value })}>
-              <option value="number_title">Number and title: Chapter {sampleN}: {sampleT}</option><option value="number">Number only: Chapter {sampleN}</option><option value="title">Title only: {sampleT}</option>
+            <label className="field"><span>Chapter Headings</span><select aria-label="Chapter Headings" aria-describedby="heading-hint" value={req.chapterHeading} onChange={(e) => set({ chapterHeading: e.target.value })}>
+              <option value="number_title">Number and Title: Chapter {sampleN}: {sampleT}</option><option value="number">Number Only: Chapter {sampleN}</option><option value="title">Title Only: {sampleT}</option>
             </select><small id="heading-hint" className="muted">How each chapter starts in the file. A chapter with no title of its own just says Chapter {sampleN}.</small></label>
           )}
-          {req.manuscript && <label className="field"><span>Between scenes</span><input type="text" value={req.options.sceneBreak} maxLength={20} onChange={(e) => setOpt({ sceneBreak: e.target.value || '* * *' })} style={{ maxWidth: 120 }} /></label>}
-          {!isText && <label className="row small"><input type="checkbox" checked={req.options.titlePage} onChange={(e) => setOpt({ titlePage: e.target.checked })} />Title page</label>}
+          {req.manuscript && <label className="field"><span>Between Scenes</span><input type="text" value={req.options.sceneBreak} maxLength={20} onChange={(e) => setOpt({ sceneBreak: e.target.value || '* * *' })} style={{ maxWidth: 120 }} /></label>}
+          {!isText && <label className="row small"><input type="checkbox" checked={req.options.titlePage} onChange={(e) => setOpt({ titlePage: e.target.checked })} />Title Page</label>}
           {['docx', 'rtf', 'odt', 'pdf'].includes(req.format) && <label className="row small"><input type="checkbox" checked={req.options.manuscriptFormat} onChange={(e) => setOpt({ manuscriptFormat: e.target.checked })} />Manuscript format (double-spaced, 12 point, name and title in the header)</label>}
-          {req.manuscript && <label className="row small"><input type="checkbox" checked={req.options.sceneTitles} onChange={(e) => setOpt({ sceneTitles: e.target.checked })} />Show scene titles</label>}
+          {req.manuscript && <label className="row small"><input type="checkbox" checked={req.options.sceneTitles} onChange={(e) => setOpt({ sceneTitles: e.target.checked })} />Show Scene Titles</label>}
         </section>
       </div>
       {preview && (
-        <section className="section" aria-label="Before you export">
+        <section className="section" aria-label="Before You Export">
           <p className="small">{preview.chapters.length ? `${preview.chapters.length} chapter${preview.chapters.length === 1 ? '' : 's'}` : ''}{preview.chapters.length && preview.sections.length ? ' and ' : ''}{preview.sections.length ? preview.sections.join(', ') : ''}, as {preview.label}.</p>
           {preview.losses.map((l: string) => <div key={l} className="notice small">{l}</div>)}
         </section>
       )}
       <div className="row" style={{ marginTop: '1rem' }}>
-        <button className="btn write" disabled={busy || (!req.manuscript && !req.sections.length)} onClick={() => void go()}>{busy ? 'Making the file…' : 'Export'}</button>
+        <button className="btn write" disabled={busy || (!req.manuscript && !req.sections.length)} onClick={() => void go()}>{busy ? 'Making the File…' : 'Export'}</button>
         <span className="grow" />
-        <input type="text" placeholder="Save these choices as…" value={presetName} onChange={(e) => setPresetName(e.target.value)} aria-label="Preset name" style={{ maxWidth: 220 }} />
-        <button className="btn small" disabled={!presetName.trim()} onClick={() => void savePreset()}>Save these choices</button>
+        <input type="text" placeholder="Save these choices as…" value={presetName} onChange={(e) => setPresetName(e.target.value)} aria-label="Preset Name" style={{ maxWidth: 220 }} />
+        <button className="btn small" disabled={!presetName.trim()} onClick={() => void savePreset()}>Save These Choices</button>
       </div>
       {result && (
         <div className={result.verification.ok ? 'notice' : 'notice error'} role="status" style={{ marginTop: '1rem' }}>
@@ -573,12 +573,12 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
         </div>
       )}
         </>) },
-        { title: 'Your plotting sheet', filled: true, content: (<>
+        { title: 'Your Plotting Sheet', filled: true, content: (<>
       <section className="section">
         <p className="small muted">A beat sheet spreadsheet, filled in with this novel's length, both page densities, and what is planned at each beat.</p>
         <div className="row">
           <select value={profile} onChange={(e) => setProfile(e.target.value)} aria-label="Placement" style={{ width: 'auto' }}>{profiles.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
-          <button className="btn" onClick={() => void sheet()}>Export the sheet (.xlsx)</button>
+          <button className="btn" onClick={() => void sheet()}>Export the Sheet (.xlsx)</button>
         </div>
       </section>
         </>) },
@@ -606,10 +606,10 @@ function DocumentsPanel({ ctx }: { ctx: Ctx }) {
     const ps = open.passages.filter((p: any) => !q || p.text.toLowerCase().includes(q.toLowerCase()));
     return (
       <>
-        <button className="btn link small" onClick={() => setOpen(null)}>All documents</button>
+        <button className="btn link small" onClick={() => setOpen(null)}>All Documents</button>
         <h1>{open.source.name}</h1>
         <p className="small muted">{open.passages.length} passages, kept word for word{open.source.made_at ? `, dated ${new Date(open.source.made_at).toLocaleDateString()}` : ''}.</p>
-        <input type="search" placeholder="Find in this document" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find in this document" style={{ maxWidth: 360, marginBottom: '1rem' }} />
+        <input type="search" placeholder="Find in this document" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find in This Document" style={{ maxWidth: 360, marginBottom: '1rem' }} />
         {ps.map((p: any) => (
           <div key={p.id} id={`passage-${p.id}`} className={found === p.id ? 'found' : undefined} style={{ borderTop: '1px solid var(--line)', padding: '0.5rem 0' }}>
             <div className="small faint">{p.locator}</div>
@@ -622,7 +622,7 @@ function DocumentsPanel({ ctx }: { ctx: Ctx }) {
   }
   return (
     <>
-      <h1>Your documents</h1>
+      <h1>Your Documents</h1>
       <p className="muted">Every planning document you brought in, whole. What became a record shows where it went; the rest is still here and still searchable.</p>
       {!docs.length && <p className="muted">No documents yet. Bring one in from the first tab.</p>}
       {docs.map((d) => (

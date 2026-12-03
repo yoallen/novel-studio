@@ -23,7 +23,7 @@ export function Pages({ storeKey, pages, label, compact }: { storeKey: string; p
               <span className="record-page-no">{i + 1}</span>{pg.title}
             </button>
           ))}
-          <button role="tab" aria-selected={current === 'all'} className="record-page-tab record-page-all" onClick={() => setNo('all')}>All pages</button>
+          <button role="tab" aria-selected={current === 'all'} className="record-page-tab record-page-all" onClick={() => setNo('all')}>All Pages</button>
         </div>
       </nav>
       {shown.map((pg, i) => (current === 'all' || current === i) && (

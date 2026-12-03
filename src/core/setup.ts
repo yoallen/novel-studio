@@ -59,7 +59,7 @@ export class Setup {
     return this.store.batch({ projectId, actor: 'author', reason: 'Plant the seed' }, () => {
       let characterId: string | null = null;
       if (name || who || want || obstacle || stakes) {
-        const c = this.brain.createElement(projectId, { kind: 'character', title: name || 'The lead' });
+        const c = this.brain.createElement(projectId, { kind: 'character', title: name || 'The Lead' });
         characterId = c.id as string;
         if (who) this.brain.addStatement({ elementId: characterId, field: 'essence', value: who, status: 'developing', speaker: author });
         this.brain.addStatement({ elementId: characterId, field: 'role', value: 'Lead', status: 'developing', speaker: author });

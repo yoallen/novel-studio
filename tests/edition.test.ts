@@ -58,7 +58,7 @@ describe('the two editions', () => {
     expect(all).not.toMatch(/Story Canon|<!--|nothing gets lost|remembers\. You decide|About you \(page/);
     for (const [f, t] of chapters) if (!f.startsWith('12-')) expect(t, f).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b/);
     const settings = chapters.find(([f]) => f.startsWith('12-'))![1];
-    expect(settings).toContain('**Turn on the Sounding Board**');
+    expect(settings).toContain('**Turn On the Sounding Board**');
     expect(settings).toContain('seven numbered pages');
     expect(all).toContain('Welcome to Mosaic & Ink');
     expect(deadLinks(chapters)).toEqual([]);
@@ -72,7 +72,7 @@ describe('the two editions', () => {
     expect(all).not.toMatch(/Story Canon|<!--|nothing gets lost|remembers\. You decide/);
     expect(all).toContain('. . . until the book is finished.');
     expect(chapters.find(([f]) => f.startsWith('09-'))![1]).toContain('The Sounding Board');
-    expect(all).toContain('**Turn off the Sounding Board**');
+    expect(all).toContain('**Turn Off the Sounding Board**');
     expect(all).toContain('eight numbered pages');
     expect(deadLinks(chapters)).toEqual([]);
   });
@@ -123,9 +123,9 @@ describe('the two editions', () => {
     const { app: mod } = await as('mosaic');
     const labels = await import('../src/core/labels.js');
     const settings = await import('../src/core/settings.js');
-    expect(labels.DEFAULT_STATUS_LABELS.developing).toBe('Thinking about it');
-    expect(labels.DEFAULT_STATUS_LABELS.unanswered).toBe("I'm not sure");
-    expect(labels.LOOSE_ENDS).toBe('Loose ends');
+    expect(labels.DEFAULT_STATUS_LABELS.developing).toBe('Thinking About It');
+    expect(labels.DEFAULT_STATUS_LABELS.unanswered).toBe("I'm Not Sure");
+    expect(labels.LOOSE_ENDS).toBe('Loose Ends');
     // A novel saved with Story Canon's starting words gets Mosaic & Ink's; words she changed stay.
     const old = settings.settingsOf({ settings: { ownedLabel: "{author}, it's on you now", reservedMarkers: ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'] } });
     expect([old.ownedLabel, ...old.reservedMarkers]).toEqual(["I've got it", 'On hold', "It's handled"]);

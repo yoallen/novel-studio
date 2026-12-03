@@ -27,11 +27,11 @@ export function TrailView({ ctx }: { ctx: Ctx }) {
               <strong className="grow">{t.reason || 'Stepped away'}</strong>
               <span className="faint small">{new Date(t.created_at).toLocaleString()}</span>
             </div>
-            <div className="small muted">{t.returned_at ? 'Returned to writing' : 'Not returned yet'}{t.resolved ? ', resolved' : ', not resolved'}</div>
+            <div className="small muted">{t.returned_at ? 'Returned to Writing' : 'Not Returned Yet'}{t.resolved ? ', resolved' : ', not resolved'}</div>
             <div className="row" style={{ marginTop: '0.4rem' }}>
-              <input type="text" defaultValue={t.outcome} placeholder="What came of it, if you like: an answer, a decision" onChange={(e) => (t._outcome = e.target.value)} style={{ maxWidth: 420 }} aria-label="What came of it" />
-              {t.resolved ? <button className="btn small" onClick={() => void resolve(t, false)}>Mark unresolved</button> : <button className="btn small" onClick={() => void resolve(t, true)}>Mark resolved</button>}
-              {t.from?.sceneId && <button className="btn small" onClick={() => ctx.openScene(t.from.sceneId)}>Go back to that scene</button>}
+              <input type="text" defaultValue={t.outcome} placeholder="What came of it, if you like: an answer, a decision" onChange={(e) => (t._outcome = e.target.value)} style={{ maxWidth: 420 }} aria-label="What Came of It" />
+              {t.resolved ? <button className="btn small" onClick={() => void resolve(t, false)}>Mark Unresolved</button> : <button className="btn small" onClick={() => void resolve(t, true)}>Mark Resolved</button>}
+              {t.from?.sceneId && <button className="btn small" onClick={() => ctx.openScene(t.from.sceneId)}>Go Back to That Scene</button>}
             </div>
           </li>
         ))}
@@ -57,9 +57,9 @@ export function HistoryView({ ctx }: { ctx: Ctx }) {
       <div className="row"><h1 className="grow">Story Trail</h1><button className="btn link small" onClick={() => ctx.go('trash')}>Deleted Things</button></div>
       <p className="muted">How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after.</p>
       {error && <div className="notice error">{error}</div>}
-      {blocked && <div className="notice" role="alert">{blocked.message}<div className="row" style={{ marginTop: '0.5rem' }}><button className="btn small" onClick={() => void undo(blocked.id, true)}>Undo anyway</button><button className="btn small" onClick={() => setBlocked(null)}>Leave it</button></div></div>}
+      {blocked && <div className="notice" role="alert">{blocked.message}<div className="row" style={{ marginTop: '0.5rem' }}><button className="btn small" onClick={() => void undo(blocked.id, true)}>Undo Anyway</button><button className="btn small" onClick={() => setBlocked(null)}>Leave It</button></div></div>}
       {hist && hist.length === 0 && <p className="empty-note">Nothing has changed yet. From your first change on, every idea, decision and revision appears here in order, and any one of them can be undone.</p>}
-      {hist && hist.length > 0 && <p className="small muted trail-key"><span className="trail-undone-sample">Struck through</span> means the change was undone and is no longer in effect. Everything else is in effect now.</p>}
+      {hist && hist.length > 0 && <p className="small muted trail-key"><span className="trail-undone-sample">Struck Through</span> means the change was undone and is no longer in effect. Everything else is in effect now.</p>}
       <ul className="list trail-list">
         {hist?.map((h) => {
           const by = whoDid(h.actor);
@@ -71,7 +71,7 @@ export function HistoryView({ ctx }: { ctx: Ctx }) {
                 <span className="grow trail-what">{h.said ?? h.reason}</span>
                 {by && <span className="chip trail-by">{by}</span>}
                 <time className="trail-when" dateTime={h.created_at}>{new Date(h.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time>
-                {!h.reverted_by && <button className="btn small" title={h.undoMeaning} aria-label={h.undoes ? `Put back: ${undid?.said ?? 'the change'}` : `Undo: ${h.said ?? h.reason}`} onClick={() => void undo(h.id)}>{h.undoes ? 'Put it back' : 'Undo'}</button>}
+                {!h.reverted_by && <button className="btn small" title={h.undoMeaning} aria-label={h.undoes ? `Put back: ${undid?.said ?? 'the change'}` : `Undo: ${h.said ?? h.reason}`} onClick={() => void undo(h.id)}>{h.undoes ? 'Put It Back' : 'Undo'}</button>}
               </div>
               {h.reverted_by && <div className="small muted">Undone{undoneBy ? ` on ${new Date(undoneBy.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}` : ''}. Not in effect.</div>}
               {!h.reverted_by && h.undoMeaning && <div className="small faint">Undo: {h.undoMeaning}</div>}
@@ -106,10 +106,10 @@ export function TrashView({ ctx }: { ctx: Ctx }) {
       {d && (
         <>
           <h2>Chapters</h2>
-          {d.chapters.length === 0 ? <p className="muted small">None.</p> : <ul className="list">{d.chapters.map((c: any) => <li key={c.id} className="row"><span className="grow">{c.title}</span><button className="btn small" onClick={() => void restore(`/api/chapters/${c.id}/restore`)}>Restore with its scenes</button></li>)}</ul>}
+          {d.chapters.length === 0 ? <p className="muted small">None.</p> : <ul className="list">{d.chapters.map((c: any) => <li key={c.id} className="row"><span className="grow">{c.title}</span><button className="btn small" onClick={() => void restore(`/api/chapters/${c.id}/restore`)}>Restore With Its Scenes</button></li>)}</ul>}
           <h2 style={{ marginTop: '1.5rem' }}>Scenes</h2>
           {d.scenes.length === 0 ? <p className="muted small">None.</p> : <ul className="list">{d.scenes.map((s: any) => <li key={s.id} className="row"><span className="grow">{s.title} <span className="faint small">from {s.chapter_title}, {s.word_count.toLocaleString()} words</span></span><button className="btn small" onClick={() => void restore(`/api/scenes/${s.id}/restore`)}>Restore</button></li>)}</ul>}
-          <h2 style={{ marginTop: '1.5rem' }}>Story records</h2>
+          <h2 style={{ marginTop: '1.5rem' }}>Story Records</h2>
           {d.elements.length === 0 ? <p className="muted small">None.</p> : <ul className="list">{d.elements.map((e: any) => <li key={e.id} className="row"><span className="grow">{e.title} <span className="faint small">{String(e.kind).replace(/_/g, ' ')}</span></span><button className="btn small" onClick={() => void restore(`/api/elements/${e.id}/restore`)}>Restore</button></li>)}</ul>}
         </>
       )}

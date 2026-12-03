@@ -7,14 +7,14 @@ test('a scene and a whole chapter are deleted from the list, and a chapter comes
   await heroWrite(page).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   const binder = page.getByRole('complementary', { name: 'Binder' });
-  await binder.getByRole('button', { name: 'New chapter' }).click();
+  await binder.getByRole('button', { name: 'New Chapter' }).click();
   await expect(binder.locator('.chapter')).toHaveCount(2);
-  await binder.getByRole('button', { name: 'Add scene' }).last().click();
+  await binder.getByRole('button', { name: 'Add Scene' }).last().click();
   await expect(binder.locator('.chapter').last().locator('.scene-row')).toHaveCount(2);
 
   // The open scene's own Delete, beside its arrows.
   page.once('dialog', (d) => { expect(d.message()).toContain('to Deleted'); void d.accept(); });
-  await binder.getByRole('button', { name: 'Delete this scene' }).click();
+  await binder.getByRole('button', { name: 'Delete This Scene' }).click();
   await expect(binder.locator('.chapter').last().locator('.scene-row')).toHaveCount(1);
 
   // A whole chapter, with what is left in it.
@@ -24,7 +24,7 @@ test('a scene and a whole chapter are deleted from the list, and a chapter comes
 
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Story Trail' }).click();
   await page.getByRole('button', { name: 'Deleted Things' }).click();
-  await page.getByRole('button', { name: 'Restore with its scenes' }).click();
+  await page.getByRole('button', { name: 'Restore With Its Scenes' }).click();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
   await expect(binder.locator('.chapter')).toHaveCount(2);
   await expect(binder.locator('.chapter').last().locator('.scene-row')).toHaveCount(1);
@@ -36,13 +36,13 @@ test('a part of the book opens above a chapter in the Writing Room', async ({ pa
   await heroWrite(page).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   const binder = page.getByRole('complementary', { name: 'Binder' });
-  await binder.getByRole('button', { name: 'Start a part here' }).click();
-  await binder.getByLabel('Part name').fill('Part One: Winter');
-  await binder.getByLabel('Part name').press('Enter');
+  await binder.getByRole('button', { name: 'Start a Part Here' }).click();
+  await binder.getByLabel('Part Name').fill('Part One: Winter');
+  await binder.getByLabel('Part Name').press('Enter');
   await expect(binder.getByRole('button', { name: 'Part One: Winter' })).toBeVisible();
   await page.reload();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
   await expect(binder.getByRole('button', { name: 'Part One: Winter' })).toBeVisible();
-  await binder.getByRole('button', { name: 'Remove this part heading' }).click();
+  await binder.getByRole('button', { name: 'Remove This Part Heading' }).click();
   await expect(binder.getByRole('button', { name: 'Part One: Winter' })).toHaveCount(0);
 });

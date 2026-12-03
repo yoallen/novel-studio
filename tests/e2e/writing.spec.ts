@@ -43,7 +43,7 @@ test('typing that never became a saved version is offered back after a crash, an
   await page2.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
   await expect(page2.getByRole('dialog')).toContainText('was kept');
   await expect(page2.getByRole('dialog')).toContainText('before the power went out');
-  await page2.getByRole('button', { name: 'Use the kept typing' }).click();
+  await page2.getByRole('button', { name: 'Use the Kept Typing' }).click();
   await expect(editor(page2)).toContainText('Typed just before the power went out.');
   await page2.reload();
   await page2.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
@@ -75,11 +75,11 @@ test('two windows on one scene: the stale save is refused and both versions are 
   await b.getByRole('button', { name: 'Return to Writing' }).click();
   // B's commit was refused; it reopens with A's text and B's typing waiting as kept typing.
   await expect(b.getByRole('dialog')).toContainText('Window B words.');
-  await b.getByRole('button', { name: 'Keep the saved version' }).click();
+  await b.getByRole('button', { name: 'Keep the Saved Version' }).click();
   await expect(editor(b)).toContainText('Window A words.');
-  await b.getByRole('complementary', { name: 'Scene plan' }).getByRole('tab', { name: /Notes/ }).click();
-  await b.getByRole('button', { name: 'Earlier versions' }).click();
-  await expect(b.getByRole('dialog')).toContainText('Earlier versions');
+  await b.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /Notes/ }).click();
+  await b.getByRole('button', { name: 'Earlier Versions' }).click();
+  await expect(b.getByRole('dialog')).toContainText('Earlier Versions');
   // Base, A's words, B's words (kept, not chosen) and the version she kept are all there.
   await expect.poll(() => b.getByRole('dialog').locator('li').count()).toBeGreaterThanOrEqual(3);
   await ctx.close();
@@ -113,19 +113,19 @@ test('a thought captured while writing keeps its exact words and waits beside th
   await page.keyboard.type('Scene one text.');
   await page.keyboard.press('Control+Shift+N');
   const dictated = 'what if the nieces  call before the funeral';
-  await page.getByLabel("What's on your mind").fill(dictated);
-  await page.getByText('A question I have').click();
-  await page.getByText('I need this to keep writing').click();
-  await page.getByRole('button', { name: 'Save it' }).click();
-  const panel = page.getByRole('complementary', { name: 'Scene plan' });
+  await page.getByLabel("What's on Your Mind").fill(dictated);
+  await page.getByText('A Question I Have').click();
+  await page.getByText('I Need This to Keep Writing').click();
+  await page.getByRole('button', { name: 'Save It' }).click();
+  const panel = page.getByRole('complementary', { name: 'Scene Plan' });
   await panel.getByRole('tab', { name: /Notes/ }).click();
   await expect(panel).toContainText('needed to keep writing');
   await expect(panel.locator('div[style*="pre-wrap"]').filter({ hasText: 'funeral' })).toHaveText(dictated);
-  await page.getByRole('link', { name: 'Add scene' }).or(page.getByRole('button', { name: 'Add scene' })).first().click();
-  await expect(page.getByRole('complementary', { name: 'Scene plan' })).toContainText('Nothing open');
+  await page.getByRole('link', { name: 'Add Scene' }).or(page.getByRole('button', { name: 'Add Scene' })).first().click();
+  await expect(page.getByRole('complementary', { name: 'Scene Plan' })).toContainText('Nothing open');
   await page.getByRole('complementary', { name: 'Binder' }).getByRole('button', { name: /Scene 1/ }).click();
   await page.getByRole('button', { name: 'Answered' }).click();
-  await expect(page.getByRole('complementary', { name: 'Scene plan' })).toContainText('Nothing open');
+  await expect(page.getByRole('complementary', { name: 'Scene Plan' })).toContainText('Nothing open');
 });
 
 test('the scene status steps are the author\'s own (R-B-026)', async ({ page }) => {
@@ -133,28 +133,28 @@ test('the scene status steps are the author\'s own (R-B-026)', async ({ page }) 
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('tab', { name: /Writing/ }).click();
   await page.getByLabel('Step 7 name').fill('Polished');
-  await page.getByRole('button', { name: 'Save settings' }).click();
-  await expect(page.getByRole('region', { name: 'Save settings' }).getByRole('status')).toContainText('Saved at');
+  await page.getByRole('button', { name: 'Save Settings' }).click();
+  await expect(page.getByRole('region', { name: 'Save Settings' }).getByRole('status')).toContainText('Saved at');
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await page.getByRole('complementary', { name: 'Scene plan' }).getByRole('tab', { name: /About it/ }).click();
-  const status = page.getByRole('complementary', { name: 'Scene plan' }).getByLabel('Status');
+  await page.getByRole('complementary', { name: 'Scene Plan' }).getByRole('tab', { name: /About It/ }).click();
+  const status = page.getByRole('complementary', { name: 'Scene Plan' }).getByLabel('Status');
   await status.selectOption({ label: 'Polished' });
   await page.reload();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await expect(page.getByRole('complementary', { name: 'Scene plan' }).getByLabel('Status')).toHaveValue('revised');
+  await expect(page.getByRole('complementary', { name: 'Scene Plan' }).getByLabel('Status')).toHaveValue('revised');
 });
 
 test('deleting is never final, and any change can be undone (R-B-063)', async ({ page }) => {
   await newNovel(page, 'Undo');
   await heroWrite(page).click();
-  const title = page.getByLabel('Scene title');
+  const title = page.getByLabel('Scene Title');
   await title.fill('Renamed scene');
   await title.press('Enter');
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
   await page.keyboard.type('Keep these words.');
   page.once('dialog', (d) => d.accept());
-  await page.getByRole('complementary', { name: 'Binder' }).getByRole('button', { name: 'Delete this scene' }).click();
+  await page.getByRole('complementary', { name: 'Binder' }).getByRole('button', { name: 'Delete This Scene' }).click();
   await expect(page.getByText('Choose a scene on the left')).toBeVisible();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Story Trail' }).click();
   await page.getByRole('button', { name: 'Deleted Things' }).click();
@@ -163,7 +163,7 @@ test('deleting is never final, and any change can be undone (R-B-063)', async ({
   const row = page.locator('li').filter({ hasText: 'Edit scene' }).first();
   await row.getByRole('button', { name: 'Undo' }).click();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await expect(page.getByLabel('Scene title')).toHaveValue('Scene 1');
+  await expect(page.getByLabel('Scene Title')).toHaveValue('Scene 1');
   await expect(editor(page)).toContainText('Keep these words.');
 });
 

@@ -52,7 +52,7 @@ export function CoachCard({ ctx }: { ctx: Ctx }) {
     ? (c.daysUntil === 1 ? `${c.name} starts tomorrow` : `${c.name} starts in ${c.daysUntil} days`)
     : c.phase === 'after' ? `${c.name} is done` : `${c.name || 'Your writing push'}, day ${c.dayNo} of ${c.daysTotal}`;
   const share = c.goal ? Math.min(1, Math.max(0, c.total / c.goal)) : null;
-  const spotHead = c.spotlight ? (c.spotlight.kind === 'fun' ? 'Just for fun' : c.spotlight.kind === 'writer' ? 'About a writer' : 'About writing') : '';
+  const spotHead = c.spotlight ? (c.spotlight.kind === 'fun' ? 'Just for Fun' : c.spotlight.kind === 'writer' ? 'About a Writer' : 'About Writing') : '';
 
   return (
     <section className="coach" aria-labelledby="coach-h">
@@ -91,9 +91,9 @@ export function CoachCard({ ctx }: { ctx: Ctx }) {
       {c.where?.beat && <p className="coach-where"><span className="coach-where-head">Where you are in the book.</span> Your next scene sits at <b>{c.where.beat}</b>.{c.where.text ? ` ${c.where.text}` : ''}</p>}
 
       <div className="row small coach-actions">
-        {c.stuck && !stuck && <button className="btn small" onClick={() => setStuck(true)}>I'm stuck</button>}
+        {c.stuck && !stuck && <button className="btn small" onClick={() => setStuck(true)}>I'm Stuck</button>}
         <span className="grow" />
-        <button className="btn link small" onClick={() => void quiet()} title="You can turn it back on in Settings, page 2">Turn off the coach</button>
+        <button className="btn link small" onClick={() => void quiet()} title="You can turn it back on in Settings, page 2">Turn Off the Coach</button>
       </div>
       {stuck && c.stuck && (
         <div className="coach-stuck">
@@ -103,8 +103,8 @@ export function CoachCard({ ctx }: { ctx: Ctx }) {
           {c.stuck.conflict && <p className="small"><span className="muted">Its conflict:</span> {c.stuck.conflict}</p>}
           <p className="coach-question">{c.stuck.question}</p>
           <div className="row small">
-            <button className="btn small write" onClick={() => void writeIt()}>Write this scene</button>
-            <button className="btn link small" onClick={() => setStuck(false)}>Not now</button>
+            <button className="btn small write" onClick={() => void writeIt()}>Write This Scene</button>
+            <button className="btn link small" onClick={() => setStuck(false)}>Not Now</button>
           </div>
         </div>
       )}

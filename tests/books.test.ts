@@ -100,7 +100,7 @@ describe('methods of her own, from any teacher or book', () => {
     const pid = su.createNovel('Thriller').id as string;
     su.update(pid, { frameworks: ['save_the_cat', m.key], spine: m.key });
     expect(st.beats(pid).map((b) => b.element.title)).toEqual(['First crisis', 'Rising crises', 'Climax', 'Falling action']);
-    expect(st.profiles(pid)[0]!.name).toBe('Your placement');
+    expect(st.profiles(pid)[0]!.name).toBe('Your Placement');
     const first = st.beats(pid)[0]!;
     expect(st.beatDetail(first.element.id as string).alsoCalled.map((a) => a!.name)).toContain('Catalyst');
     expect(env.brain.fieldsFor(pid, 'scene_plan').find((f) => f.label === 'Crisis level')?.group).toBe('Fichtean Curve');

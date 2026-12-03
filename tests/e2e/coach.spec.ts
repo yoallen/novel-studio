@@ -24,14 +24,14 @@ test('the push coach: the day and its note, the pace, and the next scene when st
   await expect(coach.locator('h3')).not.toBeEmpty();
   await expect(coach.locator('.coach-spot')).toContainText(/About a writer|About writing|Just for fun/);
   await expect(coach).toContainText('behind an even pace');
-  await coach.getByRole('button', { name: "I'm stuck" }).click();
+  await coach.getByRole('button', { name: "I'm Stuck" }).click();
   await expect(coach.locator('.coach-stuck')).toContainText('Write this next: The empty boat');
   await expect(coach.locator('.coach-stuck')).toContainText('Its conflict: Marisol against the harbor board');
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/coach.png` });
-  await coach.getByRole('button', { name: 'Write this scene' }).click();
+  await coach.getByRole('button', { name: 'Write This Scene' }).click();
   await expect(page.getByRole('textbox').first()).toBeVisible();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.locator('.coach').getByRole('button', { name: 'Turn off the coach' }).click();
+  await page.locator('.coach').getByRole('button', { name: 'Turn Off the Coach' }).click();
   await expect(page.locator('.coach')).toHaveCount(0);
   const s = await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json();
   expect(s.coach).toBe(false);

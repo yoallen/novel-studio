@@ -15,7 +15,7 @@ export function FieldTeach({ kind, field, hint }: { kind: string; field: string;
   if (!t) return hint ? <p className="field-hint">{hint}</p> : null;
   return (
     <div className="teach">
-      <p className="field-hint">{t.what} <button type="button" className="btn link small teach-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Less' : 'Why it matters'}</button></p>
+      <p className="field-hint">{t.what} <button type="button" className="btn link small teach-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Less' : 'Why It Matters'}</button></p>
       {t.differs && <p className="field-differs"><span className="differs-head">Not the same as its neighbors.</span> {t.differs}</p>}
       {open && (
         <div className="teach-body">
@@ -45,7 +45,7 @@ export function KindTeach({ kind, label, helpAnchor }: { kind: string; label: st
           {a.when && <p><strong>When to use it.</strong> {a.when}</p>}
           {a.mistake && <p><strong>The common mistake.</strong> {mistake(a.mistake)}</p>}
           {a.example && <p><strong>Example.</strong> {a.example}</p>}
-          {helpAnchor && <p><LearnMore to={helpAnchor}>Read the full chapter in Help</LearnMore></p>}
+          {helpAnchor && <p><LearnMore to={helpAnchor}>Read the Full Chapter in Help</LearnMore></p>}
         </div>
       )}
     </section>

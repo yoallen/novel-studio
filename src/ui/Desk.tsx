@@ -211,12 +211,12 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                 <div className="chapter" key={c.id}>
                   {(c.part_title || partEdit?.id === c.id) && (
                     partEdit?.id === c.id
-                      ? <input type="text" autoFocus aria-label="Part name" value={partEdit!.title} placeholder="Part One: Winter" onChange={(e) => setPartEdit({ id: c.id, title: e.target.value })} onBlur={() => void savePart()} onKeyDown={(e) => { if (e.key === 'Enter') void savePart(); if (e.key === 'Escape') setPartEdit(null); }} />
+                      ? <input type="text" autoFocus aria-label="Part Name" value={partEdit!.title} placeholder="Part One: Winter" onChange={(e) => setPartEdit({ id: c.id, title: e.target.value })} onBlur={() => void savePart()} onKeyDown={(e) => { if (e.key === 'Enter') void savePart(); if (e.key === 'Escape') setPartEdit(null); }} />
                       : <button className="part-head" title="Double-click to rename" onDoubleClick={() => setPartEdit({ id: c.id, title: c.part_title })}>{c.part_title}</button>
                   )}
                   <div className="chapter-head">
                     {renaming?.id === c.id
-                      ? <input type="text" autoFocus aria-label="Chapter name" value={renaming!.title} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} onBlur={() => void finishRename()} onKeyDown={(e) => { if (e.key === 'Enter') void finishRename(); if (e.key === 'Escape') setRenaming(null); }} />
+                      ? <input type="text" autoFocus aria-label="Chapter Name" value={renaming!.title} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} onBlur={() => void finishRename()} onKeyDown={(e) => { if (e.key === 'Enter') void finishRename(); if (e.key === 'Escape') setRenaming(null); }} />
                       : <button className="name" onDoubleClick={() => setRenaming({ id: c.id, title: c.title })} title="Double-click to rename">{c.title}</button>}
                     <span className="wc">{(c.word_count + (c.scenes.some((x: any) => x.id === live?.id) ? liveDelta(outline, live) : 0)).toLocaleString()}</span>
                   </div>
@@ -228,33 +228,33 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                         <span className="wc">{(live && live.id === s.id ? live.words : s.word_count).toLocaleString()}</span>
                       </button>
                       {s.id === sceneId && (
-                        <span className="scene-tools" role="group" aria-label="This scene">
-                          <button className="btn link small" aria-label="Move scene up" onClick={() => void moveScene(s, -1)}>↑ Up</button>
-                          <button className="btn link small" aria-label="Move scene down" onClick={() => void moveScene(s, 1)}>↓ Down</button>
-                          <button className="btn link small" aria-label="Delete this scene" title="Moves this scene to Deleted Things. You can restore it from Story Trail." onClick={() => void deleteScene(s)}>Delete</button>
-                          <button className="btn link small" title="Start a new chapter at the cursor. Asks first." onClick={() => void askSplit(s)}>Split the chapter here</button>
+                        <span className="scene-tools" role="group" aria-label="This Scene">
+                          <button className="btn link small" aria-label="Move Scene Up" onClick={() => void moveScene(s, -1)}>↑ Up</button>
+                          <button className="btn link small" aria-label="Move Scene Down" onClick={() => void moveScene(s, 1)}>↓ Down</button>
+                          <button className="btn link small" aria-label="Delete This Scene" title="Moves this scene to Deleted Things. You can restore it from Story Trail." onClick={() => void deleteScene(s)}>Delete</button>
+                          <button className="btn link small" title="Start a new chapter at the cursor. Asks first." onClick={() => void askSplit(s)}>Split the Chapter Here</button>
                         </span>
                       )}
                     </div>
                   ))}
                   <div className="row" style={{ gap: '0.75rem' }}>
-                    <button className="btn link small" onClick={() => void addScene(c.id, c.scenes[c.scenes.length - 1]?.id)}>Add scene</button>
-                    <button className="btn link small faint" aria-label={`Delete ${c.title}`} onClick={() => void deleteChapter(c)}>Delete chapter</button>
+                    <button className="btn link small" onClick={() => void addScene(c.id, c.scenes[c.scenes.length - 1]?.id)}>Add Scene</button>
+                    <button className="btn link small faint" aria-label={`Delete ${c.title}`} onClick={() => void deleteChapter(c)}>Delete Chapter</button>
                     {c.part_title
-                      ? <button className="btn link small faint" onClick={() => void api.put(`/api/chapters/${c.id}/part`, { title: '' }).then(() => setTick((t) => t + 1))}>Remove this part heading</button>
-                      : <button className="btn link small faint" onClick={() => setPartEdit({ id: c.id, title: '' })}>Start a part here</button>}
+                      ? <button className="btn link small faint" onClick={() => void api.put(`/api/chapters/${c.id}/part`, { title: '' }).then(() => setTick((t) => t + 1))}>Remove This Part Heading</button>
+                      : <button className="btn link small faint" onClick={() => setPartEdit({ id: c.id, title: '' })}>Start a Part Here</button>}
                   </div>
                 </div>
               ))}
-              <button className="btn small" title="A blank chapter right after this one (Ctrl+Shift+Enter)" onClick={() => void newChapter()}>New chapter</button>
+              <button className="btn small" title="A blank chapter right after this one (Ctrl+Shift+Enter)" onClick={() => void newChapter()}>New Chapter</button>
               {planned.length > 0 && (
-                <section className="planned" aria-label="Planned, not written yet">
-                  <h3>Planned, not written yet</h3>
+                <section className="planned" aria-label="Planned, Not Written Yet">
+                  <h3>Planned, Not Written Yet</h3>
                   <p className="small muted" style={{ margin: '0 0 0.5rem' }}>Scene cards from your plan, in story order. Write one and its page appears in the right place above.</p>
                   {planned.map((c) => (
                     <div key={c.id} className="planned-card">
                       <span className="grow"><span className="planned-title">{c.title}</span>{c.beat && <span className="planned-beat">{c.decided ? '' : 'might go at '}{c.beat}</span>}</span>
-                      <button className="btn link small" aria-label={`Write ${c.title}`} onClick={() => void writeCard(c.id)}>Write it</button>
+                      <button className="btn link small" aria-label={`Write ${c.title}`} onClick={() => void writeCard(c.id)}>Write It</button>
                     </div>
                   ))}
                 </section>
@@ -265,21 +265,21 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       )}
       <div className="pagewrap">
         <div className="row" style={{ justifyContent: 'flex-end', padding: '0.5rem 1rem 0' }}>
-          {!quiet && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide scene plan' : 'Show scene plan'}</button>}
-          {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read it back</button>}
-          {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind me</button>}
+          {!quiet && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide Scene Plan' : 'Show Scene Plan'}</button>}
+          {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
+          {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
-          {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm stuck</button>}
-          {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask about this scene</button>}
+          {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm Stuck</button>}
+          {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask About This Scene</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>}
           {!quiet && <button className="btn link small" onClick={ctx.startSprint} title="A set time of nothing but the page">Sprint</button>}
           {!ctx.sprinting && !focus && <button className="btn link small" onClick={() => setFocus(true)} title="Only the page, nothing else on screen (Ctrl+Shift+F)">Focus</button>}
-          {focus && <span className="leave-focus"><span className="faint small">Esc leaves focus. Ctrl+Shift+N still captures a thought.</span><button className="btn small" onClick={() => setFocus(false)}>Leave focus</button></span>}
+          {focus && <span className="leave-focus"><span className="faint small">Esc leaves focus. Ctrl+Shift+N still captures a thought.</span><button className="btn small" onClick={() => setFocus(false)}>Leave Focus</button></span>}
         </div>
         {notOnPlan && !quiet && (
           <div className="notice small not-on-plan" role="status">
             <p>This scene is not on your plan yet, so Narrative Zoom has no place to show it. Fill in any line of its scene plan and it becomes a card you can put on a beat.</p>
-            <div className="row"><button className="btn link small" onClick={() => { setNotOnPlan(false); ctx.go('zoom'); }}>Open Narrative Zoom anyway</button><button className="btn link small" onClick={() => setNotOnPlan(false)}>Close</button></div>
+            <div className="row"><button className="btn link small" onClick={() => { setNotOnPlan(false); ctx.go('zoom'); }}>Open Narrative Zoom Anyway</button><button className="btn link small" onClick={() => setNotOnPlan(false)}>Close</button></div>
           </div>
         )}
         {sceneId ? <Editor key={sceneId + ':' + editorNonce} ctx={ctx} sceneId={sceneId} quiet={ctx.sprinting} chapters={outline?.chapters} onNewChapter={() => void newChapter()} onChanged={() => { setLive(null); setTick((t) => t + 1); }} onWords={(n) => setLive({ id: sceneId, words: n })} />
@@ -287,19 +287,19 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       </div>
       {split && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="split-h"><div className="dialog">
-          <h2 id="split-h">Split the chapter here?</h2>
+          <h2 id="split-h">Split the Chapter Here?</h2>
           <p>{split.lead}</p>
           {split.excerpt && <blockquote className="split-excerpt">{split.excerpt}</blockquote>}
           <p>{split.what} Your words don't change, and none of them count as new writing. It's one step in the Story Trail, so you can undo it.</p>
-          <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the chapter here</button><button className="btn" onClick={() => setSplit(null)}>Not now</button></div>
+          <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the Chapter Here</button><button className="btn" onClick={() => setSplit(null)}>Not Now</button></div>
         </div></div>
       )}
       {!quiet && found && sceneId && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
-      {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read it back"><ReadBack ctx={ctx} /></aside>}
-      {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
-      {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
+      {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
     </div>
   );
 }

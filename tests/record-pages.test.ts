@@ -8,15 +8,15 @@ describe('record pages', () => {
     const pages = pagesFor('character', groups, (i) => i.startsWith('@') || groups.includes(i), 'Character');
     const placed = pages.flatMap((p) => p.items).filter((i) => !i.startsWith('@'));
     expect(new Set(placed)).toEqual(new Set(groups));
-    expect(pages[0]!.title).toBe('Who they are');
+    expect(pages[0]!.title).toBe('Who They Are');
     expect(pages.some((p) => p.items.includes(SPECIAL.arcs))).toBe(true);
   });
   it('a group no page names is never lost: it lands on the last page', () => {
-    const pages = pagesFor('beat', ['In this book', 'From my planning'], (i) => i.startsWith('@') || i === 'In this book', 'Beat');
+    const pages = pagesFor('beat', ['In This Book', 'From my planning'], (i) => i.startsWith('@') || i === 'In This Book', 'Beat');
     expect(pages.at(-1)!.items).toContain('From my planning');
   });
   it('a short kind is one page plus notes and connections', () => {
     const pages = pagesFor('arc', ['Arc', 'Weiland Arc'], all, 'Arc');
-    expect(pages.map((p) => p.title)).toEqual(['The arc', 'Notes and connections']);
+    expect(pages.map((p) => p.title)).toEqual(['The Arc', 'Notes and Connections']);
   });
 });

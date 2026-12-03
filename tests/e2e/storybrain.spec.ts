@@ -49,8 +49,8 @@ test('a character holds competing possibilities, decisions with history, and ide
 
   // A new arc asks what it is about, then opens on its own page to be filled in.
   await page.getByRole('tab', { name: /Arc$/ }).click();
-  await page.getByRole('button', { name: 'Add an arc' }).click();
-  await page.getByRole('button', { name: 'Add the arc' }).click();
+  await page.getByRole('button', { name: 'Add an Arc' }).click();
+  await page.getByRole('button', { name: 'Add the Arc' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Kevin Wickley: arc 1');
   const lie = page.locator('div').filter({ has: page.getByText('Lie', { exact: true }) }).last();
   for (const v of ['If I let my guard down, I could lose everything again.', 'If I am not in control, everything I have worked for can be taken away.']) {
@@ -61,73 +61,73 @@ test('a character holds competing possibilities, decisions with history, and ide
   }
   void lie;
   // Neither is decided; deciding one keeps the other beside it.
-  await page.getByText('If I let my guard down').locator('..').getByRole('button', { name: 'Decide this' }).click();
+  await page.getByText('If I let my guard down').locator('..').getByRole('button', { name: 'Decide This' }).click();
   await expect(page.locator('.st[data-s="established"]', { hasText: 'If I let my guard down' })).toBeVisible();
   await expect(page.locator('.st[data-s="developing"]', { hasText: 'If I am not in control' })).toBeVisible();
   await page.getByRole('button', { name: /Back to Kevin Wickley/ }).click();
   await expect(page.locator('.st[data-s="established"]', { hasText: 'If I let my guard down' })).toBeVisible();
 
   await page.getByRole('tab', { name: /guardrails/ }).click();
-  await page.getByRole('textbox', { name: 'Add a guardrail' }).fill('Kevin is never written as a fool; the comedy is his pride, not his intelligence.');
-  await page.getByRole('textbox', { name: 'Add a guardrail' }).press('Enter');
+  await page.getByRole('textbox', { name: 'Add a Guardrail' }).fill('Kevin is never written as a fool; the comedy is his pride, not his intelligence.');
+  await page.getByRole('textbox', { name: 'Add a Guardrail' }).press('Enter');
   await expect(page.getByText('never written as a fool')).toBeVisible();
 });
 
 test('a conversation comes in word for word; a line is kept in one action and harvested (R-A-054 to R-A-056)', async ({ page }) => {
   await newNovel(page, 'Brain Two');
   await nav(page).getByRole('button', { name: 'Conversations' }).click();
-  await page.getByRole('button', { name: 'Bring in a conversation' }).click();
+  await page.getByRole('button', { name: 'Bring In a Conversation' }).click();
   await page.getByLabel('Name').fill('Kevin, 10-14 evening');
-  await page.getByLabel('The conversation').fill(EXPORT);
-  await page.getByRole('button', { name: 'Bring it in' }).click();
+  await page.getByLabel('The Conversation').fill(EXPORT);
+  await page.getByRole('button', { name: 'Bring It In' }).click();
   await expect(page.getByRole('status')).toContainText('Everything was kept. 3 messages (2 from you)');
-  await page.getByRole('button', { name: 'Open it' }).click();
+  await page.getByRole('button', { name: 'Open It' }).click();
   await expect(page.getByText('Anthony would be a notebook wielding fool too!')).toBeVisible();
 
   await selectText(page, '"First of all, I don\'t appreciate the implication."');
-  await page.getByRole('button', { name: 'Keep this line' }).click();
+  await page.getByRole('button', { name: 'Keep This Line' }).click();
   await expect(page.locator('mark[data-kind="keep"]')).toHaveText('"First of all, I don\'t appreciate the implication."');
 
   await selectText(page, 'What if Kevin keeps a notebook of 17 violations?');
-  await page.getByRole('button', { name: "It's a question" }).click();
+  await page.getByRole('button', { name: "It's a Question" }).click();
 
   await page.getByRole('button', { name: 'Harvest' }).click();
   await expect(page.getByRole('heading', { name: 'Lines you kept' }).locator('..')).toContainText("I don't appreciate the implication");
   await expect(page.getByRole('heading', { name: 'New questions' }).locator('..')).toContainText('17 violations');
-  await page.getByRole('button', { name: 'Done, back to conversations' }).click();
+  await page.getByRole('button', { name: 'Done, Back to Conversations' }).click();
 
   // The question the assistant raised waits apart from hers.
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: /^Questions and ideas/ }).click();
+  await page.getByRole('button', { name: /^Questions and Ideas/ }).click();
   await page.getByRole('tab', { name: /^\d+\s*Questions an AI raised \(1\)$/ }).click();
-  await expect(page.getByRole('heading', { name: 'Questions an AI raised' })).toBeVisible();
-  await page.getByRole('button', { name: 'Make it one of my questions' }).click();
-  await expect(page.getByRole('heading', { name: 'Questions an AI raised' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Questions an AI Raised' })).toBeVisible();
+  await page.getByRole('button', { name: 'Make It One of My Questions' }).click();
+  await expect(page.getByRole('heading', { name: 'Questions an AI Raised' })).toHaveCount(0);
 
   // The kept line knows where it came from.
-  await page.getByRole('button', { name: /^Kept lines/ }).click();
+  await page.getByRole('button', { name: /^Kept Lines/ }).click();
   await page.getByRole('button', { name: /First of all/ }).click();
   await expect(page.getByText('Written by CHATGPT, kept by you, placement open')).toBeVisible();
-  await page.getByRole('button', { name: 'Where did this come from?' }).click();
+  await page.getByRole('button', { name: 'Where Did This Come From?' }).click();
   await expect(page.getByRole('dialog')).toContainText('Kevin, 10-14 evening, message 2, CHATGPT');
 });
 
 test('she can add a kind of element the program never defined, with her own fields (R-A-109)', async ({ page }) => {
   await newNovel(page, 'Brain Three');
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByLabel('Add your own kind').fill('Running gag');
-  await page.getByRole('button', { name: 'Add kind' }).click();
+  await page.getByLabel('Add Your Own Kind').fill('Running gag');
+  await page.getByRole('button', { name: 'Add Kind' }).click();
   await expect(page.getByRole('heading', { name: 'Running gags' })).toBeVisible();
   await page.getByLabel('New Running gag').fill('Christine the cursed car');
   await page.getByRole('button', { name: 'Add running gag' }).click();
-  await page.getByLabel('New field name').fill('How it escalates');
-  await page.getByRole('button', { name: 'Add field' }).click();
+  await page.getByLabel('New Field Name').fill('How it escalates');
+  await page.getByRole('button', { name: 'Add Field' }).click();
   await page.locator('strong', { hasText: 'How it escalates' }).locator('..').getByRole('button', { name: 'Add' }).click();
   await page.getByRole('textbox', { name: 'How it escalates' }).fill('Each time it stalls, Kevin talks to it more tenderly.');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('talks to it more tenderly')).toBeVisible();
   await nav(page).getByRole('button', { name: 'Search' }).click();
-  await page.getByLabel('Search this novel').fill('more tenderly');
+  await page.getByLabel('Search This Novel').fill('more tenderly');
   await expect(page.getByText('1 found')).toBeVisible();
 });
 
@@ -140,7 +140,7 @@ test('a suggestion waits until she answers it, and "not yet" keeps it waiting (R
   await request.post(`/api/projects/${pid}/proposals`, { headers: h, data: { origin: 'assistant', kind: 'statement', target: { elementId: anthony.id, field: 'humor' }, after: { value: 'Expressive, physical, the epitome of code-switching' } } });
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Suggestions waiting 1/ }).click();
-  await page.getByRole('button', { name: 'Not yet' }).click();
+  await page.getByRole('button', { name: 'Not Yet' }).click();
   await page.getByRole('button', { name: /^Characters/ }).click();
   await page.getByRole('button', { name: 'Anthony Vernon' }).click();
   await expect(page.getByText('you said not yet')).toBeVisible();

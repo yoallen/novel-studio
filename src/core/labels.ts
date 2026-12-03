@@ -1,20 +1,21 @@
 // On-screen words for statuses and markers. Chosen by the author (decision D-21, 2026-10-16), then made one
-// set of words everywhere, matching the guide: Decided, Developing, Still open, Example, Suggestion.
+// set of words everywhere, matching the guide: Decided, Developing, Still Open, Example, Suggestion.
 // Mosaic & Ink speaks in the writer's own voice (Yolanda, 2026-12-02): Thinking about it, I'm not sure.
 // Renamable in Settings; stored labels override these defaults. {author} is replaced with the
 // author's first name from Settings, so the words work for any author using the program.
 
 import { HAS_AI, EDITION_ID } from '../edition.js';
+import { titleCase } from './titlecase.js';
 
 const MOSAIC = EDITION_ID === 'mosaic';
 
 export const DEFAULT_STATUS_LABELS = {
   established: 'Decided',
-  developing: MOSAIC ? 'Thinking about it' : 'Developing',
-  unanswered: MOSAIC ? "I'm not sure" : 'Still open',
+  developing: MOSAIC ? 'Thinking About It' : 'Developing',
+  unanswered: MOSAIC ? "I'm Not Sure" : 'Still Open',
   illustrative: 'Example',
   proposed: 'Suggestion',
-  set_aside: 'Set aside',
+  set_aside: 'Set Aside',
 } as const;
 
 /** The marker for anything the author has kept for herself to write or decide (her Bible's "Over to me"). */
@@ -25,7 +26,7 @@ export const TAG_STAGES = ["I've got it", 'On hold', "It's handled"] as const;
 /** The stage that means done: it leaves the I've got it list. */
 export const TAG_HANDLED = "It's handled";
 /** Where was I?'s page of what is not yet settled. */
-export const LOOSE_ENDS = MOSAIC ? 'Loose ends' : 'Still open';
+export const LOOSE_ENDS = MOSAIC ? 'Loose Ends' : 'Still Open';
 
 export type StatusKey = keyof typeof DEFAULT_STATUS_LABELS;
 
@@ -68,3 +69,6 @@ export const RESERVED_HINTS: Record<string, string> = {
   'Mine to escalate': 'You decide how it builds, and how big it gets before it breaks.',
   'Mine to settle': 'You decide the open question here. Suggestions wait; nothing is settled for you.',
 };
+
+/** A tag stage as the screen shows it, in title case. The stored stage keeps its own words; a writer's own markers are shown as she wrote them. */
+export const tagWord = (m: string): string => ((TAG_STAGES as readonly string[]).includes(m) ? titleCase(m) : m);

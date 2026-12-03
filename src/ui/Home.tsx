@@ -54,7 +54,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
   return (
     <div className="scroll"><div className="content">
       <header className="home-intro">
-        <h1>Where was I?</h1>
+        <h1>Where Was I?</h1>
         <p className="home-intro-sub">This is <em>{ctx.project?.title ?? 'your novel'}</em>'s home page.</p>
         <p className="home-intro-text">{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
       </header>
@@ -75,7 +75,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         </div>
       )}
 
-      <Pages storeKey={`home:${ctx.projectId}`} label="Where was I?" pages={[
+      <Pages storeKey={`home:${ctx.projectId}`} label="Where Was I?" pages={[
         { title: 'Today', filled: true, content: (<>
       <BookLine ctx={ctx} />
 
@@ -87,13 +87,13 @@ export function Home({ ctx }: { ctx: Ctx }) {
 
       {!ctx.project?.profile?.setup?.configured && (
         <div className="notice small" style={{ borderLeftColor: 'var(--struct)' }}>
-          Whenever you like: tell the program what kind of story this is and which methods you use, and it will offer the right tools. <button className="btn link small" onClick={() => ctx.go('setup')}>Set up this novel</button>
+          Whenever you like: tell the program what kind of story this is and which methods you use, and it will offer the right tools. <button className="btn link small" onClick={() => ctx.go('setup')}>Set Up This Novel</button>
         </div>
       )}
 
       {w.lastScene && (
         <section style={{ marginBottom: '2rem' }}>
-          <h3>Where you stopped</h3>
+          <h3>Where You Stopped</h3>
           <p className="small muted">{w.lastScene.chapter}, {w.lastScene.title}</p>
           {w.lastScene.tail ? <blockquote className="tail">{w.lastScene.tail}</blockquote> : <p className="muted">This scene is still blank.</p>}
         </section>
@@ -105,7 +105,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         { title: LOOSE_ENDS, filled: w.openQuestions.length + w.decisions.length + w.recentCaptures.length + w.openTrail.length + (found?.names.length ?? 0) > 0, content: (<>
       <div className="cols where-cols">
         <section aria-labelledby="wq-h">
-          <h3 id="wq-h">Questions still open</h3>
+          <h3 id="wq-h">Questions Still Open</h3>
           {w.openQuestions.length === 0 ? <p className="muted small">None open.</p> : (
             <ul className="list where-list">{w.openQuestions.map((q: any) => (
               <li key={q.id} className="st" data-s="unanswered">
@@ -115,7 +115,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
           )}
         </section>
         <section aria-labelledby="wd-h">
-          <h3 id="wd-h">Latest decisions</h3>
+          <h3 id="wd-h">Latest Decisions</h3>
           {w.decisions.length === 0 ? <p className="muted small">No decisions recorded yet.</p> : (
             <ul className="list where-list">{w.decisions.map((d: any) => (
               <li key={d.id} className="st" data-s="established">
@@ -127,15 +127,15 @@ export function Home({ ctx }: { ctx: Ctx }) {
           )}
         </section>
         <section aria-labelledby="wt-h">
-          <h3 id="wt-h">Thoughts waiting to be sorted</h3>
+          <h3 id="wt-h">Thoughts Waiting to Be Sorted</h3>
           {w.recentCaptures.length === 0 ? <p className="muted small">Nothing waiting. Every thought you saved has a home.</p> : (
             <ul className="list where-list">{w.recentCaptures.map((c: any) => <li key={c.id}><button className="record-link" onClick={() => openRecord(c.id)}>{c.title}</button></li>)}</ul>
           )}
-          <button className="btn link small" onClick={() => ctx.go('brain')}>All questions and ideas</button>
+          <button className="btn link small" onClick={() => ctx.go('brain')}>All Questions and Ideas</button>
         </section>
         {w.openTrail.length > 0 && (
           <section aria-labelledby="wdt-h">
-            <h3 id="wdt-h">Detours still open</h3>
+            <h3 id="wdt-h">Detours Still Open</h3>
             <p className="small muted">A detour is a time you left the page. It closes when you return to writing, or when you mark it resolved in the Writing Trail.</p>
             <ul className="list where-list">{w.openTrail.slice(0, 5).map((t: any) => <li key={t.id}>{t.reason || 'Stepped away'}</li>)}</ul>
             <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>
@@ -144,16 +144,16 @@ export function Home({ ctx }: { ctx: Ctx }) {
       </div>
       {found && found.names.length > 0 && (
         <section aria-labelledby="wf-h" className="where-found">
-          <h3 id="wf-h">New on your pages</h3>
+          <h3 id="wf-h">New on Your Pages</h3>
           <p className="small muted">Names on your pages that match no record yet.</p>
           <FoundPanel ctx={ctx} report={found} where="" list />
         </section>
       )}
       </>) },
-        { title: 'This week', filled: !!week && (week.netWords > 0 || week.decisionsMade > 0 || week.scenesTouched > 0), hidden: !week, content: week ? (
+        { title: 'This Week', filled: !!week && (week.netWords > 0 || week.decisionsMade > 0 || week.scenesTouched > 0), hidden: !week, content: week ? (
 
           <section aria-labelledby="ww-h">
-            <h3 id="ww-h">This week</h3>
+            <h3 id="ww-h">This Week</h3>
             <ul className="list small">
               <li>{week.netWords.toLocaleString()} new manuscript words</li>
               <li>{week.scenesTouched} scene{week.scenesTouched === 1 ? '' : 's'} worked on</li>
@@ -164,7 +164,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
             </ul>
           </section>
         ) : null },
-        { title: 'The shelf', filled: true, content: <ShelfPage ctx={ctx} /> },
+        { title: 'The Shelf', filled: true, content: <ShelfPage ctx={ctx} /> },
       ]} />
     </div></div>
   );
@@ -180,11 +180,11 @@ function BookLine({ ctx }: { ctx: Ctx }) {
   }, [ctx.projectId]);
   const stage = ctx.project?.profile?.stage ?? '';
   return (
-    <div className="bookline" role="group" aria-label="This book">
+    <div className="bookline" role="group" aria-label="This Book">
       <div className="row small">
         <label className="row">Stage
           <select value={stage} onChange={(e) => void api.put(`/api/projects/${ctx.projectId}/stage`, { stage: e.target.value }).then((s: any) => { setDraft(s.draft.name); return ctx.refreshProject(); })} style={{ width: 'auto' }}>
-            <option value="" disabled>Choose a stage</option>
+            <option value="" disabled>Choose a Stage</option>
             {[...new Set([...(stage ? [stage] : []), ...stages])].map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         </label>

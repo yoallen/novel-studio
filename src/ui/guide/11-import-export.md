@@ -1,4 +1,4 @@
-# Bringing things in and sending things out
+# Bringing Things in and Sending Things Out
 
 This chapter covers moving work between Story Canon and the rest of the world. Read it when you have writing or planning that lives somewhere else (a manuscript started in Word, a story bible, a plotting spreadsheet, a copy your editor marked up), or when you need a file made from your book (a Word document for an agent, a PDF to print, an e-book for a friend's reader). You do not need any of it to start writing; come back when you have a file in hand.
 
@@ -9,70 +9,70 @@ Two words first. To **import** is to bring a file from somewhere else into Story
 - **Importing never overwrites anything,** and bringing in the same document twice, or a new version of it, never makes duplicates.
 - **Exporting never changes your novel.**
 
-## The Import and export view
+## The Import and Export View
 
-**Where it is:** **Import and export** is one of the views in Views on the right edge of the window, below the word *and*.
+**Where it is:** **Import and Export** is one of the views in Views on the right edge of the window, below the word *and*.
 
 Across the top are three smaller tabs. The one you are on is darker; the others look like links.
 
 | Tab | What it is for |
 | --- | --- |
-| **Bring something in** | Importing a file, and the lists of imports you started or finished. |
-| **Send something out** | Exporting your book or your planning, and your plotting sheet. |
-| **Your documents** | Every planning document you brought in, kept whole and readable. |
+| **Bring Something In** | Importing a file, and the lists of imports you started or finished. |
+| **Send Something Out** | Exporting your book or your planning, and your plotting sheet. |
+| **Your Documents** | Every planning document you brought in, kept whole and readable. |
 
 While the program stays open, Story Canon remembers which tab you were on, so the view opens there next time.
 
-Moving a whole novel to another computer is not done here. That uses an archive, made in Settings (see [Backups and archives](#backups-and-archives)).
+Moving a whole novel to another computer is not done here. That uses an archive, made in Settings (see [Backups and Archives](#backups-and-archives)).
 
-## Bring something in: the four kinds of file
+## Bring Something In: The Four Kinds of File
 
-On **Bring something in**, the page opens with "Nothing goes into your novel until you have looked it over. Your words come in exactly as written, and every planning passage keeps a link back to the page it came from."
+On **Bring Something In**, the page opens with "Nothing goes into your novel until you have looked it over. Your words come in exactly as written, and every planning passage keeps a link back to the page it came from."
 
 **How to bring in a file:**
 
-1. Click **Import and export** in Views on the right. The **Bring something in** tab is first.
+1. Click **Import and Export** in Views on the right. The **Bring Something In** tab is first.
 2. Choose what you have. There are four choices, each a round button with a short description under it (see the table below).
-3. If you chose **A planning document**, a small dropdown appears, **It is a**, with three choices: **story bible**, **archive of decisions** (the screen's name for a running log of the choices you made over time) or **other planning document**. Pick the closest. It only names what kind of document it is.
+3. If you chose **A Planning Document**, a small dropdown appears, **It is a**, with three choices: **story bible**, **archive of decisions** (the screen's name for a running log of the choices you made over time) or **other planning document**. Pick the closest. It only names what kind of document it is.
 4. Click **Choose a file** and pick the file. While Story Canon reads it, the button says **Reading the file…**.
-5. The preview opens. Look it over (see [Looking over an import before it goes in](#looking-over-an-import-before-it-goes-in)) and click the button at the bottom to bring it in.
+5. The preview opens. Look it over (see [Looking Over an Import Before It Goes In](#looking-over-an-import-before-it-goes-in)) and click the button at the bottom to bring it in.
 
 | Choose | For | File types |
 | --- | --- | --- |
-| **Chapters of my manuscript** | Your book's text, from Word or another writing program. | Word (.docx), Rich Text (.rtf), Markdown (.md), OpenDocument (.odt), plain text (.txt) |
-| **A planning document** | A story bible, a log of your decisions, character notes. | .docx, .rtf, .md, .txt, .odt |
-| **A plotting spreadsheet** | Your beat sheet in Excel. | Excel (.xlsx) |
-| **My editor's changes** | A Word file you exported from Story Canon that someone revised with Track Changes. | .docx |
+| **Chapters of My Manuscript** | Your book's text, from Word or another writing program. | Word (.docx), Rich Text (.rtf), Markdown (.md), OpenDocument (.odt), plain text (.txt) |
+| **A Planning Document** | A story bible, a log of your decisions, character notes. | .docx, .rtf, .md, .txt, .odt |
+| **A Plotting Spreadsheet** | Your beat sheet in Excel. | Excel (.xlsx) |
+| **My Editor's Changes** | A Word file you exported from Story Canon that someone revised with Track Changes. | .docx |
 
 If you pick an Excel file under any choice, Story Canon knows it is a spreadsheet and treats it as one.
 
 A few words in that table, explained. A **story bible** is the document many writers keep with everything decided about their book: characters, places, rules, history. A **beat sheet** is a list of a book's beats in order with roughly where each falls. **Track Changes** is the Word feature that records each edit (who deleted what, who added what) so the writer can accept or refuse it.
 
-### Chapters of my manuscript
+### Chapters of My Manuscript
 
-**What it is.** Story Canon reads the file, finds where chapters and scenes begin, and proposes how to split it. You check the split, fix anything, and click **Add these chapters to my novel**. The chapters go in after the ones you already have, word for word. Italics, bold and other formatting come with them.
+**What it is.** Story Canon reads the file, finds where chapters and scenes begin, and proposes how to split it. You check the split, fix anything, and click **Add These Chapters to My Novel**. The chapters go in after the ones you already have, word for word. Italics, bold and other formatting come with them.
 
 **Why it matters.** You do not have to start over to use Story Canon. A book begun somewhere else comes in whole, already divided into scenes you can plan around.
 
 **Do you need it?** Only if you started the book somewhere else, or wrote a chapter on a computer that does not have Story Canon.
 
-### A planning document
+### A Planning Document
 
-**What it is.** Story Canon breaks the document into **passages** (one paragraph or labeled block each) and shows each passage beside the record and field where it would go. You tick the passages you want in your records. The whole document is kept in **Your documents** either way, so passages you leave unticked are still there and still searchable.
+**What it is.** Story Canon breaks the document into **passages** (one paragraph or labeled block each) and shows each passage beside the record and field where it would go. You tick the passages you want in your records. The whole document is kept in **Your Documents** either way, so passages you leave unticked are still there and still searchable.
 
 **Why it matters.** If you kept notes about your characters, world or plot in Word, they come into the Story Brain with how sure you were about each one, and every fact keeps a link back to the exact passage it came from.
 
 **Do you need it?** Only if you planned outside Story Canon. Many writers never use it.
 
-### A plotting spreadsheet
+### A Plotting Spreadsheet
 
 **What it is.** Story Canon reads an Excel beat sheet (one beat per row, with where each falls in the book) and saves where it puts each beat as another **placement**: a way of saying where each beat falls, kept beside the one that comes with Save the Cat. (**Save the Cat** is a well-known way of shaping a story into fifteen beats, from Blake Snyder's screenwriting book and Jessica Brody's version for novels.) Or, if you choose, it turns the sheet into a beat sheet of your own.
 
 **Why it matters.** If you plotted in a spreadsheet, perhaps from a class or a template, its numbers come with you, and you can switch between them and Save the Cat's.
 
-**Do you need it?** Only if you have such a spreadsheet. The sheet needs a header row whose first cell names the column of beats (a word such as "Beats" or "Steps"), with one beat on each row below it. Word-count columns whose headings say how many words per page they assume are read too. The plotting sheet Story Canon exports (see [Your plotting sheet](#your-plotting-sheet)) is laid out this way, so it is a safe model. Without such a header row, Story Canon says "No beat rows were found. The importer looks for a header row that starts with "Beats"."
+**Do you need it?** Only if you have such a spreadsheet. The sheet needs a header row whose first cell names the column of beats (a word such as "Beats" or "Steps"), with one beat on each row below it. Word-count columns whose headings say how many words per page they assume are read too. The plotting sheet Story Canon exports (see [Your Plotting Sheet](#your-plotting-sheet)) is laid out this way, so it is a safe model. Without such a header row, Story Canon says "No beat rows were found. The importer looks for a header row that starts with "Beats"."
 
-### My editor's changes
+### My Editor's Changes
 
 **What it is.** Story Canon compares the Word file with the scenes it came from, shows each tracked change with who made it, and lets you accept or turn down each one. The editor's comments can come in too. Nothing changes until you decide.
 
@@ -80,19 +80,19 @@ A few words in that table, explained. A **story bible** is the document many wri
 
 **Do you need it?** Only if someone edits your book in Word.
 
-**The common mistake** is bringing in an edited Word file that did not come from Story Canon's own export. Story Canon finds each scene in the file by invisible markers its Word export puts at the start and end of every scene. A file without them gets the message "This Word file has no scene markers, so its changes cannot be matched to scenes." Always start from a Word file you made on **Send something out**. To bring in some other Word file, use **Chapters of my manuscript** instead.
+**The common mistake** is bringing in an edited Word file that did not come from Story Canon's own export. Story Canon finds each scene in the file by invisible markers its Word export puts at the start and end of every scene. A file without them gets the message "This Word file has no scene markers, so its changes cannot be matched to scenes." Always start from a Word file you made on **Send Something Out**. To bring in some other Word file, use **Chapters of My Manuscript** instead.
 
-## Looking over an import before it goes in
+## Looking Over an Import Before It Goes In
 
-Every import opens a preview first. At its top is **All imports** (back to the list) and the file's name. Any warnings show in shaded boxes, such as "Pictures in the document were not imported." or "Tables were brought in as plain lines, one row per paragraph." At the bottom, a bar that stays in view holds three things:
+Every import opens a preview first. At its top is **All Imports** (back to the list) and the file's name. Any warnings show in shaded boxes, such as "Pictures in the document were not imported." or "Tables were brought in as plain lines, one row per paragraph." At the bottom, a bar that stays in view holds three things:
 
-- **The button that brings it in.** Its words depend on the kind: **Add these chapters to my novel**, **Add the checked passages**, **Use this sheet** (or **Make it my beat sheet**), or **Make my decisions**.
-- The reminder "One step. You can undo it from the Story Trail." The whole import is one change, and one **Undo** in the Story Trail takes it all back (see [Story Trail: the history of every change](#story-trail-the-history-of-every-change)).
-- **Don't import this**, which drops the import. Your novel is not touched.
+- **The button that brings it in.** Its words depend on the kind: **Add These Chapters to My Novel**, **Add the Checked Passages**, **Use This Sheet** (or **Make It My Beat Sheet**), or **Make My Decisions**.
+- The reminder "One step. You can undo it from the Story Trail." The whole import is one change, and one **Undo** in the Story Trail takes it all back (see [Story Trail: The History of Every Change](#story-trail-the-history-of-every-change)).
+- **Don't Import This**, which drops the import. Your novel is not touched.
 
-If you leave the preview without deciding, the import waits under **Waiting for you to look over** on **Bring something in**. Click its name to pick up where you left off.
+If you leave the preview without deciding, the import waits under **Waiting for You to Look Over** on **Bring Something In**. Click its name to pick up where you left off.
 
-### Import preview: a manuscript
+### Import Preview: A Manuscript
 
 The preview opens with a line such as "Here is how the file reads: 2 chapters, 4,812 words. Rename, join or leave out anything before it goes in. The words themselves are never changed."
 
@@ -120,24 +120,24 @@ Warnings you may see, and what they mean:
 - "3 very short scenes (under 40 words). These may be epigraphs or stray breaks; join them to the scene before if so." An **epigraph** is a short quotation at the start of a chapter or book.
 - "Paragraph styles read as ordinary paragraphs:" followed by style names. Those paragraphs came in as plain text, with their words unchanged.
 
-At the bottom: "4,812 words will go in. Checked afterwards, word for word." After you click **Add these chapters to my novel**, a page headed "Done:" and the file's name shows how many chapters, scenes and words were added and the result of that check, with **Go to the Writing Room** and **Bring in something else**.
+At the bottom: "4,812 words will go in. Checked afterwards, word for word." After you click **Add These Chapters to My Novel**, a page headed "Done:" and the file's name shows how many chapters, scenes and words were added and the result of that check, with **Go to the Writing Room** and **Bring In Something Else**.
 
 Bringing in a manuscript does not count toward your daily word goal. It is not new writing.
 
-**Example.** You wrote two chapters of *The Keeper of Gull Point* in Word before you found Story Canon. The preview finds "Chapter One: The Lamp" with two scenes and "Chapter Two: The Boat" with two. The second scene of chapter one is only nine words, a stray line left by an extra page break, so you tick **Same scene as before** to join it to the first. Then you click **Add these chapters to my novel**.
+**Example.** You wrote two chapters of *The Keeper of Gull Point* in Word before you found Story Canon. The preview finds "Chapter One: The Lamp" with two scenes and "Chapter Two: The Boat" with two. The second scene of chapter one is only nine words, a stray line left by an extra page break, so you tick **Same scene as before** to join it to the first. Then you click **Add These Chapters to My Novel**.
 
-### Import preview: a planning document
+### Import Preview: A Planning Document
 
 The preview opens with "Each passage keeps your label, and its exact words stay in the document. Checked passages go into the record shown beside them."
 
 **Document date.** A date box sits at the top, with "Your later decisions stay ahead of anything dated earlier." Story Canon uses this date to keep your decisions in the right order: something you decided last month is not replaced by a document written last year. If the document has no date, a warning says "The document has no date. Set one before applying, so your later decisions stay ahead of it." Set it to the day the document was last true.
 
-**New records it would make.** If a heading names a character or set piece you do not have yet, the preview lists it under **New records it would make**, with a small label saying its kind and a box to fix its name before it is made.
+**New records it would make.** If a heading names a character or set piece you do not have yet, the preview lists it under **New Records It Would Make**, with a small label saying its kind and a box to fix its name before it is made.
 
-**Which passages you see.** Three small tabs:
+**Which Passages you see.** Three small tabs:
 
 - **Going in**, with a count: passages that are ticked.
-- **Staying in the document**, with a count: passages that are not ticked. They stay readable and searchable in **Your documents**.
+- **Staying in the document**, with a count: passages that are not ticked. They stay readable and searchable in **Your Documents**.
 - **All**.
 
 A gray note beside them may say how many passages are **already in your records** from an earlier import. Those are skipped automatically, never added twice. If you bring in a document you imported before, a warning says how many passages are new or changed.
@@ -148,12 +148,12 @@ A gray note beside them may say how many passages are **already in your records*
 
 | Part | What it is |
 | --- | --- |
-| The tick box | Ticked passages go in when you click **Add the checked passages**. |
+| The tick box | Ticked passages go in when you click **Add the Checked Passages**. |
 | A small gray line | The headings above it in the document, such as "Characters > Ana Ruiz". |
 | The passage | Its label in bold (if it had one), then its words. Long passages are shortened here, but go in whole. |
-| The status dropdown | How sure the passage is. See [Imported passages: how labels become statuses](#imported-passages-how-labels-become-statuses). |
-| **into** and the record dropdown | Which record it goes into. **Stays in the document** means none. A beat shows as "(beat)" and a new record as "(new)". |
-| **Which part…** | Which field on that record it fills. |
+| The status dropdown | How sure the passage is. See [Imported Passages: How Labels Become Statuses](#imported-passages-how-labels-become-statuses). |
+| **into** and the record dropdown | Which record it goes into. **Stays in the Document** means none. A beat shows as "(beat)" and a new record as "(new)". |
+| **Which Part…** | Which field on that record it fills. |
 | A gray note, sometimes | Why it was placed this way, or a caution, such as "You decided this later. That later decision stays current; this one is kept as history." |
 
 **How Story Canon decides where a passage goes.** It reads your headings. A passage under a heading that names one of your records ("Ana Ruiz") goes to that record. A passage under a Save the Cat beat's name ("Catalyst") goes to that beat. A passage under a heading that names nothing it knows stays in the document unticked, for you to place by choosing a record in the **into** dropdown.
@@ -166,11 +166,11 @@ A gray note beside them may say how many passages are **already in your records*
 - **"This document may be newer than a decision you made here yourself. Choose which stands before including it."** The passage is left unticked so your own decision is never replaced without your say.
 - **The Done list says "kept whole, every passage searchable."** A planning document is always kept, even if you added no passages. That line is not an error.
 
-After you click **Add the checked passages**, the Done page counts the passages added, by status, and how many stay in the document, "where search and "Where did this come from?" still find them." (**Where did this come from?** is a link on a record that shows the passage a fact came from.) Click **Open the Story Brain** to see them.
+After you click **Add the Checked Passages**, the Done page counts the passages added, by status, and how many stay in the document, "where search and "Where did this come from?" still find them." (**Where Did This Come From?** is a link on a record that shows the passage a fact came from.) Click **Open the Story Brain** to see them.
 
-**Example.** Your old notes file has a heading "Cyrus Hale" with the paragraph "Decided. He was on the harbor the night Eli drowned." Cyrus already has a record, so the passage is ticked, going **into** Cyrus Hale, status **Decided**. You set the document date to the day you last edited the file and click **Add the checked passages**.
+**Example.** Your old notes file has a heading "Cyrus Hale" with the paragraph "Decided. He was on the harbor the night Eli drowned." Cyrus already has a record, so the passage is ticked, going **into** Cyrus Hale, status **Decided**. You set the document date to the day you last edited the file and click **Add the Checked Passages**.
 
-### Imported passages: how labels become statuses
+### Imported Passages: How Labels Become Statuses
 
 When your document labels a passage (for example by starting it with "Decided." or "Still open:"), Story Canon reads the label exactly and turns it into the matching status. It knows Story Canon's own status words and a few common ones, such as:
 
@@ -178,20 +178,20 @@ When your document labels a passage (for example by starting it with "Decided." 
 | --- | --- |
 | Decided | **Decided** |
 | Developing | **Developing** |
-| Still open, Open | **Still open** |
+| Still open, Open | **Still Open** |
 | Example, One way it could be done | **Example** |
 | Here's a suggestion | **Suggestion** |
-| Set aside | **Set aside** |
+| Set aside | **Set Aside** |
 
 So if your notes use words like Decided, Developing, Open and Example at the start of a passage, they come in at the right status. A label it does not know is treated as no label.
 
-A passage with no label shows **No label** in the dropdown. For a character, an unlabeled passage comes in as **Developing**, with the note "No label in the document; it comes in as Developing. Change it if it is more or less settled."
+A passage with no label shows **No Label** in the dropdown. For a character, an unlabeled passage comes in as **Developing**, with the note "No label in the document; it comes in as Developing. Change it if it is more or less settled."
 
-You can change any passage's status in its dropdown before you bring it in. The label in your document is never changed. If you renamed the statuses in Settings, the dropdown uses your words (see [Settings and your other computers](#settings-and-your-other-computers)).
+You can change any passage's status in its dropdown before you bring it in. The label in your document is never changed. If you renamed the statuses in Settings, the dropdown uses your words (see [Settings and Your Other Computers](#settings-and-your-other-computers)).
 
 **Why it matters.** A story bible is full of things you were sure of and things you were only trying out. If they all came in as plain text, a maybe would turn into a fact without anyone deciding it. Reading your own labels keeps each idea exactly as settled as you said it was.
 
-### Import preview: a plotting spreadsheet
+### Import Preview: A Plotting Spreadsheet
 
 The preview shows, from top to bottom:
 
@@ -201,199 +201,199 @@ The preview shows, from top to bottom:
 - **Use the numbers at**, with a choice for each words-per-page count, when the sheet has more than one (such as 250 and 300 words per page). This is the sheet's **page density**: how many words it counts as one page.
 - **Use the suggested corrections for flagged numbers.**
 - **Keep each beat's description**, so the sheet's notes stay with each beat as your own teaching.
-- **Name for this placement choice**, the name it will have in lists.
-- A table: **Row in the sheet**, **Beat**, **Words** at the chosen page density, and **Notes**.
+- **Name for This Placement Choice**, the name it will have in lists.
+- A table: **Row in the Sheet**, **Beat**, **Words** at the chosen page density, and **Notes**.
 
-Click **Use this sheet** (or **Make it my beat sheet**). The Done page tells you where to see it: Narrative Zoom, on the **Where beats fall** tab, with **Open Narrative Zoom** (see [Narrative Zoom](#narrative-zoom)).
+Click **Use This Sheet** (or **Make It My Beat Sheet**). The Done page tells you where to see it: Narrative Zoom, on the **Where Beats Fall** tab, with **Open Narrative Zoom** (see [Narrative Zoom](#narrative-zoom)).
 
-### Import preview: an editor's changes
+### Import Preview: An Editor's Changes
 
 A line counts the changes, the scenes they are in, and any comments: "14 changes in 3 scenes, and 2 comments. Nothing changes until you decide. Anything you leave undecided stays as you wrote it."
 
-- **Keep the editor's comments as notes beside each scene**, a tick box. Each comment is kept as a thought attached to its scene, so it waits in the scene plan, on page **3 Notes**, under **Attached to this scene**, with who wrote it and the words it was near.
-- For each changed scene: its name and chapter, with **Accept all** and **Turn all down**.
-- For each change: a few words before it, the removed words struck through, the added words highlighted, a few words after, and who made it and when. Then **Accept** and **Turn down**. Click a pressed button again to undo your choice.
+- **Keep the editor's comments as notes beside each scene**, a tick box. Each comment is kept as a thought attached to its scene, so it waits in the scene plan, on page **3 Notes**, under **Attached to This Scene**, with who wrote it and the words it was near.
+- For each changed scene: its name and chapter, with **Accept All** and **Turn All Down**.
+- For each change: a few words before it, the removed words struck through, the added words highlighted, a few words after, and who made it and when. Then **Accept** and **Turn Down**. Click a pressed button again to undo your choice.
 - If you changed a scene yourself since you exported it, a note warns "You have changed this scene since you exported it. The editor's changes were made to the earlier text."
-- If the editor changed text without Track Changes on, **Compare the editor's text with yours** opens the two together (struck words are only in yours, highlighted words only in the editor's), with a tick box, **Use the editor's version of this scene**.
+- If the editor changed text without Track Changes on, **Compare the Editor's Text With Yours** opens the two together (struck words are only in yours, highlighted words only in the editor's), with a tick box, **Use the editor's version of this scene**.
 
-Click **Make my decisions**. Each scene's earlier version is kept in its history, so you can still go back with [Earlier versions of a scene](#earlier-versions-of-a-scene).
+Click **Make My Decisions**. Each scene's earlier version is kept in its history, so you can still go back with [Earlier Versions of a Scene](#earlier-versions-of-a-scene).
 
-**Example.** Your critique partner returns "The Keeper of Gull Point.docx" with Track Changes on. The preview shows eight changes in "The empty boat." You accept the six that tighten sentences, turn down the two that change Marisol's voice, keep the comments as notes, and click **Make my decisions**.
+**Example.** Your critique partner returns "The Keeper of Gull Point.docx" with Track Changes on. The preview shows eight changes in "The empty boat." You accept the six that tighten sentences, turn down the two that change Marisol's voice, keep the comments as notes, and click **Make My Decisions**.
 
-## The import lists
+## The Import Lists
 
-On **Bring something in**, under the four choices, two lists may appear.
+On **Bring Something In**, under the four choices, two lists may appear.
 
-**Waiting for you to look over** holds imports you opened but did not finish. Each shows its file name, its kind (manuscript, planning document, plotting sheet, or editor's changes), and when you started it. Click the name to finish.
+**Waiting for You to Look Over** holds imports you opened but did not finish. Each shows its file name, its kind (manuscript, planning document, plotting sheet, or editor's changes), and when you started it. Click the name to finish.
 
 **Done** holds the last twenty finished imports. Each row shows the file name, its kind, and what became of it:
 
 | Words | Meaning |
 | --- | --- |
 | **added** and a date | It was brought in on that date. |
-| **kept whole, every passage searchable** | A planning document. It is in **Your documents** whether or not passages went into records. **Open it** opens it there. |
-| **not brought in** | You chose **Don't import this**. Nothing was added. |
+| **kept whole, every passage searchable** | A planning document. It is in **Your Documents** whether or not passages went into records. **Open It** opens it there. |
+| **not brought in** | You chose **Don't Import This**. Nothing was added. |
 | **not confirmed** (a small label) | The word-for-word check after the import did not pass. Look at what came in before relying on it. |
 
-## Your documents: every planning document, kept whole
+## Your Documents: Every Planning Document, Kept Whole
 
-**What it is.** **Your documents** lists every planning document you brought in, with how many passages it has and its date. Click a name to read it. With none yet, it says "No documents yet. Bring one in from the first tab."
+**What it is.** **Your Documents** lists every planning document you brought in, with how many passages it has and its date. Click a name to read it. With none yet, it says "No documents yet. Bring one in from the first tab."
 
-**Why keep the whole document?** Because a passage you did not need today may matter later, and because **Where did this come from?** on any record can open the exact passage a fact came from.
+**Why keep the whole document?** Because a passage you did not need today may matter later, and because **Where Did This Come From?** on any record can open the exact passage a fact came from.
 
 Inside a document:
 
-- **All documents** goes back to the list.
+- **All Documents** goes back to the list.
 - A line counts the passages, "kept word for word," with the document's date.
-- **Find in this document** narrows the passages to ones containing what you type.
+- **Find in This Document** narrows the passages to ones containing what you type.
 - Each passage shows where it sits (its headings and paragraph number), then its words.
 - Under a passage that became part of a record, a small label names the record, the field and its status, such as "Cyrus Hale, history: Decided."
 
 When you arrive from Search, the document opens scrolled to the passage you found, marked with a pink bar at its left.
 
-## Send something out: making a file from your book
+## Send Something Out: Making a File From Your Book
 
-**What it is.** **Send something out** makes a file from your book, your planning, or both, in any of nine formats.
+**What it is.** **Send Something Out** makes a file from your book, your planning, or both, in any of nine formats.
 
 **Why it matters.** Sooner or later the book has to leave the program: to a critique group, an editor, an agent, a printer, an e-reader. Every file is read back after it is made and checked against your chapters, so you never send a file with a chapter missing.
 
-**Do you need it?** Every writer does, eventually. Most only ever use the **Working manuscript** and **Editorial manuscript** presets.
+**Do you need it?** Every writer does, eventually. Most only ever use the **Working Manuscript** and **Editorial Manuscript** presets.
 
-**Where it is:** **Import and export**, then the **Send something out** tab.
+**Where it is:** **Import and Export**, then the **Send Something Out** tab.
 
-The page opens with "Exporting never changes your novel. Each file is read back after it is made and checked against your chapters, word for word." Under that is a row of two numbered page tabs, the same kind a record has, with **All pages** at the end of the row:
+The page opens with "Exporting never changes your novel. Each file is read back after it is made and checked against your chapters, word for word." Under that is a row of two numbered page tabs, the same kind a record has, with **All Pages** at the end of the row:
 
 | Page | What is on it |
 | --- | --- |
-| **1 Your book and records** | Everything for exporting the book or your planning, from top to bottom: **Start from**, **What goes in**, **How it looks**, the summary with the **Export** button, the check that appears after you export, and **Save these choices**. |
-| **2 Your plotting sheet** | The beat sheet spreadsheet (see [Your plotting sheet](#your-plotting-sheet)). |
+| **1 Your Book and Records** | Everything for exporting the book or your planning, from top to bottom: **Start From**, **What Goes In**, **How It Looks**, the summary with the **Export** button, the check that appears after you export, and **Save These Choices**. |
+| **2 Your Plotting Sheet** | The beat sheet spreadsheet (see [Your Plotting Sheet](#your-plotting-sheet)). |
 
-Click a tab to turn to that page, or use the link at the bottom of a page, which names the other page. **All pages** shows both, one after the other. Both page numbers are always ink blue, because both pages always have something on them. While the program stays open, Story Canon remembers which page you were on, so **Send something out** opens there next time.
+Click a tab to turn to that page, or use the link at the bottom of a page, which names the other page. **All Pages** shows both, one after the other. Both page numbers are always ink blue, because both pages always have something on them. While the program stays open, Story Canon remembers which page you were on, so **Send Something Out** opens there next time.
 
 **How to export, step by step:**
 
-1. On **Send something out**, turn to the page **Your book and records** if you are not already on it.
-2. Under **Start from**, choose the preset closest to what you need.
-3. Under **What goes in**, check what is ticked: the manuscript, any planning sections, and which chapters.
-4. Under **How it looks**, check the format and the choices under it, including **Title page**.
+1. On **Send Something Out**, turn to the page **Your Book and Records** if you are not already on it.
+2. Under **Start From**, choose the preset closest to what you need.
+3. Under **What Goes In**, check what is ticked: the manuscript, any planning sections, and which chapters.
+4. Under **How It Looks**, check the format and the choices under it, including **Title Page**.
 5. Read the summary and any shaded notes above the **Export** button.
 6. Click **Export**, then choose where to save the file.
 
-### Start from: the export presets
+### Start From: The Export Presets
 
-A **preset** is a ready-made set of choices for a common job. Picking one fills in everything below it. You can then change anything; once you do, no preset is selected, which is fine. The page opens with **Working manuscript** chosen, and its choices already filled in, so what you see ticked below is exactly what that preset makes.
+A **preset** is a ready-made set of choices for a common job. Picking one fills in everything below it. You can then change anything; once you do, no preset is selected, which is fine. The page opens with **Working Manuscript** chosen, and its choices already filled in, so what you see ticked below is exactly what that preset makes.
 
 | Preset | What it makes |
 | --- | --- |
-| **Working manuscript** | Word, every chapter, easy to read and edit. No title page. |
-| **Editorial manuscript** | For an editor or agent: Word, double-spaced 12 point, title page, your name and title in the header, # between scenes. |
-| **Beta reader copy** | Word with a title page. The story only. No planning notes, nothing private. |
-| **Print review** | A Letter-size PDF to read and mark up on paper. |
+| **Working Manuscript** | Word, every chapter, easy to read and edit. No title page. |
+| **Editorial Manuscript** | For an editor or agent: Word, double-spaced 12 point, title page, your name and title in the header, # between scenes. |
+| **Beta Reader Copy** | Word with a title page. The story only. No planning notes, nothing private. |
+| **Print Review** | A Letter-size PDF to read and mark up on paper. |
 | **E-book** | EPUB for an e-reader, with a title page. |
-| **Character profiles** | Every character, field by field, with your statuses. Word document. No manuscript. |
-| **Planning binder** | Characters, beats, places, set pieces, open decisions and setups and payoffs, in Word with a title page. No manuscript. |
+| **Character Profiles** | Every character, field by field, with your statuses. Word document. No manuscript. |
+| **Planning Binder** | Characters, beats, places, set pieces, open decisions and setups and payoffs, in Word with a title page. No manuscript. |
 
-Presets you saved yourself appear here too, with a **Remove** link (see [Saving your own export preset](#saving-your-own-export-preset)).
+Presets you saved yourself appear here too, with a **Remove** link (see [Saving Your Own Export Preset](#saving-your-own-export-preset)).
 
-### What goes in
+### What Goes In
 
-**The manuscript** (ticked at first) includes your chapters. Under it:
+**The Manuscript** (ticked at first) includes your chapters. Under it:
 
-- **Version**, only when you have kept a draft: **The book as it is now**, or any kept draft, "as kept." Choosing a kept draft exports the whole book as it stood then.
-- **Every chapter** or **Only the chapters I pick** (see [Choosing chapters to export](#choosing-chapters-to-export)).
+- **Version**, only when you have kept a draft: **The Book as It Is Now**, or any kept draft, "as kept." Choosing a kept draft exports the whole book as it stood then.
+- **Every Chapter** or **Only the Chapters I Pick** (see [Choosing Chapters to Export](#choosing-chapters-to-export)).
 
 Then the planning sections, each a tick box. Tick any to add them after the manuscript, or on their own with the manuscript unticked:
 
 | Section | What it holds |
 | --- | --- |
-| **Character profiles** | Every character, field by field. |
-| **Beat sheet** | Your beats in order, with what you planned for each. |
+| **Character Profiles** | Every character, field by field. |
+| **Beat Sheet** | Your beats in order, with what you planned for each. |
 | **Places** | Every place record. |
-| **Set pieces** | Your big planned sequences. |
-| **Open decisions** | What is still undecided. |
-| **Setups and payoffs** | Each clue and where it is planted and pays off. |
+| **Set Pieces** | Your big planned sequences. |
+| **Open Decisions** | What is still undecided. |
+| **Setups and Payoffs** | Each clue and where it is planted and pays off. |
 | **Timeline** | Your scenes in story order. |
 | **Soundtrack** | Your songs and where they play. |
-| **Every other record** | All remaining records. |
+| **Every Other Record** | All remaining records. |
 
 With any section ticked, two more choices appear:
 
 - **Include examples, labeled "Example"**, ticked at first. Examples stay clearly marked so a reader never takes one for a decision.
-- **Include private writing aids (casting, theme music, playlists)**, unticked at first. These are the private fields on a character's **Notes, guardrails and writing aids** page. Leave it unticked for anything you send to another person.
+- **Include private writing aids (casting, theme music, playlists)**, unticked at first. These are the private fields on a character's **Notes, Guardrails and Writing Aids** page. Leave it unticked for anything you send to another person.
 
-### Choosing chapters to export
+### Choosing Chapters to Export
 
-1. Under **The manuscript**, click **Only the chapters I pick**.
+1. Under **The Manuscript**, click **Only the Chapters I Pick**.
 2. A list of every chapter appears, numbered and all ticked, under "Untick any chapter to leave it out."
 3. Untick the chapters you do not want.
 
-Click **Every chapter** to go back to the whole book. The file's name says which chapters it holds, such as "The Keeper of Gull Point (chapters 1, 2, 3).docx". A file with planning sections and no manuscript has "planning" in its name. (When **Version** is set to a kept draft, the chapter list is not offered; the kept draft goes out whole.)
+Click **Every Chapter** to go back to the whole book. The file's name says which chapters it holds, such as "The Keeper of Gull Point (chapters 1, 2, 3).docx". A file with planning sections and no manuscript has "planning" in its name. (When **Version** is set to a kept draft, the chapter list is not offered; the kept draft goes out whole.)
 
 **When to use it:** sending the first three chapters to a contest or an agent, or one chapter to your writing group.
 
-### How it looks: format, headings, scene breaks
+### How It Looks: Format, Headings, Scene Breaks
 
 | Choice | What it does |
 | --- | --- |
-| **Format** | The kind of file. See [Every export format](#every-export-format). |
-| **Chapter headings** | How each chapter starts: **Number and title** ("Chapter 2: The Boat"), **Number only** ("Chapter 2"), or **Title only** ("The Boat"). The dropdown shows each style using one of your own chapter titles, or "Its Title" if your chapters have no titles of their own. A chapter with no title of its own just says "Chapter 2" in any style. |
-| **Between scenes** | What prints where one scene ends and the next begins. It starts as `* * *`. Type anything up to twenty characters, such as `#`. |
-| **Title page** | Adds a page with the title and the author name. Not offered for plain text, Markdown or Story Canon data files. The name is your pen name if you set one in Settings, under **Author name on this book** (see [Settings and your other computers](#settings-and-your-other-computers)). |
+| **Format** | The kind of file. See [Every Export Format](#every-export-format). |
+| **Chapter Headings** | How each chapter starts: **Number and title** ("Chapter 2: The Boat"), **Number only** ("Chapter 2"), or **Title only** ("The Boat"). The dropdown shows each style using one of your own chapter titles, or "Its Title" if your chapters have no titles of their own. A chapter with no title of its own just says "Chapter 2" in any style. |
+| **Between Scenes** | What prints where one scene ends and the next begins. It starts as `* * *`. Type anything up to twenty characters, such as `#`. |
+| **Title Page** | Adds a page with the title and the author name. Not offered for plain text, Markdown or Story Canon data files. The name is your pen name if you set one in Settings, under **Author name on this book** (see [Settings and Your Other Computers](#settings-and-your-other-computers)). |
 | **Manuscript format** | Double-spaced, 12 point, name and title in the header: the layout agents and editors expect. Offered for Word, Rich Text, OpenDocument and PDF. |
-| **Show scene titles** | Prints each scene's name above it. Off at first, since scene names are usually working labels. |
+| **Show Scene Titles** | Prints each scene's name above it. Off at first, since scene names are usually working labels. |
 
-### Every export format
+### Every Export Format
 
 | Format | Best for | What it cannot keep |
 | --- | --- | --- |
-| **Word (.docx)** | Editors, agents, critique partners, your own editing in Word. The only format whose edits can come back in with **My editor's changes**. | Nothing. |
+| **Word (.docx)** | Editors, agents, critique partners, your own editing in Word. The only format whose edits can come back in with **My Editor's Changes**. | Nothing. |
 | **PDF** | Printing, or reading on any device. | It cannot be edited as text. A few rare characters may print as empty spaces; you are warned which. |
-| **E-book (.epub)** | Kindle, Kobo, Apple Books and other e-readers. **EPUB** is the standard e-book file. | Manuscript layout and page numbers. E-readers choose their own page size. |
+| **E-Book (.epub)** | Kindle, Kobo, Apple Books and other e-readers. **EPUB** is the standard e-book file. | Manuscript layout and page numbers. E-readers choose their own page size. |
 | **OpenDocument (.odt)** | LibreOffice and other free word processors. | Nothing. |
 | **Rich Text (.rtf)** | Older writing programs, and almost any word processor. | Nothing. |
 | **Markdown (.md)** | Simple text with light formatting, for websites and notes apps. | Underline, centered paragraphs, page layout. |
-| **Plain text (.txt)** | The simplest copy, readable anywhere. | Italics, bold, underline, headings and page layout. |
-| **Web page (.html)** | Opening in a web browser or posting online. | Page layout and manuscript format. |
-| **Story Canon data (.json), for other programs** | A structured copy for software, not for reading. | Not meant for people. To move a novel between computers, use an archive instead (see [Backups: Save an archive of this novel](#backups-save-an-archive-of-this-novel)). |
+| **Plain Text (.txt)** | The simplest copy, readable anywhere. | Italics, bold, underline, headings and page layout. |
+| **Web Page (.html)** | Opening in a web browser or posting online. | Page layout and manuscript format. |
+| **Story Canon data (.json), for other programs** | A structured copy for software, not for reading. | Not meant for people. To move a novel between computers, use an archive instead (see [Backups: Save an Archive of This Novel](#backups-save-an-archive-of-this-novel)). |
 
-### Before you export: the summary above the Export button
+### Before You Export: The Summary Above the Export Button
 
 Just above the **Export** button, a short summary updates as you choose, such as "3 chapters and Character profiles, as Word (.docx)." Under it, shaded notes warn you about anything this particular file would lose, or include by surprise:
 
 - What the format cannot keep, counted for your book: "Plain text does not keep italics (12 passages). Your manuscript itself is unchanged."
-- "2 notes left for later, [[in double brackets]], are still in the text and will print as written. They are listed on Where was I?." A **note for later** is a reminder you typed inside your pages between double square brackets (see [The Writing Room](#the-writing-room)). Notes print exactly as typed, so clear them first, or leave them on purpose for a working copy.
+- "2 notes left for later, [[in double brackets]], are still in the text and will print as written. They are listed on Where Was I?." A **note for later** is a reminder you typed inside your pages between double square brackets (see [The Writing Room](#the-writing-room)). Notes print exactly as typed, so clear them first, or leave them on purpose for a working copy.
 - "Part titles (such as "Part One") are not printed yet. The chapters export without them."
 
 Read these before you click. They are the reason nothing surprises you after the file is sent.
 
-### After Export: the check and where the file goes
+### After Export: The Check and Where the File Goes
 
-1. Click **Export**. The button reads **Making the file…**.
+1. Click **Export**. The button reads **Making the File…**.
 2. A save window opens, starting in your Documents folder, inside **Story Canon**, then **Exports**. Choose a place and a name, and click **Save**.
 3. A notice shows the file name, its size, and the result of the check, such as "Checked: all 3 chapters are in the file, in order, word for word."
-4. Under it, one sentence says where the file went: "Saved to" and the exact path, with **Show it in its folder**, which opens that folder.
+4. Under it, one sentence says where the file went: "Saved to" and the exact path, with **Show It in Its Folder**, which opens that folder.
 
-**If you close the save window without saving,** the notice says "The file was made but not saved, because the save window was closed," with **Save it**. Click it to choose a place after all.
+**If you close the save window without saving,** the notice says "The file was made but not saved, because the save window was closed," with **Save It**. Click it to choose a place after all.
 
 **If the check fails,** the notice is shaded as a warning and starts "Not confirmed." with what is missing or different. Do not send that file; export again, or try another format.
 
-**The common mistake** is sending a working copy to an agent. Before you send the book to anyone, choose **Editorial manuscript** (or **Beta reader copy** for a friend), check that **Title page** is ticked, and read the notes about notes for later.
+**The common mistake** is sending a working copy to an agent. Before you send the book to anyone, choose **Editorial Manuscript** (or **Beta Reader Copy** for a friend), check that **Title Page** is ticked, and read the notes about notes for later.
 
-**Example.** An agent asks for the first three chapters. You choose **Editorial manuscript**, click **Only the chapters I pick**, untick everything after chapter 3, and read the summary: "3 chapters, as Word (.docx)." A note says one note for later is still in the text, so you go fix it, come back, and click **Export**. The notice says "Checked: all 3 chapters are in the file, in order, word for word."
+**Example.** An agent asks for the first three chapters. You choose **Editorial Manuscript**, click **Only the Chapters I Pick**, untick everything after chapter 3, and read the summary: "3 chapters, as Word (.docx)." A note says one note for later is still in the text, so you go fix it, come back, and click **Export**. The notice says "Checked: all 3 chapters are in the file, in order, word for word."
 
-### Saving your own export preset
+### Saving Your Own Export Preset
 
 If you set up choices you will want again, such as "Contest entry: chapters 1 to 3, editorial format":
 
 1. Make your choices.
-2. Type a name in the box **Save these choices as…**, beside the **Export** button.
-3. Click **Save these choices**.
+2. Type a name in the box **Save These Choices as…**, beside the **Export** button.
+3. Click **Save These Choices**.
 
-Your preset now appears under **Start from**, with a **Remove** link. Saved presets belong to this novel.
+Your preset now appears under **Start From**, with a **Remove** link. Saved presets belong to this novel.
 
-## Your plotting sheet
+## Your Plotting Sheet
 
-**What it is.** **Your plotting sheet** is the second page of **Send something out**. Its first line reads "A beat sheet spreadsheet, filled in with this novel's length, both page densities, and what is planned at each beat." It is an Excel file with one row per beat, showing where each beat falls in words and pages, what you planned for it, and how many scene cards are placed there.
+**What it is.** **Your Plotting Sheet** is the second page of **Send Something Out**. Its first line reads "A beat sheet spreadsheet, filled in with this novel's length, both page densities, and what is planned at each beat." It is an Excel file with one row per beat, showing where each beat falls in words and pages, what you planned for it, and how many scene cards are placed there.
 
 **Why it matters.** It turns your target length into concrete numbers: the Midpoint of a 90,000-word book is around word 45,000. Many writers print it and keep it beside the desk.
 
@@ -401,19 +401,19 @@ Your preset now appears under **Start from**, with a **Remove** link. Saved pres
 
 **How to make it:**
 
-1. On **Send something out**, click the page tab **Your plotting sheet**.
+1. On **Send Something Out**, click the page tab **Your Plotting Sheet**.
 2. In the dropdown, choose how beats are placed:
-   - **Novel percentages (Brody)** places each beat at a percentage of a novel, from Jessica Brody's *Save the Cat! Writes a Novel*, which adapted the beats for novels.
-   - **Screenplay proportions (Snyder, 110 pages scaled)** uses Blake Snyder's original page numbers from *Save the Cat!*, written for a 110-page screenplay, scaled to your book's length.
+   - **Novel Percentages (Brody)** places each beat at a percentage of a novel, from Jessica Brody's *Save the Cat! Writes a Novel*, which adapted the beats for novels.
+   - **Screenplay Proportions (Snyder, 110 Pages Scaled)** uses Blake Snyder's original page numbers from *Save the Cat!*, written for a 110-page screenplay, scaled to your book's length.
    - Any placement you brought in from a spreadsheet also appears, by the name you gave it.
-3. Click **Export the sheet (.xlsx)**. It saves the same way as any export, and the check says, for example, "Checked: all 15 beats are in the sheet."
+3. Click **Export the Sheet (.xlsx)**. It saves the same way as any export, and the check says, for example, "Checked: all 15 beats are in the sheet."
 
-If you are writing a novel and are unsure, choose **Novel percentages (Brody)**.
+If you are writing a novel and are unsure, choose **Novel Percentages (Brody)**.
 
-**Where the numbers come from.** Word counts come from **Target length in words** in Settings, and page counts from **Words per page for page estimates** (see [Settings and your other computers](#settings-and-your-other-computers)). With no target set, the sheet uses the words you have drafted so far once that is at least 20,000 words; before that, it uses a typical novel length of 90,000 words.
+**Where the numbers come from.** Word counts come from **Target Length in Words** in Settings, and page counts from **Words Per Page for Page Estimates** (see [Settings and Your Other Computers](#settings-and-your-other-computers)). With no target set, the sheet uses the words you have drafted so far once that is at least 20,000 words; before that, it uses a typical novel length of 90,000 words.
 
 **This looks wrong but is not:** a sheet planned for 90,000 words when your book will be much shorter or longer means no target length is set. Set one in Settings and export the sheet again.
 
 The sheet needs a beat sheet. On a novel without one, Story Canon says "Choose a beat sheet for this novel first."
 
-**Example.** You set **Target length in words** to 80,000 for *The Keeper of Gull Point*, choose **Novel percentages (Brody)**, and click **Export the sheet (.xlsx)**. The sheet shows the Catalyst (the empty boat on the rocks) at about word 8,000, and that you have two scene cards placed there.
+**Example.** You set **Target Length in Words** to 80,000 for *The Keeper of Gull Point*, choose **Novel Percentages (Brody)**, and click **Export the Sheet (.xlsx)**. The sheet shows the Catalyst (the empty boat on the rocks) at about word 8,000, and that you have two scene cards placed there.

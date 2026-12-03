@@ -21,8 +21,8 @@ export function LaterList({ ctx, sceneId, limit }: { ctx: Ctx; sceneId?: string;
   if (sceneId && !mine.length) return null;
   const shown = all || !limit ? mine : mine.slice(0, limit);
   return (
-    <section className={sceneId ? 'section' : undefined} aria-label="Left for later" style={sceneId ? undefined : { marginBottom: '2rem' }}>
-      <h3>Left for later{mine.length ? ` (${mine.length})` : ''}</h3>
+    <section className={sceneId ? 'section' : undefined} aria-label="Left for Later" style={sceneId ? undefined : { marginBottom: '2rem' }}>
+      <h3>Left for Later{mine.length ? ` (${mine.length})` : ''}</h3>
       {!mine.length ? (
         <p className="small muted">Nothing waiting. While you write, type a note inside double brackets, [[like this]], or press Ctrl+Shift+L, and keep going. It lands here, and it is not counted as story words.</p>
       ) : (
@@ -37,7 +37,7 @@ export function LaterList({ ctx, sceneId, limit }: { ctx: Ctx; sceneId?: string;
               </li>
             ))}
           </ul>
-          {limit && mine.length > limit && <button className="btn link small" onClick={() => setAll((a) => !a)}>{all ? 'Show fewer' : `Show all ${mine.length}`}</button>}
+          {limit && mine.length > limit && <button className="btn link small" onClick={() => setAll((a) => !a)}>{all ? 'Show Fewer' : `Show All ${mine.length}`}</button>}
         </>
       )}
     </section>

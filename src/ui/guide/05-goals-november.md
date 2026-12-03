@@ -1,66 +1,66 @@
-# Goals, sprints and November
+# Goals, Sprints and November
 
-This chapter is about the number side of writing: how Story Canon counts your words each day, a daily goal for ordinary days, a **writing push** such as November and 50,000 words, how Story Canon works out what each day needs, what happens on the days you fall short, and how to plan a lighter day or a rest day without feeling you have failed. It also covers **sprints** (writing against a clock), **door closed** (no judging until a day you choose), and notes you dictate away from the desk. Read it when you want a goal, before a November push, or the first time Push Progress on Where was I? puzzles you.
+This chapter is about the number side of writing: how Story Canon counts your words each day, a daily goal for ordinary days, a **writing push** such as November and 50,000 words, how Story Canon works out what each day needs, what happens on the days you fall short, and how to plan a lighter day or a rest day without feeling you have failed. It also covers **sprints** (writing against a clock), **door closed** (no judging until a day you choose), and notes you dictate away from the desk. Read it when you want a goal, before a November push, or the first time Push Progress on Where Was I? puzzles you.
 
 All of it is optional. With no goal at all, Story Canon still shows how many words you wrote each day, and never judges a day.
 
-## Goals: where your progress shows
+## Goals: Where Your Progress Shows
 
 Your progress appears in three places:
 
-- **Where was I?**, your novel's home page, on its page **1 Today**: the **drafting progress panel**, with your push drawn as one pen line and a few figures under it. Above everything on that page is **your Book Map**, which shows where you are in the story itself. This is the main one, and most of this chapter is about it.
+- **Where Was I?**, your novel's home page, on its page **1 Today**: the **drafting progress panel**, with your push drawn as one pen line and a few figures under it. Above everything on that page is **your Book Map**, which shows where you are in the story itself. This is the main one, and most of this chapter is about it.
 - **The Writing Room**, in the small line under the page: *Today's goal: 1,743 words.*, under the line that counts the scene, chapter and novel. Today's goal appears there only once you have a goal.
 - **The Binder** in the Writing Room, at the top: the whole book's word count, and "of" your target length if you set one.
 
 With no goal and no push, the panel shows this month's figures and says *Set a daily word goal, or a writing push such as November, and this shows how you are tracking.*, with a **Settings** link.
 
-## Goals: what counts as a day's words
+## Goals: What Counts as a Day's Words
 
 Every number in this chapter starts from one idea: **a day's words are the words you typed that day, minus the words you cut.**
 
 - Typing new words adds to the day.
 - Cutting words takes away from it. A day of heavy cutting can come out below zero; point at that day on Push Progress and it says how many words were cut.
-- **Notes for later**, `[[like this]]`, never count (see [Writing Room: notes for later](#writing-room-notes-for-later)).
-- **Not writing, so never counted:** bringing in a manuscript, accepting changes an editor sent back, restoring an earlier version of a scene, and choosing **Keep the saved version** after a crash. The words are in your book (they count in **The whole book**), but none of them is you writing that day.
+- **Notes for later**, `[[like this]]`, never count (see [Writing Room: Notes for Later](#writing-room-notes-for-later)).
+- **Not writing, so never counted:** bringing in a manuscript, accepting changes an editor sent back, restoring an earlier version of a scene, and choosing **Keep the Saved Version** after a crash. The words are in your book (they count in **The Whole Book**), but none of them is you writing that day.
 - **Days follow your computer's clock and time zone.** Words typed at 11:58 at night count for that day; words at 12:02 count for the next.
 - **Words count when they become a saved version of the scene**: about twenty seconds after you stop typing, or when you leave the scene. If **Today** looks behind, wait a moment.
 
 **Why it matters.** A tracker you can't trust is worse than none. Counting only what you typed keeps the numbers honest: a day with 3,000 imported words and 200 written ones shows 200.
 
-## Goals: an everyday goal for ordinary days
+## Goals: An Everyday Goal for Ordinary Days
 
 **What it is.** An **everyday goal** is the daily target that applies on any day that isn't part of a writing push. Writers who use one usually choose a modest number of words per day, such as 500 or 1,000.
 
-**Do you need it?** Only if a daily number helps you. If you only want a number for one stretch, such as November, use a writing push instead and leave the everyday goal at **No goals**.
+**Do you need it?** Only if a daily number helps you. If you only want a number for one stretch, such as November, use a writing push instead and leave the everyday goal at **No Goals**.
 
 **How to set one.**
 
-1. Click **Settings** on the right edge of the window, then the page tab **2 Goals and focused efforts**.
-2. In the section **Guidance and goals**, open the **Everyday goal** dropdown and choose **Words per day**.
-3. In **Goal amount**, type your number, such as 500.
-4. Click **Save settings** at the bottom of the window.
+1. Click **Settings** on the right edge of the window, then the page tab **2 Goals and Focused Efforts**.
+2. In the section **Guidance and Goals**, open the **Everyday Goal** dropdown and choose **Words Per Day**.
+3. In **Goal Amount**, type your number, such as 500.
+4. Click **Save Settings** at the bottom of the window.
 
-Where was I? now measures every day this month against 500. The top line says *Today, 74 words of your 500.*, and pointing at any day says whether you met it.
+Where Was I? now measures every day this month against 500. The top line says *Today, 74 words of your 500.*, and pointing at any day says whether you met it.
 
 **The choices in the dropdown.** A gray line under the dropdown says what the one you picked does.
 
 | Choice | What it does now |
 | --- | --- |
-| **No goals** | No daily number. Where was I? still shows what you wrote each day |
-| **Words per day** | A number of words each day. Where was I? tracks it every day you write |
-| **Scenes per week** | Kept as your goal in Settings. Where was I? counts words for now, so days are measured in words |
-| **Minutes per day** | Kept as your goal in Settings. Where was I? counts words for now |
-| **Milestones** | No daily number. A box, **My milestones**, holds the milestones you are working toward, one per line, such as *Act One drafted by March*. They are kept in Settings for you to read and tick off yourself |
+| **No Goals** | No daily number. Where Was I? still shows what you wrote each day |
+| **Words Per Day** | A number of words each day. Where Was I? tracks it every day you write |
+| **Scenes Per Week** | Kept as your goal in Settings. Where Was I? counts words for now, so days are measured in words |
+| **Minutes Per Day** | Kept as your goal in Settings. Where Was I? counts words for now |
+| **Milestones** | No daily number. A box, **My Milestones**, holds the milestones you are working toward, one per line, such as *Act One drafted by March*. They are kept in Settings for you to read and tick off yourself |
 
 **The common mistake** is setting the everyday goal to your best-day number. A goal you meet four days out of five builds a habit; one you miss four days out of five builds dread. Set the number you can reach on a tired Tuesday.
 
-**Example.** *The Keeper of Gull Point* moves slowly through the autumn. You set **Words per day** to 300. Most days you write 400 or 500, and the top line says the day's goal is met. On the day you write 150, it says *150 words of your 300*, and the next day's goal is still just 300. An everyday goal never carries a shortfall forward; only a writing push does that.
+**Example.** *The Keeper of Gull Point* moves slowly through the autumn. You set **Words Per Day** to 300. Most days you write 400 or 500, and the top line says the day's goal is met. On the day you write 150, it says *150 words of your 300*, and the next day's goal is still just 300. An everyday goal never carries a shortfall forward; only a writing push does that.
 
-## Goals: reading the drafting progress panel
+## Goals: Reading the Drafting Progress Panel
 
-The panel on Where was I? starts with a heading in slanted purple type: the month's name, or your push's name (or *Your writing push* if you left the name empty). Under it is a sentence about today. During a push it names today's share of the push, such as *Today's share of Fall Draft is 1,743 words. You've written 600.*; on an ordinary day with an everyday goal it reads *Today, 74 words of your 500.* During a push with a word goal comes **Push Progress**, and under it a few figures in plain numbers.
+The panel on Where Was I? starts with a heading in slanted purple type: the month's name, or your push's name (or *Your writing push* if you left the name empty). Under it is a sentence about today. During a push it names today's share of the push, such as *Today's share of Fall Draft is 1,743 words. You've written 600.*; on an ordinary day with an everyday goal it reads *Today, 74 words of your 500.* During a push with a word goal comes **Push Progress**, and under it a few figures in plain numbers.
 
-The panel is about your writing days and your push. Where you are in the story itself is a different measure, **your Book Map**, at the top of Where was I? (see [Where was I? Your Book Map](#where-was-i-your-book-map)). The two are kept apart on purpose.
+The panel is about your writing days and your push. Where you are in the story itself is a different measure, **your Book Map**, at the top of Where Was I? (see [Where Was I? Your Book Map](#where-was-i-your-book-map)). The two are kept apart on purpose.
 
 ### Goals: Push Progress
 
@@ -89,7 +89,7 @@ The panel is about your writing days and your push. Where you are in the story i
 
 **Example.** On day 12 of a 50,000-word push called *Fall Draft* you have written 19,600 words in the push. The purple line runs from the left edge past *a quarter* and stops at your pink dot 39% of the way along, with *halfway* waiting in pencil ahead. Behind the dot are nine small ticks for the days you wrote and a little wingback chair where you took your rest day on the 7th. The 4th has no tick: you didn't write, and the line simply goes on. (Fall Draft and its 50,000 words are only an example: a push can have any name, any length and any dates.)
 
-### Goals: pointing at a day
+### Goals: Pointing at a Day
 
 Point at a day's tick or a wingback chair to see that day's exact story, for example:
 
@@ -99,19 +99,19 @@ Point at a day's tick or a wingback chair to see that day's exact story, for exa
 
 A screen reader reads every day of the push this way, in order, whether or not the day has a mark.
 
-### Goals: the figures under Push Progress
+### Goals: The Figures Under Push Progress
 
 | Figure | What it says | When it shows |
 | --- | --- | --- |
-| **So far** (or **October so far**, without a push) | Words written in this push or this month, and "of" the push's goal | Except before a push begins |
-| **To finish on time** | About how many words a day you need from here, and how many days are left, today included | During a push with a word goal |
-| **Against the plan** | How far ahead or behind you are, counted to the end of yesterday | During a push, when you are 50 or more words ahead or behind |
-| **Days in a row** | How many days in a row you have written | Except before a push begins |
-| **The whole book** | Every word in the manuscript, and "of" your target length if you set one | When there is no push. During a push, your book's total is shown with your Book Map, at the top of the page |
+| **So Far** (or **October so far**, without a push) | Words written in this push or this month, and "of" the push's goal | Except before a push begins |
+| **To Finish on Time** | About how many words a day you need from here, and how many days are left, today included | During a push with a word goal |
+| **Against the Plan** | How far ahead or behind you are, counted to the end of yesterday | During a push, when you are 50 or more words ahead or behind |
+| **Days in a Row** | How many days in a row you have written | Except before a push begins |
+| **The Whole Book** | Every word in the manuscript, and "of" your target length if you set one | When there is no push. During a push, your book's total is shown with your Book Map, at the top of the page |
 
-Each is explained in full below. Under the figures, during a push, are **Set a lighter day** and the link to close the door.
+Each is explained in full below. Under the figures, during a push, are **Set a Lighter Day** and the link to close the door.
 
-## Goals: a writing push, such as November
+## Goals: A Writing Push, Such as November
 
 **What it is.** A **writing push** is a stretch of days with a word goal. The classic is November and 50,000 words, the challenge many writers take on each year. You can make a push of any length, such as a two-week retreat or a spring quarter.
 
@@ -119,39 +119,39 @@ Each is explained in full below. Under the figures, during a push, are **Set a l
 
 **Do you need it?** Only for a stretch with a target. You can have an everyday goal and a push at once: the push's daily goal applies on the push's days, and the everyday goal the rest of the time.
 
-### Goals: setting up a November push
+### Goals: Setting Up a November Push
 
-1. Click **Settings** on the right edge of the window, then the page tab **2 Goals and focused efforts**.
-2. Find the section **A writing push**. Under **Plan a writing push**, click **November, 50,000 words**. Story Canon fills in **Name it** *November*, **First day** November 1, **Last day** November 30, **Words to write in it** 50,000, and ticks **This push has a real deadline**, because November ends when November ends. (The other choices are **30 days from today**, which starts at 30,000 words, and **My own dates**.)
+1. Click **Settings** on the right edge of the window, then the page tab **2 Goals and Focused Efforts**.
+2. Find the section **A Writing Push**. Under **Plan a writing push**, click **November, 50,000 Words**. Story Canon fills in **Name It** *November*, **First Day** November 1, **Last Day** November 30, **Words to Write in It** 50,000, and ticks **This push has a real deadline**, because November ends when November ends. (The other choices are **30 days from today**, which starts at 30,000 words, and **My Own Dates**.)
 3. Change anything you like.
 4. Read the line under the boxes: *That is about 1,667 words a day for 30 days.* That is your daily goal on the push's days only. The rest of the time, your everyday goal applies.
-5. Click **Save settings** at the bottom of the window.
+5. Click **Save Settings** at the bottom of the window.
 
-A push that has not started yet can be taken away with **Don't plan this push**. Once a push is running, it holds until it ends: you can change it, pause it or end it early, but a new push never starts on top of it (see [Goals: changing, pausing or ending a push](#goals-changing-pausing-or-ending-a-push)).
+A push that has not started yet can be taken away with **Don't Plan This Push**. Once a push is running, it holds until it ends: you can change it, pause it or end it early, but a new push never starts on top of it (see [Goals: Changing, Pausing or Ending a Push](#goals-changing-pausing-or-ending-a-push)).
 
-### Goals: before the push starts
+### Goals: Before the Push Starts
 
-Where was I? starts showing the push **two weeks before its first day**, so you can see it coming. The heading says **November**, and the panel says *November starts on November 1. 50,000 words in 30 days is about 1,667 a day.* Under it: *Today, 74 words. The line below fills in once November begins.* Today's words still count toward your everyday goal, if you have one.
+Where Was I? starts showing the push **two weeks before its first day**, so you can see it coming. The heading says **November**, and the panel says *November starts on November 1. 50,000 words in 30 days is about 1,667 a day.* Under it: *Today, 74 words. The line below fills in once November begins.* Today's words still count toward your everyday goal, if you have one.
 
-This is the time to set any lighter or rest days you already know about (see [Goals: lighter days and rest days](#goals-lighter-days-and-rest-days)) and to decide whether to close the door for the month (see [Goals: door closed](#goals-door-closed)).
+This is the time to set any lighter or rest days you already know about (see [Goals: Lighter Days and Rest Days](#goals-lighter-days-and-rest-days)) and to decide whether to close the door for the month (see [Goals: Door Closed](#goals-door-closed)).
 
-### Goals: during the push
+### Goals: During the Push
 
 From November 1, Push Progress measures November's 50,000 words, and every figure is about the push. The sentence at the top changes with the day:
 
 - *Today, 600 words of your 1,743.* while you are working toward today's goal.
-- *Today, 1,800 words of your 1,743. The day's goal is met.* once you reach it. **To finish on time** then switches to what the days after today need.
+- *Today, 1,800 words of your 1,743. The day's goal is met.* once you reach it. **To Finish on Time** then switches to what the days after today need.
 - *Today is a rest day you set.* on a rest day, with *You wrote 412 words anyway, and they all count.* if you did.
 
-### Goals: after the push ends
+### Goals: After the Push Ends
 
-For a week after the last day, the panel shows the push's **recap** in place of Push Progress: the manuscript lying on the desk, *You wrote 51,204 words.* in the coach's pen, *That's this: 205 pages that did not exist on the first day of November.*, how many days you wrote and your biggest day, and the push's full shelf of books with its bookend. If no words went down in the push, it says so plainly and kindly, and nothing more. After that week, the panel goes back to the current month. On page **4 The shelf**, the push closes into one book on the shelf of finished pushes (see [Where was I? The shelf](#where-was-i-the-shelf)).
+For a week after the last day, the panel shows the push's **recap** in place of Push Progress: the manuscript lying on the desk, *You wrote 51,204 words.* in the coach's pen, *That's this: 205 pages that did not exist on the first day of November.*, how many days you wrote and your biggest day, and the push's full shelf of books with its bookend. If no words went down in the push, it says so plainly and kindly, and nothing more. After that week, the panel goes back to the current month. On page **4 The Shelf**, the push closes into one book on the shelf of finished pushes (see [Where Was I? The Shelf](#where-was-i-the-shelf)).
 
-## Goals: changing, pausing or ending a push
+## Goals: Changing, Pausing or Ending a Push
 
 **What it is.** A push is a promise: these days, these words. So while a push is running, Settings shows it under *The push you're in* and offers three things, and only three:
 
-- **Change it.** Edit its name, its last day, its words, or whether it has a real deadline, and press **Save settings**. It stays the same push; fixing a typo in its name never makes a second book on your shelf.
+- **Change it.** Edit its name, its last day, its words, or whether it has a real deadline, and press **Save Settings**. It stays the same push; fixing a typo in its name never makes a second book on your shelf.
 - **Pause it.** Step away for a while, and come back on a day you choose.
 - **End it early.** Close it honestly when it can't go on.
 
@@ -161,58 +161,58 @@ There is no button to start another push while one is running. That is on purpos
 
 **How to pause:**
 
-1. Open **Settings**, page **2 Goals and focused efforts**, and find *The push you're in*.
-2. Click **Pause this push**. A slip in the coach's pen opens: *Stepping away is allowed. Coming back is the promise. Pick the day you'll be back.*
-3. Set **Back on**, the day you'll return. A pause always has a return day; you can come back sooner, and an open-ended pause tends to become a quiet ending.
+1. Open **Settings**, page **2 Goals and Focused Efforts**, and find *The push you're in*.
+2. Click **Pause This Push**. A slip in the coach's pen opens: *Stepping away is allowed. Coming back is the promise. Pick the day you'll be back.*
+3. Set **Back On**, the day you'll return. A pause always has a return day; you can come back sooner, and an open-ended pause tends to become a quiet ending.
 4. Under **When you come back**, choose what happens to the last day. **Move the last day out by the days I pause** keeps the full length you promised yourself; the slip shows the new last day so you can see it. **Keep the last day** leaves the end where it is and shares the words left over the days that remain. If the push has a real deadline, keeping the last day is chosen for you, and the other choice reads **Move the last day anyway**.
-5. Click **Pause until** (the day). It takes effect at once.
+5. Click **Pause Until** (the day). It takes effect at once.
 
-**While a push is paused:** there is no daily goal, the coach stays quiet, and the Today page says *(Name) is paused until (day). Nothing is asked of you today.*, with a book lying across Push Progress where you stopped. Anything you write still counts toward the push, as a bonus, never a debt. On the day you come back, the coach leaves one welcome-back note. To come back sooner, click **Come back now** on the Today page or in Settings; if the pause had moved the last day out, the days you didn't use come off again.
+**While a push is paused:** there is no daily goal, the coach stays quiet, and the Today page says *(Name) is paused until (day). Nothing is asked of you today.*, with a book lying across Push Progress where you stopped. Anything you write still counts toward the push, as a bonus, never a debt. On the day you come back, the coach leaves one welcome-back note. To come back sooner, click **Come Back Now** on the Today page or in Settings; if the pause had moved the last day out, the days you didn't use come off again.
 
 **On your shelf,** each paused day is a book lying on its side, stacked one on another, with *paused 4 days* pencilled above. The stack grows about two books high and then keeps the true count beside it. It is meant to be seen.
 
 **How to end a push early:**
 
-1. In *The push you're in*, click **End this push early**.
-2. The slip asks you to mean it: *Only end it if you need to. Needing a few days off is what a pause is for.* Click **Yes, end this push**, **Keep going**, or **Pause it instead**.
+1. In *The push you're in*, click **End This Push Early**.
+2. The slip asks you to mean it: *Only end it if you need to. Needing a few days off is what a pause is for.* Click **Yes, End This Push**, **Keep Going**, or **Pause It Instead**.
 
 An ended push goes to your Finished shelf as it stands, marked plainly, for example *Ended early, day 6 of 14: 1,240 of 5,000 words.* Every word stays in your book. Settings then shows *(Name) ended early (day).* and the starting points for your next push.
 
-**Planning your next push.** While a push is running, click **Plan your next push** to set the one that follows. It must begin after the current push ends, and it starts by itself on its first day; the push before it goes to your Finished shelf. **Don't plan a next push** takes it away again.
+**Planning your next push.** While a push is running, click **Plan Your Next Push** to set the one that follows. It must begin after the current push ends, and it starts by itself on its first day; the push before it goes to your Finished shelf. **Don't Plan a Next Push** takes it away again.
 
 **A push that starts partway through a day** counts only from the moment it starts. If you end a push early in the morning and start a new one in the afternoon, the morning's words stay with the push they were written for.
 
 **The common mistake** is ending a push when what you need is a pause. If you mean to come back, pause. An early end is for a push that is truly over: the plan changed, the book changed, or life did.
 
-**Example.** On day 6 of a 14-day push called *Third Push*, a work deadline swallows your week. You click **Pause this push**, set **Back on** for Thursday, keep **Move the last day out** (the slip says it would end November 16), and pause. For three days the Today page asks nothing. On Wednesday you have a quiet hour and write 300 words; they count. On Thursday the coach says *Welcome back*, and your shelf shows a short stack of three books on their sides between day 5 and today.
+**Example.** On day 6 of a 14-day push called *Third Push*, a work deadline swallows your week. You click **Pause This Push**, set **Back On** for Thursday, keep **Move the last day out** (the slip says it would end November 16), and pause. For three days the Today page asks nothing. On Wednesday you have a quiet hour and write 300 words; they count. On Thursday the coach says *Welcome back*, and your shelf shows a short stack of three books on their sides between day 5 and today.
 
-## Goals: the push coach
+## Goals: The Push Coach
 
-**What it is.** During a writing push, the **Today** page of Where was I? carries a coach: a short section above your drafting progress that helps you through the push, not just counts it. Tracking tells you where you are. The coach helps you keep going. It works for a push of any length, from a few days to a year.
+**What it is.** During a writing push, the **Today** page of Where Was I? carries a coach: a short section above your drafting progress that helps you through the push, not just counts it. Tracking tells you where you are. The coach helps you keep going. It works for a push of any length, from a few days to a year.
 
 **What it shows.**
 
 - **The day,** with your push's own name: *November, day 9 of 30*, or before the push, *November starts in 5 days*.
 - **A note for the day,** on a slip of paper in plum: its heading in the coach's handwriting, the same pen that writes the beats on your Book Map, and its sentences in Caslon italic. A heading and a few sentences, chosen for where you are in the push or for what just happened. Where a note teaches a craft idea, a line under it credits the teacher it comes from, such as *From Stephen King, On Writing.* The notes are written in Story Canon's own words; nothing is quoted.
 - **A line about a writer, about writing, or just for fun.** *About a writer* tells how a real novelist worked or kept going. *About writing* is a true, encouraging fact about how books get made. *Just for fun* is a light, true fact for days your brain needs a rest, mostly about words and books. Every one comes from a checked source.
-- **Where you are in the book.** The beat your next unwritten scene sits at, with one line from your beat sheet about what that beat asks.
+- **Where You Are in the book.** The beat your next unwritten scene sits at, with one line from your beat sheet about what that beat asks.
 - **A milestone** when you cross one: the first tenth of your goal, a quarter, halfway, three quarters, ninety percent, and the goal itself. Milestones are shares of the push, not of the book, so none of them names a beat: a push may be a whole short novel or one stretch of a long one. A milestone is written at the top of the coach's note, in the same pen. A milestone stays on the page the day after, so you don't miss it.
 - **Your pace, in plain numbers.** Ahead, behind or on pace against an even share of the push, what today asks, and how much of it is still to go. If you have run sprints on this computer, it also says how many sprints that is at your own sprint pace. It never scolds: being behind is already spread over the days left.
 - **Next milestone,** with how many words to go, in a small line under the day. How far along you are is drawn just below the coach, on Push Progress.
-- **I'm stuck.** Click it and the coach hands you the next scene card you haven't written, in story order, with what the scene must do, its turn and its conflict if you filled them in, and one question to start on. **Write this scene** opens the page.
+- **I'm stuck.** Click it and the coach hands you the next scene card you haven't written, in story order, with what the scene must do, its turn and its conflict if you filled them in, and one question to start on. **Write This Scene** opens the page.
 - **Turn off the coach,** if you'd rather work without it. You can turn it back on in Settings.
 
-### Goals: how the coach chooses
+### Goals: How the Coach Chooses
 
 **By phase, not by day number.** Every push moves through the same phases, however long it is: the first day, early momentum, the first slump when the excitement fades, the middle, rising pressure, the dark stretch, the home stretch, the day before the last, and the last day. The coach works out the phase from how far through the push you are, so a nine-day push and a hundred-day push both get a beginning, a middle and an end. In the two weeks before a push, the notes help you get ready; for a week after it, they help you rest and come back to the draft, beside a recap of your total, the days you wrote, and your biggest day.
 
-**What happened comes first.** On some days, a note about what you just did takes the day's place: coming back after a day or more away, the day after your biggest day so far, a long run of days in a row, a rest day you set, being well behind, or being well ahead. The first and last days always keep their own notes.
+**What Happened comes first.** On some days, a note about what you just did takes the day's place: coming back after a day or more away, the day after your biggest day so far, a long run of days in a row, a rest day you set, being well behind, or being well ahead. The first and last days always keep their own notes.
 
 **No repeats.** There are well over a hundred notes and more than a hundred facts. The coach remembers what it has shown you on this computer, across every push and every novel, and shows something new until it has shown everything of that kind. Only then does it come back around, starting with what you saw longest ago. The note and the line are chosen once a day, so the page says the same thing all day.
 
 **Just for fun, on purpose.** The light line comes on rest days, the day after a big day, and every third day or so. The other days alternate between writers and writing.
 
-**Your own notes.** On page **2 Goals and focused efforts** of Settings, under **Coach me through the push**, type notes of your own, one per line: a line that keeps you going, something a mentor told you, why this book matters. Click **Save my notes**. They mix in with the coach's notes on about one ordinary day in four, headed *In your own words*. They are kept on this computer and come with this novel to your other computer.
+**Your own notes.** On page **2 Goals and Focused Efforts** of Settings, under **Coach me through the push**, type notes of your own, one per line: a line that keeps you going, something a mentor told you, why this book matters. Click **Save My Notes**. They mix in with the coach's notes on about one ordinary day in four, headed *In your own words*. They are kept on this computer and come with this novel to your other computer.
 
 **Where your sprint pace comes from.** Each sprint you finish on a computer is remembered on that computer: how many minutes, and how many words. The coach divides one by the other. It's an estimate for planning, never a target.
 
@@ -222,9 +222,9 @@ An ended push goes to your Finished shelf as it stands, marked plainly, for exam
 
 **The common mistake** is treating the notes as rules. They are encouragement and craft reminders, not instructions. If a note doesn't fit your day, write anyway. And if the next scene the coach hands you isn't the one you want to write, skip ahead.
 
-**Example.** It's day 8 of November, and yesterday you wrote nothing. The coach opens with a note about coming back after a day away, and under it, *About a writer*, a line about a novelist who wrote in the early mornings before a day job. The pace line reads *You are 2,100 words behind an even pace. That is already spread over the 23 days left, so today asks 1,758. At your sprint pace, about 640 words in 30 minutes, that is 3 sprints.* *Where you are in the book* says your next scene sits at **Bad Guys Close In**. You click **I'm stuck**. It offers *The ledger*, with the question *What does your viewpoint character expect to happen here, and what happens instead?* You click **Write this scene** and start a sprint.
+**Example.** It's day 8 of November, and yesterday you wrote nothing. The coach opens with a note about coming back after a day away, and under it, *About a writer*, a line about a novelist who wrote in the early mornings before a day job. The pace line reads *You are 2,100 words behind an even pace. That is already spread over the 23 days left, so today asks 1,758. At your sprint pace, about 640 words in 30 minutes, that is 3 sprints.* *Where you are in the book* says your next scene sits at **Bad Guys Close In**. You click **I'm Stuck**. It offers *The ledger*, with the question *What does your viewpoint character expect to happen here, and what happens instead?* You click **Write This Scene** and start a sprint.
 
-## Goals: catch-up math, or how a short day is shared
+## Goals: Catch-up Math, or How a Short Day Is Shared
 
 **What it is.** During a push, each day's goal is **an even share of what is still left**. Story Canon takes the words still to write, sets aside the days you have set yourself, and divides the rest evenly over the days that remain, today included.
 
@@ -245,43 +245,43 @@ An ended push goes to your Finished shelf as it stands, marked plainly, for exam
 | November 6 | 0 | 1,670 | A day with no words |
 | November 7 | 1,500 | 1,740 | November 6's 1,670 words, shared over 24 days, added about 70 to each |
 
-By the morning of November 13, you have written 18,630 words in twelve days. 31,370 are left, over 18 days counting today, so the panel says *Today, 0 words of your 1,743.* and **To finish on time** says *about 1,743 a day, 18 days left*.
+By the morning of November 13, you have written 18,630 words in twelve days. 31,370 are left, over 18 days counting today, so the panel says *Today, 0 words of your 1,743.* and **To Finish on Time** says *about 1,743 a day, 18 days left*.
 
 **The common mistake** is trying to make up a short day the very next day. The math already spreads it out. Write today's number, not yesterday's and today's.
 
-## Goals: lighter days and rest days
+## Goals: Lighter Days and Rest Days
 
 November has days when 1,667 words won't happen: a late shift, a birthday, Thanksgiving. Story Canon lets you plan for them ahead of time, so they are part of the plan instead of a hole in it.
 
 **What it is.** A **set day** is a day in your push whose goal you choose yourself. A **lighter day** has a smaller number, such as 300. A **rest day** has zero. You can also set a **bigger day**, such as 3,000 for a free Saturday. On a set day, your number is that day's goal, and meeting it counts as meeting the day.
 
-**Where it is.** On Where was I?, under the progress figures, the link **Set a lighter day**. It appears only with a push that has a word goal, from two weeks before it starts until its last day.
+**Where it is.** On Where Was I?, under the progress figures, the link **Set a Lighter Day**. It appears only with a push that has a word goal, from two weeks before it starts until its last day.
 
 **How to set a day.**
 
-1. Click **Set a lighter day**. A row opens with **Day**, **Words**, **Set it**, **Make it a rest day** and **Cancel**, and a gray line: *That day's goal becomes your number, and the days you have not set share the difference. Nothing is held against you.*
+1. Click **Set a Lighter Day**. A row opens with **Day**, **Words**, **Set It**, **Make It a Rest Day** and **Cancel**, and a gray line: *That day's goal becomes your number, and the days you have not set share the difference. Nothing is held against you.*
 2. In **Day**, choose the date. You can choose any day from today (or from the push's first day, before it starts) to its last day.
-3. Either type the words in **Words** (it starts at 500) and click **Set it**, or click **Make it a rest day**.
+3. Either type the words in **Words** (it starts at 500) and click **Set It**, or click **Make It a Rest Day**.
 
-The day you set now appears in a list under the figures, such as *November 26: 300 words* or *November 27: rest day*, each with a **Clear** link that puts it back to an ordinary day. The list shows the set days from today on. Once a rest day you set has passed, Push Progress marks it with a small wingback chair; pointing at any day says whether it was a day you set. **To finish on time** adds *counting the days you set*.
+The day you set now appears in a list under the figures, such as *November 26: 300 words* or *November 27: rest day*, each with a **Clear** link that puts it back to an ordinary day. The list shows the set days from today on. Once a rest day you set has passed, Push Progress marks it with a small wingback chair; pointing at any day says whether it was a day you set. **To Finish on Time** adds *counting the days you set*.
 
-**What happens to the difference.** The days you have not set share it. In the worked example, on November 13 you set November 26 to 300 and November 27 as a rest day. Those two days now carry 300 words instead of about 3,486, so the other 16 days share the rest: today's goal rises from 1,743 to 1,942.
+**What Happens to the difference.** The days you have not set share it. In the worked example, on November 13 you set November 26 to 300 and November 27 as a rest day. Those two days now carry 300 words instead of about 3,486, so the other 16 days share the rest: today's goal rises from 1,743 to 1,942.
 
 **Why plan ahead.** Spread over sixteen days, the two lighter days cost about 200 words each. Left until the day itself, they would arrive as a sudden gap at the end of the month.
 
 **The common mistake** is waiting until the bad day to admit it. If you know Thanksgiving will be a 300-word day, set it now. The other days absorb it a little at a time.
 
-**Example.** The Port Ellery library has asked you to give a talk on November 14, and family visits on November 22 and 23. On November 1 you set the 14th to 500, and the 22nd and 23rd as rest days. Your daily goal for the other days rises from 1,667 to 1,834, and pointing at those days says they are days you set. On the 22nd, the panel says *Today is a rest day you set.*, your **Days in a row** stays unbroken, and afterwards a little wingback chair sits on the line where you rested.
+**Example.** The Port Ellery library has asked you to give a talk on November 14, and family visits on November 22 and 23. On November 1 you set the 14th to 500, and the 22nd and 23rd as rest days. Your daily goal for the other days rises from 1,667 to 1,834, and pointing at those days says they are days you set. On the 22nd, the panel says *Today is a rest day you set.*, your **Days in a Row** stays unbroken, and afterwards a little wingback chair sits on the line where you rested.
 
-### Goals: when set days leave words with nowhere to go
+### Goals: When Set Days Leave Words With Nowhere to Go
 
-If you set so many days so low that the remaining words have no day left to be written in, **To finish on time** says so plainly: *Your set days leave 2,400 words with no day to write them. Raise a set day or clear one.* Click **Clear** beside a set day, or set it again with a bigger number.
+If you set so many days so low that the remaining words have no day left to be written in, **To Finish on Time** says so plainly: *Your set days leave 2,400 words with no day to write them. Raise a set day or clear one.* Click **Clear** beside a set day, or set it again with a bigger number.
 
 If your set days already cover everything left, it says *Your set days cover what is left.* On a day you have not set, the top line then says *Your set days cover what is left, so today is yours to spend.*
 
-## Goals: against the plan, ahead or behind
+## Goals: Against the Plan, Ahead or Behind
 
-**What it is.** **Against the plan** compares what you have written with what an even pace would have given you, **up to the end of yesterday**. It says *1,374 behind, spread over the days ahead* or *620 ahead*.
+**What it is.** **Against the Plan** compares what you have written with what an even pace would have given you, **up to the end of yesterday**. It says *1,374 behind, spread over the days ahead* or *620 ahead*.
 
 **How it is counted.** The plan as it stood on the first day: the push's goal divided evenly over its days (1,667 a day for November). A past day you set counts as your number, so a rest day is never held against you; what it left undone is shared by the other days, so a real gap still shows. Days you set ahead of time never change this figure.
 
@@ -289,11 +289,11 @@ If your set days already cover everything left, it says *Your set days cover wha
 
 **In the worked example:** twelve days at 1,667 is 20,004 words; you wrote 18,630; so *1,374 behind*. Today isn't counted yet, because today isn't over.
 
-**How to use it.** As information, not a verdict. *Behind* doesn't mean you need one big day; **To finish on time** has already spread it over the days ahead. *Ahead* means you have earned a lighter day, if you want one.
+**How to use it.** As information, not a verdict. *Behind* doesn't mean you need one big day; **To Finish on Time** has already spread it over the days ahead. *Ahead* means you have earned a lighter day, if you want one.
 
-## Goals: days in a row
+## Goals: Days in a Row
 
-**What it is.** **Days in a row** is how many days in a row, up to today, you have written at least one word.
+**What it is.** **Days in a Row** is how many days in a row, up to today, you have written at least one word.
 
 - **Today is still open.** If you haven't written yet today, the count runs up to yesterday, and doesn't drop to zero until today ends with no words.
 - **A rest day you set never breaks the run.** It doesn't add a day either; it just doesn't count against you.
@@ -303,21 +303,21 @@ If your set days already cover everything left, it says *Your set days cover wha
 
 **The common mistake** is writing ten words at 11:55 at night to keep the run alive, every night. If that is what keeps you coming back, fine. If it starts to feel like a chore, set a rest day instead.
 
-## Goals: the whole book and your target length
+## Goals: The Whole Book and Your Target Length
 
-**The whole book** is every word in your manuscript right now, in every scene that isn't deleted. Unlike the day counts, it includes words you brought in, restored or accepted from an editor. Notes for later aren't counted.
+**The Whole Book** is every word in your manuscript right now, in every scene that isn't deleted. Unlike the day counts, it includes words you brought in, restored or accepted from an editor. Notes for later aren't counted.
 
 To see it as "of" a target, such as *52,310 of 80,000 words*:
 
-1. Open **Settings** and click the page tab **1 This novel**.
-2. In the first section, type a number in **Target length in words (optional)**.
-3. Click **Save settings**.
+1. Open **Settings** and click the page tab **1 This Novel**.
+2. In the first section, type a number in **Target Length in Words (Optional)**.
+3. Click **Save Settings**.
 
 The Binder in the Writing Room shows the same total and target at its top.
 
 **Why both numbers.** The push measures your writing days; the whole book measures the book. In November, the first matters more. In March, when you are deciding whether the book is too long, the second does.
 
-## Goals: sprints
+## Goals: Sprints
 
 **What it is.** A **sprint** is a stretch of focused writing against a clock. While it runs, everything but the page goes away.
 
@@ -325,102 +325,102 @@ The Binder in the Writing Room shows the same total and target at its top.
 
 **Do you need it?** No, but on a November day it is often the easiest way to get the number down: two 30-minute sprints are most of a day's goal for many writers.
 
-### Goals: starting a sprint
+### Goals: Starting a Sprint
 
 1. In the Writing Room, click **Sprint** above the page. A box opens, headed **Sprint**.
 2. Choose **15 minutes**, **30 minutes** or **60 minutes**, or type a number from 1 to 240 in **Other**.
-3. Leave **Fill the whole screen** ticked for the window to fill the screen, or untick it to keep the window as it is.
-4. Click **Start the sprint** (or press **Enter** in the Other box). **Cancel** or **Esc** closes the box.
+3. Leave **Fill the Whole Screen** ticked for the window to fill the screen, or untick it to keep the window as it is.
+4. Click **Start the Sprint** (or press **Enter** in the Other box). **Cancel** or **Esc** closes the box.
 
 The cursor goes straight to the end of the page, so the first words you type land in the scene. Story Canon remembers your length and screen choice for next time. If no scene was open, the sprint opens the one you would get from **The Writing Room** tab.
 
-### Goals: during a sprint
+### Goals: During a Sprint
 
 Gone: the Binder, the scene plan, the links above the page, the tabs, the Story Strip across the top, the header (with the Saved indicator and the Capture button), most notices, the word line under the page, and red spelling underlines. Keys that lead away from the page (**Ctrl+K** for Search, **Ctrl+Shift+W** for Return to Writing, **F1** for Help) do nothing until the sprint ends.
 
 Still there:
 
-- **A small, faint clock** in the bottom right corner, in slanted type: *30 min*, then *Under a minute*. Click it to show **Pause** and **End the sprint**. While paused, it says *Paused* and the time left; click it and choose **Resume**.
+- **A small, faint clock** in the bottom right corner, in slanted type: *30 min*, then *Under a minute*. Click it to show **Pause** and **End the Sprint**. While paused, it says *Paused* and the time left; click it and choose **Resume**.
 - **Ctrl+Shift+N** still opens Capture, for a thought that will not wait.
 - **A save problem** is the one thing that breaks the quiet: if your writing can't be saved, a warning appears beside the clock.
 - **A notice about newer work from your other computer**, if you write on more than one, because ignoring it would cost you later.
 
-### Goals: when the time is up
+### Goals: When the Time Is Up
 
 Nothing stops you mid-sentence. A note appears at the bottom: **Time.** *(N) words in (N) minutes. Finish your sentence; nothing has stopped.* Then choose:
 
-- **Keep going**: the page stays quiet, with no clock. The corner says *Still writing*; click it and choose **Done** when you finish, and a last note gives your count for the whole sprint.
-- **Another sprint**: opens the sprint box again.
+- **Keep Going**: the page stays quiet, with no clock. The corner says *Still writing*; click it and choose **Done** when you finish, and a last note gives your count for the whole sprint.
+- **Another Sprint**: opens the sprint box again.
 - **Done**: ends the sprint and brings everything back.
 
-If you end a sprint early with **End the sprint**, the note says **Sprint over.** with your count, and offers **Another sprint** and **Done**.
+If you end a sprint early with **End the Sprint**, the note says **Sprint over.** with your count, and offers **Another Sprint** and **Done**.
 
 **How the count works.** The count is every word you typed during the sprint, across every scene, minus what you cut, saved first so your last words count. If you cut more than you wrote, it says *You cut (N) words this sprint. That is writing too.* If you wrote nothing, it says *Time with the page counts too.* Sprint words count toward your day like any others.
 
 **The common mistake** is choosing 60 minutes on a tired day and feeling beaten at minute 20. On a hard day, choose 15. A small sprint you finish beats a big one you abandon.
 
-**Example.** It is November 8 and your goal is 1,750. After supper you click **Sprint**, choose **30 minutes**, and click **Start the sprint**. Marisol rows out to the reef where the boat was found. The clock says *Under a minute*, then the note says *Time. 912 words in 30 minutes.* You click **Another sprint**, and the second one takes you past the day's goal.
+**Example.** It is November 8 and your goal is 1,750. After supper you click **Sprint**, choose **30 minutes**, and click **Start the Sprint**. Marisol rows out to the reef where the boat was found. The clock says *Under a minute*, then the note says *Time. 912 words in 30 minutes.* You click **Another Sprint**, and the second one takes you past the day's goal.
 
 **Focus or a sprint?** **Focus** in the Writing Room hides everything too, but has no clock and no end (see [Writing Room: Focus](#writing-room-focus)). A sprint has a clock and a count at the end.
 
-## Goals: door closed
+## Goals: Door Closed
 
-**What it is.** **Door closed** is a setting that stops Story Canon from judging your draft until a day you choose. The phrase is Stephen King's: the first draft is written with the door closed, for you alone, and the door opens for revision.
+**What it is.** **Door Closed** is a setting that stops Story Canon from judging your draft until a day you choose. The phrase is Stephen King's: the first draft is written with the door closed, for you alone, and the door opens for revision.
 
 **What waits while the door is closed:**
 
 - No red spelling underlines on the page.
-- No echoes, watch words or long sentences in **Read it back** (reading aloud still works).
+- No echoes, watch words or long sentences in **Read It Back** (reading aloud still works).
 - No story review or misspelled names in Narrative Zoom.
 - The Sounding Board stays quiet about problems unless you ask. <!--ai-line-->
 - The *Ctrl+Shift+L leaves a note for later* reminder under the page is hidden.
 
-Your plans, notes, search and reading aloud all stay. Anything that waits shows a **Look anyway** link, so you can still check something on purpose.
+Your plans, notes, search and reading aloud all stay. Anything that waits shows a **Look Anyway** link, so you can still check something on purpose.
 
 **Why pair it with a push.** A push is about getting words down. Judging them is a different kind of attention, and it pulls you into fixing. Closing the door for the push keeps the two apart.
 
-**How to close it from Where was I?.**
+**How to close it from Where Was I?.**
 
-1. Under your push's figures, find the link **Close the door through November 30** (it always names your push's last day).
+1. Under your push's figures, find the link **Close the Door Through November 30** (it always names your push's last day).
 2. Click it.
 
 The link is replaced by *The door is closed through November 30. Nothing judges the draft until then.* It takes effect at once; there is nothing to save.
 
 **How to close it from Settings, with or without a push.**
 
-1. Open **Settings**, click the page tab **2 Goals and focused efforts**, and find the section **Door closed**.
+1. Open **Settings**, click the page tab **2 Goals and Focused Efforts**, and find the section **Door Closed**.
 2. In **Keep it closed through**, choose a day. It suggests your push's last day, or a day thirty days from now.
-3. Click **Close the door**.
+3. Click **Close the Door**.
 
-**To open it early, or choose another day,** open the same section. It says *The door is closed through November 30.* with **Change the day** (choose a date, then **Save**) and **Open the door now**. These take effect at once too, without **Save settings**. The door opens by itself the day after the date you chose.
+**To open it early, or choose another day,** open the same section. It says *The door is closed through November 30.* with **Change the Day** (choose a date, then **Save**) and **Open the Door Now**. These take effect at once too, without **Save Settings**. The door opens by itself the day after the date you chose.
 
-**The common mistake** is opening the door "just to fix one typo" on day four. That one typo leads to rereading Chapter 1. Use **Look anyway** for the single thing you need, and leave the door closed.
+**The common mistake** is opening the door "just to fix one typo" on day four. That one typo leads to rereading Chapter 1. Use **Look Anyway** for the single thing you need, and leave the door closed.
 
-## Goals: notes from the road
+## Goals: Notes From the Road
 
-November doesn't only happen at the desk. If you write on more than one computer and have turned on sharing (see [Settings and your other computers](#settings-and-your-other-computers)), each novel gets its own notes file in your shared folder. You can dictate into it from your phone, in Word, one note to a paragraph.
+November doesn't only happen at the desk. If you write on more than one computer and have turned on sharing (see [Settings and Your Other Computers](#settings-and-your-other-computers)), each novel gets its own notes file in your shared folder. You can dictate into it from your phone, in Word, one note to a paragraph.
 
-When Story Canon has the novel open, each new paragraph arrives as a captured thought, waiting under **Thoughts waiting to be sorted** on Where was I? (page **2 Still open**), usually within a minute of the file syncing, and a message says *A note from the road came in.* During a sprint that message waits, so the quiet isn't broken; the note still arrives.
+When Story Canon has the novel open, each new paragraph arrives as a captured thought, waiting under **Thoughts Waiting to Be Sorted** on Where Was I? (page **2 Still Open**), usually within a minute of the file syncing, and a message says *A note from the road came in.* During a sprint that message waits, so the quiet isn't broken; the note still arrives.
 
-**How it fits a push.** A note from the road is a thought, not manuscript, so it never counts toward your day's words. Use it for the line about the fog over Port Ellery that comes to you in the car, then write it into the scene when you sit down. Where to find the file and how to dictate into it are in [Settings and your other computers](#settings-and-your-other-computers).
+**How it fits a push.** A note from the road is a thought, not manuscript, so it never counts toward your day's words. Use it for the line about the fog over Port Ellery that comes to you in the car, then write it into the scene when you sit down. Where to find the file and how to dictate into it are in [Settings and Your Other Computers](#settings-and-your-other-computers).
 
-## Goals: a November, day by day
+## Goals: A November, Day by Day
 
 Here is how the pieces fit together over one month of *The Keeper of Gull Point*.
 
-**October 18.** You open **Settings**, click **November, 50,000 words** under **Plan a writing push**, keep November and 50,000, and click **Save settings**. On Where was I?, a **November** panel appears: *November starts on November 1. 50,000 words in 30 days is about 1,667 a day.* You know Thanksgiving week will be hard, so you click **Set a lighter day** and set November 26 to 300 and November 27 as a rest day. You click **Close the door through November 30**.
+**October 18.** You open **Settings**, click **November, 50,000 Words** under **Plan a writing push**, keep November and 50,000, and click **Save Settings**. On Where Was I?, a **November** panel appears: *November starts on November 1. 50,000 words in 30 days is about 1,667 a day.* You know Thanksgiving week will be hard, so you click **Set a Lighter Day** and set November 26 to 300 and November 27 as a rest day. You click **Close the Door Through November 30**.
 
-**November 1.** You open the book, read **Next** on Where was I?, and click **Write**. You do two 30-minute sprints: Marisol finds the empty boat on her rocks. 1,800 words. The ink on Push Progress starts to run.
+**November 1.** You open the book, read **Next** on Where Was I?, and click **Write**. You do two 30-minute sprints: Marisol finds the empty boat on her rocks. 1,800 words. The ink on Push Progress starts to run.
 
 **November 6.** You are down with a cold and write nothing. No tick appears for the day. You don't panic: tomorrow's goal is about 70 words higher, that's all.
 
-**November 13.** The panel says you're 1,374 behind. You read **To finish on time** instead, *about 1,942 a day*, and write that. Ana Ruiz knocks on the lighthouse door for the first time. **Days in a row** says 7.
+**November 13.** The panel says you're 1,374 behind. You read **To Finish on Time** instead, *about 1,942 a day*, and write that. Ana Ruiz knocks on the lighthouse door for the first time. **Days in a Row** says 7.
 
 **November 27.** Rest day. The panel says *Today is a rest day you set.* You walk the harbor wall instead, and dictate one line about Cyrus's boots into your notes from the road.
 
-**November 30.** You write 2,300 words and **To finish on time** says **Done. Everything now is extra.** For a week, the panel shows *November is done*, with your pink dot at the end of Push Progress, past *goal, 50,000 words*. On December 1 the door opens by itself, and Read it back's echoes and long sentences are waiting for revision.
+**November 30.** You write 2,300 words and **To Finish on Time** says **Done. Everything now is extra.** For a week, the panel shows *November is done*, with your pink dot at the end of Push Progress, past *goal, 50,000 words*. On December 1 the door opens by itself, and Read It Back's echoes and long sentences are waiting for revision.
 
-## Goals: when the numbers look wrong but are working
+## Goals: When the Numbers Look Wrong but Are Working
 
 | What you see | Why |
 | --- | --- |
@@ -430,11 +430,11 @@ Here is how the pieces fit together over one month of *The Keeper of Gull Point*
 | A day with lots of new words shows few | Brought-in, restored or accepted words aren't counted as writing. Cutting words subtracts |
 | The panel shows October, though you set up November | The push appears two weeks before it starts. Before that, you see the current month |
 | The November panel disappeared in December | It shows for a week after the push ends, then returns to the current month |
-| **So far** and **Days in a row** aren't there | The push hasn't begun yet. They return on its first day |
-| **Against the plan** isn't there | It shows only during a push, when you are 50 or more words ahead or behind |
-| **Set a lighter day** isn't there | It appears only with a writing push that has a word goal, until the push ends |
+| **So Far** and **Days in a Row** aren't there | The push hasn't begun yet. They return on its first day |
+| **Against the Plan** isn't there | It shows only during a push, when you are 50 or more words ahead or behind |
+| **Set a Lighter Day** isn't there | It appears only with a writing push that has a word goal, until the push ends |
 | A day you set has gone from the list | The list shows set days from today on. Past set days still count, on Push Progress and in Against the plan |
 | Days in a row didn't reset after a missed day | The missed day was a rest day you set, or today isn't over yet |
-| Scenes per week or Minutes per day shows no goal line | Those goals are kept in Settings, but Where was I? measures words for now |
+| Scenes per week or Minutes per day shows no goal line | Those goals are kept in Settings, but Where Was I? measures words for now |
 | No word line or goal under the page | A sprint is running. It comes back when the sprint ends |
 | No goal on the word line on a rest day | A rest day's goal is zero, so there is nothing to show |

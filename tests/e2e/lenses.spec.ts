@@ -10,20 +10,20 @@ test('Read it back shows echoes and watch words and selects them on the page; pa
   await editor(page).click();
   await page.keyboard.type('Kevin walked to the window. He walked back and just stood there. Later Marla laughed at Marla and Marlla. ');
   await waitSaved(page);
-  await page.getByRole('button', { name: 'Read it back' }).click();
-  const panel = page.getByRole('complementary', { name: 'Read it back' });
-  await expect(panel.getByRole('button', { name: 'Read the scene' })).toBeVisible();
+  await page.getByRole('button', { name: 'Read It Back' }).click();
+  const panel = page.getByRole('complementary', { name: 'Read It Back' });
+  await expect(panel.getByRole('button', { name: 'Read the Scene' })).toBeVisible();
   const echo = panel.getByRole('region', { name: 'Echoes' }).getByRole('button', { name: /walked ×2/ });
   await expect(echo).toBeVisible();
   await echo.click();
   await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('walked');
-  await expect(panel.getByRole('region', { name: 'Your watch words' })).toContainText('just ×1');
+  await expect(panel.getByRole('region', { name: 'Your Watch Words' })).toContainText('just ×1');
 
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Pacing' }).click();
   await expect(page.getByRole('img', { name: /Scene lengths for 1 scene/ })).toBeVisible();
   await page.getByRole('tab', { name: 'Names' }).click();
-  await expect(page.getByRole('region', { name: 'Possible misspellings' })).toContainText('"Marlla" appears 1 time');
+  await expect(page.getByRole('region', { name: 'Possible Misspellings' })).toContainText('"Marlla" appears 1 time');
 });
 
 test('the cast view: who is where, who meets whom, and the Bechdel test with her answer', async ({ page, request }) => {
@@ -39,16 +39,16 @@ test('the cast view: who is where, who meets whom, and the Bechdel test with her
   await request.post(`/api/chapters/${chId}/scenes`, { headers: h, data: { title: 'Garden', text: 'Francine handed Gloria the shears while Kevin watched.' } });
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Cast' }).click();
-  await expect(page.getByRole('table', { name: 'Who is where' })).toContainText('Francine');
+  await expect(page.getByRole('table', { name: 'Who Is Where' })).toContainText('Francine');
   await page.getByRole('tab', { name: /^\d+\s*Two at a time$/ }).click();
-  await expect(page.getByRole('region', { name: 'Who meets whom' })).toContainText('Francine and Gloria');
+  await expect(page.getByRole('region', { name: 'Who Meets Whom' })).toContainText('Francine and Gloria');
   await page.getByRole('tab', { name: /^\d+\s*Who is together$/ }).click();
-  const pickers = page.getByRole('group', { name: 'Choose characters' });
+  const pickers = page.getByRole('group', { name: 'Choose Characters' });
   for (const n of ['Francine', 'Gloria', 'Kevin']) await pickers.getByRole('button', { name: n }).click();
-  await expect(page.getByRole('region', { name: 'Scenes together' })).toContainText('Francine, Gloria and Kevin: 1 scene together');
+  await expect(page.getByRole('region', { name: 'Scenes Together' })).toContainText('Francine, Gloria and Kevin: 1 scene together');
   await page.getByRole('tab', { name: /^\d+\s*The Bechdel test$/ }).click();
-  const b = page.getByRole('region', { name: 'Bechdel test' });
+  const b = page.getByRole('region', { name: 'Bechdel Test' });
   await expect(b).toContainText('Waiting for your answers.');
-  await b.getByRole('button', { name: 'They do' }).click();
+  await b.getByRole('button', { name: 'They Do' }).click();
   await expect(b).toContainText('Passes, in 1 scene.');
 });

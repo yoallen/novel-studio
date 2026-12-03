@@ -5,7 +5,7 @@ import type { Ctx } from './App';
 import { RevisionsDialog } from './RevisionsDialog';
 import { flushEditor } from './flush';
 import { LaterList } from './LaterList';
-import { sceneCircle, CIRCLE_WORDS, RESERVED_HINTS, type SceneCircle } from '../core/labels';
+import { sceneCircle, CIRCLE_WORDS, RESERVED_HINTS, type SceneCircle, tagWord } from '../core/labels';
 import { valueText } from './status';
 import { HAS_AI, EDITION_ID } from '../edition';
 
@@ -89,19 +89,19 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
   return (
     <div className="scene-plan">
       {error && <div className="notice error" role="alert">{error}</div>}
-      <h2 style={{ fontSize: '1.125rem' }}>Scene plan</h2>
+      <h2 style={{ fontSize: '1.125rem' }}>Scene Plan</h2>
       <p className="small muted plan-saving">Everything here saves by itself when you click away. Earlier versions are kept.</p>
-      <Pages compact storeKey="scene-panel" label="Scene plan" pages={[
-        { title: 'The plan', filled: !!c.card || c.fields.some((f: any) => f.value != null && String(f.value).trim() !== ''), content: (<>
+      <Pages compact storeKey="scene-panel" label="Scene Plan" pages={[
+        { title: 'The Plan', filled: !!c.card || c.fields.some((f: any) => f.value != null && String(f.value).trim() !== ''), content: (<>
       {!(c.card && (c.card.beat || c.card.mightGo.length > 0)) && <JoinCard ctx={ctx} sceneId={sceneId} onJoined={() => { void load(); onChanged(); }} />}
       {c.card && (c.card.beat || c.card.mightGo.length > 0 || c.card.fields.length > 0) && (
-        <section className="section from-card" aria-label="From the card">
-          <h3>From the card</h3>
+        <section className="section from-card" aria-label="From the Card">
+          <h3>From the Card</h3>
           <dl className="card-plan">
             <div><dt>Beat</dt><dd>{c.card.beat ? c.card.beat.name : c.card.mightGo.length ? `Might go at ${c.card.mightGo.map((b: any) => b.name).join(' or ')}` : 'Not on a beat yet'}</dd></div>
             {c.card.fields.map((f: any) => <div key={f.field}><dt>{f.label}</dt><dd>{valueText(f.value)}</dd></div>)}
           </dl>
-          <button className="btn link small" onClick={openCard}>Open the full card</button>
+          <button className="btn link small" onClick={openCard}>Open the Full Card</button>
         </section>
       )}
 
@@ -109,36 +109,36 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
         {c.fields.filter((f: any) => core.has(f.field)).map(fieldBox)}
       </div>
       <div className="section">
-        <h3>The turn, and around it</h3>
+        <h3>The Turn, and Around It</h3>
         {c.fields.filter((f: any) => !core.has(f.field)).map(fieldBox)}
         <datalist id="scene-places">{places.map((p) => <option key={p} value={p} />)}</datalist>
       </div>
 
         </>) },
-        { title: 'About it', filled: true, content: (<>
+        { title: 'About It', filled: true, content: (<>
       <label className="field"><span>Status{savedNote('status')}</span>
         <select value={c.scene.status} onChange={(e) => void patchScene({ status: e.target.value }, 'status')}>
           {ladder.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
           {!ladder.some((s) => s.key === c.scene.status) && <option value={c.scene.status}>{c.scene.status}</option>}
         </select>
       </label>
-      <ul className="circle-key" aria-label="What the circles in the binder mean">
+      <ul className="circle-key" aria-label="What the Circles in the Binder Mean">
         {circles.map((k) => byCircle(k).length > 0 && (
           <li key={k} data-here={sceneCircle(ladder, c.scene.status) === k || undefined}><span className="mark" data-c={k} aria-hidden="true" /><span><strong>{CIRCLE_WORDS[k]}</strong>: {byCircle(k).join(', ')}</span></li>
         ))}
       </ul>
 
-      <label className="field"><span>Viewpoint character{savedNote('pov')}</span>
+      <label className="field"><span>Viewpoint Character{savedNote('pov')}</span>
         <select value={c.scene.pov_element_id ?? ''} onChange={(e) => void patchScene({ povElementId: e.target.value || null }, 'pov')}>
-          <option value="">Not set</option>
+          <option value="">Not Set</option>
           {chars.map((ch) => <option key={ch.id} value={ch.id}>{ch.title}</option>)}
         </select>
         {chars.length === 0 && <span className="faint small">Add characters in the Story Brain.</span>}
       </label>
-      <label className="field"><span>{MOSAIC ? 'Tag' : 'Kept for you to write or decide'}{savedNote('reserved')}</span>
+      <label className="field"><span>{MOSAIC ? 'Tag' : 'Kept for You to Write or Decide'}{savedNote('reserved')}</span>
         <select value={c.scene.reserved ?? ''} onChange={(e) => void patchScene({ reserved: e.target.value || null }, 'reserved')} aria-describedby="reserved-hint">
-          <option value="">{MOSAIC ? 'Not tagged' : 'Not marked'}</option>
-          {options.map((m) => <option key={m} value={m} title={hintOf(m) || undefined}>{m}</option>)}
+          <option value="">{MOSAIC ? 'Not Tagged' : 'Not Marked'}</option>
+          {options.map((m) => <option key={m} value={m} title={hintOf(m) || undefined}>{tagWord(m)}</option>)}
         </select>
         <small id="reserved-hint" className="field-hint">{c.scene.reserved && hintOf(c.scene.reserved) ? hintOf(c.scene.reserved) : (MOSAIC ? 'Tag this scene I\'ve got it when it is yours to handle yourself.' : HAS_AI ? 'Mark what is yours alone. The Sounding Board may talk about it, but never writes or decides it for you.' : 'Mark the kind of work this scene is waiting on from you.')}</small>
       </label>
@@ -151,10 +151,10 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
       <SceneAges sceneId={sceneId} tick={c} />
 
       <div className="section">
-        <h3>Drafting readiness</h3>
+        <h3>Drafting Readiness</h3>
         {c.readiness.ready ? <p className="small">Ready to draft.</p> : (
           <>
-            <p className="small muted">{MOSAIC ? 'Some of The plan page is not filled in yet. You can write anyway.' : 'Still open on The plan page. You can write anyway.'}</p>
+            <p className="small muted">{MOSAIC ? 'Some of The Plan page is not filled in yet. You can write anyway.' : 'Still Open on The Plan page. You can write anyway.'}</p>
             <ul className="readiness small">{c.readiness.items.map((r: any) => <li key={r.item} data-ok={r.ok || undefined}>{r.ok ? 'Done: ' : 'Open: '}{r.item}</li>)}</ul>
           </>
         )}
@@ -165,7 +165,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
       <LaterList ctx={ctx} sceneId={sceneId} />
 
       <div className="section">
-        <h3>Attached to this scene</h3>
+        <h3>Attached to This Scene</h3>
         {c.openNotes.length === 0 ? <p className="muted small">Nothing open. Capture a thought with Ctrl+Shift+N and it will wait here.</p> : (
           <ul className="list">
             {c.openNotes.map((n: any) => (
@@ -176,9 +176,9 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
                 </div>
                 <div className="row" style={{ marginTop: '0.25rem' }}>
                   {n.kind === 'question' && <button className="btn small" onClick={() => void setNoteState(n.id, 'answered')}>Answered</button>}
-                  {n.kind === 'question' && <button className="btn small" onClick={() => void setNoteState(n.id, 'not_relevant')}>No longer relevant</button>}
+                  {n.kind === 'question' && <button className="btn small" onClick={() => void setNoteState(n.id, 'not_relevant')}>No Longer Relevant</button>}
                   {n.kind === 'idea' && <button className="btn small" onClick={() => void setNoteState(n.id, 'adopted')}>Adopt</button>}
-                  {n.kind === 'idea' && <button className="btn small" onClick={() => void setNoteState(n.id, 'set_aside')}>Set aside</button>}
+                  {n.kind === 'idea' && <button className="btn small" onClick={() => void setNoteState(n.id, 'set_aside')}>Set Aside</button>}
                   {n.kind === 'thought' && <button className="btn small" onClick={() => void setNoteState(n.id, 'filed')}>Done</button>}
                 </div>
               </li>
@@ -188,11 +188,11 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
       </div>
 
       <div className="section">
-        <label className="field"><span>Scene notes{savedNote('notes')}</span>
+        <label className="field"><span>Scene Notes{savedNote('notes')}</span>
           <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => { if (notes !== (c.scene.notes ?? '')) void patchScene({ notes }, 'notes'); }} />
         </label>
         <div className="row">
-          <button className="btn small" onClick={() => void flushEditor().then(() => setShowRevs(true))}>Earlier versions</button>
+          <button className="btn small" onClick={() => void flushEditor().then(() => setShowRevs(true))}>Earlier Versions</button>
         </div>
         <p className="faint small">To move or delete this scene, use the links under its name on the left.</p>
       </div>
@@ -209,8 +209,8 @@ function SceneAges({ sceneId, tick }: { sceneId: string; tick: unknown }) {
   useEffect(() => { api.get(`/api/scenes/${sceneId}/ages`).then(setD).catch(() => setD(null)); }, [sceneId, tick]);
   if (!d || (!d.year && !d.people.some((p: any) => p.age != null))) return null;
   return (
-    <section className="section ages" aria-label="Who is here, and how old">
-      <h3>Who is here{d.year != null ? `, ${d.year}` : ''}</h3>
+    <section className="section ages" aria-label="Who Is Here, and How Old">
+      <h3>Who Is Here{d.year != null ? `, ${d.year}` : ''}</h3>
       {d.people.length === 0 ? <p className="small muted">Connect characters to this scene (appears in) to see their ages.</p> : (
         <ul className="list small">{d.people.map((p: any) => <li key={p.id}>{p.title}{p.age != null ? `, ${p.age}` : <span className="faint">, age not known yet</span>}</li>)}</ul>
       )}
@@ -225,15 +225,15 @@ function JoinCard({ ctx, sceneId, onJoined }: { ctx: Ctx; sceneId: string; onJoi
   useEffect(() => { api.get(`/api/projects/${ctx.projectId}/planned-order`).then((l: any[]) => setCards(l.filter((c) => !c.sceneId))).catch(() => setCards([])); }, [ctx.projectId, sceneId]);
   if (!cards.length) return null;
   return (
-    <section className="section join-card" aria-label="Join this scene to its card">
-      <h3>Is this scene on your plan?</h3>
+    <section className="section join-card" aria-label="Join This Scene to Its Card">
+      <h3>Is This Scene on Your Plan?</h3>
       <p className="small muted" style={{ margin: '0 0 0.4rem' }}>If you wrote it before planning it, choose its scene card. The scene takes the card's place in the plan, and the card's planning shows here.</p>
       <div className="row">
-        <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Scene card for this scene" style={{ maxWidth: 320 }}>
-          <option value="">Choose its scene card…</option>
+        <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="Scene Card for This Scene" style={{ maxWidth: 320 }}>
+          <option value="">Choose Its Scene Card…</option>
           {cards.map((x) => <option key={x.id} value={x.id}>{x.title}{x.beat ? ` (${x.beat})` : ''}</option>)}
         </select>
-        <button className="btn small" disabled={!pick} onClick={() => void api.patch(`/api/scenes/${sceneId}`, { planElementId: pick }).then(() => { setPick(''); onJoined(); })}>Join them</button>
+        <button className="btn small" disabled={!pick} onClick={() => void api.patch(`/api/scenes/${sceneId}`, { planElementId: pick }).then(() => { setPick(''); onJoined(); })}>Join Them</button>
       </div>
     </section>
   );

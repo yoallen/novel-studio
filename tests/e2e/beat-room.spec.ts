@@ -26,13 +26,13 @@ test('a beat names itself on every page, says how much room it takes, and teache
   const room = page.locator('.beat-room').first();
   await expect(room).toContainText('A single-scene beat.');
   await expect(room.locator('.room-question')).toContainText('In your book: 3 scene cards. A single-scene beat lands in one scene or one chapter. Is all of this the Catalyst, or is some of it the Debate?');
-  await expect(page.locator('.beat-room').nth(1)).toContainText('Questions to check it');
+  await expect(page.locator('.beat-room').nth(1)).toContainText('Questions to Check It');
   await expect(page.locator('.beat-room').nth(1)).toContainText('Story Canon is not affiliated with or endorsed by Jessica Brody or Save the Cat!');
   if (process.env.SHOT_DIR) { await room.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst.png` }); await page.locator('.beat-room').nth(1).scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-catalyst-brody.png` }); }
-  await page.getByRole('tab', { name: /In this book/ }).click();
+  await page.getByRole('tab', { name: /In This Book/ }).click();
   await expect(page.locator('.record-page-head')).toHaveText(/In this book: Catalyst/);
 
-  await page.getByRole('navigation', { name: 'Where you are' }).getByRole('button').first().click();
+  await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button').first().click();
   await page.getByRole('button', { name: 'Act Two, first half' }).click();
   await page.getByRole('button', { name: '8. Fun and Games' }).click();
   const fg = page.locator('.beat-room').first();
@@ -41,6 +41,6 @@ test('a beat names itself on every page, says how much room it takes, and teache
   await expect(fg.locator('.room-question')).toContainText('In your book: 1 scene card so far. It spans several scenes or chapters. Is it getting the room it needs?');
   if (process.env.SHOT_DIR) { await fg.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.SHOT_DIR}/room-fun-and-games.png` }); }
 
-  await page.getByRole('tab', { name: 'Story review' }).click();
+  await page.getByRole('tab', { name: 'Story Review' }).click();
   await expect(page.getByText(/Catalyst is a single-scene beat and holds 3 scene cards/)).toBeVisible();
 });

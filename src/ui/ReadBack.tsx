@@ -51,7 +51,7 @@ export function ReadBack({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="readback">
-      <h2 className="small" style={{ marginTop: 0 }}>Read it back</h2>
+      <h2 className="small" style={{ marginTop: 0 }}>Read It Back</h2>
       <ReadAloud text={text} />
       <DoorNote ctx={ctx} what="echoes, watch words and long sentences">
       <section className="section" aria-label="Echoes">
@@ -61,11 +61,11 @@ export function ReadBack({ ctx }: { ctx: Ctx }) {
           <div className="row small">{ech.map((e) => <button key={e.key} className="chip" onClick={() => cycle(`e:${e.key}`, e.ranges)} title={e.words.join(', ')}>{e.words[0]} ×{e.count}</button>)}</div>
         )}
       </section>
-      <section className="section" aria-label="Your watch words">
-        <h3 className="small">Your watch words</h3>
+      <section className="section" aria-label="Your Watch Words">
+        <h3 className="small">Your Watch Words</h3>
         {editing ? (
           <>
-            <textarea rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Watch words, one per line or separated by commas" />
+            <textarea rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Watch Words, One Per Line or Separated by Commas" />
             <div className="row small"><button className="btn small" onClick={() => void saveWatch()}>Save</button><button className="btn link small" onClick={() => setEditing(false)}>Cancel</button></div>
           </>
         ) : (
@@ -74,12 +74,12 @@ export function ReadBack({ ctx }: { ctx: Ctx }) {
               ? <p className="small muted">Your watch list is empty. Add the words you lean on too often, and they will be pointed out here.</p>
               : <p className="small muted">{starter ? `A starter list of words many writers lean on: ${watchList.slice(0, 3).join(', ')} and ${watchList.length - 3} more. Change it to make it yours.` : `Your own list of ${watchList.length} word${watchList.length === 1 ? '' : 's'} and phrases.`}</p>}
             {watchList.length > 0 && (watched.length === 0 ? <p className="small faint">{starter ? 'None of the starter words on this page.' : 'None of your watch words on this page.'}</p> : <div className="row small">{watched.map((w) => <button key={w.phrase} className="chip" onClick={() => cycle(`w:${w.phrase}`, w.ranges)}>{w.phrase} ×{w.count}</button>)}</div>)}
-            <button className="btn link small" onClick={() => { setDraft(watchList.join('\n')); setEditing(true); }}>{watchList.length === 0 ? 'Add watch words' : 'Change the list'}</button>
+            <button className="btn link small" onClick={() => { setDraft(watchList.join('\n')); setEditing(true); }}>{watchList.length === 0 ? 'Add Watch Words' : 'Change the List'}</button>
           </>
         )}
       </section>
-      <section className="section" aria-label="Long sentences">
-        <h3 className="small">Long sentences</h3>
+      <section className="section" aria-label="Long Sentences">
+        <h3 className="small">Long Sentences</h3>
         {long.length === 0 ? <p className="small faint">Nothing over 40 words.</p> : long.map((l, i) => (
           <button key={i} className="btn link small" style={{ display: 'block', textAlign: 'left' }} onClick={() => selectRange(l.range[0], l.range[1])}>{l.words} words: {l.preview}…</button>
         ))}
@@ -129,21 +129,21 @@ function ReadAloud({ text }: { text: string }) {
     setState('speaking');
   }
   return (
-    <section className="section" aria-label="Read aloud">
-      <h3 className="small">Hear it</h3>
+    <section className="section" aria-label="Read Aloud">
+      <h3 className="small">Hear It</h3>
       <p className="small muted">Your ear catches what your eye skims: rhythm, repetition, a joke's timing, a voice that slips.</p>
       <div className="row small">
-        {state === 'idle' && <><button className="btn small" onClick={() => speak(false)}>Read the scene</button><button className="btn link small" onClick={() => speak(true)}>From the cursor</button></>}
+        {state === 'idle' && <><button className="btn small" onClick={() => speak(false)}>Read the Scene</button><button className="btn link small" onClick={() => speak(true)}>From the Cursor</button></>}
         {state === 'speaking' && <><button className="btn small" onClick={() => { synth.pause(); setState('paused'); }}>Pause</button><button className="btn link small" onClick={() => { synth.cancel(); setState('idle'); }}>Stop</button></>}
-        {state === 'paused' && <><button className="btn small" onClick={() => { synth.resume(); setState('speaking'); }}>Go on</button><button className="btn link small" onClick={() => { synth.cancel(); setState('idle'); }}>Stop</button></>}
+        {state === 'paused' && <><button className="btn small" onClick={() => { synth.resume(); setState('speaking'); }}>Go On</button><button className="btn link small" onClick={() => { synth.cancel(); setState('idle'); }}>Stop</button></>}
       </div>
       <div className="row small" style={{ marginTop: '0.4rem' }}>
         <select aria-label="Voice" value={voice} onChange={(e) => setVoice(e.target.value)} style={{ maxWidth: 200 }}>
-          <option value="">Default voice</option>
+          <option value="">Default Voice</option>
           {voices.map((v) => <option key={v.name} value={v.name}>{v.name}</option>)}
         </select>
         <label className="row">Speed <input type="range" min={0.6} max={1.6} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-label="Speed" style={{ width: 90 }} /></label>
-        <label className="row"><input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} />Follow along</label>
+        <label className="row"><input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} />Follow Along</label>
       </div>
     </section>
   );

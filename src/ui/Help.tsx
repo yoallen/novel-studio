@@ -65,8 +65,8 @@ export function Help({ anchor, onClose }: { anchor: string | null; onClose?: () 
   }
   return (
     <div className="help">
-      <nav className="help-toc" aria-label="Guide chapters">
-        <label className="field" style={{ margin: '0 0 0.75rem' }}><span>Search the guide</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: beat, sprint, decided" /></label>
+      <nav className="help-toc" aria-label="Guide Chapters">
+        <label className="field" style={{ margin: '0 0 0.75rem' }}><span>Search the Guide</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: beat, sprint, decided" /></label>
         {q.trim().length >= 2 ? (
           <ul className="help-hits">
             {hits.length === 0 && <li className="muted small">Nothing in the guide says "{q}". Try another word.</li>}
@@ -92,6 +92,6 @@ export function Help({ anchor, onClose }: { anchor: string | null; onClose?: () 
 }
 
 /** "Learn more" anywhere in the program: opens Help at the right section. */
-export function LearnMore({ to, children = 'Learn more' }: { to: string; children?: React.ReactNode }) {
+export function LearnMore({ to, children = 'Learn More' }: { to: string; children?: React.ReactNode }) {
   return <button type="button" className="btn link small learn-more" onClick={() => window.dispatchEvent(new CustomEvent('ns-help', { detail: to }))}>{children}</button>;
 }

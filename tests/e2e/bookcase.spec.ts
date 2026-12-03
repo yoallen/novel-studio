@@ -23,7 +23,7 @@ test('the shelf page: the manuscript so far, and a shelf for every push; a push 
   }, Array.from({ length: 300 }, (_, i) => `p${i}`).join(' ') + '. ');
   await page.keyboard.insertText(Array.from({ length: 500 }, (_, i) => `w${i}`).join(' ') + '.'); await waitSaved(page);
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: /Where was I/ }).click();
-  await page.getByRole('tab', { name: /The shelf/ }).click();
+  await page.getByRole('tab', { name: /The Shelf/ }).click();
   await expect(page.getByRole('img', { name: /^Shelf One: 3 pages, 800 words/ })).toBeVisible();
   await expect(page.locator('.ms-say')).toContainText('3 pages');
   // The push she is in, day by day, on a shelf as long as the push; the finished ones as single books.
@@ -33,7 +33,7 @@ test('the shelf page: the manuscript so far, and a shelf for every push; a push 
   await expect(shelves.first()).toContainText('10 more days');
   await expect(shelves.first()).not.toContainText('room for the rest');
   const done = page.locator('.finished-shelf');
-  await expect(done).toContainText('Finished pushes');
+  await expect(done).toContainText('Finished Pushes');
   await expect(done).toContainText('Summer push');
   await expect(done).toContainText('Nothing Push');
   await expect(done).toHaveAttribute('aria-label', /Summer push, 0 of 2,100 words\. Nothing Push, 0 of 30 words\./);

@@ -37,25 +37,25 @@ export function CaptureDialog({ ctx, sceneId, onClose }: { ctx: Ctx; sceneId: st
       <div className="dialog">
         <h2 id="cap-h">Capture</h2>
         {error && <div className="notice error">{error}</div>}
-        <textarea ref={ref} rows={5} value={text} onChange={(e) => setText(e.target.value)} aria-label="What's on your mind" />
+        <textarea ref={ref} rows={5} value={text} onChange={(e) => setText(e.target.value)} aria-label="What's on Your Mind" />
         <div className="row" style={{ margin: '0.75rem 0' }} role="radiogroup" aria-label="Kind">
           {(['thought', 'question', 'idea'] as const).map((k) => (
-            <label key={k} className="row small"><input type="radio" name="kind" checked={kind === k} onChange={() => setKind(k)} />{k === 'thought' ? 'Just a thought' : k === 'question' ? 'A question I have' : 'An idea I am thinking about'}</label>
+            <label key={k} className="row small"><input type="radio" name="kind" checked={kind === k} onChange={() => setKind(k)} />{k === 'thought' ? 'Just a Thought' : k === 'question' ? 'A Question I Have' : 'An Idea I Am Thinking About'}</label>
           ))}
         </div>
         <p className="small muted" style={{ margin: '0 0 0.75rem' }}>{KIND_HELP[kind]}{!sceneId ? ' Captured from a scene in the Writing Room, it also asks whether you need it now or later.' : ''}</p>
         {sceneId && (
           <>
-            <label className="row small" style={{ marginBottom: '0.5rem' }}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} />Attach to this scene</label>
+            <label className="row small" style={{ marginBottom: '0.5rem' }}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} />Attach to This Scene</label>
             {attach && (
               <div className="row small" role="radiogroup" aria-label="When" style={{ marginBottom: '0.75rem' }}>
-                <label className="row"><input type="radio" name="urg" checked={urgency === 'later'} onChange={() => setUrgency('later')} />Resolve later</label>
-                <label className="row"><input type="radio" name="urg" checked={urgency === 'now'} onChange={() => setUrgency('now')} />I need this to keep writing</label>
+                <label className="row"><input type="radio" name="urg" checked={urgency === 'later'} onChange={() => setUrgency('later')} />Resolve Later</label>
+                <label className="row"><input type="radio" name="urg" checked={urgency === 'now'} onChange={() => setUrgency('now')} />I Need This to Keep Writing</label>
               </div>
             )}
           </>
         )}
-        <div className="row"><button className="btn write" onClick={() => void save()}>Save it</button><button className="btn" onClick={onClose}>Cancel</button><span className="faint small">Ctrl+Enter saves. Your words are kept exactly as written.</span></div>
+        <div className="row"><button className="btn write" onClick={() => void save()}>Save It</button><button className="btn" onClick={onClose}>Cancel</button><span className="faint small">Ctrl+Enter saves. Your words are kept exactly as written.</span></div>
       </div>
     </div>
   );

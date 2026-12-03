@@ -29,10 +29,10 @@ test('replace a name across her pages, see it first, and undo it in one step', a
   await page.keyboard.type('Ana came back to Port Ellery.');
   await nav(page).getByRole('button', { name: 'Search' }).click();
 
-  await page.getByRole('button', { name: 'Replace in your pages' }).click();
+  await page.getByRole('button', { name: 'Replace in Your Pages' }).click();
   await expect(page.getByText('This changes only your pages')).toBeVisible();
   await page.getByLabel('Find').fill('Ana');
-  await page.getByLabel('Replace with').fill('Ana Ruiz');
+  await page.getByLabel('Replace With').fill('Ana Ruiz');
   // Whole words only is on: banana is not a match.
   await expect(page.getByText('4 matches in 3 scenes. 4 ticked.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Chapter 2: Fog Week' })).toBeVisible();

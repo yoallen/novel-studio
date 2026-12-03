@@ -22,7 +22,7 @@ export function parseYear(text: unknown, allowSmall = false): number | null {
 /** Question sets for interviewing a character. She answers in the character's own voice. */
 export const INTERVIEW_SETS: { key: string; name: string; about: string; questions: string[] }[] = [
   {
-    key: 'know', name: 'Getting to know them',
+    key: 'know', name: 'Getting to Know Them',
     about: 'Ten questions that get under the surface. Answer as the character, in their words, not yours.',
     questions: [
       'What is the first thing you remember?', 'Who taught you how to love, and how did they teach it?',
@@ -32,7 +32,7 @@ export const INTERVIEW_SETS: { key: string; name: string; about: string; questio
     ],
   },
   {
-    key: 'villain', name: 'The villain interview',
+    key: 'villain', name: 'The Villain Interview',
     about: 'A villain exercise taught by the writer Dara Resnik. Answer as the villain, who believes they are right, helping, or saving someone, and that the cost is worth it. Then say the answers out loud without looking. If the villain cannot answer as honestly as your hero, you have written an obstacle, not a person.',
     questions: [
       'What is your happiest childhood memory?', 'Who was your first friend, and where are they now?',

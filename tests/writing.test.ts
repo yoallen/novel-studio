@@ -55,7 +55,7 @@ describe('scene status ladder is the author\'s (R-B-026)', () => {
     const ch = env.ms.addChapter(pid);
     const s = env.ms.addScene(ch.id, { title: 'Opening' });
     expect(s.status).toBe('idea');
-    expect(env.brain.settings(pid).sceneLadder.map((x) => x.label)).toContain('First draft complete');
+    expect(env.brain.settings(pid).sceneLadder.map((x) => x.label)).toContain('First Draft Complete');
 
     const ladder = env.brain.settings(pid).sceneLadder.map((x) => (x.key === 'revised' ? { ...x, label: 'Polished' } : x));
     ladder.splice(ladder.length - 1, 0, { key: 'beta_read', label: 'Beta-read', drafted: true });
@@ -102,7 +102,7 @@ describe('author-reserved work and confirmed drafts (R-B-012, R-B-037)', () => {
 describe('labels', () => {
   it('shows the author\'s chosen words and personalizes the owned marker for any author', () => {
     expect(statusLabel('established')).toBe('Decided');
-    expect(statusLabel('unanswered')).toBe('Still open');
+    expect(statusLabel('unanswered')).toBe('Still Open');
     expect(statusLabel('illustrative')).toBe('Example');
     expect(statusLabel('proposed')).toBe('Suggestion');
     expect(ownedLabel(undefined, 'Yolanda')).toBe("Yolanda, it's on you now");
@@ -124,7 +124,7 @@ describe('writing desk (R-B-013 to R-B-019, R-B-030)', () => {
     const d = desk();
     const ctx = d.sceneContext(s.id as string);
     expect(ctx.readiness.ready).toBe(false);
-    expect(ctx.readiness.open).toEqual(['Viewpoint character', 'What this scene must do', "The viewpoint character's objective", 'Central conflict', 'Intended outcome or change', 'How we got here or what must follow']);
+    expect(ctx.readiness.open).toEqual(['Viewpoint Character', 'What This Scene Must Do', "The Viewpoint Character's Objective", 'Central Conflict', 'Intended Outcome or Change', 'How We Got Here or What Must Follow']);
     // Reading context never creates records.
     expect(env.brain.elements(pid)).toHaveLength(0);
     // Writing works anyway, with every field empty (Scenario H).
@@ -256,10 +256,10 @@ describe('the Writing Room explains itself (usability findings)', () => {
     const ctx = new WritingDesk(env.store, env.brain, env.ms).sceneContext(s.id as string);
     const labels = new Set(ctx.fields.map((f) => f.label as string));
     for (const item of ctx.readiness.open.slice(1, 5)) expect(labels.has(item)).toBe(true);
-    expect(ctx.readiness.open).toContain('How we got here or what must follow');
-    // Every blank carries its one-line hint, and "What you want the reader to feel" is part of the plan.
+    expect(ctx.readiness.open).toContain('How We Got Here or What Must Follow');
+    // Every blank carries its one-line hint, and "What You Want the Reader to Feel" is part of the plan.
     expect(ctx.fields.every((f) => typeof f.hint === 'string' && f.hint.length > 0)).toBe(true);
-    expect(ctx.fields.map((f) => f.label)).toContain('What you want the reader to feel');
+    expect(ctx.fields.map((f) => f.label)).toContain('What You Want the Reader to Feel');
   });
 
   it("a scene made from a card shows the card's beat and its own planning", () => {

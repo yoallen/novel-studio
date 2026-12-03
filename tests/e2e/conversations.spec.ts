@@ -33,13 +33,13 @@ const TRANSCRIPT = [
 test('a planning chat shows only the conversation; tool steps and citation markers stay out of sight but kept (finding 147)', async ({ page }) => {
   await newNovel(page, 'Chat Display');
   await nav(page).getByRole('button', { name: 'Conversations' }).click();
-  await page.getByRole('button', { name: 'Bring in a conversation' }).click();
+  await page.getByRole('button', { name: 'Bring In a Conversation' }).click();
   await page.getByLabel('Name').fill('Story Map Planning');
-  await page.getByLabel('The conversation').fill(TRANSCRIPT);
-  await page.getByRole('button', { name: 'Bring it in' }).click();
+  await page.getByLabel('The Conversation').fill(TRANSCRIPT);
+  await page.getByRole('button', { name: 'Bring It In' }).click();
   await expect(page.getByRole('status')).toContainText('Everything was kept. 4 messages');
   await expect(page.getByRole('status')).toContainText('2 of them are behind-the-scenes steps');
-  await page.getByRole('button', { name: 'Open it' }).click();
+  await page.getByRole('button', { name: 'Open It' }).click();
 
   await expect(page.getByText('2 messages, kept word for word.')).toBeVisible();
   await expect(page.getByText('PARSED TEXT')).toHaveCount(0);
@@ -51,26 +51,26 @@ test('a planning chat shows only the conversation; tool steps and citation marke
 
   // Selecting words after a hidden marker keeps exactly those words.
   await selectText(page, 'Here is how the POV works.');
-  await expect(page.getByRole('button', { name: 'Add as a possibility' })).toBeVisible();
-  await page.getByRole('button', { name: 'Keep this line' }).click();
+  await expect(page.getByRole('button', { name: 'Add as a Possibility' })).toBeVisible();
+  await page.getByRole('button', { name: 'Keep This Line' }).click();
   await expect(page.locator('mark[data-kind="keep"]')).toHaveText('Here is how the POV works.');
 
-  await page.getByRole('button', { name: 'Show them' }).click();
+  await page.getByRole('button', { name: 'Show Them' }).click();
   await expect(page.getByText('Thought for 12 seconds')).toBeVisible();
-  await page.getByRole('button', { name: 'Hide them' }).click();
+  await page.getByRole('button', { name: 'Hide Them' }).click();
 
   await page.getByRole('button', { name: 'Harvest' }).click();
   await expect(page.getByText('2 messages between YOLANDA and CHATGPT.')).toBeVisible();
   await expect(page.getByText(/The harvest gathers what you caught/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Lines you kept' }).locator('..')).toContainText('Here is how the POV works.');
-  await page.getByRole('button', { name: 'Done, back to conversations' }).click();
+  await page.getByRole('button', { name: 'Done, Back to Conversations' }).click();
   await expect(page.getByText(/2 messages, 1 kept or marked, harvested/)).toBeVisible();
 });
 
 test('a new conversation explains each way to ask and groups what it can focus on (findings 150, 151, 154)', async ({ page }) => {
   await newNovel(page, 'Ask Ways');
   await nav(page).getByRole('button', { name: 'Conversations' }).click();
-  await page.getByRole('button', { name: 'Start a new one' }).click();
+  await page.getByRole('button', { name: 'Start a New One' }).click();
   await expect(page.getByText('From an AI, such as ChatGPT')).toBeVisible();
   await expect(page.getByText(/the assistant/i)).toHaveCount(0);
 });

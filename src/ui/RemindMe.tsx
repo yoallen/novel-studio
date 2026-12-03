@@ -9,16 +9,16 @@ import type { Ctx } from './App';
 type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene';
 
 const QUESTIONS: Record<Topic, string> = {
-  characters: 'Who are my characters?',
-  voice: 'Whose voice is this?',
-  storylines: 'Where did I leave a storyline?',
+  characters: 'Who Are My Characters?',
+  voice: 'Whose Voice Is This?',
+  storylines: 'Where Did I Leave a Storyline?',
   knows: 'What does my viewpoint character know right now?',
-  decided: 'What did I decide about…',
-  promises: 'What did I promise the reader?',
-  next: 'What comes next in my plan?',
-  beat: 'What does this beat need?',
-  beats: 'Remind me about a beat…',
-  scene: 'What makes a scene work?',
+  decided: 'What Did I Decide About…',
+  promises: 'What Did I Promise the Reader?',
+  next: 'What Comes Next in My Plan?',
+  beat: 'What Does This Beat Need?',
+  beats: 'Remind Me About a Beat…',
+  scene: 'What Makes a Scene Work?',
 };
 
 export function RemindMe({ ctx, sceneId, onShowPlan }: { ctx: Ctx; sceneId: string; onShowPlan: () => void }) {
@@ -57,22 +57,22 @@ export function RemindMe({ ctx, sceneId, onShowPlan }: { ctx: Ctx; sceneId: stri
 
   return (
     <div className="remind">
-      <h2 className="remind-head">Remind me</h2>
+      <h2 className="remind-head">Remind Me</h2>
       <p className="small muted remind-sub">Your story and your craft, without leaving the page.</p>
       {error && <div className="notice error small">{error}</div>}
       {!topic ? (
         <>
-          <p className="remind-group">Your story</p>
+          <p className="remind-group">Your Story</p>
           <ul className="remind-list">
             {ask('characters', 'Remind me, who are my characters?')}
-            {ask('voice', 'Whose voice is this?', menu?.voice ?? 'No viewpoint set for this scene yet.')}
-            {ask('storylines', 'Where did I leave a storyline?')}
+            {ask('voice', 'Whose Voice Is This?', menu?.voice ?? 'No viewpoint set for this scene yet.')}
+            {ask('storylines', 'Where Did I Leave a Storyline?')}
             {ask('knows', pov ? `What does ${pov.split(' ')[0]} know right now?` : QUESTIONS.knows, pov ? `${pov} is this scene's viewpoint character.` : null)}
             {ask('decided', QUESTIONS.decided)}
             {ask('promises', QUESTIONS.promises, 'Setups still waiting for their payoff.')}
             {ask('next', QUESTIONS.next)}
           </ul>
-          <p className="remind-group">Your craft</p>
+          <p className="remind-group">Your Craft</p>
           <ul className="remind-list">
             {menu?.beat && ask('beat', `What does this beat need? ${menu.beat.name}`, `This scene is placed on the ${menu.beat.name}${menu.beat.decided ? '' : ', for now'}.`, menu.beat.id)}
             {menu?.hasBeats && ask('beats', QUESTIONS.beats)}
@@ -105,7 +105,7 @@ const Label = ({ children }: { children: React.ReactNode }) => <p className="rem
 
 function Characters({ data, openRecord }: { data: any[] | null; openRecord: (id: string) => void }) {
   return (<>
-    <H>Who are my characters?</H>
+    <H>Who Are My Characters?</H>
     {!data ? <Loading /> : data.length === 0 ? <p className="small muted">No characters yet. Add them in the Story Brain, under Characters, and they show here.</p> : (
       <ul className="remind-people">
         {data.map((c) => (
@@ -122,10 +122,10 @@ function Characters({ data, openRecord }: { data: any[] | null; openRecord: (id:
 }
 
 function Voice({ data, openRecord, onShowPlan }: { data: any; openRecord: (id: string) => void; onShowPlan: () => void }) {
-  if (!data) return <><H>Whose voice is this?</H><Loading /></>;
+  if (!data) return <><H>Whose Voice Is This?</H><Loading /></>;
   const first = data.pov?.title?.split(' ')[0];
   return (<>
-    <H>Whose voice is this?</H>
+    <H>Whose Voice Is This?</H>
     <Label>This scene</Label>
     {!data.pov && !data.person && !data.tense ? (
       <p className="small muted">No viewpoint is set for this scene or its chapter yet, so there is nothing to remind you of. It only matters if you work that way. To set it, open the scene plan and turn to its page 2, About it.</p>
@@ -148,14 +148,14 @@ function Voice({ data, openRecord, onShowPlan }: { data: any; openRecord: (id: s
     {data.pov && data.sounds && !data.sounds.accent && data.sounds.habits.length === 0 && <p className="small faint">{first}'s Language and voice is still blank in the Story Brain.</p>}
     <div className="remind-links">
       {data.pov && <button className="btn link small" onClick={() => openRecord(data.pov.id)}>Open {first}'s record in the Story Brain</button>}
-      <button className="btn link small" onClick={onShowPlan}>Open the scene plan</button>
+      <button className="btn link small" onClick={onShowPlan}>Open the Scene Plan</button>
     </div>
   </>);
 }
 
 function Storylines({ data }: { data: any[] | null }) {
   return (<>
-    <H>Where did I leave a storyline?</H>
+    <H>Where Did I Leave a Storyline?</H>
     {!data ? <Loading /> : data.length === 0 ? <p className="small muted">No storylines yet. Add them in the Story Brain, under Storylines, and connect the scene cards that move each one (advances).</p> : (
       <ul className="remind-people">
         {data.map((s) => (
@@ -172,7 +172,7 @@ function Storylines({ data }: { data: any[] | null }) {
 }
 
 function Knows({ data }: { data: any }) {
-  if (!data) return <><H>What does she know right now?</H><Loading /></>;
+  if (!data) return <><H>What Does She Know Right Now?</H><Loading /></>;
   if (!data.character) return <><H>What does my viewpoint character know right now?</H><p className="small muted">This scene has no viewpoint character yet, so there is no one to ask about. Set one in the scene plan, on its page 2, About it.</p></>;
   const n = data.character.title.split(' ')[0];
   return (<>
@@ -191,8 +191,8 @@ function Knows({ data }: { data: any }) {
 
 function Decided({ q, setQ, data, openRecord }: { q: string; setQ: (s: string) => void; data: any[] | null; openRecord: (id: string) => void }) {
   return (<>
-    <H>What did I decide about…</H>
-    <input type="search" className="remind-search" autoFocus placeholder="A name, a place, a word" aria-label="What did I decide about" value={q} onChange={(e) => setQ(e.target.value)} />
+    <H>What Did I Decide About…</H>
+    <input type="search" className="remind-search" autoFocus placeholder="A name, a place, a word" aria-label="What Did I Decide About" value={q} onChange={(e) => setQ(e.target.value)} />
     {q.trim().length >= 2 && (!data ? <Loading /> : data.length === 0 ? <p className="small muted">Nothing Decided mentions "{q.trim()}". It may still be Developing, or not written down yet.</p> : (
       <ul className="remind-people">
         {data.map((d, i) => (
@@ -210,7 +210,7 @@ function Decided({ q, setQ, data, openRecord }: { q: string; setQ: (s: string) =
 
 function Promises({ data }: { data: any[] | null }) {
   return (<>
-    <H>What did I promise the reader?</H>
+    <H>What Did I Promise the Reader?</H>
     {!data ? <Loading /> : data.length === 0 ? <p className="small muted">No setups planted yet. A clue in the Story Brain, connected to the scene card that plants it, shows here.</p> : (
       <ul className="remind-people">
         {data.map((c) => (
@@ -227,9 +227,9 @@ function Promises({ data }: { data: any[] | null }) {
 }
 
 function Next({ data }: { data: any }) {
-  if (!data) return <><H>What comes next in my plan?</H><Loading /></>;
+  if (!data) return <><H>What Comes Next in My Plan?</H><Loading /></>;
   return (<>
-    <H>What comes next in my plan?</H>
+    <H>What Comes Next in My Plan?</H>
     {data.beat && <p className="remind-line">This scene is on the <b>{data.beat.name}</b>{data.nextBeat ? <>. The next beat is the <b>{data.nextBeat.name}</b>.</> : '.'}</p>}
     {data.cards.length === 0 ? <p className="small muted">No planned scene is waiting after this one. Your plan in Narrative Zoom is where new scene cards go.</p> : (<>
       <Label>Planned, not written yet</Label>
@@ -240,25 +240,25 @@ function Next({ data }: { data: any }) {
 }
 
 function Beat({ data, showBeat }: { data: any; showBeat: (id: string) => void }) {
-  if (!data) return <><H>What does this beat need?</H><Loading /></>;
+  if (!data) return <><H>What Does This Beat Need?</H><Loading /></>;
   const b = data.brody;
   return (<>
-    <H>What does this beat need? {data.name}</H>
+    <H>What Does This Beat Need? {data.name}</H>
     {b ? (<>
       <p className="small muted">{b.goes}{b.size ? ` ${b.size === 'single' ? 'One scene or one chapter.' : 'Several scenes or chapters.'}` : ''}</p>
       <p className="remind-line">{b.does}</p>
       {b.teach.length > 0 && <ul className="remind-bullets">{b.teach.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul>}
-      {b.checklist.length > 0 && (<><Label>Questions to check it</Label><ul className="remind-bullets">{b.checklist.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul></>)}
+      {b.checklist.length > 0 && (<><Label>Questions to Check It</Label><ul className="remind-bullets">{b.checklist.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul></>)}
     </>) : data.description ? <p className="remind-line">{data.description}</p> : <p className="small muted">This beat has no teaching of its own yet. Its page in Narrative Zoom holds what you wrote about it.</p>}
     {data.test && <p className="small"><b>The test:</b> {data.test}</p>}
-    <div className="remind-links"><button className="btn link small" onClick={() => showBeat(data.id)}>Open this beat in Narrative Zoom</button></div>
+    <div className="remind-links"><button className="btn link small" onClick={() => showBeat(data.id)}>Open This Beat in Narrative Zoom</button></div>
     {b && <p className="small faint">Drawn from Jessica Brody's Save the Cat! Writes a Novel, in {BRAND.name}'s own words.</p>}
   </>);
 }
 
 function BeatList({ data, pick }: { data: any[] | null; pick: (id: string) => void }) {
   return (<>
-    <H>Remind me about a beat…</H>
+    <H>Remind Me About a Beat…</H>
     {!data ? <Loading /> : (
       <ul className="remind-beats">{data.map((b) => <li key={b.id} className={b.sub ? 'sub' : undefined}><button className="remind-q" onClick={() => pick(b.id)}>{b.name}</button></li>)}</ul>
     )}
@@ -266,18 +266,18 @@ function BeatList({ data, pick }: { data: any[] | null; pick: (id: string) => vo
 }
 
 const SCENE_TEACH: [string, string, string][] = [
-  ['purpose', 'What this scene must do', 'The job it does for the book. If you cut it, what would the story lose? A scene with no job is the first one an editor cuts.'],
-  ['objective', "The viewpoint character's objective", 'What they want in this scene, here and now. A scene where nobody wants anything drifts.'],
-  ['conflict', 'The conflict', 'Who or what is in the way, what each side wants, and who wins. Without opposition, nothing is earned.'],
-  ['outcome', 'Intended outcome or change', 'How things stand differently when it ends. Something has to be different, or the scene only marks time.'],
-  ['value_start', 'Value at the start', 'What is at stake as the scene opens, and whether it stands well (+) or badly (-).'],
-  ['value_end', 'Value at the end', 'Every scene turns: a + that ends -, or a - that ends +. A value that ends where it began is a scene where nothing happened.'],
-  ['turning_point', 'What turns it', 'The action someone takes, or the revelation someone learns, at the moment the value changes.'],
+  ['purpose', 'What This Scene Must Do', 'The job it does for the book. If you cut it, what would the story lose? A scene with no job is the first one an editor cuts.'],
+  ['objective', "The Viewpoint Character's Objective", 'What they want in this scene, here and now. A scene where nobody wants anything drifts.'],
+  ['conflict', 'The Conflict', 'Who or what is in the way, what each side wants, and who wins. Without opposition, nothing is earned.'],
+  ['outcome', 'Intended Outcome or Change', 'How things stand differently when it ends. Something has to be different, or the scene only marks time.'],
+  ['value_start', 'Value at the Start', 'What is at stake as the scene opens, and whether it stands well (+) or badly (-).'],
+  ['value_end', 'Value at the End', 'Every scene turns: a + that ends -, or a - that ends +. A value that ends where it began is a scene where nothing happened.'],
+  ['turning_point', 'What Turns It', 'The action someone takes, or the revelation someone learns, at the moment the value changes.'],
 ];
 
 function SceneWork({ data, onShowPlan }: { data: any; onShowPlan: () => void }) {
   return (<>
-    <H>What makes a scene work?</H>
+    <H>What Makes a Scene Work?</H>
     <p className="remind-line">A scene is a stretch of story where someone wants something, meets opposition, and comes out changed. The scene plan asks it in these questions. Under each is what you answered for this scene.</p>
     {!data ? <Loading /> : (
       <ul className="remind-people">
@@ -290,6 +290,6 @@ function SceneWork({ data, onShowPlan }: { data: any; onShowPlan: () => void }) 
         ))}
       </ul>
     )}
-    <div className="remind-links"><button className="btn link small" onClick={onShowPlan}>Open the scene plan</button></div>
+    <div className="remind-links"><button className="btn link small" onClick={onShowPlan}>Open the Scene Plan</button></div>
   </>);
 }

@@ -15,47 +15,47 @@ export const SPECIAL = {
   ownFields: '@own-fields',
 } as const;
 
-const NOTES_PAGE: PagePlan = { title: 'Notes and connections', items: [SPECIAL.notes, SPECIAL.connections, 'My fields', 'Other', SPECIAL.ownFields] };
+const NOTES_PAGE: PagePlan = { title: 'Notes and Connections', items: [SPECIAL.notes, SPECIAL.connections, 'My fields', 'Other', SPECIAL.ownFields] };
 
 export const PAGE_PLANS: Record<string, PagePlan[]> = {
   character: [
-    { title: 'Who they are', items: ['Role in the story'] },
+    { title: 'Who They Are', items: ['Role in the story'] },
     { title: 'Identity', items: ['Identity', 'Beyond human'] },
-    { title: 'Looks and voice', items: ['Appearance', 'Physical', 'Language and voice'] },
+    { title: 'Looks and Voice', items: ['Appearance', 'Physical', 'Language and voice'] },
     { title: 'Personality', items: ['Personality', 'Traits and flaws', 'Comparisons'] },
-    { title: 'Goals, motives and values', items: ['Ingermanson', 'Depth lenses'] },
-    { title: 'What opposes them', items: ['Forces of antagonism'] },
-    { title: 'Inner life', items: ['Psychological', 'Wound and its fallout', 'Contradiction layers'] },
+    { title: 'Goals, Motives and Values', items: ['Ingermanson', 'Depth lenses'] },
+    { title: 'What Opposes Them', items: ['Forces of antagonism'] },
+    { title: 'Inner Life', items: ['Psychological', 'Wound and its fallout', 'Contradiction layers'] },
     { title: 'Arc', items: [SPECIAL.arcs, SPECIAL.acrossTime] },
-    { title: 'Their world and their people', items: ['Environmental', SPECIAL.connections] },
+    { title: 'Their World and Their People', items: ['Environmental', SPECIAL.connections] },
     { title: 'Interview', items: [SPECIAL.interview] },
-    { title: 'Notes, guardrails and writing aids', items: [SPECIAL.notes, SPECIAL.guardrails, 'Writing aids (private)', 'Other facts', 'My fields', 'Other', SPECIAL.ownFields] },
+    { title: 'Notes, Guardrails and Writing Aids', items: [SPECIAL.notes, SPECIAL.guardrails, 'Writing aids (private)', 'Other facts', 'My fields', 'Other', SPECIAL.ownFields] },
   ],
   scene_plan: [
-    { title: 'The scene', items: ['The scene', 'The turn', 'Around it'] },
-    { title: 'When it happens', items: ['Story time', 'Timeline strand'] },
-    { title: 'Who tells it', items: ['Who tells it', 'Narrator and truth'] },
-    { title: 'Mood and feeling', items: ['Atmosphere', 'Emotion on the page', 'Heat'] },
-    { title: 'The reader', items: ['What the reader knows', 'Reader response', 'Callbacks'] },
-    { title: 'Scene and sequel', items: ['Scene and sequel'] },
+    { title: 'The Scene', items: ['The scene', 'The turn', 'Around it'] },
+    { title: 'When It Happens', items: ['Story time', 'Timeline strand'] },
+    { title: 'Who Tells It', items: ['Who tells it', 'Narrator and truth'] },
+    { title: 'Mood and Feeling', items: ['Atmosphere', 'Emotion on the page', 'Heat'] },
+    { title: 'The Reader', items: ['What the reader knows', 'Reader response', 'Callbacks'] },
+    { title: 'Scene and Sequel', items: ['Scene and sequel'] },
     NOTES_PAGE,
   ],
   storyworld: [
-    { title: 'The heart of the book', items: ['The core'] },
-    { title: 'What it means', items: ['Moral premise', 'Controlling idea'] },
-    { title: 'Time, viewpoint and knowledge', items: ['Time', 'Viewpoint', 'Knowledge'] },
+    { title: 'The Heart of the Book', items: ['The core'] },
+    { title: 'What It Means', items: ['Moral premise', 'Controlling idea'] },
+    { title: 'Time, Viewpoint and Knowledge', items: ['Time', 'Viewpoint', 'Knowledge'] },
     NOTES_PAGE,
   ],
   event: [
-    { title: 'What happens', items: ['What it does', 'How it happens'] },
-    { title: 'When, and who knows', items: ['When', 'Truth and knowledge'] },
+    { title: 'What Happens', items: ['What it does', 'How it happens'] },
+    { title: 'When, and Who Knows', items: ['When', 'Truth and knowledge'] },
     NOTES_PAGE,
   ],
 };
 PAGE_PLANS.reveal = PAGE_PLANS.event!;
 PAGE_PLANS.beat = [
-  { title: 'In this book', items: ['In this book'] },
-  { title: 'Questions for this beat', items: ['On the board'] },
+  { title: 'In This Book', items: ['In this book'] },
+  { title: 'Questions for This Beat', items: ['On the board'] },
   NOTES_PAGE,
 ];
 
@@ -64,7 +64,7 @@ export function planFor(kind: string, groups: string[], kindLabel = 'record'): P
   const own = PAGE_PLANS[kind];
   if (own) return own;
   const named = new Set(NOTES_PAGE.items);
-  return [{ title: `The ${kindLabel.toLowerCase()}`, items: groups.filter((g) => !named.has(g)) }, NOTES_PAGE];
+  return [{ title: `The ${kindLabel}`, items: groups.filter((g) => !named.has(g)) }, NOTES_PAGE];
 }
 
 /** The pages this record actually has: empty pages dropped, any group no page names added to the last page. */

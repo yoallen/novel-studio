@@ -24,7 +24,7 @@ export function RevisionsDialog({ sceneId, onClose, onRestored }: { sceneId: str
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="rev-h" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <div className="dialog" style={{ width: 'min(900px, 94vw)' }}>
-        <div className="row"><h2 id="rev-h" className="grow">Earlier versions</h2><button className="btn small" onClick={onClose}>Close</button></div>
+        <div className="row"><h2 id="rev-h" className="grow">Earlier Versions</h2><button className="btn small" onClick={onClose}>Close</button></div>
         {error && <div className="notice error">{error}</div>}
         {!revs ? <p className="muted">Loading…</p> : revs.length === 0 ? <p className="muted">No earlier versions yet. Each saved stretch of writing becomes one.</p> : (
           <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '1rem' }}>
@@ -41,7 +41,7 @@ export function RevisionsDialog({ sceneId, onClose, onRestored }: { sceneId: str
                   <div className="diff" style={{ maxHeight: '45vh', overflow: 'auto', border: '1px solid var(--line)', padding: '0.75rem', borderRadius: 'var(--r-sm)' }}>
                     {diffWords(picked.text, current).map((p, i) => <span key={i} className={p.kind === 'same' ? '' : p.kind}>{p.text}</span>)}
                   </div>
-                  <div className="row" style={{ marginTop: '0.75rem' }}><button className="btn write" onClick={() => void restore()}>Restore this version</button><span className="small muted">The current text stays in this list.</span></div>
+                  <div className="row" style={{ marginTop: '0.75rem' }}><button className="btn write" onClick={() => void restore()}>Restore This Version</button><span className="small muted">The current text stays in this list.</span></div>
                 </>
               )}
             </div>

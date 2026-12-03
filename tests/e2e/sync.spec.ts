@@ -16,11 +16,11 @@ test('work done on the other computer comes in with one click, and the Surface s
     await newNovel(page, 'Shared Book');
     await heroWrite(page).click();
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other computers and backups/ }).click();
-    const sync = page.getByRole('region', { name: 'Your other computers' });
-    await sync.getByLabel('Call this computer').fill('Laptop');
-    await sync.getByRole('textbox', { name: 'Shared folder' }).fill(shared);
-    await sync.getByRole('button', { name: 'Share through this folder' }).click();
+    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    const sync = page.getByRole('region', { name: 'Your Other Computers' });
+    await sync.getByLabel('Call This Computer').fill('Laptop');
+    await sync.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
+    await sync.getByRole('button', { name: 'Share Through This Folder' }).click();
     await expect(sync).toContainText('This computer is Laptop');
     await expect(sync).toContainText('No other computer has joined yet');
     await expect(sync.getByRole('checkbox', { name: /Ask me before bringing in work/ })).toBeChecked();
@@ -39,23 +39,23 @@ test('work done on the other computer comes in with one click, and the Surface s
     store.close();
 
     await page.reload();
-    const notice = page.getByRole('region', { name: 'Newer work from your other computer' });
+    const notice = page.getByRole('region', { name: 'Newer Work From Your Other Computer' });
     await expect(notice).toContainText('Your Surface shared newer work on this novel');
-    await Promise.all([page.waitForEvent('load'), notice.getByRole('button', { name: 'Bring it in' }).click()]);
+    await Promise.all([page.waitForEvent('load'), notice.getByRole('button', { name: 'Bring It In' }).click()]);
     await expect(notice).toHaveCount(0);
     await views.getByRole('button', { name: 'The Writing Room' }).click();
     await expect(page.getByRole('complementary', { name: 'Binder' })).toContainText('Lunch scene');
     // Looking around is not writing: visiting every room leaves nothing to share.
-    for (const v of ['Where was I', 'Story Brain', 'Narrative Zoom', 'Conversations', 'Search', 'Story Trail', 'Import and export']) {
+    for (const v of ['Where was I', 'Story Brain', 'Narrative Zoom', 'Conversations', 'Search', 'Story Trail', 'Import and Export']) {
       await views.getByRole('button', { name: v }).click();
       await page.waitForTimeout(300);
     }
-    await page.getByRole('button', { name: 'Open novel setup' }).count();
+    await page.getByRole('button', { name: 'Open Novel Setup' }).count();
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('button', { name: 'Open novel setup' }).click();
+    await page.getByRole('button', { name: 'Open Novel Setup' }).click();
     await page.waitForTimeout(500);
     await views.getByRole('button', { name: 'Settings' }).click();
-    const box = page.getByRole('region', { name: 'Your other computers' });
+    const box = page.getByRole('region', { name: 'Your Other Computers' });
     await expect(box).toContainText('Also sharing: Surface');
     await expect(box).not.toContainText('changes not shared yet');
   } finally {
@@ -73,11 +73,11 @@ test('when both computers changed a novel, she chooses the main version and the 
   try {
     await newNovel(page, 'Fork Book');
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other computers and backups/ }).click();
-    const box = page.getByRole('region', { name: 'Your other computers' });
-    await box.getByLabel('Call this computer').fill('Laptop');
-    await box.getByRole('textbox', { name: 'Shared folder' }).fill(shared);
-    await box.getByRole('button', { name: 'Share through this folder' }).click();
+    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    const box = page.getByRole('region', { name: 'Your Other Computers' });
+    await box.getByLabel('Call This Computer').fill('Laptop');
+    await box.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
+    await box.getByRole('button', { name: 'Share Through This Folder' }).click();
     await expect(box).toContainText('This computer is Laptop');
 
     const store = new Store(join(surfaceDir, 'lib.sqlite3'));
@@ -95,12 +95,12 @@ test('when both computers changed a novel, she chooses the main version and the 
     await request.post(`/api/chapters/${chapters.chapters[0].id}/scenes`, { ...h, data: { title: 'Laptop scene' } });
 
     await page.reload();
-    const fork = page.getByRole('region', { name: 'Both computers changed this novel' });
+    const fork = page.getByRole('region', { name: 'Both Computers Changed This Novel' });
     await expect(fork).toContainText('This computer and your Surface both changed this novel');
-    await Promise.all([page.waitForEvent('load'), fork.getByRole('button', { name: "Keep this computer's as the main version" }).click()]);
+    await Promise.all([page.waitForEvent('load'), fork.getByRole('button', { name: "Keep This Computer's as the Main Version" }).click()]);
     await expect(page.getByRole('status').filter({ hasText: 'Both versions are kept' })).toContainText('Fork Book (from Surface');
     await page.getByRole('button', { name: 'Library', exact: true }).click();
-    await expect(page.getByRole('list', { name: 'Your novels' })).toContainText('Fork Book (from Surface');
+    await expect(page.getByRole('list', { name: 'Your Novels' })).toContainText('Fork Book (from Surface');
   } finally {
     await request.delete('/api/sync', h);
     rmSync(shared, { recursive: true, force: true }); rmSync(surfaceDir, { recursive: true, force: true });
@@ -114,12 +114,12 @@ test('notes from the road arrive from the shared folder', async ({ page }) => {
   try {
     await newNovel(page, 'Road Book');
     await views.getByRole('button', { name: 'Settings' }).click();
-    await page.getByRole('tab', { name: /Other computers and backups/ }).click();
-    const sync = page.getByRole('region', { name: 'Your other computers' });
-    await sync.getByLabel('Call this computer').fill('Laptop');
-    await sync.getByRole('textbox', { name: 'Shared folder' }).fill(shared);
-    await sync.getByRole('button', { name: 'Share through this folder' }).click();
-    const road = sync.getByRole('region', { name: 'Notes from the road' });
+    await page.getByRole('tab', { name: /Other Computers and Backups/ }).click();
+    const sync = page.getByRole('region', { name: 'Your Other Computers' });
+    await sync.getByLabel('Call This Computer').fill('Laptop');
+    await sync.getByRole('textbox', { name: 'Shared Folder' }).fill(shared);
+    await sync.getByRole('button', { name: 'Share Through This Folder' }).click();
+    const road = sync.getByRole('region', { name: 'Notes From the Road' });
     await expect(road).toContainText(join(shared, 'Story Canon notes', 'Road Book.docx'));
     const { writeFileSync, unlinkSync, existsSync } = await import('node:fs');
     const docx = join(shared, 'Story Canon notes', 'Road Book.docx');
@@ -130,7 +130,7 @@ test('notes from the road arrive from the shared folder', async ({ page }) => {
     await page.reload();
     await expect(page.getByRole('status').filter({ hasText: 'A note from the road came in' })).toBeVisible({ timeout: 15_000 });
     await views.getByRole('button', { name: 'Where was I' }).click();
-    await page.getByRole('tab', { name: /Still open/ }).click();
+    await page.getByRole('tab', { name: /Still Open/ }).click();
     await expect(page.getByText('Francine names every tomato plant.')).toBeVisible();
     await page.reload();
     await views.getByRole('button', { name: 'Where was I' }).click();

@@ -10,9 +10,9 @@ import { RefText } from './RefText';
 // Set aside means kept, never deleted. Questions the assistant raised wait apart from hers until she
 // adopts them, so nothing is filed under her name that she did not ask (R-A-029).
 const GROUPS = [
-  { kind: 'question', title: 'Questions I have', short: 'Questions', states: [['open', 'Open'], ['answered', 'Answered'], ['not_relevant', 'No longer relevant']] },
-  { kind: 'idea', title: "Things and ideas I'm thinking about", short: 'Ideas', states: [['considering', 'Considering'], ['adopted', 'Adopted'], ['set_aside', 'Set aside']] },
-  { kind: 'thought', title: 'Captured thoughts', short: 'Captured thoughts', states: [['inbox', 'Not filed yet'], ['filed', 'Filed']] },
+  { kind: 'question', title: 'Questions I Have', short: 'Questions', states: [['open', 'Open'], ['answered', 'Answered'], ['not_relevant', 'No Longer Relevant']] },
+  { kind: 'idea', title: "Things and Ideas I'm Thinking About", short: 'Ideas', states: [['considering', 'Considering'], ['adopted', 'Adopted'], ['set_aside', 'Set Aside']] },
+  { kind: 'thought', title: 'Captured Thoughts', short: 'Captured Thoughts', states: [['inbox', 'Not Filed Yet'], ['filed', 'Filed']] },
 ] as const;
 
 export function NotesView({ ctx, embedded, onOpen }: { ctx: Ctx; embedded?: boolean; onOpen?: (id: string) => void }) {
@@ -45,9 +45,9 @@ export function NotesView({ ctx, embedded, onOpen }: { ctx: Ctx; embedded?: bool
   
   const body = (
     <>
-      <h1>Questions and ideas</h1>
+      <h1>Questions and Ideas</h1>
       {error && <div className="notice error">{error}</div>}
-      <Pages storeKey={`notes:${ctx.projectId}`} label="Questions and ideas" pages={[...GROUPS.map((g) => {
+      <Pages storeKey={`notes:${ctx.projectId}`} label="Questions and Ideas" pages={[...GROUPS.map((g) => {
         const all = (items[g.kind] ?? []).filter((x) => !x.attrs.suggested);
         const list = all.filter((x) => x.state === show[g.kind]);
         const page = (
@@ -73,11 +73,11 @@ export function NotesView({ ctx, embedded, onOpen }: { ctx: Ctx; embedded?: bool
                         onClick={() => { if (g.kind === 'question' && k === 'answered') { setAnswering(answering === n.id ? null : n.id); setAnswer(''); } else void run(api.patch(`/api/elements/${n.id}`, { state: k })); }}>{label}</button>)}
                       {g.kind === 'question' && answering === n.id && (
                         <form className="answer-form" onSubmit={(e) => { e.preventDefault(); void markAnswered(n); }}>
-                          <label className="field"><span>The answer</span><textarea rows={2} autoFocus value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Optional. It is kept on the question as decided." /></label>
-                          <div className="row"><button className="btn small write" type="submit">Mark answered</button><button className="btn link small" type="button" onClick={() => setAnswering(null)}>Cancel</button></div>
+                          <label className="field"><span>The Answer</span><textarea rows={2} autoFocus value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Optional. It is kept on the question as decided." /></label>
+                          <div className="row"><button className="btn small write" type="submit">Mark Answered</button><button className="btn link small" type="button" onClick={() => setAnswering(null)}>Cancel</button></div>
                         </form>
                       )}
-                      {g.kind === 'thought' && <><button className="btn small" onClick={() => void run(api.post(`/api/elements/${n.id}/refile`, { kind: 'question' }))}>Make it a question</button><button className="btn small" onClick={() => void run(api.post(`/api/elements/${n.id}/refile`, { kind: 'idea' }))}>Make it an idea</button></>}
+                      {g.kind === 'thought' && <><button className="btn small" onClick={() => void run(api.post(`/api/elements/${n.id}/refile`, { kind: 'question' }))}>Make It a Question</button><button className="btn small" onClick={() => void run(api.post(`/api/elements/${n.id}/refile`, { kind: 'idea' }))}>Make It an Idea</button></>}
                     </div>
                   </li>
                 ))}
@@ -87,17 +87,17 @@ export function NotesView({ ctx, embedded, onOpen }: { ctx: Ctx; embedded?: bool
         );
         return { title: `${g.short} (${all.filter((x) => x.state === g.states[0][0]).length})`, filled: all.length > 0, content: page };
       }),
-      { title: `Questions an AI raised (${suggested.length})`, hidden: !HAS_AI || suggested.length === 0, filled: suggested.length > 0, content: (
+      { title: `Questions an AI Raised (${suggested.length})`, hidden: !HAS_AI || suggested.length === 0, filled: suggested.length > 0, content: (
         <section id="notes-suggested" className="notes-group">
-          <h2>Questions an AI raised</h2>
+          <h2>Questions an AI Raised</h2>
           {HAS_AI && <p className="muted small">From the Sounding Board, or from a chat you brought in. These are not yours until you adopt them.</p>}
           <ul className="list">
             {suggested.map((n) => (
               <li key={n.id}>
                 <div className="st" data-s="proposed" style={{ whiteSpace: 'pre-wrap' }}>{n.body || n.title}</div>
                 <div className="row small" style={{ marginTop: '0.3rem' }}>
-                  <button className="btn small" onClick={() => void run(api.patch(`/api/elements/${n.id}`, { attrs: { suggested: false, adopted_by: 'author' } }))}>Make it one of my questions</button>
-                  <button className="btn small" onClick={() => void run(api.patch(`/api/elements/${n.id}`, { state: 'not_relevant' }))}>Not relevant</button>
+                  <button className="btn small" onClick={() => void run(api.patch(`/api/elements/${n.id}`, { attrs: { suggested: false, adopted_by: 'author' } }))}>Make It One of My Questions</button>
+                  <button className="btn small" onClick={() => void run(api.patch(`/api/elements/${n.id}`, { state: 'not_relevant' }))}>Not Relevant</button>
                 </div>
               </li>
             ))}

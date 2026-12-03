@@ -9,6 +9,6 @@ describe('every setup choice has a plain description', () => {
     for (const x of [...GENRES, ...CHARACTERISTICS]) expect(x.about).not.toMatch(/—/);
   });
   it('no choice is named in one writer\'s private shorthand', () => {
-    expect(CHARACTERISTICS.find((c) => c.key === 'chapter_titles')!.name).toBe('Titled chapters');
+    expect(CHARACTERISTICS.find((c) => c.key === 'chapter_titles')!.name).toBe('Titled Chapters');
   });
 });

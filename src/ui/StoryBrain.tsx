@@ -1,3 +1,4 @@
+import { tagWord } from '../core/labels';
 import { KIND_LABELS } from '../core/templates';
 import { HAS_AI, HAS_CONVERSATIONS, EDITION_ID } from '../edition';
 
@@ -93,10 +94,10 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="desk no-panel" style={{ gridTemplateColumns: '260px minmax(0, 1fr)' }}>
-      <aside className="binder contents" aria-label="Story Brain sections">
-        <button className="scene-row" aria-current={sel.kind === 'notes' ? 'true' : undefined} onClick={() => setSel({ kind: 'notes' })}>Questions and ideas<span className="wc">{count('question') + count('idea') + count('thought')}</span></button>
-        <button className="scene-row" aria-current={sel.kind === 'map' ? 'true' : undefined} onClick={() => setSel({ kind: 'map' })}>Choices ahead{choicesCount != null && <span className="wc">{choicesCount}</span>}</button>
-        <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions waiting<span className="wc">{pending.length + slips.length}</span></button>
+      <aside className="binder contents" aria-label="Story Brain Sections">
+        <button className="scene-row" aria-current={sel.kind === 'notes' ? 'true' : undefined} onClick={() => setSel({ kind: 'notes' })}>Questions and Ideas<span className="wc">{count('question') + count('idea') + count('thought')}</span></button>
+        <button className="scene-row" aria-current={sel.kind === 'map' ? 'true' : undefined} onClick={() => setSel({ kind: 'map' })}>Choices Ahead{choicesCount != null && <span className="wc">{choicesCount}</span>}</button>
+        <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions Waiting<span className="wc">{pending.length + slips.length}</span></button>
         <div className="section" />
         {visibleKinds.map((k) => (
           <button key={k.key} className="scene-row" aria-current={sel.kind === 'kind' && sel.key === k.key ? 'true' : undefined}
@@ -104,15 +105,15 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
             onClick={() => { const only = els.filter((e) => e.kind === k.key); setSel(k.key === 'storyworld' && only.length === 1 ? { kind: 'element', id: only[0].id } : { kind: 'kind', key: k.key }); }}>{k.plural}<span className="wc">{count(k.key)}</span></button>
         ))}
         {showAll && moreKinds.length > 0 && (<>
-          <div className="binder-subhead">More kinds you can use</div>
+          <div className="binder-subhead">More Kinds You Can Use</div>
           {moreKinds.map((k) => (
             <button key={k.key} className="scene-row" aria-current={sel.kind === 'kind' && sel.key === k.key ? 'true' : undefined} onClick={() => setSel({ kind: 'kind', key: k.key })}>{k.plural}<span className="wc">{count(k.key)}</span></button>
           ))}
         </>)}
-        {moreKinds.length > 0 && <button className="btn link small" onClick={() => setShowAll((s) => !s)}>{showAll ? 'Show fewer kinds' : 'Show every kind'}</button>}
+        {moreKinds.length > 0 && <button className="btn link small" onClick={() => setShowAll((s) => !s)}>{showAll ? 'Show Fewer Kinds' : 'Show Every Kind'}</button>}
         <form onSubmit={addKind} className="section">
-          <label className="field"><span>Add your own kind</span><input type="text" value={newKind} onChange={(e) => setNewKind(e.target.value)} placeholder="For example: Running gag" /></label>
-          <button className="btn small" type="submit">Add kind</button>
+          <label className="field"><span>Add Your Own Kind</span><input type="text" value={newKind} onChange={(e) => setNewKind(e.target.value)} placeholder="For example: Running gag" /></label>
+          <button className="btn small" type="submit">Add Kind</button>
         </form>
       </aside>
       <div className="pagewrap"><div className="content" style={{ maxWidth: 920 }}>
@@ -120,16 +121,16 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         {sel.kind === 'notes' && <NotesView ctx={ctx} embedded onOpen={(id) => setSel({ kind: 'element', id })} />}
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>
-          <h1>Suggestions waiting</h1>
+          <h1>Suggestions Waiting</h1>
           <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the Sounding Board, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
-          <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions waiting" pages={[
+          <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions Waiting" pages={[
             ...(HAS_AI ? [{ title: `From Your Pages (${fromPages.length})`, filled: fromPages.length > 0, content: (<>
           <p className="muted small">What the Sounding Board found on pages you wrote. Each one shows the words it came from.</p>
           <PageOffersList ctx={ctx} items={fromPages} onDone={() => void load()} />
             </>) }, { title: `From the Sounding Board (${fromTalk.length})`, filled: fromTalk.length > 0, content: (<>
           {fromTalk.length === 0 ? <p className="muted small">None waiting.</p> : <Suggestions ctx={ctx} items={fromTalk} onDone={() => void load()} />}
             </>) }] : []),
-            { title: `From your planning documents (${slips.length})`, filled: slips.length > 0, content: (<>
+            { title: `From Your Planning Documents (${slips.length})`, filled: slips.length > 0, content: (<>
           <p className="muted small">These came in marked as suggestions ("Here's a suggestion") in {HAS_CONVERSATIONS ? 'a document or chat' : 'a document'} you brought in. Each sits on its record as a slip.</p>
           {slips.length === 0 ? <p className="muted small">None waiting.</p> : (
             <ul className="list">
@@ -139,8 +140,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
                   <div className="small faint">For <button className="btn link small" onClick={() => setSel({ kind: 'element', id: x.element_id })}>{x.element_title}</button>, {String(x.field).replace(/^x_/, '').replace(/_/g, ' ')}{x.speaker_name ? `, from ${x.speaker_name}` : ''}</div>
                   <div className="row" style={{ marginTop: '0.3rem' }}>
                     <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'established', replaceCurrent: true }).then(load)}>Accept as {statusWord(ctx.settings, 'established')}</button>
-                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'developing' }).then(load)}>{MOSAIC ? "I'll think about it" : <>Accept as {statusWord(ctx.settings, 'developing')}</>}</button>
-                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'set_aside' }).then(load)}>No, set it aside</button>
+                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'developing' }).then(load)}>{MOSAIC ? "I'll Think About It" : <>Accept as {statusWord(ctx.settings, 'developing')}</>}</button>
+                    <button className="btn small" onClick={() => void api.post(`/api/statements/${x.id}/status`, { status: 'set_aside' }).then(load)}>No, Set It Aside</button>
                   </div>
                 </li>
               ))}
@@ -167,7 +168,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
             </form>)}
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && (
               <div className="bring-row">
-                <button className="btn small" disabled={others.length === 0} aria-describedby={others.length === 0 ? 'bring-none' : undefined} onClick={() => setBringing(true)}>Bring from another novel</button>
+                <button className="btn small" disabled={others.length === 0} aria-describedby={others.length === 0 ? 'bring-none' : undefined} onClick={() => setBringing(true)}>Bring From Another Novel</button>
                 {others.length === 0 && <span id="bring-none" className="small muted"> There is no other novel on your shelf to bring from yet.</span>}
               </div>
             )}
@@ -179,7 +180,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
             )}
             {bringing && <BringDialog ctx={ctx} kind={sel.key} kindName={kindLabel(sel.key)} novels={others} onClose={() => setBringing(false)}
               onDone={(r) => { setBringing(false); setBrought({ ...r, kind: sel.key }); void load(); }} />}
-            {sel.key === 'beat' && <p className="small muted">A beat you add here joins the Board after the last beat. To change the beat sheet itself, use My methods. <button className="btn link small" onClick={() => ctx.go('methods')}>Open My methods</button></p>}
+            {sel.key === 'beat' && <p className="small muted">A beat you add here joins the Board after the last beat. To change the beat sheet itself, use My methods. <button className="btn link small" onClick={() => ctx.go('methods')}>Open My Methods</button></p>}
           </>
         )}
         {sel.kind === 'element' && <ElementPage key={sel.id} ctx={ctx} elementId={sel.id} focusField={sel.field} onOpen={(id) => setSel({ kind: 'element', id })} onChanged={() => void load()} />}
@@ -205,20 +206,20 @@ function ChoicesAhead({ ctx, onOpen, onNotes }: { ctx: Ctx; onOpen: (id: string)
   if (!m) return <p className="muted">Gathering…</p>;
   return (
     <>
-      <h1>Choices ahead</h1>
+      <h1>Choices Ahead</h1>
       <p className="muted">Not a list to finish before you write. Many of these will answer themselves as you draft.</p>
-      <Pages storeKey={`choices:${ctx.projectId}`} label="Choices ahead" pages={[
+      <Pages storeKey={`choices:${ctx.projectId}`} label="Choices Ahead" pages={[
         { title: `${statusWord(ctx.settings, 'unanswered')} (${m.stillOpen.length})`, filled: m.stillOpen.length > 0, content: (
           <section><p className="small muted">Places you marked as not decided yet, gathered by kind of record.</p>{m.stillOpen.length === 0 ? <p className="muted small">Nothing marked.</p> : byKind(m.stillOpen).map(([k, rows]) => (
             <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((s: any) => <li key={s.id} className="st" data-s="unanswered"><button className="btn link" onClick={() => onOpen(s.element_id)}>{s.element_title}</button>, {s.field_label}{valueText(s.value) ? <>: <RefText text={valueText(s.value)} projectId={ctx.projectId} /></> : ''}</li>)}</ul></div>))}</section>) },
         { title: `Possibilities (${m.choosing.length})`, filled: m.choosing.length > 0, content: (
           <section><p className="small muted">Places with ideas in pencil and no decision yet, gathered by kind of record.</p>{m.choosing.length === 0 ? <p className="muted small">None.</p> : byKind(m.choosing).map(([k, rows]) => (
             <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((c: any) => <li key={c.element_id + c.field} className="st" data-s="developing"><button className="btn link" onClick={() => onOpen(c.element_id)}>{c.element_title}</button>, {c.field_label} <span className="faint small">({c.options === 1 ? 'one idea so far' : `${c.options} ideas side by side`})</span></li>)}</ul></div>))}</section>) },
-        { title: `Questions I have (${m.questions.length})`, filled: m.questions.length > 0, content: (
-          <section><p className="small muted">Your open questions, the same ones kept in Questions and ideas. <button className="btn link small" onClick={onNotes}>Open Questions and ideas</button></p>{m.questions.length === 0 ? <p className="muted small">None open.</p> : <ul className="list">{m.questions.map((q: any) => <li key={q.id} className="st" data-s="unanswered"><button className="btn link" style={{ textAlign: 'left' }} onClick={() => onOpen(q.id)}><RefText text={q.title} inert /></button></li>)}</ul>}</section>) },
-        { title: `${MOSAIC ? "I've got it" : 'Kept for you'} (${m.reserved.length})`, filled: m.reserved.length > 0, content: (
-          <section>{m.reserved.length === 0 ? <p className="muted small">{MOSAIC ? 'Nothing tagged.' : 'Nothing marked.'}</p> : <ul className="list">{m.reserved.map((r: any) => <li key={r.id}>{r.what === 'element' ? <button className="btn link" onClick={() => onOpen(r.id)}>{r.title}</button> : <span>{r.title} (scene)</span>} <span className="hers">{r.reserved}</span></li>)}</ul>}</section>) },
-        { title: `Suggestions waiting (${m.pending.length + (m.slips ?? 0)})`, filled: m.pending.length + (m.slips ?? 0) > 0, content: (
+        { title: `Questions I Have (${m.questions.length})`, filled: m.questions.length > 0, content: (
+          <section><p className="small muted">Your open questions, the same ones kept in Questions and ideas. <button className="btn link small" onClick={onNotes}>Open Questions and Ideas</button></p>{m.questions.length === 0 ? <p className="muted small">None open.</p> : <ul className="list">{m.questions.map((q: any) => <li key={q.id} className="st" data-s="unanswered"><button className="btn link" style={{ textAlign: 'left' }} onClick={() => onOpen(q.id)}><RefText text={q.title} inert /></button></li>)}</ul>}</section>) },
+        { title: `${MOSAIC ? "I've Got It" : 'Kept for You'} (${m.reserved.length})`, filled: m.reserved.length > 0, content: (
+          <section>{m.reserved.length === 0 ? <p className="muted small">{MOSAIC ? 'Nothing tagged.' : 'Nothing marked.'}</p> : <ul className="list">{m.reserved.map((r: any) => <li key={r.id}>{r.what === 'element' ? <button className="btn link" onClick={() => onOpen(r.id)}>{r.title}</button> : <span>{r.title} (scene)</span>} <span className="hers">{tagWord(r.reserved)}</span></li>)}</ul>}</section>) },
+        { title: `Suggestions Waiting (${m.pending.length + (m.slips ?? 0)})`, filled: m.pending.length + (m.slips ?? 0) > 0, content: (
           <section><p className="small">{m.pending.length + (m.slips ?? 0) === 0 ? 'None.' : `${m.pending.length + (m.slips ?? 0)} waiting for you, in Suggestions waiting in the list on the left.`}</p></section>) },
       ]} />
     </>
@@ -240,7 +241,7 @@ function KindList({ els, all, summaries, onOpen }: { els: any[]; all: any[]; sum
       <li key={e.id} className={'kind-row' + (inner ? ' inner' : '')}>
         <div className="row">
           <button className="btn link grow" style={{ textAlign: 'left', fontSize: inner ? '1rem' : '1.05rem' }} onClick={() => onOpen(e.id)}><RefText text={e.title} inert /></button>
-          {e.reserved && <span className="hers">{e.reserved}</span>}
+          {e.reserved && <span className="hers">{tagWord(e.reserved)}</span>}
           {counts && <span className="kind-counts">{counts}</span>}
         </div>
         {(owner || sm?.bits?.length > 0) && (
@@ -281,9 +282,9 @@ function BringDialog({ ctx, kind, kindName, novels, onClose, onDone }: { ctx: Ct
       <div className="dialog">
         <h2 id="bring-h">Bring {many} from another novel</h2>
         <p className="small muted">Choose the ones you want. Each comes over as its own copy, with what you decided and what is still in pencil. Changing the copy never changes the original.</p>
-        <label className="field"><span>From which novel?</span>
+        <label className="field"><span>From Which Novel?</span>
           <select value={from} onChange={(e) => setFrom(e.target.value)}>
-            <option value="">Choose a novel</option>
+            <option value="">Choose a Novel</option>
             {novels.map((n) => <option key={n.id} value={n.id}>{n.title}</option>)}
           </select>
         </label>

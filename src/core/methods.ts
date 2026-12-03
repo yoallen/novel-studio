@@ -40,16 +40,16 @@ export const DEFAULT_SHELF: Omit<ShelfBook, 'key'>[] = [
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'item';
 const ACTS = ['I', 'IIA', 'IIB', 'III'] as const;
 export const MOMENTS: { key: string; label: string }[] = [
-  { key: 'opening', label: 'The opening (Opening Image, Ordinary World)' },
-  { key: 'inciting', label: 'The inciting event (Catalyst, Call to Adventure)' },
-  { key: 'debate', label: 'The hesitation (Debate, Refusal)' },
+  { key: 'opening', label: 'The Opening (Opening Image, Ordinary World)' },
+  { key: 'inciting', label: 'The Inciting Event (Catalyst, Call to Adventure)' },
+  { key: 'debate', label: 'The Hesitation (Debate, Refusal)' },
   { key: 'threshold', label: 'Into Act Two (Break into Two, First Threshold, Plot Point 1)' },
-  { key: 'fun', label: 'The new world (Fun and Games, Tests and Allies)' },
-  { key: 'midpoint', label: 'The midpoint (Midpoint, Ordeal, Find)' },
-  { key: 'lowest', label: 'The lowest point (All Is Lost, Pinch 2, Take)' },
+  { key: 'fun', label: 'The New World (Fun and Games, Tests and Allies)' },
+  { key: 'midpoint', label: 'The Midpoint (Midpoint, Ordeal, Find)' },
+  { key: 'lowest', label: 'The Lowest Point (All Is Lost, Pinch 2, Take)' },
   { key: 'third', label: 'Into Act Three (Break into Three, Road Back, Plot Turn 2)' },
-  { key: 'climax', label: 'The climax (Finale, Resurrection)' },
-  { key: 'ending', label: 'The ending (Final Image, Return with the Elixir)' },
+  { key: 'climax', label: 'The Climax (Finale, Resurrection)' },
+  { key: 'ending', label: 'The Ending (Final Image, Return with the Elixir)' },
 ];
 
 function readProfile(store: Store): Record<string, unknown> {

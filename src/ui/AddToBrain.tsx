@@ -44,24 +44,24 @@ export function AddToBrain({ ctx, text, at, bornIn, onClose }: { ctx: Ctx; text:
       {error && <p className="small notice error" role="alert">{error}</p>}
       {step === 'main' && (
         <div className="add-brain-choices">
-          {nameLike && <button className="btn write" onClick={() => void keep('character')}>New character: {short}</button>}
-          {nameLike && <button className="btn" onClick={() => setStep('thing')}>New place or object: {short}</button>}
-          <button className="btn" onClick={() => setStep('record')}>Add to a record I already have</button>
-          <button className="btn" onClick={() => setStep('note')}>A question or an idea</button>
-          <button className="btn link small" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'thought'))}>Decide later</button>
+          {nameLike && <button className="btn write" onClick={() => void keep('character')}>New Character: {short}</button>}
+          {nameLike && <button className="btn" onClick={() => setStep('thing')}>New Place or Object: {short}</button>}
+          <button className="btn" onClick={() => setStep('record')}>Add to a Record I Already Have</button>
+          <button className="btn" onClick={() => setStep('note')}>A Question or an Idea</button>
+          <button className="btn link small" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'thought'))}>Decide Later</button>
         </div>
       )}
       {step === 'thing' && (
         <div className="add-brain-choices">
-          <button className="btn write" onClick={() => void keep('location')}>A place: {short}</button>
-          <button className="btn" onClick={() => void keep('object')}>An object: {short}</button>
+          <button className="btn write" onClick={() => void keep('location')}>A Place: {short}</button>
+          <button className="btn" onClick={() => void keep('object')}>An Object: {short}</button>
           <button className="btn link small" onClick={() => setStep('main')}>Back</button>
         </div>
       )}
       {step === 'note' && (
         <div className="add-brain-choices">
-          <button className="btn write" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'question'))}>A question</button>
-          <button className="btn" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'idea'))}>An idea</button>
+          <button className="btn write" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'question'))}>A Question</button>
+          <button className="btn" onClick={() => void run(() => capture(ctx.projectId, bornIn?.sceneId ?? null, name, 'idea'))}>An Idea</button>
           <button className="btn link small" onClick={() => setStep('main')}>Back</button>
         </div>
       )}
@@ -69,7 +69,7 @@ export function AddToBrain({ ctx, text, at, bornIn, onClose }: { ctx: Ctx; text:
         <div className="add-brain-choices">
           {!chosen ? (
             <>
-              <label className="field"><span>Which record?</span>
+              <label className="field"><span>Which Record?</span>
                 <input type="text" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Type part of its name" /></label>
               {records === null ? <p className="small muted">Loading your records…</p>
                 : shown.length === 0 ? <p className="small muted">No record by that name.</p>
@@ -77,13 +77,13 @@ export function AddToBrain({ ctx, text, at, bornIn, onClose }: { ctx: Ctx; text:
             </>
           ) : (
             <>
-              <p className="small" style={{ margin: 0 }}><strong>{chosen.title}</strong> <button className="btn link small" onClick={() => setChosen(null)}>Choose another</button></p>
-              <label className="field"><span>Which field?</span>
+              <p className="small" style={{ margin: 0 }}><strong>{chosen.title}</strong> <button className="btn link small" onClick={() => setChosen(null)}>Choose Another</button></p>
+              <label className="field"><span>Which Field?</span>
                 <select value={field} onChange={(e) => setField(e.target.value)}>
-                  <option value="">Choose a field</option>
+                  <option value="">Choose a Field</option>
                   {fields.map((f) => <option key={f.field} value={f.field}>{f.label}</option>)}
                 </select></label>
-              <button className="btn write" disabled={!field} onClick={() => void run(() => addToField(chosen, fields.find((f) => f.field === field)!, name, bornIn))}>Add it</button>
+              <button className="btn write" disabled={!field} onClick={() => void run(() => addToField(chosen, fields.find((f) => f.field === field)!, name, bornIn))}>Add It</button>
             </>
           )}
           <button className="btn link small" onClick={() => setStep('main')}>Back</button>

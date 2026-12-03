@@ -34,13 +34,13 @@ export interface ExportRequest {
 }
 
 export const PRESETS: { key: string; name: string; description: string; request: Partial<ExportRequest> }[] = [
-  { key: 'working', name: 'Working manuscript', description: 'Word, every chapter, easy to read and edit.', request: { format: 'docx', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: false, sceneTitles: false, chapterOnNewPage: true } } },
-  { key: 'editorial', name: 'Editorial manuscript', description: 'For an editor or agent: double-spaced 12 pt, title page, name and title in the header.', request: { format: 'docx', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: true, titlePage: true, sceneTitles: false, chapterOnNewPage: true, sceneBreak: '#' } } },
-  { key: 'beta', name: 'Beta reader copy', description: 'The story only. No planning notes, nothing private.', request: { format: 'docx', manuscript: true, sections: [], includePrivate: false, chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: true, sceneTitles: false, chapterOnNewPage: true } } },
-  { key: 'print', name: 'Print review', description: 'A Letter-size PDF to read and mark up on paper.', request: { format: 'pdf', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: true, sceneTitles: false, chapterOnNewPage: true } } },
+  { key: 'working', name: 'Working Manuscript', description: 'Word, every chapter, easy to read and edit.', request: { format: 'docx', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: false, sceneTitles: false, chapterOnNewPage: true } } },
+  { key: 'editorial', name: 'Editorial Manuscript', description: 'For an editor or agent: double-spaced 12 pt, title page, name and title in the header.', request: { format: 'docx', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: true, titlePage: true, sceneTitles: false, chapterOnNewPage: true, sceneBreak: '#' } } },
+  { key: 'beta', name: 'Beta Reader Copy', description: 'The story only. No planning notes, nothing private.', request: { format: 'docx', manuscript: true, sections: [], includePrivate: false, chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: true, sceneTitles: false, chapterOnNewPage: true } } },
+  { key: 'print', name: 'Print Review', description: 'A Letter-size PDF to read and mark up on paper.', request: { format: 'pdf', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: true, sceneTitles: false, chapterOnNewPage: true } } },
   { key: 'ebook', name: 'E-book', description: 'EPUB for an e-reader.', request: { format: 'epub', manuscript: true, sections: [], chapterHeading: 'number_title', options: { titlePage: true, sceneTitles: false } } },
-  { key: 'profiles', name: 'Character profiles', description: 'Every character, field by field, with your status words. Word document.', request: { format: 'docx', manuscript: false, sections: ['characters'], includeExamples: true, options: { titlePage: false } } },
-  { key: 'planning', name: 'Planning binder', description: 'Characters, beats, places, set pieces, open decisions and setups and payoffs.', request: { format: 'docx', manuscript: false, sections: ['characters', 'beats', 'places', 'set_pieces', 'open_decisions', 'setups_payoffs'], includeExamples: true, options: { titlePage: true } } },
+  { key: 'profiles', name: 'Character Profiles', description: 'Every character, field by field, with your status words. Word document.', request: { format: 'docx', manuscript: false, sections: ['characters'], includeExamples: true, options: { titlePage: false } } },
+  { key: 'planning', name: 'Planning Binder', description: 'Characters, beats, places, set pieces, open decisions and setups and payoffs.', request: { format: 'docx', manuscript: false, sections: ['characters', 'beats', 'places', 'set_pieces', 'open_decisions', 'setups_payoffs'], includeExamples: true, options: { titlePage: true } } },
 ];
 
 const DEFAULT_OPTIONS: WriteOptions = { sceneBreak: '* * *', sceneTitles: false, titlePage: true, manuscriptFormat: false, chapterOnNewPage: true };
@@ -139,7 +139,7 @@ export class Exporter {
         if (beats.length) {
           const blocks: Block[] = [];
           for (const b of beats) { blocks.push(H(`${b.element.title as string}${b.def?.window ? ` (${b.def.window})` : ''}`, 1)); blocks.push(...page(b.element.id as string)); }
-          out.push({ heading: 'Beat sheet', blocks });
+          out.push({ heading: 'Beat Sheet', blocks });
         }
       }
       if (s === 'open_decisions') {
@@ -149,7 +149,7 @@ export class Exporter {
         if (d.choosing.length) { blocks.push(H('Choosing between possibilities', 1)); for (const x of d.choosing) blocks.push(P(`${x.element_title as string}, ${String(x.field).replace(/_/g, ' ')}: ${x.options as number} possibilities`)); }
         if (d.questions.length) { blocks.push(H('Questions', 1)); for (const q of d.questions) blocks.push(P(q.body ? (q.body as string) : (q.title as string))); }
         if (d.reserved.length) { blocks.push(H(EDITION_ID === 'mosaic' ? "I've got it" : 'Kept for you to write', 1)); for (const r of d.reserved) blocks.push(P(`${r.title as string} (${r.reserved as string})`)); }
-        out.push({ heading: 'Open decisions', blocks: blocks.length ? blocks : [P('Nothing open right now.', { i: true })] });
+        out.push({ heading: 'Open Decisions', blocks: blocks.length ? blocks : [P('Nothing open right now.', { i: true })] });
       }
       if (s === 'setups_payoffs') {
         const clues = this.continuity.clues(pid);
@@ -159,7 +159,7 @@ export class Exporter {
           const side = (name: string, xs: { title: string; at: number | null }[]) => blocks.push(P(`${name}: ${xs.length ? xs.map((x) => `${x.title}${x.at ? ` (place ${x.at})` : ''}`).join('; ') : 'none yet'}`));
           side('Planted', c.plants); side('Revealed', c.reveals); side('Paid off', c.payoffs);
         }
-        out.push({ heading: 'Setups and payoffs', blocks: blocks.length ? blocks : [P('No setups or payoffs recorded yet.', { i: true })] });
+        out.push({ heading: 'Setups and Payoffs', blocks: blocks.length ? blocks : [P('No setups or payoffs recorded yet.', { i: true })] });
       }
       if (s === 'timeline') {
         const t = this.continuity.timelines(pid);

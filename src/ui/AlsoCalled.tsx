@@ -67,9 +67,9 @@ export function AlsoCalled({ ctx, el, tick }: { ctx: Ctx; el: { id: string; titl
               if (v === OTHER) { setWhoOther(true); setDraft({ ...draft, whoId: null }); }
               else { setWhoOther(false); setDraft({ ...draft, whoId: v || null, who: chars.find((c) => c.id === v)?.title ?? '' }); }
             }}>
-              <option value="">Anyone, or no one in particular</option>
+              <option value="">Anyone, or No One in Particular</option>
               {chars.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-              <option value={OTHER}>Someone else (write it in)</option>
+              <option value={OTHER}>Someone Else (Write It In)</option>
             </select>
           </label>
           {whoOther && <label className="field"><span>Who</span><input type="text" value={draft.who} onChange={(e) => setDraft({ ...draft, who: e.target.value })} placeholder="For example: The neighbors" /></label>}

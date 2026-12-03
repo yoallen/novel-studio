@@ -49,26 +49,26 @@ const B = (key: string, number: number | null, name: string, sheetName: string, 
 /** Save the Cat as she uses it: her fifteen beats, her descriptions, her worlds, her sub-beats and board fields. */
 export const SAVE_THE_CAT: BeatDef[] = [
   B('opening_image', 1, 'Opening Image', '1. Opening', 'I', 'point', { test: 'If nothing in the opening can be turned over later, it is not yet doing its job.' }),
-  B('theme_stated', 2, 'Theme Stated', '2. Theme', 'I', 'point', { test: 'Theme Stated is never spoken by the hero.', boardFields: [{ field: 'theme_line', label: 'The line that states the theme' }] }),
-  B('setup', 3, 'Setup', '3. Set-up', 'I', 'span', { boardFields: [{ field: 'home', label: 'Home' }, { field: 'work', label: 'Work' }, { field: 'play', label: 'Play' }, { field: 'things_to_fix', label: 'Six things that need fixing' }] }),
+  B('theme_stated', 2, 'Theme Stated', '2. Theme', 'I', 'point', { test: 'Theme Stated is never spoken by the hero.', boardFields: [{ field: 'theme_line', label: 'The Line That States the Theme' }] }),
+  B('setup', 3, 'Setup', '3. Set-up', 'I', 'span', { boardFields: [{ field: 'home', label: 'Home' }, { field: 'work', label: 'Work' }, { field: 'play', label: 'Play' }, { field: 'things_to_fix', label: 'Six Things That Need Fixing' }] }),
   B('stasis_death', null, 'Stasis = Death', 'Stasis', 'I', 'point', { parent: 'setup' }),
   B('catalyst', 4, 'Catalyst', '4. Catalyst', 'I', 'point', { test: 'Could the character reasonably return to normal the next day? If so, it is not yet the Catalyst.' }),
-  B('debate', 5, 'Debate', '5. Debate', 'I', 'span', { boardFields: [{ field: 'debate_question', label: 'The Debate question' }] }),
-  B('break_into_two', 6, 'Break into Two', '6. Break into Two', 'IIA', 'point', { test: 'It changes the situation, not just the mind, and the hero chooses it.', boardFields: [{ field: 'want', label: "The hero's WANT" }] }),
+  B('debate', 5, 'Debate', '5. Debate', 'I', 'span', { boardFields: [{ field: 'debate_question', label: 'The Debate Question' }] }),
+  B('break_into_two', 6, 'Break into Two', '6. Break into Two', 'IIA', 'point', { test: 'It changes the situation, not just the mind, and the hero chooses it.', boardFields: [{ field: 'want', label: "The Hero's WANT" }] }),
   B('b_story', 7, 'B Story', '7. B Story', 'IIA', 'point'),
   B('fun_and_games', 8, 'Fun and Games', '8. Fun and Games', 'IIA', 'span'),
-  B('midpoint', 9, 'Midpoint', '9. Midpoint', 'IIB', 'point', { test: 'The Midpoint must turn the direction, not merely be the biggest event.', boardFields: [{ field: 'polarity', label: 'False victory or false defeat', options: ['False victory', 'False defeat'] }] }),
+  B('midpoint', 9, 'Midpoint', '9. Midpoint', 'IIB', 'point', { test: 'The Midpoint must turn the direction, not merely be the biggest event.', boardFields: [{ field: 'polarity', label: 'False Victory or False Defeat', options: ['False victory', 'False defeat'] }] }),
   B('bad_guys_close_in', 10, 'Bad Guys Close In', '10. Bad Guys', 'IIB', 'span'),
-  B('all_is_lost', 11, 'All Is Lost', '11. All Is Lost', 'IIB', 'point', { test: 'All Is Lost is caused by the hero\'s own efforts, and the death is internal.', boardFields: [{ field: 'polarity', label: 'False victory or false defeat', options: ['False victory', 'False defeat'] }, { field: 'whiff_of_death', label: 'Whiff of death' }] }),
+  B('all_is_lost', 11, 'All Is Lost', '11. All Is Lost', 'IIB', 'point', { test: 'All Is Lost is caused by the hero\'s own efforts, and the death is internal.', boardFields: [{ field: 'polarity', label: 'False Victory or False Defeat', options: ['False victory', 'False defeat'] }, { field: 'whiff_of_death', label: 'Whiff of Death' }] }),
   B('dark_night', 12, 'Dark Night of the Soul', '12. Dark Night', 'IIB', 'span', { test: 'One still beat: neither skipped nor wallowed in.' }),
-  B('break_into_three', 13, 'Break into Three', '13. Break into Three', 'III', 'point', { test: 'The hero acts on the truth.', boardFields: [{ field: 'need', label: "The hero's NEED" }] }),
+  B('break_into_three', 13, 'Break into Three', '13. Break into Three', 'III', 'point', { test: 'The hero acts on the truth.', boardFields: [{ field: 'need', label: "The Hero's NEED" }] }),
   B('finale', 14, 'Finale', '14. Finale', 'III', 'span'),
   B('gathering_team', null, 'Gathering the Team', '14. Finale', 'III', 'point', { parent: 'finale', description: "The hero gathers what the plan needs: allies, tools, courage, and sometimes an apology. Friends are won back and the plan is made. In Jessica Brody's five-point Finale this is the first step.", window: 'The opening of the Finale', sceneType: 'Single Scene or Single Chapter' }),
   B('storming_castle', null, 'Storming the Castle', '14. Finale', 'III', 'point', { parent: 'finale', description: 'The plan goes into action. The hero and the team move against the problem, and for a while it seems to be working.', window: 'Early in the Finale', sceneType: 'Single Scene or Single Chapter' }),
   B('hightower_surprise', null, 'Hightower Surprise', '14. Finale', 'III', 'point', { parent: 'finale', description: 'The twist: the plan fails, or the enemy was ready, or the ground shifts. Whatever the hero counted on is gone. This surprise is what forces the change the whole book has been building toward.', window: 'The middle of the Finale', sceneType: 'Single Scene or Single Chapter' }),
   B('dig_deep_down', null, 'Dig Deep Down', '14. Finale', 'III', 'point', { parent: 'finale', description: 'With the plan gone, the hero has only what is inside. Here the hero finally acts on the truth, the Need, instead of the old Lie. This is the moment the arc pays off.', window: 'Late in the Finale', sceneType: 'Single Scene or Single Chapter' }),
   B('new_plan', null, 'Executing the New Plan', '14. Finale', 'III', 'point', { parent: 'finale', description: 'The hero acts as the changed person, wins (or chooses a meaningful loss), and the world shows the difference.', window: 'The close of the Finale', sceneType: 'Single Scene or Single Chapter' }),
-  B('final_image', 15, 'Final Image', '15. Final Image', 'III', 'point', { boardFields: [{ field: 'final_change', label: 'Hero is changed, or rejects change', options: ['Hero is changed', 'Hero rejects change'] }] }),
+  B('final_image', 15, 'Final Image', '15. Final Image', 'III', 'point', { boardFields: [{ field: 'final_change', label: 'Hero Is Changed, or Rejects Change', options: ['Hero is changed', 'Hero rejects change'] }] }),
 ];
 // Her XL-A puts Break into Three in Synthesis; her XL-B puts it in Antithesis. XL-A is the default, and membership is editable.
 for (const b of SAVE_THE_CAT) if (b.key === 'break_into_three') b.group = 'synthesis';
@@ -87,7 +87,7 @@ export interface Profile { key: string; name: string; source: string; at: Record
 
 export const PROFILES: Profile[] = [
   {
-    key: 'brody', name: 'Novel percentages (Brody)', source: 'Jessica Brody, Save the Cat! Writes a Novel: where each beat falls in a novel',
+    key: 'brody', name: 'Novel Percentages (Brody)', source: 'Jessica Brody, Save the Cat! Writes a Novel: where each beat falls in a novel',
     at: {
       opening_image: [0, 0.01], theme_stated: [0.05, 0.05], setup: [0.01, 0.10], stasis_death: [0.095, 0.095], catalyst: [0.10, 0.10], debate: [0.10, 0.20],
       break_into_two: [0.20, 0.20], b_story: [0.22, 0.22], fun_and_games: [0.20, 0.50], midpoint: [0.50, 0.50], bad_guys_close_in: [0.50, 0.75],
@@ -101,7 +101,7 @@ export const PROFILES: Profile[] = [
     },
   },
   {
-    key: 'snyder', name: 'Screenplay proportions (Snyder, 110 pages scaled)', source: 'Blake Snyder, Save the Cat!: the screenplay page numbers, scaled to a book',
+    key: 'snyder', name: 'Screenplay Proportions (Snyder, 110 Pages Scaled)', source: 'Blake Snyder, Save the Cat!: the screenplay page numbers, scaled to a book',
     at: Object.fromEntries(Object.entries({
       opening_image: [0, 1], theme_stated: [5, 5], setup: [1, 10], stasis_death: [11, 11], catalyst: [12, 12], debate: [12, 25], break_into_two: [25, 25],
       b_story: [30, 30], fun_and_games: [30, 55], midpoint: [55, 55], bad_guys_close_in: [55, 75], all_is_lost: [75, 75], dark_night: [75, 85],
@@ -219,7 +219,7 @@ export class Structure {
     const reg = this.registry();
     const defs = reg.beats[spine] ?? [];
     const own = spine.startsWith('method_');
-    return [{ key: 'usual', name: own ? 'Your placement' : 'Usual placement', source: own ? `${reg.names[spine] ?? spine}, as you set it up` : `${reg.names[spine] ?? spine} as it is usually taught`, at: Object.fromEntries(defs.map((d) => [d.key, d.at])) }, ...custom];
+    return [{ key: 'usual', name: own ? 'Your Placement' : 'Usual Placement', source: own ? `${reg.names[spine] ?? spine}, as you set it up` : `${reg.names[spine] ?? spine} as it is usually taught`, at: Object.fromEntries(defs.map((d) => [d.key, d.at])) }, ...custom];
   }
 
   /** The book's length for placement: target words, or the drafted total when no target is set. */

@@ -11,9 +11,9 @@ export interface LadderStep { key: string; label: string; drafted?: boolean }
 export const DEFAULT_SCENE_LADDER: LadderStep[] = [
   { key: 'idea', label: 'Idea' },
   { key: 'planned', label: 'Planned' },
-  { key: 'ready', label: 'Ready to draft' },
+  { key: 'ready', label: 'Ready to Draft' },
   { key: 'drafting', label: 'Drafting', drafted: true },
-  { key: 'first_draft', label: 'First draft complete', drafted: true },
+  { key: 'first_draft', label: 'First Draft Complete', drafted: true },
   { key: 'revising', label: 'Revising', drafted: true },
   { key: 'revised', label: 'Revised', drafted: true },
   { key: 'final', label: 'Finalized', drafted: true },
@@ -157,13 +157,21 @@ function promoted(st: ProjectSettings, today: string): ProjectSettings {
   return { ...st, push: st.nextPush, nextPush: null, pastPushes: keep };
 }
 
+// The program's starting words before titles and labels moved to title case (2026-12-03). A saved copy of one of
+// these is the program's word, not hers, so it reads as today's; anything she changed stays exactly as she wrote it.
+const OLD_STARTING_WORDS: Record<string, string> = {
+  'Ready to draft': 'Ready to Draft', 'First draft complete': 'First Draft Complete',
+  'Still open': 'Still Open', 'Set aside': 'Set Aside', 'Thinking about it': 'Thinking About It', "I'm not sure": "I'm Not Sure",
+};
+const today = (w: string) => OLD_STARTING_WORDS[w] ?? w;
+
 function readSettings(profile: Record<string, unknown> | undefined): ProjectSettings {
   const p = (profile ?? {}) as Record<string, any>;
   const s = (p.settings ?? {}) as Partial<ProjectSettings>;
   return {
     authorName: typeof s.authorName === 'string' ? s.authorName : '',
     byline: typeof s.byline === 'string' ? s.byline : '',
-    sceneLadder: Array.isArray(s.sceneLadder) && s.sceneLadder.length ? s.sceneLadder : DEFAULT_SCENE_LADDER,
+    sceneLadder: Array.isArray(s.sceneLadder) && s.sceneLadder.length ? s.sceneLadder.map((x) => ({ ...x, label: today(x.label) })) : DEFAULT_SCENE_LADDER,
     guidanceWhileDrafting: s.guidanceWhileDrafting ?? 'quiet',
     guidanceWhilePlanning: s.guidanceWhilePlanning ?? 'advisory',
     goal: s.goal ?? { type: 'none', target: null, note: '' },
@@ -172,7 +180,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     nextPush: s.nextPush && typeof s.nextPush.start === 'string' && typeof s.nextPush.end === 'string' ? s.nextPush : null,
     targetWords: typeof s.targetWords === 'number' ? s.targetWords : (typeof p.target_words === 'number' ? p.target_words : null),
     wordsPerPage: Array.isArray(s.wordsPerPage) && s.wordsPerPage.length ? s.wordsPerPage : [250, 300],
-    statusLabels: s.statusLabels ?? {},
+    statusLabels: Object.fromEntries(Object.entries(s.statusLabels ?? {}).map(([k, v]) => [k, typeof v === 'string' ? today(v) : v])),
     ownedLabel: s.ownedLabel && !(EDITION_ID === 'mosaic' && s.ownedLabel === "{author}, it's on you now") ? s.ownedLabel : DEFAULT_OWNED_LABEL,
     reservedMarkers: Array.isArray(s.reservedMarkers) && s.reservedMarkers.length && !(EDITION_ID === 'mosaic' && sameList(s.reservedMarkers, STORY_CANON_MARKERS)) ? s.reservedMarkers : DEFAULT_RESERVED_MARKERS,
     nextWritingAction: typeof s.nextWritingAction === 'string' ? s.nextWritingAction : '',

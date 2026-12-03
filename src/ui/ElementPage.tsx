@@ -1,3 +1,4 @@
+import { tagWord } from '../core/labels';
 import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
 import { aiName } from '../core/io/chat-exports';
@@ -16,16 +17,16 @@ import { PageOffersList } from './PageOffers';
 import { AlsoCalled } from './AlsoCalled';
 import { RefText } from './RefText';
 import { RELATION_INFO, RELATION_GROUPS, relationInfo, relationPhrase } from '../core/relations';
-import { GROUP_PLAIN } from '../core/groupnames';
+import { GROUP_PLAIN, groupHeading } from '../core/groupnames';
 
-const TIMING = [['', 'Timing'], ['backstory', 'Before the story'], ['story_start', 'True when the story opens'], ['in_story', 'Happens during the story'], ['unknown', 'Timing not decided']] as const;
+const TIMING = [['', 'Timing'], ['backstory', 'Before the Story'], ['story_start', 'True When the Story Opens'], ['in_story', 'Happens During the Story'], ['unknown', 'Timing Not Decided']] as const;
 const PRIMARY_GROUPS = new Set(['Storyline', 'Set piece', 'The move', 'Motif', 'Time', 'Viewpoint', 'The scene', 'In this book', 'On the board', 'Role in the story', 'Weiland Arc', 'What it does', 'How it happens', 'The line', 'Where it goes', 'Clue', 'Place', 'Thinking it through', 'Notes', 'Where they stand']);
 
 // One story element, with every field showing what is decided, what is being shaped, what is still open
 // and what is only an example, side by side and never merged (R-A-023, R-A-034).
 // How a group is titled on the page, where its stored name would not say what it is.
 const GROUP_TITLES: Record<string, Record<string, { title: string; about: string }>> = {
-  beat: { 'On the board': { title: "Save the Cat's questions for this beat", about: 'Save the Cat (Blake Snyder, Jessica Brody) asks these at this beat. They belong to the beat sheet, not the Board tab.' } },
+  beat: { 'On the board': { title: "Save the Cat's Questions for This Beat", about: 'Save the Cat (Blake Snyder, Jessica Brody) asks these at this beat. They belong to the beat sheet, not the Board tab.' } },
 };
 
 /** `embedded`: shown inside Narrative Zoom, which already names the element and shows where it sits. */
@@ -145,14 +146,14 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
     if (item.startsWith('@lead:')) return leadPages[Number(item.slice(6))]?.content ?? null;
     if (!item.startsWith('@')) return groupOf[item] ? renderGroup(groupOf[item]!) : null;
     if (item === SPECIAL.arcs) return (<section className="section record-section" id="sec-arcs">
-          <div className="row"><h2 className="grow">Arcs</h2>{!addingArc && <button className="btn small" onClick={() => setAddingArc(true)}>Add an arc</button>}</div>
+          <div className="row"><h2 className="grow">Arcs</h2>{!addingArc && <button className="btn small" onClick={() => setAddingArc(true)}>Add an Arc</button>}</div>
           {addingArc && (
             <form className="arc-new" onSubmit={(e) => { e.preventDefault(); void addArc(); }}>
-              <label className="field"><span>What part of life is this arc about?</span>
+              <label className="field"><span>What Part of Life Is This Arc About?</span>
                 <input type="text" autoFocus value={arcValue} onChange={(e) => setArcValue(e.target.value)} placeholder="A value, such as trust, courage or belonging" />
               </label>
               <p className="small muted">An arc follows one value as it changes. A character can carry more than one. The arc opens on its own page, where you fill in its Ghost, Lie, Want and Need.</p>
-              <div className="row"><button className="btn" type="submit">Add the arc</button><button className="btn link" type="button" onClick={() => { setAddingArc(false); setArcValue(''); }}>Cancel</button></div>
+              <div className="row"><button className="btn" type="submit">Add the Arc</button><button className="btn link" type="button" onClick={() => { setAddingArc(false); setArcValue(''); }}>Cancel</button></div>
             </form>
           )}
           {arcs.length === 0 && !addingArc && <p className="muted small">No arc yet. A character can carry more than one, each on a different value.</p>}
@@ -160,7 +161,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           {others.length > 0 && (
             <div className="row small" style={{ marginTop: '0.75rem' }}>
               <label className="row">Read the Lies as a pair with
-                <select value={compare} onChange={(e) => setCompare(e.target.value)} style={{ width: 'auto' }}><option value="">Choose a character</option>{others.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}</select>
+                <select value={compare} onChange={(e) => setCompare(e.target.value)} style={{ width: 'auto' }}><option value="">Choose a Character</option>{others.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}</select>
               </label>
             </div>
           )}
@@ -170,7 +171,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           <h2>Guardrails</h2>
           <p className="muted small">What must stay true about this character. {HAS_AI ? 'The Sounding Board checks every suggestion against these.' : 'Check your pages against these when you revise.'}</p>
           <ul className="list">{page.guardrails.map((g: any) => <li key={g.id} className="row"><span className="grow st" data-s="established">{g.body || g.title}</span><button className="btn small" onClick={() => void act(api.del(`/api/elements/${g.id}`))}>Remove</button></li>)}</ul>
-          <AddLine label="Add a guardrail" onAdd={(t) => act(api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'guardrail', title: t.slice(0, 80), body: t, parentId: el.id }))} />
+          <AddLine label="Add a Guardrail" onAdd={(t) => act(api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'guardrail', title: t.slice(0, 80), body: t, parentId: el.id }))} />
         </section>);
     if (item === SPECIAL.acrossTime) return <AcrossTime elId={el.id} tick={page} onOpen={onOpen} />;
     if (item === SPECIAL.interview) return <Interview ctx={ctx} el={el} items={interviews} act={act} />;
@@ -179,7 +180,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
       {el.kind === 'line' && (
         <div className="section row small">
           <span className="grow muted">Keeping a line does not place it. To tie it to a scene, connect it with "appears in" and the scene card.</span>
-          <button className="btn small" onClick={() => { setPreset('appears_in|forward'); document.getElementById('sec-connections')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Tie it to a scene</button>
+          <button className="btn small" onClick={() => { setPreset('appears_in|forward'); document.getElementById('sec-connections')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Tie It to a Scene</button>
         </div>
       )}
 
@@ -187,7 +188,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
     </>);
     if (item === SPECIAL.ownFields) return (
       <section className="section record-section">
-        <h3>Add your own field</h3>
+        <h3>Add Your Own Field</h3>
         <form onSubmit={(e) => {
           e.preventDefault();
           if (!newField.trim()) return;
@@ -195,11 +196,11 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           void act(req).then(() => { setNewField(''); setFieldList(false); });
         }}>
           <div className="row">
-            <input type="text" value={newField} onChange={(e) => setNewField(e.target.value)} placeholder="For example: Weather" aria-label="New field name" style={{ maxWidth: 320 }} />
-            <button className="btn" type="submit">Add field</button>
+            <input type="text" value={newField} onChange={(e) => setNewField(e.target.value)} placeholder="For example: Weather" aria-label="New Field Name" style={{ maxWidth: 320 }} />
+            <button className="btn" type="submit">Add Field</button>
           </div>
-          <div className="row small" role="group" aria-label="Where the field goes" style={{ marginTop: '0.5rem' }}>
-            <label className="choice-pill"><input type="radio" name={`scope-${el.id}`} checked={fieldScope === 'this'} onChange={() => setFieldScope('this')} />Just this {kindWord}</label>
+          <div className="row small" role="group" aria-label="Where the Field Goes" style={{ marginTop: '0.5rem' }}>
+            <label className="choice-pill"><input type="radio" name={`scope-${el.id}`} checked={fieldScope === 'this'} onChange={() => setFieldScope('this')} />Just This {kindWord}</label>
             <label className="choice-pill"><input type="radio" name={`scope-${el.id}`} checked={fieldScope === 'every'} onChange={() => setFieldScope('every')} />Every {kindWord}</label>
             <label className="row"><input type="checkbox" checked={fieldList} onChange={(e) => setFieldList(e.target.checked)} />A list, with several entries</label>
           </div>
@@ -222,7 +223,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
       {el.kind === 'hidden_move' && (
         <label className="row small record-between">Whose move is this?
           <select value={el.parent_id ?? ''} onChange={(e) => void act(api.patch(`/api/elements/${el.id}`, { parentId: e.target.value || null }))} style={{ width: 'auto' }}>
-            <option value="">Not chosen yet</option>
+            <option value="">Not Chosen Yet</option>
             {all.filter((x: any) => x.kind === 'character').map((x: any) => <option key={x.id} value={x.id}>{x.title}</option>)}
           </select>
         </label>
@@ -233,27 +234,27 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           : <span className="muted small">Connect the people in it under Connections (relates to), and they are named here.</span>}</p>
       )}
       {el.kind === 'question' && (
-        <div className="question-state" role="group" aria-label="Where this question stands">
+        <div className="question-state" role="group" aria-label="Where This Question Stands">
           <span className="small muted">This question is</span>
-          {[['open', 'Open'], ['answered', 'Answered'], ['not_relevant', 'No longer relevant']].map(([k, l]) => (
+          {[['open', 'Open'], ['answered', 'Answered'], ['not_relevant', 'No Longer Relevant']].map(([k, l]) => (
             <button key={k} className={'btn small' + (el.state === k ? '' : ' link')} aria-pressed={el.state === k} onClick={() => void act(api.patch(`/api/elements/${el.id}`, { state: k }))}>{l}</button>
           ))}
           <span className="small muted">Write the answer under Answer below. Marking it Decided moves the question to Answered.</span>
         </div>
       )}
       <div className="row small" style={{ marginBottom: '1rem' }}>
-        <label className="row">{MOSAIC ? 'Tag' : 'Kept for you'}
+        <label className="row">{MOSAIC ? 'Tag' : 'Kept for You'}
           <select value={el.reserved ?? ''} onChange={(e) => void act(api.patch(`/api/elements/${el.id}`, { reserved: e.target.value || null }))} style={{ width: 'auto' }}>
-            <option value="">{MOSAIC ? 'Not tagged' : 'Not marked'}</option>
-            {[ownedWord(ctx.settings), ...(ctx.settings.reservedMarkers as string[])].map((m) => <option key={m} value={m}>{m}</option>)}
+            <option value="">{MOSAIC ? 'Not Tagged' : 'Not Marked'}</option>
+            {[ownedWord(ctx.settings), ...(ctx.settings.reservedMarkers as string[])].map((m) => <option key={m} value={m}>{tagWord(m)}</option>)}
           </select>
         </label>
         {el.attrs?.born_in?.title && <span className="chip">Began on the page in &ldquo;{el.attrs.born_in.title}&rdquo;</span>}
         {el.attrs?.written_by && <span className="chip">Written by {el.attrs.written_by === 'assistant' ? aiName(el.attrs.written_by_name) : 'you'}, kept by you, placement open</span>}
         {el.attrs?.brought_from && <span className="chip">Brought from {el.attrs.brought_from.novel} on {new Date(el.attrs.brought_from.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>}
         {el.attrs?.suggested && <span className="chip">Suggested by {aiName(el.attrs.origin_name)}</span>}
-        {HAS_AI && <button className="btn link small" onClick={() => void askAbout(ctx, { title: `About ${el.title}`, elementId: el.id }).catch((e) => setError(e.message))}>Ask about this</button>}
-        {(el.attrs?.turn_id) && <button className="btn link small" onClick={() => void api.get(`/api/origin?element=${el.id}`).then(setOrigin)}>Where did this come from?</button>}
+        {HAS_AI && <button className="btn link small" onClick={() => void askAbout(ctx, { title: `About ${el.title}`, elementId: el.id }).catch((e) => setError(e.message))}>Ask About This</button>}
+        {(el.attrs?.turn_id) && <button className="btn link small" onClick={() => void api.get(`/api/origin?element=${el.id}`).then(setOrigin)}>Where Did This Come From?</button>}
       </div>
       <div className="legend" aria-hidden="true">
         <span className="legend-name">Legend</span>
@@ -266,7 +267,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
       </div>
       {page.pending.length > 0 && (
         <section className="section record-section" id="sec-suggestions">
-          <h3>Suggestions waiting for you</h3>
+          <h3>Suggestions Waiting for You</h3>
           <Suggestions ctx={ctx} items={page.pending} onDone={() => void load()} onAccepted={(f) => { const n = pageOfField(f); if (n >= 0) setPageNo(n); }} />
         </section>
       )}
@@ -284,7 +285,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
                 </button>
               );
             })}
-            <button role="tab" aria-selected={current === 'all'} className="record-page-tab record-page-all" onClick={() => setPageNo('all')}>All pages</button>
+            <button role="tab" aria-selected={current === 'all'} className="record-page-tab record-page-all" onClick={() => setPageNo('all')}>All Pages</button>
           </div>
         </nav>
       )}
@@ -295,8 +296,8 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           {i === leadPages.length && <KindTeach kind={el.kind} label={kindPlural(el.kind)} helpAnchor={slug(`${kindPlural(el.kind)}: every field`)} />}
           {isChar && i === leadPages.length && <AlsoCalled ctx={ctx} el={el} tick={page} />}
           {pg.items.map((item) => <div key={item}>{renderItem(item)}</div>)}
-          {isChar && !configured && pg.title === 'Goals, motives and values' && (
-            <p className="small muted section">More places to write come with the methods you choose in Novel setup, such as goal and motive (Ingermanson) or the wound and its fallout. <button className="btn link small" onClick={() => ctx.go('setup')}>Open Novel setup</button></p>
+          {isChar && !configured && pg.title === 'Goals, Motives and Values' && (
+            <p className="small muted section">More places to write come with the methods you choose in Novel setup, such as goal and motive (Ingermanson) or the wound and its fallout. <button className="btn link small" onClick={() => ctx.go('setup')}>Open Novel Setup</button></p>
           )}
           {pages.length > 1 && current !== 'all' && (
             <div className="row record-page-turn">
@@ -310,7 +311,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
 
       {el.kind === 'beat' ? (
         <div className="row small remove-beat" style={{ marginTop: '2.5rem' }}>
-          <button className="btn small" onClick={() => { if (window.confirm(`Remove the beat "${el.title}" from this novel?\n\nYour notes on it go to Deleted, where you can restore them. Scene cards placed on it are kept and go back to "Not on a beat yet".`)) void api.del(`/api/elements/${el.id}`).then(onChanged); }}>Remove this beat from the novel</button>
+          <button className="btn small" onClick={() => { if (window.confirm(`Remove the beat "${el.title}" from this novel?\n\nYour notes on it go to Deleted, where you can restore them. Scene cards placed on it are kept and go back to "Not on a beat yet".`)) void api.del(`/api/elements/${el.id}`).then(onChanged); }}>Remove This Beat From the Novel</button>
           <span className="faint">Only if this book does not use it. Your scene cards stay.</span>
         </div>
       ) : (
@@ -345,12 +346,12 @@ function FieldBlock({ ctx, elId, kind, f, open, setOpen, showHistory, toggleHist
           <span className="fact-source">{st.speaker_kind === 'assistant' ? `Suggested by ${aiName(st.speaker_name)}` : st.speaker_kind === 'source' ? `From ${st.speaker_name || 'a document'}` : ''}{st.qualifiers?.accepted_by ? `${st.speaker_kind === 'assistant' || st.speaker_kind === 'source' ? ', accepted by you' : 'Accepted by you'}` : ''}</span>
         )}
         {st.qualifiers?.timing && <span className="fact-source">{TIMING.find((t) => t[0] === st.qualifiers.timing)?.[1] ?? ''}</span>}
-        <div className="fact-actions" role="group" aria-label="What you can do with this">
-          {st.status === 'unanswered' && !valueText(st.value) && <button className="btn fact-act primary" onClick={() => setOpen(true)}>Write it</button>}
-          {st.status !== 'established' && st.status !== 'illustrative' && !(st.status === 'unanswered' && !valueText(st.value)) && <button className="btn fact-act primary" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'established', replaceCurrent: !d.multi }))}>Decide this</button>}
-          {st.status === 'established' && <button className="btn fact-act" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'developing' }))}>Not decided after all</button>}
-          {st.status !== 'set_aside' && <button className="btn fact-act" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'set_aside' }))}>Set aside</button>}
-          {(st.turn_id || st.excerpt_id || st.note) && <button className="btn fact-act" onClick={() => onOrigin(st.id)}>Where did this come from?</button>}
+        <div className="fact-actions" role="group" aria-label="What You Can Do With This">
+          {st.status === 'unanswered' && !valueText(st.value) && <button className="btn fact-act primary" onClick={() => setOpen(true)}>Write It</button>}
+          {st.status !== 'established' && st.status !== 'illustrative' && !(st.status === 'unanswered' && !valueText(st.value)) && <button className="btn fact-act primary" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'established', replaceCurrent: !d.multi }))}>Decide This</button>}
+          {st.status === 'established' && <button className="btn fact-act" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'developing' }))}>Not Decided After All</button>}
+          {st.status !== 'set_aside' && <button className="btn fact-act" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'set_aside' }))}>Set Aside</button>}
+          {(st.turn_id || st.excerpt_id || st.note) && <button className="btn fact-act" onClick={() => onOrigin(st.id)}>Where Did This Come From?</button>}
         </div>
       </div>
     </div>
@@ -358,7 +359,7 @@ function FieldBlock({ ctx, elId, kind, f, open, setOpen, showHistory, toggleHist
   return (
     <div className="field-block" style={{ marginBottom: '1rem' }}>
       <div className="row"><strong className="grow">{d.label}{d.private ? <span className="faint small"> (private, never exported)</span> : ''}{d.custom ? <span className="faint small"> ({d.own ? 'your field, here only' : 'your field'})</span> : ''}</strong>
-        {d.custom && !d.own && d.id && <button className="btn link small faint" title="Takes this field off every record of this kind. Anything written in it stays in Story Trail and search." onClick={() => { if (window.confirm(`Remove your field "${d.label}" from every record of this kind?\n\nAnything already written in it stays in Story Trail and search.`)) void act(api.del(`/api/fields/${d.id}`)); }}>Remove field</button>}
+        {d.custom && !d.own && d.id && <button className="btn link small faint" title="Takes this field off every record of this kind. Anything written in it stays in Story Trail and search." onClick={() => { if (window.confirm(`Remove your field "${d.label}" from every record of this kind?\n\nAnything already written in it stays in Story Trail and search.`)) void act(api.del(`/api/fields/${d.id}`)); }}>Remove Field</button>}
         <button className="btn link small" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Add'}</button></div>
       <FieldTeach kind={kind} field={d.field} hint={d.prompt} />
       {d.identity && nothing && <p className="muted small" style={{ margin: 0 }}>Not yet specified</p>}
@@ -369,7 +370,7 @@ function FieldBlock({ ctx, elId, kind, f, open, setOpen, showHistory, toggleHist
       {(v.setAside.length > 0 || v.history.length > 0) && <button className="btn link small" onClick={toggleHistory}>{showHistory ? 'Hide' : 'Show'} earlier and set-aside versions ({v.setAside.length + v.history.length})</button>}
       {showHistory && [...v.setAside, ...v.history].map((st: any) => (
         <div key={st.id} className="small faint" style={{ marginLeft: '1rem', whiteSpace: 'pre-wrap' }}><span style={st.status === 'set_aside' ? { textDecoration: 'line-through 1px' } : undefined}>{valueText(st.value)}</span> ({st.superseded_by_id ? 'replaced' : statusWord(ctx.settings, st.status)}, {when(st.made_at)})
-          {st.status === 'set_aside' && <button className="btn link small" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'developing' }))}>Bring back</button>}
+          {st.status === 'set_aside' && <button className="btn link small" onClick={() => void act(api.post(`/api/statements/${st.id}/status`, { status: 'developing' }))}>Bring Back</button>}
         </div>
       ))}
       {open && (
@@ -413,7 +414,7 @@ function ArcChain({ ctx, arc, onOpen }: { ctx: Ctx; arc: any; onOpen: (id: strin
     <div className="arc-sheet">
       <div className="row" style={{ alignItems: 'baseline' }}>
         <button className="arc-title grow" onClick={() => onOpen(arc.element.id)}>{arc.element.title}</button>
-        <button className="btn small" onClick={() => onOpen(arc.element.id)} aria-label={`Open and change ${arc.element.title}`}>Open and change</button>
+        <button className="btn small" onClick={() => onOpen(arc.element.id)} aria-label={`Open and change ${arc.element.title}`}>Open and Change</button>
       </div>
       <p className="small" style={{ margin: '0 0 0.75rem' }}>
         {type ? <span className="chip">{valueText(type)}</span> : <span className="muted">Arc type not set</span>}{' '}
@@ -450,7 +451,7 @@ function PairedLies({ a, b }: { a: string; b: string }) {
   const sub = (t: string, from: string, to: string) => t.split(from.split(' ')[0]!).join(to.split(' ')[0]!);
   return (
     <div style={{ border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '0.75rem 1rem', marginTop: '0.75rem' }}>
-      <div className="row"><strong className="grow">The two Lies, read as a pair</strong><label className="row small" title="A reading test only. Nothing you wrote is changed."><input type="checkbox" checked={swap} onChange={(e) => setSwap(e.target.checked)} />Read with the names swapped</label></div>
+      <div className="row"><strong className="grow">The two Lies, read as a pair</strong><label className="row small" title="A reading test only. Nothing you wrote is changed."><input type="checkbox" checked={swap} onChange={(e) => setSwap(e.target.checked)} />Read With the Names Swapped</label></div>
       {[x, y].map((c, i) => {
         const other = i === 0 ? y : x;
         return (
@@ -472,7 +473,7 @@ function FillOneLine({ fields, onPick }: { fields: any[]; onPick: (field: string
   return (
     <div className="section row small">
       <span className="grow muted">Low-energy day? One line counts.</span>
-      <button className="btn small" onClick={() => { const f = empty[Math.floor(Math.random() * empty.length)]; onPick(f.def.field); setTimeout(() => document.querySelector<HTMLTextAreaElement>(`textarea[aria-label="${f.def.label}"]`)?.focus(), 50); }}>Fill in one line</button>
+      <button className="btn small" onClick={() => { const f = empty[Math.floor(Math.random() * empty.length)]; onPick(f.def.field); setTimeout(() => document.querySelector<HTMLTextAreaElement>(`textarea[aria-label="${f.def.label}"]`)?.focus(), 50); }}>Fill In One Line</button>
     </div>
   );
 }
@@ -500,8 +501,8 @@ export function Suggestions({ ctx, items: all, onDone, onAccepted }: { ctx: Ctx;
             <div className="small faint">{statusWord(ctx.settings, 'proposed')}{p.target?.field ? `, for ${String(p.target.field).replace(/_/g, ' ')}` : ''}{p.rationale ? `. ${p.rationale}` : ''}{p.status === 'deferred' ? ' (you said not yet)' : ''}</div>
             <div className="row" style={{ marginTop: '0.3rem' }}>
               {p.kind === 'statement' && <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'established' }), p.target?.field)}>Accept as {statusWord(ctx.settings, 'established')}</button>}
-              <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'developing' }), p.target?.field)}>{p.kind === 'statement' ? (MOSAIC ? "I'll think about it" : `Accept as ${statusWord(ctx.settings, 'developing')}`) : 'Accept'}</button>
-              {p.status !== 'deferred' && <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/decide`, { status: 'deferred' }))}>Not yet</button>}
+              <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/accept`, { status: 'developing' }), p.target?.field)}>{p.kind === 'statement' ? (MOSAIC ? "I'll Think About It" : `Accept as ${statusWord(ctx.settings, 'developing')}`) : 'Accept'}</button>
+              {p.status !== 'deferred' && <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/decide`, { status: 'deferred' }))}>Not Yet</button>}
               <button className="btn small" onClick={() => void go(api.post(`/api/proposals/${p.id}/decide`, { status: 'rejected' }))}>No</button>
             </div>
           </li>
@@ -518,18 +519,18 @@ function AcrossTime({ elId, tick, onOpen }: { elId: string; tick: unknown; onOpe
   if (!d || (!d.selves.length && d.born == null && d.fixedAge == null)) return null;
   const aged = d.scenes.filter((x: any) => x.age != null);
   return (
-    <section className="section record-section" aria-label="Across time">
-      <h2>Across time</h2>
+    <section className="section record-section" aria-label="Across Time">
+      <h2>Across Time</h2>
       {d.selves.length > 0 && (
         <>
-          <h3 className="small">The same person at other ages</h3>
+          <h3 className="small">The Same Person at Other Ages</h3>
           <ul className="list">{d.selves.map((x: any) => <li key={x.id}><button className="btn link" style={{ padding: 0 }} onClick={() => onOpen(x.id)}>{x.title}</button>{x.age != null ? `, ${x.age}` : ''}</li>)}</ul>
         </>
       )}
       {(d.born != null || d.fixedAge != null) && (
         aged.length ? (
           <>
-            <h3 className="small">Age in each scene</h3>
+            <h3 className="small">Age in Each Scene</h3>
             <ul className="list small">{aged.map((x: any) => <li key={x.sceneId}>{x.chapter}, {x.title}{x.year != null ? ` (${x.year})` : ''}: {x.age}</li>)}</ul>
           </>
         ) : <p className="small muted">{d.fixedAge != null ? `Always ${d.fixedAge}.` : 'Give scenes a year, and connect this character to them, to see their age in each.'}</p>
@@ -551,7 +552,7 @@ function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; a
   };
   const setOf = (it: any) => { try { return (JSON.parse(it.element.attrs_json || '{}').set as string) ?? ''; } catch { return ''; } };
   const bySet = (key: string) => items.filter((it) => setOf(it) === key);
-  const groups = [...sets.map((x) => ({ key: x.key, name: x.name, about: x.about })), { key: '', name: 'Your own questions', about: '' }].filter((g) => bySet(g.key).length);
+  const groups = [...sets.map((x) => ({ key: x.key, name: x.name, about: x.about })), { key: '', name: 'Your Own Questions', about: '' }].filter((g) => bySet(g.key).length);
   return (
     <section className="section record-section" id="sec-interview" aria-label="Interview">
       <div className="row"><h2 className="grow">Interview {el.title}</h2></div>
@@ -571,12 +572,12 @@ function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; a
       ))}
       {sets.filter((x) => !bySet(x.key).length).map((x) => (
         <div key={x.key} className="interview-set">
-          <button className="btn small" onClick={() => void act(api.post(`/api/elements/${el.id}/interview`, { set: x.key }))}>Add the questions: {x.name}</button>
+          <button className="btn small" onClick={() => void act(api.post(`/api/elements/${el.id}/interview`, { set: x.key }))}>Add the Questions: {x.name}</button>
           <p className="small muted">{x.about}</p>
         </div>
       ))}
       <form className="row" style={{ marginTop: '0.5rem' }} onSubmit={(e) => { e.preventDefault(); if (own.trim()) void act(api.post(`/api/elements/${el.id}/interview`, { question: own })).then(() => setOwn('')); }}>
-        <input type="text" value={own} onChange={(e) => setOwn(e.target.value)} placeholder="A question of your own" aria-label="Your own interview question" style={{ maxWidth: 360 }} />
+        <input type="text" value={own} onChange={(e) => setOwn(e.target.value)} placeholder="A question of your own" aria-label="Your Own Interview Question" style={{ maxWidth: 360 }} />
         <button className="btn small" type="submit" disabled={!own.trim()}>Ask</button>
       </form>
     </section>
@@ -587,12 +588,12 @@ function kindPlural(kind: string) { return KIND_LABELS[kind]?.plural ?? String(k
 
 function kindLabel(kind: string) { return KIND_LABELS[kind]?.label ?? String(kind).replace(/^x_/, '').replace(/_/g, ' '); }
 const secId = (group: string) => 'sec-' + group.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const groupPlain = (group: string) => GROUP_PLAIN[group]?.name ?? group;
+const groupPlain = (group: string) => groupHeading(group);
 
 /** A group heading: a plain name first, and the teacher it comes from in small type. */
 function GroupName({ group }: { group: string }) {
   const g = GROUP_PLAIN[group];
-  return g ? <>{g.name} <span className="group-from">({g.from})</span></> : <>{group}</>;
+  return g ? <>{g.name} <span className="group-from">({g.from})</span></> : <>{groupHeading(group)}</>;
 }
 
 // Connections, read the right way round on this page and gathered by what they say, so fifteen
@@ -606,7 +607,7 @@ function Connections({ ctx, el, links, all, preset, onOpen, act }: { ctx: Ctx; e
     let key = `${l.relation}|${fwd ? 'f' : 'b'}`;
     let heading = `${el.title} ${(fwd ? info.forward : info.back).replace('{x}', '…')}`;
     if (l.relation === 'relates_to' && !fwd && l.from_kind === 'relationship') { key = 'in-relationship'; heading = `${el.title} is in these relationships`; }
-    if (l.relation === 'relates_to' && fwd && el.kind === 'relationship' && l.to_kind === 'character') { key = 'between'; heading = 'The people in it'; }
+    if (l.relation === 'relates_to' && fwd && el.kind === 'relationship' && l.to_kind === 'character') { key = 'between'; heading = 'The People in It'; }
     let g = grouped.find((x) => x.key === key);
     if (!g) { g = { key, heading, rows: [] }; grouped.push(g); }
     g.rows.push({ l, other });
@@ -652,7 +653,7 @@ function LinkForm({ el, all, preset, onLink }: { el: any; all: any[]; preset: st
   }
   return (
     <form className="link-form" onSubmit={(e) => { e.preventDefault(); if (to) void onLink(to, rel, dir === 'back').then(() => setTo('')); }}>
-      <h3 className="small">Make a connection</h3>
+      <h3 className="small">Make a Connection</h3>
       <div className="row">
         <span className="link-from">{el.title}</span>
         <select value={choice} onChange={(e) => setChoice(e.target.value)} style={{ width: 'auto', maxWidth: 280 }} aria-label="Relationship">
@@ -665,7 +666,7 @@ function LinkForm({ el, all, preset, onLink }: { el: any; all: any[]; preset: st
             </optgroup>
           ))}
         </select>
-        <select value={to} onChange={(e) => setTo(e.target.value)} style={{ maxWidth: 320 }} aria-label="Connect to">
+        <select value={to} onChange={(e) => setTo(e.target.value)} style={{ maxWidth: 320 }} aria-label="Connect To">
           <option value="">Choose…</option>
           {[...byKind.entries()].map(([k, xs]) => <optgroup key={k} label={k}>{xs.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</optgroup>)}
         </select>
@@ -677,7 +678,7 @@ function LinkForm({ el, all, preset, onLink }: { el: any; all: any[]; preset: st
 }
 
 const ORIGIN_STATUS: Record<string, string> = { established: 'established', decided: 'established', developing: 'developing', open: 'unanswered', 'still open': 'unanswered', proposed: 'proposed', suggestion: 'proposed', illustrative: 'illustrative', example: 'illustrative', 'set aside': 'set_aside' };
-const ORIGIN_KEYS: Record<string, string> = { Field: 'About', Value: 'What it says', Status: 'Status in your planning', Sources: 'Where your planning got it', History: 'How it changed', Statement: 'What it says', Question: 'The question', Rule: 'The rule' };
+const ORIGIN_KEYS: Record<string, string> = { Field: 'About', Value: 'What It Says', Status: 'Status in Your Planning', Sources: 'Where Your Planning Got It', History: 'How It Changed', Statement: 'What It Says', Question: 'The Question', Rule: 'The Rule' };
 
 /** Where a fact came from, in readable words: the document and row, the passage itself, and the conversation. */
 function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose: () => void }) {
@@ -698,7 +699,7 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="org-h" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <div className="dialog">
-        <h2 id="org-h">Where this came from</h2>
+        <h2 id="org-h">Where This Came From</h2>
         {origin.none ? <p>This was entered directly, not from a conversation or a document.</p> : (
           <div style={{ maxHeight: '65vh', overflow: 'auto' }}>
             {doc && (
@@ -719,7 +720,7 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
                 ) : <blockquote className="tail" style={{ whiteSpace: 'pre-wrap' }}><RefText text={text} projectId={ctx.projectId} /></blockquote>)}
                 {passages.length > 0 && (
                   <>
-                    <h3 className="small">The original passage{passages.length === 1 ? '' : 's'}</h3>
+                    <h3 className="small">The Original Passage{passages.length === 1 ? '' : 's'}</h3>
                     {passages.map((p) => (
                       <div key={p.code} className="origin-passage">
                         <p className="small muted">{p.what}{p.locator ? `, under ${String(p.locator).replace(/, paragraph \d+$/, '')}` : ''}</p>
@@ -733,7 +734,7 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
             {origin.note && !doc && <p className="small" style={{ whiteSpace: 'pre-wrap' }}><RefText text={origin.note} projectId={ctx.projectId} /></p>}
             {origin.hasTurn !== false && origin.conversationTitle && (
               <>
-                <h3 className="small">In the conversation</h3>
+                <h3 className="small">In the Conversation</h3>
                 <p className="small muted">{origin.conversationTitle}, message {origin.position}, {origin.speaker} ({origin.speakerKind === 'assistant' ? (aiName(origin.speaker) === 'the Sounding Board' ? 'the Sounding Board' : 'an AI') : origin.speakerKind === 'author' ? 'you' : 'a source'}), {when(origin.saidAt)}</p>
                 <blockquote className="tail" style={{ whiteSpace: 'pre-wrap' }}>{origin.text}</blockquote>
               </>

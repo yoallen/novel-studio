@@ -1,3 +1,4 @@
+import { titleCase } from '../core/titlecase';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -33,7 +34,7 @@ export function DraftsView({ ctx }: { ctx: Ctx }) {
 
   if (scene) return (
     <div className="scroll"><div className="content">
-      <button className="btn link small" onClick={() => setScene(null)}>Back to the comparison</button>
+      <button className="btn link small" onClick={() => setScene(null)}>Back to the Comparison</button>
       <h1>{scene.scene.title}</h1>
       <SceneAcross data={scene} />
     </div></div>
@@ -46,34 +47,34 @@ export function DraftsView({ ctx }: { ctx: Ctx }) {
       {error && <div className="notice error" role="alert">{error}</div>}
       {msg && <div className="notice" role="status">{msg}</div>}
       {current && (
-        <section className="section" aria-label="This draft">
+        <section className="section" aria-label="This Draft">
           <h2>Now: {current.name}</h2>
           <p className="small muted">The pages you are writing now belong to {current.name.toLowerCase()}, begun {when(current.started_at)}. A draft is a version of the pages; the stage on the book's cover{ctx.project?.profile?.stage ? ` (${ctx.project.profile.stage})` : ''} is where the book as a whole stands. The two move separately: a book can be in planning while its first draft is open.</p>
-          {!finishing ? <button className="btn write" onClick={() => setFinishing(true)}>This draft is done</button> : (
+          {!finishing ? <button className="btn write" onClick={() => setFinishing(true)}>This Draft Is Done</button> : (
             <div className="dialog-inline">
-              <label className="field"><span>A note about this draft (optional)</span><textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What this draft did, what the next one is for." /></label>
-              <label className="field" style={{ maxWidth: 360 }}><span>Name for the next draft (optional)</span><input type="text" value={nextName} onChange={(e) => setNextName(e.target.value)} placeholder="For example: Second draft, or The voice pass" /></label>
-              <div className="row"><button className="btn write" onClick={() => void finish()}>Keep {current.name.toLowerCase()} and start the next</button><button className="btn link" onClick={() => setFinishing(false)}>Not yet</button></div>
+              <label className="field"><span>A Note About This Draft (Optional)</span><textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What this draft did, what the next one is for." /></label>
+              <label className="field" style={{ maxWidth: 360 }}><span>Name for the Next Draft (Optional)</span><input type="text" value={nextName} onChange={(e) => setNextName(e.target.value)} placeholder="For example: Second draft, or The voice pass" /></label>
+              <div className="row"><button className="btn write" onClick={() => void finish()}>Keep {titleCase(current.name)} and Start the Next</button><button className="btn link" onClick={() => setFinishing(false)}>Not Yet</button></div>
             </div>
           )}
         </section>
       )}
       {done.length > 0 && (
-        <section className="section" aria-label="Kept drafts">
-          <h2>Kept drafts</h2>
+        <section className="section" aria-label="Kept Drafts">
+          <h2>Kept Drafts</h2>
           <ul className="list">
             {[...done].reverse().map((d) => (
               <li key={d.id}>
                 <div className="row"><strong className="grow">{d.name}</strong><span className="small faint">finished {when(d.completed_at)}, {Number(d.words).toLocaleString()} words, {d.scenes} scenes</span>
-                  <button className="btn small" onClick={() => void api.get(`/api/projects/${ctx.projectId}/drafts/${d.id}/compare`).then(setCmp).catch((e) => setError(e.message))}>Compare with now</button>
+                  <button className="btn small" onClick={() => void api.get(`/api/projects/${ctx.projectId}/drafts/${d.id}/compare`).then(setCmp).catch((e) => setError(e.message))}>Compare With Now</button>
                 </div>
                 {d.note && <p className="small muted" style={{ margin: '0.25rem 0 0' }}>{d.note}</p>}
               </li>
             ))}
           </ul>
-          {!reopening ? <button className="btn link small" onClick={() => setReopening(true)}>I finished {done[done.length - 1].name.toLowerCase()} too soon</button> : (
+          {!reopening ? <button className="btn link small" onClick={() => setReopening(true)}>I Finished {titleCase(done[done.length - 1].name)} Too Soon</button> : (
             <div className="notice small">Reopen {done[done.length - 1].name.toLowerCase()}? Its kept copy is released and you carry on in it. Your writing is not touched.
-              <div className="row"><button className="btn small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/drafts/reopen`).then(() => { setReopening(false); setCmp(null); return load(); }).catch((e) => setError(e.message))}>Reopen it</button><button className="btn link small" onClick={() => setReopening(false)}>Keep it finished</button></div>
+              <div className="row"><button className="btn small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/drafts/reopen`).then(() => { setReopening(false); setCmp(null); return load(); }).catch((e) => setError(e.message))}>Reopen It</button><button className="btn link small" onClick={() => setReopening(false)}>Keep It Finished</button></div>
             </div>
           )}
         </section>
@@ -83,8 +84,8 @@ export function DraftsView({ ctx }: { ctx: Ctx }) {
           <h2>{cmp.draft.name} and now</h2>
           <p>{Number(cmp.wordsThen).toLocaleString()} words then, {Number(cmp.wordsNow).toLocaleString()} now. {cmp.changed.length} scene{cmp.changed.length === 1 ? '' : 's'} changed, {cmp.unchanged} untouched, {cmp.added.length} new, {cmp.removed.length} no longer in the book.</p>
           {cmp.changed.length > 0 && <><h3 className="small">Changed</h3><ul className="list small">{cmp.changed.map((c: any) => <li key={c.id} className="row"><button className="btn link small grow" style={{ textAlign: 'left' }} onClick={() => void api.get(`/api/scenes/${c.id}/drafts`).then(setScene)}>{c.title}</button><span className="faint">{c.chapter}</span><span>{c.before.toLocaleString()} to {c.after.toLocaleString()} words</span></li>)}</ul></>}
-          {cmp.added.length > 0 && <><h3 className="small">New since then</h3><ul className="list small">{cmp.added.map((c: any) => <li key={c.id}><button className="btn link small" onClick={() => ctx.openScene(c.id)}>{c.title}</button> <span className="faint">{c.chapter}</span></li>)}</ul></>}
-          {cmp.removed.length > 0 && <><h3 className="small">In that draft, not in the book now</h3><ul className="list small">{cmp.removed.map((c: any) => <li key={c.id}>{c.title} <span className="faint">{c.chapter}, {c.words.toLocaleString()} words, still kept in that draft</span></li>)}</ul></>}
+          {cmp.added.length > 0 && <><h3 className="small">New Since Then</h3><ul className="list small">{cmp.added.map((c: any) => <li key={c.id}><button className="btn link small" onClick={() => ctx.openScene(c.id)}>{c.title}</button> <span className="faint">{c.chapter}</span></li>)}</ul></>}
+          {cmp.removed.length > 0 && <><h3 className="small">In That Draft, Not in the Book Now</h3><ul className="list small">{cmp.removed.map((c: any) => <li key={c.id}>{c.title} <span className="faint">{c.chapter}, {c.words.toLocaleString()} words, still kept in that draft</span></li>)}</ul></>}
         </section>
       )}
     </div></div>
@@ -98,7 +99,7 @@ export function SceneAcross({ data }: { data: any }) {
   if (!data.drafts.length) return <p className="muted">This scene is not in any kept draft yet.</p>;
   return (
     <>
-      <div className="row small" role="radiogroup" aria-label="Compare with">
+      <div className="row small" role="radiogroup" aria-label="Compare With">
         <span>Compare now with</span>
         {data.drafts.map((x: any) => <label key={x.draft_id} className="row"><input type="radio" checked={pick === x.draft_id} onChange={() => setPick(x.draft_id)} />{x.name}</label>)}
       </div>

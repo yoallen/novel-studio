@@ -25,9 +25,9 @@ test('she brings two characters from an older novel into a clean one, chosen one
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Marisol Vega');
   await page.getByRole('button', { name: /^Characters/ }).click();
 
-  await page.getByRole('button', { name: 'Bring from another novel' }).click();
+  await page.getByRole('button', { name: 'Bring From Another Novel' }).click();
   const dlg = page.getByRole('dialog', { name: 'Bring characters from another novel' });
-  await dlg.getByLabel('From which novel?').selectOption({ label: 'I Declare War' });
+  await dlg.getByLabel('From Which Novel?').selectOption({ label: 'I Declare War' });
   await expect(dlg.getByText('Cyrus Hale')).toBeVisible();
   await expect(dlg.getByText(/^Already here: Marisol Vega\./)).toBeVisible();
   await expect(dlg.getByText('Connections stay behind, because the records they point to are in the other novel.')).toBeVisible();

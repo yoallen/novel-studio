@@ -30,10 +30,10 @@ export const FORMAT_INFO: Record<ExportFormat, { label: string; ext: string; mim
   rtf: { label: 'Rich Text (.rtf)', ext: 'rtf', mime: 'application/rtf', loses: [] },
   odt: { label: 'OpenDocument (.odt)', ext: 'odt', mime: 'application/vnd.oasis.opendocument.text', loses: [] },
   pdf: { label: 'PDF', ext: 'pdf', mime: 'application/pdf', loses: ['A PDF is for reading and printing; it cannot be edited as text.'] },
-  epub: { label: 'E-book (.epub)', ext: 'epub', mime: 'application/epub+zip', loses: ['E-readers choose their own page size, so manuscript formatting and page numbers are not kept.'] },
+  epub: { label: 'E-Book (.epub)', ext: 'epub', mime: 'application/epub+zip', loses: ['E-readers choose their own page size, so manuscript formatting and page numbers are not kept.'] },
   md: { label: 'Markdown (.md)', ext: 'md', mime: 'text/markdown; charset=utf-8', loses: ['Underline is not part of Markdown and is dropped.', 'Centered and right-aligned paragraphs become ordinary paragraphs.', 'Page layout and manuscript formatting are not kept.'] },
-  txt: { label: 'Plain text (.txt)', ext: 'txt', mime: 'text/plain; charset=utf-8', loses: ['Plain text does not keep italics, bold or underline.', 'Headings become ordinary lines.', 'Page layout and manuscript formatting are not kept.'] },
-  html: { label: 'Web page (.html)', ext: 'html', mime: 'text/html; charset=utf-8', loses: ['Page layout and manuscript formatting are not kept.'] },
+  txt: { label: 'Plain Text (.txt)', ext: 'txt', mime: 'text/plain; charset=utf-8', loses: ['Plain text does not keep italics, bold or underline.', 'Headings become ordinary lines.', 'Page layout and manuscript formatting are not kept.'] },
+  html: { label: 'Web Page (.html)', ext: 'html', mime: 'text/html; charset=utf-8', loses: ['Page layout and manuscript formatting are not kept.'] },
 };
 
 /** What this particular book would lose in this format: only losses that apply to what is actually in it. */

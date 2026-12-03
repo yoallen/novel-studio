@@ -52,24 +52,24 @@ export function SyncNotice({ projectId, onTook }: { projectId: string | null; on
     <>
       {msg && <div className="notice sync-notice" data-kind="msg" role="status">{msg} <button className="btn link small" onClick={() => setMsg('')}>OK</button></div>}
       {st.diverged && (
-        <div className="notice sync-notice" role="region" aria-label="Both computers changed this novel">
+        <div className="notice sync-notice" role="region" aria-label="Both Computers Changed This Novel">
           <p style={{ margin: '0 0 0.5rem' }}><strong>This computer and your {st.diverged.deviceName} both changed this novel</strong> since they last shared ({st.diverged.deviceName}'s copy is from {clock(st.diverged.sharedAt)}). Nothing is lost either way: whichever you choose becomes the main version on both computers, and the other is kept beside it in your Library, on both.</p>
           <div className="row">
-            <button className="btn small write" disabled={busy} onClick={() => void act('resolve', { keep: 'mine', file: st.diverged.file })}>Keep this computer's as the main version</button>
+            <button className="btn small write" disabled={busy} onClick={() => void act('resolve', { keep: 'mine', file: st.diverged.file })}>Keep This Computer's as the Main Version</button>
             <button className="btn small" disabled={busy} onClick={() => void act('resolve', { keep: 'theirs', file: st.diverged.file })}>Make the {st.diverged.deviceName}'s the main version</button>
           </div>
         </div>
       )}
       {!st.diverged && st.incoming && hidden !== key && (
-        <div className="notice sync-notice" role="region" aria-label="Newer work from your other computer">
+        <div className="notice sync-notice" role="region" aria-label="Newer Work From Your Other Computer">
           Your {st.incoming.deviceName} shared newer work on this novel ({clock(st.incoming.sharedAt)}). Bring it in before you write.{' '}
-          <button className="btn small write" disabled={busy} onClick={() => void act('take')}>{busy ? 'Bringing it in…' : 'Bring it in'}</button>
+          <button className="btn small write" disabled={busy} onClick={() => void act('take')}>{busy ? 'Bringing It In…' : 'Bring It In'}</button>
         </div>
       )}
       {!st.diverged && !st.incoming && st.busyElsewhere?.length > 0 && hidden !== key && (
-        <div className="notice sync-notice" data-kind="busy" role="region" aria-label="Open on your other computer">
+        <div className="notice sync-notice" data-kind="busy" role="region" aria-label="Open on Your Other Computer">
           This novel is open on your {st.busyElsewhere[0].name} with changes it has not shared yet (last seen {clock(st.busyElsewhere[0].lastSeen)}). If you write here too, {BRAND.name} will ask you which version to keep as the main one; nothing is lost.{' '}
-          <button className="btn link small" onClick={() => setHidden(key)}>Write here anyway</button>
+          <button className="btn link small" onClick={() => setHidden(key)}>Write Here Anyway</button>
         </div>
       )}
     </>
@@ -101,16 +101,16 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
 
   return (
     <section className="section" aria-labelledby="sync-h">
-      <h2 id="sync-h">Your other computers</h2>
+      <h2 id="sync-h">Your Other Computers</h2>
       {!st.on ? (
         <>
           <p className="muted small">Write on this computer and another, such as a laptop at home and another at work. Both use a folder they can each see, like OneDrive. Each computer keeps its own copy of your novels and shares what changed every few minutes and when you close {BRAND.name}; the other takes it in when it opens. Nothing is ever overwritten: if both computers change a novel before sharing, {BRAND.name} asks you which is the main version and keeps the other beside it.</p>
-          <label className="field" style={{ maxWidth: 360 }}><span>Call this computer</span><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Home, Work…" maxLength={60} /></label>
+          <label className="field" style={{ maxWidth: 360 }}><span>Call This Computer</span><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Home, Work…" maxLength={60} /></label>
           <div className="row">
-            {desktop?.chooseFolder ? <button className="btn" disabled={busy} onClick={() => void choose()}>Choose the shared folder</button> : (
+            {desktop?.chooseFolder ? <button className="btn" disabled={busy} onClick={() => void choose()}>Choose the Shared Folder</button> : (
               <>
-                <input type="text" aria-label="Shared folder" placeholder="A folder path, such as C:\\Users\\you\\OneDrive" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ maxWidth: 420 }} />
-                <button className="btn" disabled={!typed.trim() || busy} onClick={() => void use(typed)}>Share through this folder</button>
+                <input type="text" aria-label="Shared Folder" placeholder="A folder path, such as C:\\Users\\you\\OneDrive" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ maxWidth: 420 }} />
+                <button className="btn" disabled={!typed.trim() || busy} onClick={() => void use(typed)}>Share Through This Folder</button>
               </>
             )}
           </div>
@@ -131,9 +131,9 @@ export function SyncSettings({ projectId, onMsg, onError, onChanged }: { project
           </label>
           {projectId && <RoadNotesInfo projectId={projectId} />}
           <div className="row">
-            <button className="btn" disabled={busy} onClick={() => void shareNow()}>Share now</button>
-            {desktop?.chooseFolder && <button className="btn link small" onClick={() => void choose()}>Change folder</button>}
-            <button className="btn link small" onClick={() => void off()}>Stop sharing</button>
+            <button className="btn" disabled={busy} onClick={() => void shareNow()}>Share Now</button>
+            {desktop?.chooseFolder && <button className="btn link small" onClick={() => void choose()}>Change Folder</button>}
+            <button className="btn link small" onClick={() => void off()}>Stop Sharing</button>
           </div>
         </>
       )}
@@ -148,11 +148,11 @@ function RoadNotesInfo({ projectId }: { projectId: string }) {
   useEffect(() => { api.get(`/api/projects/${projectId}/road-notes`).then(setAt).catch(() => setAt(null)); }, [projectId]);
   if (!at?.path) return null;
   return (
-    <section className="section" aria-label="Notes from the road" style={{ margin: '0.75rem 0' }}>
-      <h3 style={{ marginTop: 0 }}>Notes from the road</h3>
+    <section className="section" aria-label="Notes From the Road" style={{ margin: '0.75rem 0' }}>
+      <h3 style={{ marginTop: 0 }}>Notes From the Road</h3>
       <p className="small" style={{ margin: '0 0 0.4rem' }}>This novel has its own notes file in your shared folder: <code>{at.path}</code></p>
       <p className="small muted" style={{ margin: '0 0 0.4rem' }}>On your phone, open it from OneDrive in Word and tap the microphone to dictate. Start each note on a new line. When {BRAND.name} has this novel open, each new paragraph arrives under Thoughts waiting to be sorted, usually within a minute of the file syncing. Your file is never changed, and a note that is already in comes in only once, so you can leave old notes in the file or delete them; either is fine.</p>
-      <button className="btn link small" onClick={() => { void navigator.clipboard?.writeText(at.path!).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2000); }); }}>{copied ? 'Copied' : 'Copy where it is'}</button>
+      <button className="btn link small" onClick={() => { void navigator.clipboard?.writeText(at.path!).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2000); }); }}>{copied ? 'Copied' : 'Copy Where It Is'}</button>
     </section>
   );
 }
@@ -169,8 +169,8 @@ export function Elsewhere({ onOpen }: { onOpen: (id: string) => void }) {
     try { await api.post('/api/sync/bring', { projectId: pid }); onOpen(pid); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   return (
-    <section className="section" aria-label="On your other computers">
-      <h2>On your other computers</h2>
+    <section className="section" aria-label="On Your Other Computers">
+      <h2>On Your Other Computers</h2>
       <p className="muted small">Shared from another computer and not on this one yet. Bring one here and the two stay one book.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       <ul className="removed-books">
@@ -178,7 +178,7 @@ export function Elsewhere({ onOpen }: { onOpen: (id: string) => void }) {
           <li key={x.projectId} className="row small">
             <span>{x.title}</span>
             <span className="faint">from {x.deviceName}, {clock(x.sharedAt)}</span>
-            <button className="btn link small" disabled={!!busy} aria-label={`Bring ${x.title} to this computer`} onClick={() => void bring(x.projectId)}>{busy === x.projectId ? 'Bringing it…' : 'Bring to this computer'}</button>
+            <button className="btn link small" disabled={!!busy} aria-label={`Bring ${x.title} to this computer`} onClick={() => void bring(x.projectId)}>{busy === x.projectId ? 'Bringing It…' : 'Bring to This Computer'}</button>
           </li>
         ))}
       </ul>

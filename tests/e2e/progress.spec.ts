@@ -9,16 +9,16 @@ test('drafting progress: a push and a daily goal, tracked day by day on Where wa
   const day = (offset: number) => page.evaluate((o) => { const d = new Date(); d.setDate(d.getDate() + o); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }, offset);
 
   await views.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('tab', { name: /Goals and focused efforts/ }).click();
-  const push = page.getByRole('region', { name: 'A writing push' });
-  await push.getByRole('button', { name: 'November, 50,000 words' }).click();
-  await push.getByLabel('Name it').fill('The sprint');
-  await push.getByLabel('First day').fill(await day(-2));
-  await push.getByLabel('Last day').fill(await day(7));
-  await push.getByLabel('Words to write in it').fill('50');
+  await page.getByRole('tab', { name: /Goals and Focused Efforts/ }).click();
+  const push = page.getByRole('region', { name: 'A Writing Push' });
+  await push.getByRole('button', { name: 'November, 50,000 Words' }).click();
+  await push.getByLabel('Name It').fill('The sprint');
+  await push.getByLabel('First Day').fill(await day(-2));
+  await push.getByLabel('Last Day').fill(await day(7));
+  await push.getByLabel('Words to Write in It').fill('50');
   await expect(push).toContainText('about 5 words a day for 10 days');
   await expect(push).toContainText('your daily goal on those days only');
-  await page.getByRole('button', { name: 'Save settings' }).click();
+  await page.getByRole('button', { name: 'Save Settings' }).click();
 
   await views.getByRole('button', { name: 'Where was I' }).click();
   const progress = page.getByRole('region', { name: 'The sprint' });

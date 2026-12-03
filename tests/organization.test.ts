@@ -24,10 +24,10 @@ function setup() {
 const me = { kind: 'author' as const };
 
 describe('the Story Trail in a writer\'s words', () => {
-  const look = { fieldLabel: (t: string, f: string) => (t.startsWith('Kevin') && f === 'arc_type' ? 'Arc type' : null) };
+  const look = { fieldLabel: (t: string, f: string) => (t.startsWith('Kevin') && f === 'arc_type' ? 'Arc Type' : null) };
   it('reads connections the right way round, with no program names', () => {
     expect(describeChange("Link Miss Francine's garden located_at Opening image", look)).toBe("Connected: Miss Francine's garden happens at Opening image");
-    expect(describeChange('Kevin Wickley: arc 2: arc_type', look)).toBe('Kevin Wickley: arc 2: Arc type');
+    expect(describeChange('Kevin Wickley: arc 2: arc_type', look)).toBe('Kevin Wickley: arc 2: Arc Type');
     expect(describeChange('Setup: some_field', look)).toBe('Setup: some field');
     expect(describeChange('Add location "The garden"', look)).toBe('Added the place "The garden"');
     expect(describeChange('Add location', look)).toBe('Added a place');
@@ -62,11 +62,11 @@ describe('connections read the right way round', () => {
 
 describe('group names and status words', () => {
   it('a group named after a teacher gets a plain name first', () => {
-    expect(groupTitle('Ingermanson')).toBe('Goal and motive (Ingermanson)');
+    expect(groupTitle('Ingermanson')).toBe('Goal and Motive (Ingermanson)');
     expect(groupTitle('Identity')).toBe('Identity');
   });
   it('one set of status words, matching the guide', () => {
-    expect(['established', 'developing', 'unanswered', 'illustrative', 'proposed'].map((s) => statusLabel(s as never))).toEqual(['Decided', 'Developing', 'Still open', 'Example', 'Suggestion']);
+    expect(['established', 'developing', 'unanswered', 'illustrative', 'proposed'].map((s) => statusLabel(s as never))).toEqual(['Decided', 'Developing', 'Still Open', 'Example', 'Suggestion']);
   });
 });
 
@@ -91,17 +91,17 @@ describe('the Story Brain', () => {
     env.brain.addStatement({ elementId: c.id, field: 'role', value: 'Lead', status: 'established', speaker: me });
     env.brain.addStatement({ elementId: c.id, field: 'fears', value: null, status: 'unanswered', speaker: me });
     const m = env.brain.openDecisions(pid);
-    expect(m.choosing[0]).toMatchObject({ field_label: 'Value this arc is about', kind_label: 'arc' });
+    expect(m.choosing[0]).toMatchObject({ field_label: 'Value This Arc Is About', kind_label: 'arc' });
     expect(m.stillOpen[0]).toMatchObject({ field_label: 'Fears', kind_label: 'character' });
     const sm = env.brain.kindSummaries(pid, 'character')[c.id as string]!;
     expect(sm).toMatchObject({ established: 2, unanswered: 1 });
-    expect(sm.bits.map((b) => b.label)).toEqual(['Narrative importance', 'Role']);
+    expect(sm.bits.map((b) => b.label)).toEqual(['Narrative Importance', 'Role']);
   });
   it('a brand-new novel offers no method\'s questions until she chooses the method', () => {
     const { su } = setup();
     const pid = su.createNovel('Garden Variety', { useDefaults: false }).id as string;
     const groups = new Set(env.brain.fieldsFor(pid, 'character').map((f) => f.group));
-    for (const g of ['Ingermanson', 'Forces of antagonism', 'Wound and its fallout', 'Traits and flaws']) expect(groups.has(g)).toBe(false);
+    for (const g of ['Ingermanson', 'Forces of antagonism', 'Wound and Its Fallout', 'Traits and Flaws']) expect(groups.has(g)).toBe(false);
     // The arc card is built on Ghost, Lie, Want and Need, so arcs keep them.
     expect(env.brain.fieldsFor(pid, 'arc').some((f) => f.field === 'lie')).toBe(true);
     // "Other facts" comes last on a character.

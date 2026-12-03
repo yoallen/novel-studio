@@ -48,7 +48,7 @@ export function DraftingProgress({ ctx }: { ctx: Ctx }) {
         r.push ? null : <p className="drafting-lead">{name} is done: <b>{n(r.total)}</b> words{r.goal ? ` of ${n(r.goal)}` : ''}.</p>
       ) : (
         <p className="drafting-lead">{r.paused
-          ? <>{name} is paused until {longDay(r.paused.back)}. Nothing is asked of you today.{r.todayWords > 0 ? <> You wrote <b>{n(r.todayWords)}</b> words anyway, and they count toward it.</> : ''} <button className="btn link small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/push/resume`, {}).then(() => ctx.refreshProject()).then(load)}>Come back now</button></>
+          ? <>{name} is paused until {longDay(r.paused.back)}. Nothing is asked of you today.{r.todayWords > 0 ? <> You wrote <b>{n(r.todayWords)}</b> words anyway, and they count toward it.</> : ''} <button className="btn link small" onClick={() => void api.post(`/api/projects/${ctx.projectId}/push/resume`, {}).then(() => ctx.refreshProject()).then(load)}>Come Back Now</button></>
           : daily === 0 && r.todaySet
           ? <>Today is a rest day you set.{r.todayWords > 0 ? <> You wrote <b>{n(r.todayWords)}</b> words anyway, and they all count.</> : ''}</>
           : daily === 0 && r.push?.words && r.remaining > 0 ? <>Today, <b>{n(Math.max(0, r.todayWords))}</b> words. Your set days cover what is left, so today is yours to spend.</>
@@ -64,26 +64,26 @@ export function DraftingProgress({ ctx }: { ctx: Ctx }) {
       </ol>
 
       <dl className="drafting-figures">
-        {r.status !== 'ahead' && <div><dt>{r.push ? 'So far' : `${monthOf(r.today)} so far`}</dt><dd>{n(r.total)}{r.goal ? <span className="muted"> of {n(r.goal)}</span> : null} words</dd></div>}
+        {r.status !== 'ahead' && <div><dt>{r.push ? 'So Far' : `${monthOf(r.today)} So Far`}</dt><dd>{n(r.total)}{r.goal ? <span className="muted"> of {n(r.goal)}</span> : null} words</dd></div>}
         {r.status === 'running' && r.goal ? (
-          <div><dt>To finish on time</dt><dd>{r.remaining === 0 ? 'Done. Everything now is extra.'
+          <div><dt>To Finish on Time</dt><dd>{r.remaining === 0 ? 'Done. Everything now is extra.'
             : r.perDayNeeded == null && r.shortfall > 0 ? <>Your set days leave {n(r.shortfall)} words with no day to write them. Raise a set day or clear one.</>
             : !r.perDayNeeded ? <>Your set days cover what is left.</>
             : daily != null && r.todayWords >= daily && r.afterToday ? <>about {n(r.afterToday.perDay)} a day after today<span className="muted">, {r.afterToday.days} day{r.afterToday.days === 1 ? '' : 's'} left{r.setDays.some((x: any) => x.day > r.today) ? ', counting the days you set' : ''}</span></>
             : <>about {n(r.perDayNeeded)} a day<span className="muted">, {r.daysLeft} day{r.daysLeft === 1 ? '' : 's'} left{r.setDays.length ? ', counting the days you set' : ''}</span></>}</dd></div>
         ) : null}
         {r.status === 'running' && r.behind != null && r.remaining !== 0 && Math.abs(r.behind) >= 50 ? (
-          <div><dt>Against the plan</dt><dd>{r.behind > 0 ? <>{n(r.behind)} behind<span className="muted">, spread over the days ahead</span></> : <>{n(-r.behind)} ahead</>}</dd></div>
+          <div><dt>Against the Plan</dt><dd>{r.behind > 0 ? <>{n(r.behind)} behind<span className="muted">, spread over the days ahead</span></> : <>{n(-r.behind)} ahead</>}</dd></div>
         ) : null}
-        {r.status !== 'ahead' && <div><dt>Days in a row</dt><dd>{r.streak === 0 ? <span className="muted">Starts with your next words</span> : n(r.streak)}</dd></div>}
-        {!r.push && <div><dt>The whole book</dt><dd>{n(r.bookWords)}{r.targetWords ? <span className="muted"> of {n(r.targetWords)}</span> : null} words</dd></div>}
+        {r.status !== 'ahead' && <div><dt>Days in a Row</dt><dd>{r.streak === 0 ? <span className="muted">Starts with your next words</span> : n(r.streak)}</dd></div>}
+        {!r.push && <div><dt>The Whole Book</dt><dd>{n(r.bookWords)}{r.targetWords ? <span className="muted"> of {n(r.targetWords)}</span> : null} words</dd></div>}
       </dl>
 
       {r.push?.words && r.status !== 'ended' && !r.paused ? <SetDays ctx={ctx} r={r} onChanged={() => void load()} /> : null}
       {r.push && r.status !== 'ended' && (
         doorClosed(ctx.settings)
           ? <p className="small door-note" style={{ margin: '0.5rem 0 0' }}>The door is closed through {longDay(ctx.settings.doorClosedUntil)}. Nothing judges the draft until then.</p>
-          : <p className="small" style={{ margin: '0.5rem 0 0' }}><button className="btn link small" onClick={() => void api.patch(`/api/projects/${ctx.projectId}/settings`, { doorClosedUntil: r.end }).then(() => ctx.refreshProject())}>Close the door through {longDay(r.end)}</button> <span className="muted">Nothing judges the draft until then. Change it in Settings.</span></p>
+          : <p className="small" style={{ margin: '0.5rem 0 0' }}><button className="btn link small" onClick={() => void api.patch(`/api/projects/${ctx.projectId}/settings`, { doorClosedUntil: r.end }).then(() => ctx.refreshProject())}>Close the Door Through {longDay(r.end)}</button> <span className="muted">Nothing judges the draft until then. Change it in Settings.</span></p>
       )}
 
       {!daily && !r.push && (
@@ -108,20 +108,20 @@ function SetDays({ ctx, r, onChanged }: { ctx: Ctx; r: any; onChanged: () => voi
   return (
     <div className="set-days">
       {r.setDays.length > 0 && (
-        <ul className="small" aria-label="Days you set">
+        <ul className="small" aria-label="Days You Set">
           {r.setDays.map((x: any) => (
             <li key={x.day}>{longDay(x.day)}: {x.words === 0 ? 'rest day' : `${n(x.words)} words`} <button className="btn link small" aria-label={`Clear ${longDay(x.day)}`} onClick={() => void put(x.day, null)}>Clear</button></li>
           ))}
         </ul>
       )}
       {!open ? (
-        <button className="btn link small" onClick={() => setOpen(true)}>Set a lighter day</button>
+        <button className="btn link small" onClick={() => setOpen(true)}>Set a Lighter Day</button>
       ) : (
-        <div className="row small" role="group" aria-label="Set a day">
+        <div className="row small" role="group" aria-label="Set a Day">
           <label className="row">Day <input type="date" value={day} min={first} max={r.end} onChange={(e) => setDay(e.target.value)} style={{ width: 'auto' }} /></label>
           <label className="row">Words <input type="number" min={0} step={50} value={words} onChange={(e) => setWords(e.target.value)} style={{ width: '6rem' }} /></label>
-          <button className="btn small" disabled={!day || words === '' || Number(words) < 0} onClick={() => void put(day, Math.round(Number(words)))}>Set it</button>
-          <button className="btn link small" onClick={() => void put(day, 0)}>Make it a rest day</button>
+          <button className="btn small" disabled={!day || words === '' || Number(words) < 0} onClick={() => void put(day, Math.round(Number(words)))}>Set It</button>
+          <button className="btn link small" onClick={() => void put(day, 0)}>Make It a Rest Day</button>
           <button className="btn link small" onClick={() => setOpen(false)}>Cancel</button>
         </div>
       )}
@@ -216,11 +216,11 @@ export function BookMap({ ctx }: { ctx: Ctx }) {
             <button className="btn link small" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>{listed ? 'Change' : 'Choose'}</button></p>
         ) : <span />}
         {current && !confirming && !(finished && daysSince < 7) && (
-          <button className="btn link small" title="Only when it's true: you have written the last scene, and this draft of the novel is complete." onClick={() => setConfirming(true)}>I finished this draft</button>
+          <button className="btn link small" title="Only when it's true: you have written the last scene, and this draft of the novel is complete." onClick={() => setConfirming(true)}>I Finished This Draft</button>
         )}
       </div>
       {choosing && strip.segs.length > 0 && (
-        <div className="beat-chooser" role="group" aria-label="Where are you writing?">
+        <div className="beat-chooser" role="group" aria-label="Where Are You Writing?">
           <p className="small" style={{ margin: '0 0 0.5rem' }}>Pick every beat you're working in. {BRAND.name} follows the scene you're writing on its own; what you pick here wins.</p>
           <div className="beat-chips">
             {strip.segs.map((sg) => <button key={sg.id} className="beat-chip" aria-pressed={nowIds.has(sg.id)} data-written={sg.written || undefined} onClick={() => toggle(sg.id)}>{nowIds.has(sg.id) ? '\u2713 ' : ''}{sg.name}</button>)}
@@ -228,17 +228,17 @@ export function BookMap({ ctx }: { ctx: Ctx }) {
           <div className="row small" style={{ marginTop: '0.5rem' }}>
             <span className="muted">Ink: beats with scenes written. Pink: writing now. Pencil: still ahead.</span>
             <span className="grow" />
-            {strip.mine && strip.mine.length > 0 && <button className="btn link small" onClick={() => void setMine(null)}>Let {BRAND.name} follow my scenes</button>}
+            {strip.mine && strip.mine.length > 0 && <button className="btn link small" onClick={() => void setMine(null)}>Let {BRAND.name} Follow My Scenes</button>}
             <button className="btn link small" onClick={() => setChoosing(false)}>Done</button>
           </div>
         </div>
       )}
       {confirming && current && (
-        <div className="finish-confirm" role="group" aria-label="Finish this draft">
+        <div className="finish-confirm" role="group" aria-label="Finish This Draft">
           <p className="small" style={{ margin: '0 0 0.5rem' }}>Mark the {String(current.name).toLowerCase()} of <em>{title}</em> finished? Click yes only if it's true: you have written the last scene, and this draft of the novel is now complete. Every page is kept exactly as it stands, the next draft begins, and nothing in your manuscript changes. If you change your mind, you can reopen it from <button className="btn link small" onClick={() => ctx.go('drafts')}>Drafts</button>.</p>
           <div className="row small">
-            <button className="btn small write" onClick={() => void finish()}>Yes, I'm finished with this draft</button>
-            <button className="btn link small" onClick={() => setConfirming(false)}>Not yet</button>
+            <button className="btn small write" onClick={() => void finish()}>Yes, I'm Finished With This Draft</button>
+            <button className="btn link small" onClick={() => setConfirming(false)}>Not Yet</button>
           </div>
           {error && <div className="notice error small" role="alert">{error}</div>}
         </div>

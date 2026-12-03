@@ -571,7 +571,7 @@ export class Importer {
         if (!elementId) continue;
         if (it.arc) {
           let arcId = arcs.get(elementId) ?? (this.store.db.prepare("SELECT id FROM elements WHERE parent_id=? AND kind='arc' AND deleted_at IS NULL ORDER BY created_at LIMIT 1").get(elementId) as Row | undefined)?.id as string | undefined;
-          if (!arcId) arcId = this.brain.createElement(pid, { kind: 'arc', title: `${this.brain.element(elementId).title as string}'s arc`, parentId: elementId }).id as string;
+          if (!arcId) arcId = this.brain.createElement(pid, { kind: 'arc', title: `${this.brain.element(elementId).title as string}'s Arc`, parentId: elementId }).id as string;
           arcs.set(elementId, arcId);
           elementId = arcId;
         }

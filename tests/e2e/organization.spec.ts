@@ -15,31 +15,31 @@ test('Story Brain lists, answering a question, a readable connection, and the St
   void scene;
 
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
-  const kinds = page.getByRole('complementary', { name: 'Story Brain sections' });
-  await expect(kinds.getByRole('button', { name: /^Scene cards/ })).toBeVisible();
-  await kinds.getByRole('button', { name: 'Show every kind' }).click();
+  const kinds = page.getByRole('complementary', { name: 'Story Brain Sections' });
+  await expect(kinds.getByRole('button', { name: /^Scene Cards/ })).toBeVisible();
+  await kinds.getByRole('button', { name: 'Show Every Kind' }).click();
   await expect(kinds.getByRole('button', { name: /^Acts/ })).toBeVisible();
   // A contemporary book never sees the worldbuilding kinds.
-  await expect(kinds.getByRole('button', { name: /^Magic and powers/ })).toHaveCount(0);
+  await expect(kinds.getByRole('button', { name: /^Magic and Powers/ })).toHaveCount(0);
 
   // "Answered" asks for the answer right there, and the answer is kept on the question.
-  await kinds.getByRole('button', { name: /^Questions and ideas/ }).click();
+  await kinds.getByRole('button', { name: /^Questions and Ideas/ }).click();
   await expect(page.getByRole('tab', { name: /^\d+\s*Ideas \(0\)$/ })).toBeVisible();
   await page.getByRole('button', { name: 'Answered', exact: true }).first().click();
-  await page.getByLabel('The answer').fill('It is all she still controls.');
-  await page.getByRole('button', { name: 'Mark answered' }).click();
+  await page.getByLabel('The Answer').fill('It is all she still controls.');
+  await page.getByRole('button', { name: 'Mark Answered' }).click();
   await page.getByRole('tab', { name: /^Answered/ }).click();
   await page.getByRole('button', { name: 'Why does the garden matter?' }).click();
-  await expect(page.getByRole('group', { name: 'Where this question stands' }).getByRole('button', { name: 'Answered' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('group', { name: 'Where This Question Stands' }).getByRole('button', { name: 'Answered' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.st[data-s="established"]', { hasText: 'It is all she still controls.' })).toBeVisible();
 
   // A place connects to a scene, read from the place: "is where ... happens".
   await kinds.getByRole('button', { name: /^Places/ }).click();
   await page.getByLabel('New Place').fill("Miss Francine's garden");
   await page.getByRole('button', { name: 'Add place' }).click();
-  await page.getByRole('tab', { name: /Notes and connections/ }).click();
+  await page.getByRole('tab', { name: /Notes and Connections/ }).click();
   await page.getByLabel('Relationship').selectOption('located_at|back');
-  await page.getByLabel('Connect to').selectOption({ label: 'Opening image' });
+  await page.getByLabel('Connect To').selectOption({ label: 'Opening image' });
   await expect(page.locator('.link-reads')).toContainText("Miss Francine's garden is where Opening image happens");
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(page.locator('.conn-verb')).toHaveText("Miss Francine's garden is where … happens");
@@ -61,13 +61,13 @@ test('Settings: one Save, a confirmation beside it, and the name from About you'
   await page.getByRole('tab', { name: /Writing/ }).click();
   await expect(page.getByLabel('The marker for what is yours to write or decide')).toHaveValue("Dana, it's on you now");
   await expect(page.getByText('{author}')).toHaveCount(0);
-  await page.getByRole('tab', { name: /This novel/ }).click();
-  await page.getByLabel('Target length in words (optional)').fill('90000');
-  const bar = page.getByRole('region', { name: 'Save settings' });
+  await page.getByRole('tab', { name: /This Novel/ }).click();
+  await page.getByLabel('Target Length in Words (Optional)').fill('90000');
+  const bar = page.getByRole('region', { name: 'Save Settings' });
   await expect(bar.getByRole('status')).toHaveText('You have changes not saved yet.');
-  await bar.getByRole('button', { name: 'Save settings' }).click();
+  await bar.getByRole('button', { name: 'Save Settings' }).click();
   await expect(bar.getByRole('status')).toContainText('Saved at');
   await page.reload();
   await nav(page).getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByLabel('Target length in words (optional)')).toHaveValue('90000');
+  await expect(page.getByLabel('Target Length in Words (Optional)')).toHaveValue('90000');
 });

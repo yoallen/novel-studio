@@ -15,7 +15,7 @@ export function DoorNote({ ctx, what, children }: { ctx: Ctx; what: string; chil
   const [look, setLook] = useState(false);
   if (!doorClosed(ctx.settings) || look) return <>{children}</>;
   return (
-    <p className="small door-note" role="note">The door is closed until {longDay(ctx.settings.doorClosedUntil)}, so {what} wait{what.endsWith('s') ? '' : 's'} until then. <button className="btn link small" onClick={() => setLook(true)}>Look anyway</button></p>
+    <p className="small door-note" role="note">The door is closed until {longDay(ctx.settings.doorClosedUntil)}, so {what} wait{what.endsWith('s') ? '' : 's'} until then. <button className="btn link small" onClick={() => setLook(true)}>Look Anyway</button></p>
   );
 }
 
@@ -30,20 +30,20 @@ export function DoorSetting({ ctx, onError }: { ctx: Ctx; onError: (m: string) =
   }
   return (
     <section className="section" aria-labelledby="door-h">
-      <h2 id="door-h">Door closed</h2>
+      <h2 id="door-h">Door Closed</h2>
       <p className="muted small">A first draft is for getting the story down, not for getting it right. With the door closed, nothing judges your pages: no red spelling underlines, no echoes, watch words or long sentences in Read it back, no story review or misspelled names in Narrative Zoom{HAS_AI ? ', and the Sounding Board stays quiet about problems unless you ask' : ''}. Your plans, notes, search and reading aloud all stay. Anything can still be looked at on purpose, and the door opens on its own the day after the date you choose.</p>
       <div className="row small">
         {closed ? (
           <>
             <span>The door is closed through <strong>{longDay(until!)}</strong>.</span>
-            <label className="row">Change the day <input type="date" value={day} min={localDay()} onChange={(e) => setDay(e.target.value)} style={{ width: 'auto' }} /></label>
+            <label className="row">Change the Day <input type="date" value={day} min={localDay()} onChange={(e) => setDay(e.target.value)} style={{ width: 'auto' }} /></label>
             {day !== until && <button className="btn small" onClick={() => void save(day)}>Save</button>}
-            <button className="btn link small" onClick={() => void save(null)}>Open the door now</button>
+            <button className="btn link small" onClick={() => void save(null)}>Open the Door Now</button>
           </>
         ) : (
           <>
             <label className="row">Keep it closed through <input type="date" value={day} min={localDay()} onChange={(e) => setDay(e.target.value)} style={{ width: 'auto' }} /></label>
-            <button className="btn small" disabled={!day} onClick={() => void save(day)}>Close the door</button>
+            <button className="btn small" disabled={!day} onClick={() => void save(day)}>Close the Door</button>
           </>
         )}
       </div>

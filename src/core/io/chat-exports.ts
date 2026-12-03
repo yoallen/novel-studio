@@ -70,7 +70,7 @@ export function readClaude(data: unknown, authorName = 'You'): ExportChat[] {
       const author = m.sender === 'human';
       messages.push({ speaker_kind: author ? 'author' : 'assistant', speaker_name: author ? authorName : 'Claude', text, said_at: iso(m.created_at) });
     }
-    return { origin: `claude:${c.uuid ?? c.name ?? ''}`, app: 'Claude', title: (c.name ?? '').trim() || 'Untitled chat', createdAt: iso(c.created_at), updatedAt: iso(c.updated_at), messages, left };
+    return { origin: `claude:${c.uuid ?? c.name ?? ''}`, app: 'Claude', title: (c.name ?? '').trim() || 'Untitled Chat', createdAt: iso(c.created_at), updatedAt: iso(c.updated_at), messages, left };
   });
 }
 
@@ -100,7 +100,7 @@ export function readChatGPT(data: unknown, authorName = 'You'): ExportChat[] {
       if (!text.trim()) continue;
       messages.push({ speaker_kind: role === 'user' ? 'author' : 'assistant', speaker_name: role === 'user' ? authorName : 'ChatGPT', text, said_at: iso(m.create_time) });
     }
-    return { origin: `chatgpt:${c.conversation_id ?? c.id ?? c.title ?? ''}`, app: 'ChatGPT', title: (c.title ?? '').trim() || 'Untitled chat', createdAt: iso(c.create_time), updatedAt: iso(c.update_time), messages, left };
+    return { origin: `chatgpt:${c.conversation_id ?? c.id ?? c.title ?? ''}`, app: 'ChatGPT', title: (c.title ?? '').trim() || 'Untitled Chat', createdAt: iso(c.create_time), updatedAt: iso(c.update_time), messages, left };
   });
 }
 

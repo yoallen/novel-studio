@@ -38,15 +38,15 @@ export function SprintChooser({ onStart, onClose }: { onStart: (minutes: number,
       <div className="dialog sprint-dialog">
         <h2 id="sprint-h">Sprint</h2>
         <p className="small muted" style={{ marginTop: 0 }}>A set time of nothing but the page. Everything else goes away until the clock runs out: the binder, the tabs, notices, word counts and red underlines. Ctrl+Shift+N still catches a thought that will not wait.</p>
-        <div className="row" role="radiogroup" aria-label="How long">
+        <div className="row" role="radiogroup" aria-label="How Long">
           {CHOICES.map((m) => (
             <label key={m} className="choice-pill"><input type="radio" name="sprint-min" checked={!other && minutes === m} onChange={() => { setMinutes(m); setOther(''); }} />{m} minutes</label>
           ))}
-          <label className="row small">Other <input type="number" min={1} max={240} value={other} onChange={(e) => setOther(e.target.value)} aria-label="Other length, in minutes" style={{ width: '5rem' }} /> minutes</label>
+          <label className="row small">Other <input type="number" min={1} max={240} value={other} onChange={(e) => setOther(e.target.value)} aria-label="Other Length, in Minutes" style={{ width: '5rem' }} /> minutes</label>
         </div>
-        <label className="row small" style={{ margin: '0.75rem 0' }}><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />Fill the whole screen</label>
+        <label className="row small" style={{ margin: '0.75rem 0' }}><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />Fill the Whole Screen</label>
         <div className="row">
-          <button className="btn write" disabled={!ok} onClick={start} autoFocus>Start the sprint</button>
+          <button className="btn write" disabled={!ok} onClick={start} autoFocus>Start the Sprint</button>
           <button className="btn" onClick={onClose}>Cancel</button>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function SprintClock({ sprint, onPause, onResume, onEnd, onTimeUp, proble
   // A save problem is the one thing worth breaking the quiet for.
   const warn = problem ? <span data-unsaved role="alert">{problem}</span> : null;
   if (sprint.overtime) {
-    return <div className="sprint-clock" data-open={open || undefined}>{warn}<button className="sprint-time" onClick={() => setOpen((o) => !o)} aria-expanded={open}>Still writing</button>{open && <button className="btn link small" onClick={onEnd}>Done</button>}</div>;
+    return <div className="sprint-clock" data-open={open || undefined}>{warn}<button className="sprint-time" onClick={() => setOpen((o) => !o)} aria-expanded={open}>Still Writing</button>{open && <button className="btn link small" onClick={onEnd}>Done</button>}</div>;
   }
   return (
     <div className="sprint-clock" data-open={open || problem ? true : undefined} role="timer" aria-label={`Sprint, ${say(left)} left${sprint.endsAt == null ? ', paused' : ''}`}>
@@ -79,7 +79,7 @@ export function SprintClock({ sprint, onPause, onResume, onEnd, onTimeUp, proble
       {open && (
         <span className="row small" style={{ gap: '0.5rem' }}>
           {sprint.endsAt == null ? <button className="btn link small" onClick={() => { onResume(); setOpen(false); }}>Resume</button> : <button className="btn link small" onClick={() => { onPause(); setOpen(false); }}>Pause</button>}
-          <button className="btn link small" onClick={onEnd}>End the sprint</button>
+          <button className="btn link small" onClick={onEnd}>End the Sprint</button>
         </span>
       )}
     </div>
@@ -103,8 +103,8 @@ export function SprintEnd({ projectId, sprint, kind, onKeepGoing, onDone, onAnot
     <div className="sprint-end" role="status">
       <p><strong>{kind === 'time' ? 'Time.' : 'Sprint over.'}</strong> {counted}{kind === 'time' ? ' Finish your sentence; nothing has stopped.' : ''}</p>
       <div className="row small">
-        {kind === 'time' && <button className="btn small write" onClick={onKeepGoing}>Keep going</button>}
-        <button className="btn small" onClick={onAnother}>Another sprint</button>
+        {kind === 'time' && <button className="btn small write" onClick={onKeepGoing}>Keep Going</button>}
+        <button className="btn small" onClick={onAnother}>Another Sprint</button>
         <button className="btn link small" onClick={onDone}>Done</button>
       </div>
     </div>
