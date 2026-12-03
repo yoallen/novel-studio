@@ -230,6 +230,13 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 
 - She thinks she'll move Mosaic & Ink's colors toward the deep jewel tones of the Muses mosaic (purple, gold, crimson; maybe sapphire and emerald accents). Would set it apart from Story Canon's look. Try a few palettes side by side in the real window, mockup and her approval first.
 
+## An interaction and polish pass: life, not just looks (Yolanda, 2026-12-03, by voice; plan)
+
+- Her words: the program is well put together but has "no wow... no movement... no spark... no glow" (not a fake glow) and nothing interactive; it doesn't look like a person built it, the way Scrivener does. Being web-built is fine (Notion, Figma feel alive); the difference is interaction.
+- What to change: things she can drag and rearrange (scenes, cards, panels she can resize); panels that slide rather than pop; a gentle answer when the cursor passes over something; fewer words on screen (teaching moves to the guide or a small "?" to open); one clear main action per screen; grouped settings instead of long stacked forms; a desk-tool feel rather than a centered web card; her own icons and button style instead of stock parts.
+- Signature moments only Mosaic & Ink has, such as the mosaic filling in tile by tile as she writes. Purposeful motion, never decoration.
+- Start with a mockup of one screen reworked (Settings or the Writing Room) to compare side by side; ask her for two or three apps whose look she loves as a target. Goes with the jewel-tone palette idea above. Her approval before building.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
