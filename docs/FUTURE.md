@@ -214,6 +214,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - What trips it is a pattern, not a count of tries (agreed Dec 3): "keep going," "now the next part," "continue" two or three times in a row, or the examples given for one scene adding up to the scene itself. A writer asking for help many times on different problems is working hard and trips nothing.
 - Honest about limits: a determined writer can always get around it (stitching suggestions, another AI). The aim is to make Mosaic & Ink the wrong tool for cheating and the right one for writing; more locks would mostly get in honest writers' way.
 - When it holds back, it says so plainly, the way a coach would (her words, Dec 3): "It looks like you're trying to get me to draft," or "it looks like you're trying to get me to write for you instead of thinking this through yourself." Kind and direct, never a scolding; then it hands the work back with questions that help the writer think it through.
+- The guide gets it with the build (her ask, Dec 3): on the Sounding Board's chapter, written for an excited new user, never as a warning. What it coaches freely, that the writing stays the writer's, what it says when a request starts to look like drafting, and that helping on many different problems never trips it.
 - Today's rules already: never write or rewrite her manuscript; sample prose only when asked, labeled "One way it could be done"; never for anything kept for her to write.
 
 ## Already approved, not yet built
