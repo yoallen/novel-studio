@@ -257,6 +257,8 @@ When you arrive from Search, the document opens scrolled to the passage you foun
 
 **Why it matters.** Sooner or later the book has to leave the program: to a critique group, an editor, an agent, a printer, an e-reader. Every file is read back after it is made and checked against your chapters, so you never send a file with a chapter missing.
 
+**Your file, your name.** Every file you make is yours alone. Its properties, the details a computer keeps about a file, name you as the author, from **Author Name on This Book** in Settings, and nothing else: no program name, no hidden tags, no marks of any tool. Your words go out exactly as you wrote them, whether you print them, send them or post them.
+
 **Do you need it?** Every writer does, eventually. Most only ever use the **Working Manuscript** and **Editorial Manuscript** presets.
 
 **Where it is:** **Import and Export**, then the **Send Something Out** tab.

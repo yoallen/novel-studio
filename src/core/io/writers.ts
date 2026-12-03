@@ -239,7 +239,8 @@ export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
   });
   for (const e of book.extras) { children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: children.length > 0, children: [new TextRun(e.heading)] })); blk(e.blocks); }
   const doc = new Document({
-    creator: book.author || BRAND.name, title: book.title,
+    // The file says who wrote it: the writer, and only the writer. Nothing names a program (Yolanda, 2026-12-03).
+    creator: book.author || '', lastModifiedBy: book.author || '', title: book.title,
     styles: {
       default: {
         document: { run: { font: ms ? 'Times New Roman' : 'Georgia', size: 24 } },
@@ -344,7 +345,7 @@ ${body}
   const modified = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:${id}</dc:identifier><dc:title>${esc(book.title)}</dc:title><dc:creator>${esc(book.author || 'Unknown')}</dc:creator><dc:language>en</dc:language><meta property="dcterms:modified">${modified}</meta></metadata>
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:${id}</dc:identifier><dc:title>${esc(book.title)}</dc:title>${book.author ? `<dc:creator>${esc(book.author)}</dc:creator>` : ''}<dc:language>en</dc:language><meta property="dcterms:modified">${modified}</meta></metadata>
 <manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="book.css" media-type="text/css"/>${files.map((f) => `<item id="${f.id}" href="${f.href}" media-type="application/xhtml+xml"/>`).join('')}</manifest>
 <spine>${files.map((f) => `<itemref idref="${f.id}"/>`).join('')}</spine>
 </package>`);
@@ -357,7 +358,7 @@ function font(file: string) { return readFileSync(require.resolve(`@fontsource/l
 
 export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   const PDFDocument = (await import('pdfkit')).default;
-  const doc = new PDFDocument({ size: 'LETTER', margins: { top: 72, bottom: 72, left: 72, right: 72 }, bufferPages: true, info: { Title: book.title, Author: book.author } });
+  const doc = new PDFDocument({ size: 'LETTER', margins: { top: 72, bottom: 72, left: 72, right: 72 }, bufferPages: true, info: { Title: book.title, Author: book.author || '', Creator: book.author || '', Producer: book.author || '' } });
   doc.registerFont('R', font('literata-latin-400-normal.woff'));
   doc.registerFont('I', font('literata-latin-400-italic.woff'));
   doc.registerFont('B', font('literata-latin-700-normal.woff'));

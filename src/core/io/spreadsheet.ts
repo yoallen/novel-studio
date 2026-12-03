@@ -145,7 +145,8 @@ export async function writeBeatSheet(input: {
 }) {
   const ExcelJS = (await import('exceljs')).default;
   const wb = new ExcelJS.Workbook();
-  wb.creator = BRAND.name;
+  wb.creator = ''; // nothing names a program (Yolanda, 2026-12-03)
+  wb.lastModifiedBy = '';
   const ws = wb.addWorksheet('Beat sheet', { views: [{ state: 'frozen', ySplit: 0 }] });
   const head = ['Beats', 'Description', 'Where does it go', ...input.densities.flatMap((w) => [`Approximate page number(s) (${w} words per page)`, `Word count for entire beat (${w} words per page)`]), 'Scene type', `In ${input.title}`, 'Scenes placed'];
   ws.columns = head.map((h, i) => ({ key: `c${i}`, width: i === 1 ? 70 : i === head.length - 2 ? 50 : i === 0 ? 30 : 22 }));
