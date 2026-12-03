@@ -431,6 +431,21 @@ function SavedNote({ saved, onAgain }: { saved: Saved; onAgain: () => void }) {
 const SECTIONS: [string, string][] = [['characters', 'Character Profiles'], ['beats', 'Beat Sheet'], ['places', 'Places'], ['set_pieces', 'Set Pieces'], ['open_decisions', 'Open Decisions'], ['setups_payoffs', 'Setups and Payoffs'], ['timeline', 'Timeline'], ['soundtrack', 'Soundtrack'], ['all_records', 'Every Other Record']];
 const FORMATS: [string, string][] = [['docx', 'Word (.docx)'], ['pdf', 'PDF'], ['epub', 'E-Book (.epub)'], ['odt', 'OpenDocument (.odt)'], ['rtf', 'Rich Text (.rtf)'], ['md', 'Markdown (.md)'], ['txt', 'Plain Text (.txt)'], ['html', 'Web Page (.html)'], ['json', `${BRAND.name} data (.json), for other programs`]];
 
+const DOC_LABEL: Record<string, string> = { manuscript: '', planning: 'Planning Binder ', profiles: 'Character Profiles ', beatsheet: 'Beat Sheet ' };
+
+/** The file's name before it is made, and, when versions go up only when she says so, the box that makes a new one. */
+function VersionLine({ name, makeNew, setMakeNew }: { name: any; makeNew: boolean; setMakeNew: (b: boolean) => void }) {
+  const ask = name.when === 'say_so' && name.key && name.whole && name.n >= 1 && !name.isNew;
+  const file = ask && makeNew ? name.filenameNew : name.filename;
+  const where = name.stamp === 'title' ? ', stamped on the title page' : name.stamp === 'foot' ? ', stamped at the foot of every page' : '';
+  return (
+    <div className="version-line">
+      {ask && <label className="row"><input type="checkbox" checked={makeNew} onChange={(e) => setMakeNew(e.target.checked)} /> <strong>Make This {DOC_LABEL[name.key]}Version {name.next}</strong></label>}
+      <p className="small muted">The file: <strong>{file}</strong>{where}.{ask && !makeNew ? ` Leave the box unticked and it stays version ${name.n}, with today's date and time.` : ''}</p>
+    </div>
+  );
+}
+
 function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [presets, setPresets] = useState<any[]>([]);
   const [outline, setOutline] = useState<any[]>([]);
@@ -447,6 +462,12 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [profiles, setProfiles] = useState<any[]>([]);
   const [profile, setProfile] = useState('brody');
   const [kept, setKept] = useState<any[]>([]);
+  // Only When I Say So: she ticks this to make the file a new version.
+  const [makeNew, setMakeNew] = useState(false);
+  const [sheetName, setSheetName] = useState<any>(null);
+  const [sheetNew, setSheetNew] = useState(false);
+  const loadSheetName = () => { api.get(`/api/projects/${ctx.projectId}/export/beat-sheet/name`).then(setSheetName).catch(() => {}); };
+  useEffect(loadSheetName, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // The preset shown as chosen is applied at the start, so its choices match what is ticked.
     api.get(`/api/projects/${ctx.projectId}/export/presets`).then((ps: any[]) => { setPresets(ps); const w = ps.find((p) => p.key === 'working'); if (w && !touched.current) setReq((r: any) => ({ ...r, chapterIds: null, includePrivate: false, includeExamples: true, ...w.request, options: { ...r.options, ...(w.request.options ?? {}) } })); }).catch(() => {});
@@ -466,13 +487,13 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
   const chosen = new Set<string>(req.chapterIds ?? outline.map((c) => c.id));
   async function go() {
     setError(''); setBusy(true); setResult(null); setSaved(null);
-    try { const r = await api.post(`/api/projects/${ctx.projectId}/export`, req); setResult(r); setSaved(await download(r)); }
+    try { const r = await api.post(`/api/projects/${ctx.projectId}/export`, { ...req, newVersion: makeNew }); setResult(r); setMakeNew(false); api.post(`/api/projects/${ctx.projectId}/export/preview`, req).then(setPreview).catch(() => {}); setSaved(await download(r)); }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
   async function sheet() {
     setError('');
-    try { const r = await api.post(`/api/projects/${ctx.projectId}/export/beat-sheet`, { profile }); setResult(r); setSaved(await download(r)); }
+    try { const r = await api.post(`/api/projects/${ctx.projectId}/export/beat-sheet`, { profile, newVersion: sheetNew }); setResult(r); setSaved(await download(r)); setSheetNew(false); loadSheetName(); }
     catch (e) { setError((e as Error).message); }
   }
   async function savePreset() {
@@ -507,8 +528,8 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           <h2>What Goes In</h2>
           <label className="row"><input type="checkbox" checked={req.manuscript} onChange={(e) => set({ manuscript: e.target.checked })} />The Manuscript</label>
           {req.manuscript && kept.length > 0 && (
-            <label className="row small" style={{ paddingLeft: '1.6rem' }}>Version
-              <select aria-label="Version" value={req.draftId ?? ''} onChange={(e) => set({ draftId: e.target.value || null, chapterIds: null })} style={{ width: 'auto' }}>
+            <label className="row small" style={{ paddingLeft: '1.6rem' }}>Which Draft
+              <select aria-label="Which Draft" value={req.draftId ?? ''} onChange={(e) => set({ draftId: e.target.value || null, chapterIds: null })} style={{ width: 'auto' }}>
                 <option value="">The Book as It Is Now</option>
                 {kept.map((d) => <option key={d.id} value={d.id}>{d.name}, as kept</option>)}
               </select>
@@ -560,6 +581,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           {preview.losses.map((l: string) => <div key={l} className="notice small">{l}</div>)}
         </section>
       )}
+      {preview?.name && <VersionLine name={preview.name} makeNew={makeNew} setMakeNew={setMakeNew} />}
       <div className="row" style={{ marginTop: '1rem' }}>
         <button className="btn write" disabled={busy || (!req.manuscript && !req.sections.length)} onClick={() => void go()}>{busy ? 'Making the File…' : 'Export'}</button>
         <span className="grow" />
@@ -580,6 +602,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           <select value={profile} onChange={(e) => setProfile(e.target.value)} aria-label="Placement" style={{ width: 'auto' }}>{profiles.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
           <button className="btn" onClick={() => void sheet()}>Export the Sheet (.xlsx)</button>
         </div>
+        {sheetName && <VersionLine name={{ ...sheetName, key: 'beatsheet', whole: true }} makeNew={sheetNew} setMakeNew={setSheetNew} />}
       </section>
         </>) },
       ]} />

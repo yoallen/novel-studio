@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { dateAndTime } from './clock';
 import { api, ApiError } from './api';
 import type { Ctx } from './App';
 
@@ -25,7 +26,7 @@ export function TrailView({ ctx }: { ctx: Ctx }) {
           <li key={t.id}>
             <div className="row">
               <strong className="grow">{t.reason || 'Stepped away'}</strong>
-              <span className="faint small">{new Date(t.created_at).toLocaleString()}</span>
+              <span className="faint small">{dateAndTime(new Date(t.created_at))}</span>
             </div>
             <div className="small muted">{t.returned_at ? 'Returned to Writing' : 'Not Returned Yet'}{t.resolved ? ', resolved' : ', not resolved'}</div>
             <div className="row" style={{ marginTop: '0.4rem' }}>
@@ -70,10 +71,10 @@ export function HistoryView({ ctx }: { ctx: Ctx }) {
               <div className="row" style={{ alignItems: 'baseline' }}>
                 <span className="grow trail-what">{h.said ?? h.reason}</span>
                 {by && <span className="chip trail-by">{by}</span>}
-                <time className="trail-when" dateTime={h.created_at}>{new Date(h.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</time>
+                <time className="trail-when" dateTime={h.created_at}>{dateAndTime(new Date(h.created_at))}</time>
                 {!h.reverted_by && <button className="btn small" title={h.undoMeaning} aria-label={h.undoes ? `Put back: ${undid?.said ?? 'the change'}` : `Undo: ${h.said ?? h.reason}`} onClick={() => void undo(h.id)}>{h.undoes ? 'Put It Back' : 'Undo'}</button>}
               </div>
-              {h.reverted_by && <div className="small muted">Undone{undoneBy ? ` on ${new Date(undoneBy.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}` : ''}. Not in effect.</div>}
+              {h.reverted_by && <div className="small muted">Undone{undoneBy ? ` on ${dateAndTime(new Date(undoneBy.created_at))}` : ''}. Not in effect.</div>}
               {!h.reverted_by && h.undoMeaning && <div className="small faint">Undo: {h.undoMeaning}</div>}
             </li>
           );

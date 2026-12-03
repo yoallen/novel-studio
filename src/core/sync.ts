@@ -43,7 +43,7 @@ const empty = (): NovelState => ({ vector: {}, basedHash: null, sharedAt: null, 
 /** a includes nothing that b lacks */
 export const within = (a: Vector, b: Vector) => Object.entries(a).every(([k, n]) => (b[k] ?? 0) >= n);
 const merge = (a: Vector, b: Vector) => { const o = { ...a }; for (const [k, n] of Object.entries(b)) o[k] = Math.max(o[k] ?? 0, n); return o; };
-const when = (iso: string) => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const when = (iso: string) => { const d = new Date(iso); const h = d.getHours() % 12 || 12; return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${h}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'a.m.' : 'p.m.'}`; };
 
 /** A fingerprint of what she made in a novel, the same on every computer for the same content. */
 export function contentHash(a: Archive): string {

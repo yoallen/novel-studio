@@ -1,4 +1,5 @@
 import { BRAND } from '../brand';
+import { clockTime } from './clock';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { flushEditor } from './flush';
@@ -6,7 +7,7 @@ import { flushEditor } from './flush';
 // Sharing between her computers: the settings, the notice above the page, and the Library's list of
 // novels waiting on another computer.
 
-const clock = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const clock = (iso: string) => { const d = new Date(iso); return `${d.toLocaleDateString(undefined, { weekday: 'short' })} ${clockTime(d)}`; };
 
 /** Above every page: newer work from the other computer, a choice when both changed it, or the other computer still holding unshared changes. */
 export function SyncNotice({ projectId, onTook }: { projectId: string | null; onTook: () => void }) {

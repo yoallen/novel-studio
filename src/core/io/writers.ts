@@ -23,7 +23,12 @@ export interface WriteOptions {
   titlePage: boolean;
   manuscriptFormat: boolean;               // double-spaced, 12 pt, first-line indents, running header
   chapterOnNewPage: boolean;
+  /** The version stamp, such as "Version 7, December 3, 2026, 6:55 a.m.", and where it goes. */
+  stamp?: string;
+  stampWhere?: 'title' | 'foot';
 }
+/** Where the stamp lands in this file: under the title, at the top when there is no title page, or at the foot. */
+const stampAt = (o: WriteOptions) => (!o.stamp || !o.stampWhere ? null : o.stampWhere === 'foot' ? 'foot' : o.titlePage ? 'title' : 'top');
 
 export const FORMAT_INFO: Record<ExportFormat, { label: string; ext: string; mime: string; loses: string[] }> = {
   docx: { label: 'Word (.docx)', ext: 'docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', loses: [] },
@@ -96,16 +101,18 @@ function chapterHtml(c: BookChapter, o: WriteOptions) {
 
 export function toHtml(book: Book, o: WriteOptions) {
   const body = [
-    o.titlePage ? `<section class="title"><h1 class="book">${esc(book.title)}</h1>${book.author ? `<p class="by">${esc(book.author)}</p>` : ''}</section>` : '',
+    o.titlePage ? `<section class="title"><h1 class="book">${esc(book.title)}</h1>${book.author ? `<p class="by">${esc(book.author)}</p>` : ''}${stampAt(o) === 'title' ? `<p class="stamp">${esc(o.stamp!)}</p>` : ''}</section>` : '',
+    stampAt(o) === 'top' ? `<p class="stamp">${esc(o.stamp!)}</p>` : '',
     ...book.chapters.map((c) => `<section class="chapter">${chapterHtml(c, o)}</section>`),
     ...book.extras.map((e) => `<section class="extra"><h1>${esc(e.heading)}</h1>${blocksHtml(e.blocks, o.sceneBreak)}</section>`),
+    stampAt(o) === 'foot' ? `<p class="stamp">${esc(o.stamp!)}</p>` : '',
   ].join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(book.title)}</title><style>
 body{font-family:Georgia,'Times New Roman',serif;max-width:38em;margin:3em auto;padding:0 1em;line-height:1.6;color:#1a1a1a;background:#fff}
 h1{font-size:1.5em;margin:2.5em 0 1em;text-align:center} h1.book{font-size:2.2em;margin-top:30vh} .by{text-align:center}
 h2{font-size:1.05em;font-style:italic;font-weight:normal;margin:1.5em 0 .5em}
 p{margin:0;text-indent:1.5em} h1+p,h2+p,.break+p{text-indent:0} .break{text-align:center;text-indent:0;margin:1em 0}
-blockquote{margin:1em 2em} section.chapter{page-break-before:always}
+blockquote{margin:1em 2em} section.chapter{page-break-before:always} p.stamp{text-align:center;text-indent:0;font-size:.85em;font-style:italic;margin:2em 0}
 </style></head><body>
 ${body}
 </body></html>`;
@@ -113,7 +120,8 @@ ${body}
 
 export function toText(book: Book, o: WriteOptions) {
   const out: string[] = [];
-  if (o.titlePage) out.push(book.title.toUpperCase(), book.author ? `by ${book.author}` : '', '');
+  if (o.titlePage) out.push(book.title.toUpperCase(), book.author ? `by ${book.author}` : '', stampAt(o) === 'title' ? o.stamp! : '', '');
+  if (stampAt(o) === 'top') out.push(o.stamp!, '');
   const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? o.sceneBreak : plain(b.runs)));
   for (const c of book.chapters) {
     out.push('', c.heading, '');
@@ -124,6 +132,7 @@ export function toText(book: Book, o: WriteOptions) {
     });
   }
   for (const e of book.extras) { out.push('', e.heading, ''); for (const p of blk(e.blocks)) out.push(p, ''); }
+  if (stampAt(o) === 'foot') out.push('', o.stamp!);
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
@@ -141,7 +150,8 @@ function mdRuns(runs: Run[]) {
 
 export function toMarkdown(book: Book, o: WriteOptions) {
   const out: string[] = [];
-  if (o.titlePage) out.push(`# ${book.title}`, '', book.author ? `*by ${book.author}*` : '', '');
+  if (o.titlePage) out.push(`# ${book.title}`, '', book.author ? `*by ${book.author}*` : '', '', stampAt(o) === 'title' ? `*${o.stamp}*` : '', '');
+  if (stampAt(o) === 'top') out.push(`*${o.stamp}*`, '');
   const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (o.sceneBreak === '* * *' ? '\\* \\* \\*' : o.sceneBreak) : b.type === 'h' ? `${'#'.repeat(Math.min(b.level + 2, 6))} ${mdRuns(b.runs)}` : `${b.quote ? '> ' : ''}${mdRuns(b.runs)}`));
   for (const c of book.chapters) {
     out.push(`## ${c.heading}`, '');
@@ -152,6 +162,7 @@ export function toMarkdown(book: Book, o: WriteOptions) {
     });
   }
   for (const e of book.extras) { out.push(`## ${e.heading}`, ''); for (const p of blk(e.blocks)) out.push(p, ''); }
+  if (stampAt(o) === 'foot') out.push('', `*${o.stamp}*`);
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
@@ -177,7 +188,9 @@ export function toRtf(book: Book, o: WriteOptions) {
   const para = ms ? '\\sl480\\slmult1\\fi720' : '\\sl276\\slmult1\\fi360\\sa0';
   const out: string[] = ['{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\froman Times New Roman;}}\\paperw12240\\paperh15840\\margl1440\\margr1440\\margt1440\\margb1440\\f0\\fs24'];
   if (ms) out.push(`{\\header\\pard\\qr ${rtfEsc(`${book.author.split(' ').pop() ?? ''} / ${book.title.toUpperCase()} / `)}\\chpgn\\par}`);
-  if (o.titlePage) out.push(`\\pard\\qc\\sb4000 {\\fs36\\b ${rtfEsc(book.title)}}\\par\\pard\\qc ${rtfEsc(book.author ? `by ${book.author}` : '')}\\par\\page`);
+  if (stampAt(o) === 'foot') out.push(`{\\footer\\pard\\qc\\fs18\\i ${rtfEsc(o.stamp!)}\\par}`);
+  if (o.titlePage) out.push(`\\pard\\qc\\sb4000 {\\fs36\\b ${rtfEsc(book.title)}}\\par\\pard\\qc ${rtfEsc(book.author ? `by ${book.author}` : '')}\\par${stampAt(o) === 'title' ? `\\pard\\qc\\sb600 {\\fs20\\i ${rtfEsc(o.stamp!)}}\\par` : ''}\\page`);
+  if (stampAt(o) === 'top') out.push(`\\pard\\qr {\\fs18\\i ${rtfEsc(o.stamp!)}}\\par`);
   const blk = (bs: Block[]) => bs.forEach((b) => {
     if (b.type === 'break') out.push(`\\pard\\qc\\sb240\\sa240 ${rtfEsc(o.sceneBreak)}\\par`);
     else if (b.type === 'h') out.push(`\\pard\\sb240\\sa120\\outlinelevel${Math.min(b.level + 1, 8)} {\\b ${rtfRuns(b.runs)}}\\par`);
@@ -199,7 +212,7 @@ export function toRtf(book: Book, o: WriteOptions) {
 // ---------- Word ----------
 export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
   const d = await import('docx');
-  const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Header, PageNumber, LineRuleType, Bookmark } = d;
+  const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Header, Footer, PageNumber, LineRuleType, Bookmark } = d;
   const ms = o.manuscriptFormat;
   const spacing = ms ? { line: 480, lineRule: LineRuleType.AUTO } : { line: 300, lineRule: LineRuleType.AUTO, after: 0 };
   const runs = (rs: Run[]) => rs.flatMap((r) => r.text.split('\n').map((t, k) => new TextRun({ text: t, italics: !!r.i, bold: !!r.b, underline: r.u ? {} : undefined, strike: !!r.s, break: k > 0 ? 1 : undefined })));
@@ -228,7 +241,9 @@ export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
   if (o.titlePage) {
     children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 4000 }, heading: HeadingLevel.TITLE, children: [new TextRun(book.title)] }));
     if (book.author) children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun(`by ${book.author}`)] }));
+    if (stampAt(o) === 'title') children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 }, children: [new TextRun({ text: o.stamp!, italics: true, size: 20 })] }));
   }
+  if (stampAt(o) === 'top') children.push(new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 240 }, children: [new TextRun({ text: o.stamp!, italics: true, size: 18 })] }));
   book.chapters.forEach((c, ci) => {
     children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, pageBreakBefore: o.chapterOnNewPage && (ci > 0 || o.titlePage), spacing: { before: ms ? 2880 : 480, after: 480 }, children: [new TextRun(c.heading)] }));
     c.scenes.forEach((s, i) => {
@@ -253,6 +268,7 @@ export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
     },
     sections: [{
       properties: { page: { margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
+      footers: stampAt(o) === 'foot' ? { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: o.stamp!, italics: true, size: 18 })] })] }) } : undefined,
       headers: ms ? { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun(`${book.author.split(' ').pop() ?? ''} / ${book.title.toUpperCase()} / `), new TextRun({ children: [PageNumber.CURRENT] })] })] }) } : undefined,
       children,
     }],
@@ -275,7 +291,8 @@ export async function toOdt(book: Book, o: WriteOptions): Promise<Buffer> {
     else if (b.type === 'h') body.push(`<text:h text:style-name="Heading_20_${Math.min(b.level + 1, 6)}" text:outline-level="${Math.min(b.level + 1, 6)}">${b.runs.map(span).join('')}</text:h>`);
     else body.push(`<text:p text:style-name="${b.quote ? 'Quote' : b.align === 'center' ? 'Center' : 'Body'}">${b.runs.map(span).join('')}</text:p>`);
   });
-  if (o.titlePage) body.push(`<text:p text:style-name="TitleP">${x(book.title)}</text:p><text:p text:style-name="Center">${x(book.author ? `by ${book.author}` : '')}</text:p>`);
+  if (o.titlePage) body.push(`<text:p text:style-name="TitleP">${x(book.title)}</text:p><text:p text:style-name="Center">${x(book.author ? `by ${book.author}` : '')}</text:p>${stampAt(o) === 'title' ? `<text:p text:style-name="Stamp">${x(o.stamp!)}</text:p>` : ''}`);
+  if (stampAt(o) === 'top') body.push(`<text:p text:style-name="StampTop">${x(o.stamp!)}</text:p>`);
   book.chapters.forEach((c, ci) => {
     body.push(`<text:h text:style-name="${o.chapterOnNewPage && (ci > 0 || o.titlePage) ? 'ChapterBreak' : 'Chapter'}" text:outline-level="1">${x(c.heading)}</text:h>`);
     c.scenes.forEach((s, i) => {
@@ -298,6 +315,8 @@ ${['IB', 'IU', 'BU', 'IBU', 'IS', 'BS', 'US', 'IBS', 'IUS', 'BUS', 'IBUS'].map((
 <style:style style:name="Quote" style:family="paragraph"><style:paragraph-properties fo:margin-left="0.5in" fo:margin-right="0.5in" fo:line-height="${lh}"/></style:style>
 <style:style style:name="Center" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/></style:style>
 <style:style style:name="Break" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="0.17in" fo:margin-bottom="0.17in"/></style:style>
+<style:style style:name="Stamp" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="0.4in"/><style:text-properties fo:font-size="10pt" fo:font-style="italic"/></style:style>
+<style:style style:name="StampTop" style:family="paragraph"><style:paragraph-properties fo:text-align="end" fo:margin-bottom="0.17in"/><style:text-properties fo:font-size="9pt" fo:font-style="italic"/></style:style>
 <style:style style:name="TitleP" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="3in"/><style:text-properties fo:font-size="20pt" fo:font-weight="bold"/></style:style>
 <style:style style:name="Chapter" style:family="paragraph" style:parent-style-name="Heading_20_1"><style:paragraph-properties fo:text-align="center" fo:margin-top="1in" fo:margin-bottom="0.33in"/></style:style>
 <style:style style:name="ChapterBreak" style:family="paragraph" style:parent-style-name="Heading_20_1"><style:paragraph-properties fo:break-before="page" fo:text-align="center" fo:margin-top="1in" fo:margin-bottom="0.33in"/></style:style>
@@ -306,13 +325,14 @@ ${['IB', 'IU', 'BU', 'IBU', 'IS', 'BS', 'US', 'IBS', 'IUS', 'BUS', 'IBUS'].map((
 ${body.join('\n')}
 </office:text></office:body></office:document-content>`;
   const styles = `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3">
+<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3">
 <office:styles>
 <style:default-style style:family="paragraph"><style:text-properties style:font-name="Times New Roman" fo:font-family="'Times New Roman'" fo:font-size="12pt"/></style:default-style>
+<style:style style:name="Footer" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="9pt" fo:font-style="italic"/></style:style>
 ${[1, 2, 3, 4, 5, 6].map((n) => `<style:style style:name="Heading_20_${n}" style:display-name="Heading ${n}" style:family="paragraph" style:default-outline-level="${n}"><style:text-properties fo:font-size="${[16, 14, 13, 12, 12, 12][n - 1]}pt" fo:font-weight="bold"/></style:style>`).join('\n')}
 </office:styles>
-<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="8.5in" fo:page-height="11in" fo:margin-top="1in" fo:margin-bottom="1in" fo:margin-left="1in" fo:margin-right="1in"/></style:page-layout></office:automatic-styles>
-<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles>
+<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="8.5in" fo:page-height="11in" fo:margin-top="1in" fo:margin-bottom="1in" fo:margin-left="1in" fo:margin-right="1in"/>${stampAt(o) === 'foot' ? '<style:footer-style><style:header-footer-properties fo:min-height="0.3in" fo:margin-top="0.15in"/></style:footer-style>' : ''}</style:page-layout></office:automatic-styles>
+<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1">${stampAt(o) === 'foot' ? `<style:footer><text:p text:style-name="Footer">${x(o.stamp!)}</text:p></style:footer>` : ''}</style:master-page></office:master-styles>
 </office:document-styles>`;
   const meta = `<?xml version="1.0" encoding="UTF-8"?><office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.3"><office:meta><dc:title>${x(book.title)}</dc:title><dc:creator>${x(book.author)}</dc:creator></office:meta></office:document-meta>`;
   const zip = new JSZip();
@@ -333,13 +353,16 @@ export async function toEpub(book: Book, o: WriteOptions, id: string): Promise<B
 ${body}
 </body></html>`;
   const files: { id: string; href: string; title: string; body: string }[] = [];
-  if (o.titlePage) files.push({ id: 'title', href: 'title.xhtml', title: book.title, body: `<section epub:type="titlepage"><h1 class="book">${esc(book.title)}</h1>${book.author ? `<p class="by">${esc(book.author)}</p>` : ''}</section>` });
-  book.chapters.forEach((c, i) => files.push({ id: `c${i + 1}`, href: `chapter-${i + 1}.xhtml`, title: c.heading, body: `<section epub:type="chapter">${chapterHtml(c, o).replace(/<br>/g, '<br/>')}</section>` }));
-  book.extras.forEach((e, i) => files.push({ id: `x${i + 1}`, href: `extra-${i + 1}.xhtml`, title: e.heading, body: `<section><h1>${esc(e.heading)}</h1>${blocksHtml(e.blocks, o.sceneBreak)}</section>` }));
+  // An e-reader has no pages of its own: a stamp for the foot goes at the end of the book.
+  if (o.titlePage) files.push({ id: 'title', href: 'title.xhtml', title: book.title, body: `<section epub:type="titlepage"><h1 class="book">${esc(book.title)}</h1>${book.author ? `<p class="by">${esc(book.author)}</p>` : ''}${stampAt(o) === 'title' ? `<p class="stamp">${esc(o.stamp!)}</p>` : ''}</section>` });
+  const top = stampAt(o) === 'top' ? `<p class="stamp">${esc(o.stamp!)}</p>` : '';
+  book.chapters.forEach((c, i) => files.push({ id: `c${i + 1}`, href: `chapter-${i + 1}.xhtml`, title: c.heading, body: `${i === 0 ? top : ''}<section epub:type="chapter">${chapterHtml(c, o).replace(/<br>/g, '<br/>')}</section>` }));
+  book.extras.forEach((e, i) => files.push({ id: `x${i + 1}`, href: `extra-${i + 1}.xhtml`, title: e.heading, body: `${i === 0 && !book.chapters.length ? top : ''}<section><h1>${esc(e.heading)}</h1>${blocksHtml(e.blocks, o.sceneBreak)}</section>` }));
+  if (stampAt(o) === 'foot' && files.length) files[files.length - 1]!.body += `<p class="stamp">${esc(o.stamp!)}</p>`;
   const zip = new JSZip();
   zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
   zip.file('META-INF/container.xml', '<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
-  zip.file('OEBPS/book.css', 'body{font-family:serif;line-height:1.5} h1{text-align:center;margin:2em 0 1em;font-size:1.4em} h1.book{margin-top:30%;font-size:2em} .by{text-align:center} h2{font-size:1em;font-style:italic;font-weight:normal} p{margin:0;text-indent:1.5em} h1+p,h2+p,.break+p{text-indent:0} .break{text-align:center;text-indent:0;margin:1em 0} blockquote{margin:1em 2em}');
+  zip.file('OEBPS/book.css', 'body{font-family:serif;line-height:1.5} h1{text-align:center;margin:2em 0 1em;font-size:1.4em} h1.book{margin-top:30%;font-size:2em} .by{text-align:center} h2{font-size:1em;font-style:italic;font-weight:normal} p{margin:0;text-indent:1.5em} h1+p,h2+p,.break+p{text-indent:0} .break{text-align:center;text-indent:0;margin:1em 0} blockquote{margin:1em 2em} p.stamp{text-align:center;text-indent:0;font-size:.85em;font-style:italic;margin:2em 0}');
   for (const f of files) zip.file(`OEBPS/${f.href}`, xhtml(f.title, f.body));
   zip.file('OEBPS/nav.xhtml', xhtml('Contents', `<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>${files.map((f) => `<li><a href="${f.href}">${esc(f.title)}</a></li>`).join('')}</ol></nav>`));
   const modified = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
@@ -395,8 +418,10 @@ export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   if (o.titlePage) {
     doc.moveDown(12); doc.font('B').fontSize(26).text(book.title, { align: 'center' });
     if (book.author) { doc.moveDown(1); doc.font('R').fontSize(14).text(`by ${book.author}`, { align: 'center' }); }
+    if (stampAt(o) === 'title') { doc.moveDown(2); doc.font('I').fontSize(10).text(o.stamp!, { align: 'center' }); }
     pageUsed = true;
   }
+  if (stampAt(o) === 'top') { doc.font('I').fontSize(9).text(o.stamp!, 72, undefined, { align: 'right', width: doc.page.width - 144 }); doc.moveDown(1); }
   for (const c of book.chapters) {
     if (pageUsed && o.chapterOnNewPage) doc.addPage(); else if (pageUsed) doc.moveDown(2);
     doc.moveDown(o.manuscriptFormat ? 8 : 4);
@@ -418,10 +443,19 @@ export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   // Page numbers.
   const range = doc.bufferedPageRange();
   for (let i = range.start; i < range.start + range.count; i++) {
+    if (stampAt(o) === 'foot') {
+      doc.switchToPage(i);
+      const keep = doc.page.margins.bottom; doc.page.margins.bottom = 0;
+      doc.font('I').fontSize(8).text(o.stamp!, 72, doc.page.height - 34, { align: 'center', width: doc.page.width - 144, lineBreak: false });
+      doc.page.margins.bottom = keep;
+    }
     if (o.titlePage && i === 0) continue;
     doc.switchToPage(i);
     const label = o.manuscriptFormat ? `${book.author.split(' ').pop() ?? ''} / ${book.title.toUpperCase()} / ${i + 1}` : String(i + 1);
+    // Writing in the bottom margin would start a new page; for this one line, the margin steps aside.
+    const keep = doc.page.margins.bottom; doc.page.margins.bottom = 0;
     doc.font('R').fontSize(9).text(label, 72, o.manuscriptFormat ? 40 : doc.page.height - 50, { align: o.manuscriptFormat ? 'right' : 'center', width: doc.page.width - 144, lineBreak: false });
+    doc.page.margins.bottom = keep;
   }
   doc.end();
   await done;

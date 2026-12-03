@@ -1,4 +1,5 @@
 import { Pages } from './Pages';
+import { clockTime } from './clock';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -322,7 +323,7 @@ export function Review({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: 
         from={<>Your records. It compares causes and effects across scenes and cards ("causes", "enables", "depends on"), beats on your beat sheet, viewpoint rules in your story world, clues marked significant, storylines, Ghost timing, and characters in two places at the same story time.</>}
         todo="Answer each question: dealt with, intentional (with your reason), or not now. Questions appear as your records give it something to compare: connections between scenes, cards placed on beats, story times and places, viewpoint rules." />
       <p className="muted">Questions, never verdicts. Your answer quiets a question for good, and your reason is kept. Nothing here changes your story.</p>
-      <p className="small faint">It checks cause and effect, your beat sheet, viewpoint rules, clues, storylines and story time{checkedAt ? `, and last looked at ${checkedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}.</p>
+      <p className="small faint">It checks cause and effect, your beat sheet, viewpoint rules, clues, storylines and story time{checkedAt ? `, and last looked at ${clockTime(checkedAt)}` : ''}.</p>
       {r.open.length === 0 ? (
         <div className="review-empty">
           <p>No open questions.</p>

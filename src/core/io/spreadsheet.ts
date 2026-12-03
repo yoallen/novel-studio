@@ -142,6 +142,8 @@ export async function writeBeatSheet(input: {
   groups: { key: string; name: string; description: string }[];
   beats: { key: string; number: number | null; name: string; group: string; description: string; where: string; sceneType: string; at: [number, number] | null; plan: string; scenes: number }[];
   profileName: string;
+  /** The version stamp, and where it goes: under the title, or at the foot of every printed page. */
+  stamp?: string; stampWhere?: 'title' | 'foot';
 }) {
   const ExcelJS = (await import('exceljs')).default;
   const wb = new ExcelJS.Workbook();
@@ -151,6 +153,9 @@ export async function writeBeatSheet(input: {
   const head = ['Beats', 'Description', 'Where does it go', ...input.densities.flatMap((w) => [`Approximate page number(s) (${w} words per page)`, `Word count for entire beat (${w} words per page)`]), 'Scene type', `In ${input.title}`, 'Scenes placed'];
   ws.columns = head.map((h, i) => ({ key: `c${i}`, width: i === 1 ? 70 : i === head.length - 2 ? 50 : i === 0 ? 30 : 22 }));
   ws.addRow([`${input.title}: beat sheet at ${input.targetWords.toLocaleString()} words (${input.profileName})`]).font = { bold: true, size: 13 };
+  // A sheet on screen has no pages, so the stamp sits under the title either way; at the foot, it also prints on every page.
+  if (input.stamp) ws.addRow([input.stamp]).font = { italic: true, size: 10 };
+  if (input.stamp && input.stampWhere === 'foot') ws.headerFooter.oddFooter = `&C&I${input.stamp.replace(/&/g, '&&')}`;
   for (const g of input.groups) {
     const gr = ws.addRow([`${g.name.toUpperCase()}: ${g.description}`]);
     gr.font = { bold: true }; ws.mergeCells(gr.number, 1, gr.number, head.length); gr.alignment = { wrapText: true, vertical: 'top' }; gr.height = 45;

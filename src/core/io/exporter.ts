@@ -16,6 +16,8 @@ import { KIND_LABELS } from '../templates.js';
 import { Block, docToBlocks, htmlToBlocks, markdownToBlocks, rtfToBlocks, textToBlocks, plain, blockText } from './blocks.js';
 import { odtToBlocks } from './readers.js';
 import { writeBeatSheet } from './spreadsheet.js';
+import { createHash } from 'node:crypto';
+import { docOf, planVersion, readVersions, type DocKey, type VersionPlan, type VersionState } from './versions.js';
 import { WORLDS, beatDef } from '../structure.js';
 import { Book, BookChapter, ExportFormat, FORMAT_INFO, WriteOptions, lossesFor, toDocx, toEpub, toHtml, toMarkdown, toOdt, toPdf, toRtf, toText } from './writers.js';
 
@@ -32,7 +34,11 @@ export interface ExportRequest {
   options: Partial<WriteOptions>;
   /** A kept draft instead of the manuscript as it is now. */
   draftId?: string | null;
+  /** Only When I Say So: this file is a new version. */
+  newVersion?: boolean;
 }
+
+const hashOf = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 24);
 
 export const PRESETS: { key: string; name: string; description: string; request: Partial<ExportRequest> }[] = [
   { key: 'working', name: 'Working Manuscript', description: 'Word, every chapter, easy to read and edit.', request: { format: 'docx', manuscript: true, sections: [], chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: false, sceneTitles: false, chapterOnNewPage: true } } },
@@ -207,15 +213,16 @@ export class Exporter {
     // Clean text on the way out too: nothing invisible leaves in her files.
     const book = deepClean(this.book(projectId, req));
     if (req.manuscript && !book.chapters.length && !book.extras.length) throw new ValidationError('There are no chapters to export yet.');
-    const o: WriteOptions = { ...DEFAULT_OPTIONS, ...req.options };
-    const safe = (book.title.replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'novel').slice(0, 80);
-    const part = req.manuscript && req.chapterIds?.length ? ` (chapters ${book.chapters.map((c) => c.number).join(', ')})` : !req.manuscript ? ' planning' : '';
+    const v = this.version(projectId, req, book, req.newVersion);
+    const o: WriteOptions = { ...DEFAULT_OPTIONS, ...req.options, ...(v.where !== 'none' ? { stamp: v.stamp, stampWhere: v.where } : {}) };
+    const done = () => this.keepVersion(projectId, v);
     if (req.format === 'json') {
       const data = { format: 'story-canon-export', version: 1, exported_at: new Date().toISOString(), title: book.title, author: book.author, chapters: book.chapters.map((c) => ({ number: c.number, title: c.title, scenes: c.scenes.map((s) => ({ title: s.title, text: s.blocks.map(blockText).join('\n\n'), blocks: s.blocks })) })), sections: book.extras };
       const buf = Buffer.from(JSON.stringify(data, null, 1));
       const back = JSON.parse(buf.toString('utf8')) as typeof data;
       const ok = back.chapters.length === book.chapters.length && back.sections.length === book.extras.length;
-      return { filename: `${safe}${part}.json`, mime: 'application/json', data: buf, losses: [], verification: { ok, chaptersExpected: book.chapters.length, chaptersFound: back.chapters.length, wordsExpected: 0, wordsFound: 0, missing: [] as string[], note: ok ? 'Every chapter and section is in the file.' : 'The file is incomplete.' } };
+      done();
+      return { filename: `${v.stem}.json`, version: v.n, mime: 'application/json', data: buf, losses: [], verification: { ok, chaptersExpected: book.chapters.length, chaptersFound: back.chapters.length, wordsExpected: 0, wordsFound: 0, missing: [] as string[], note: ok ? 'Every chapter and section is in the file.' : 'The file is incomplete.' } };
     }
     const fmt = req.format as ExportFormat;
     const losses = [...lossesFor(book, fmt), ...this.partsNote(projectId, req)];
@@ -231,11 +238,12 @@ export class Exporter {
       default: data = Buffer.from(toText(book, o), 'utf8');
     }
     const verification = await verify(fmt, data, book);
-    return { filename: `${safe}${part}.${FORMAT_INFO[fmt].ext}`, mime: FORMAT_INFO[fmt].mime, data, losses, verification };
+    done();
+    return { filename: `${v.stem}.${FORMAT_INFO[fmt].ext}`, version: v.n, mime: FORMAT_INFO[fmt].mime, data, losses, verification };
   }
 
   /** Her plotting sheet, written back out with this novel's numbers (R-B-074). */
-  async beatSheet(projectId: string, profileKey = 'brody') {
+  async beatSheet(projectId: string, profileKey = 'brody', newVersion?: boolean) {
     const p = this.brain.project(projectId);
     const st = settingsOf(p.profile);
     const prof = this.structure.profiles(projectId).find((x) => x.key === profileKey);
@@ -262,13 +270,42 @@ export class Exporter {
     });
     const groups = stc ? (['thesis', 'antithesis', 'synthesis'] as const).map((k) => ({ key: k, name: WORLDS[k]?.name ?? k, description: WORLDS[k]?.description ?? '' }))
       : [['I', 'Act One'], ['IIA', 'Act Two, first half'], ['IIB', 'Act Two, second half'], ['III', 'Act Three']].map(([k, n]) => ({ key: k!, name: n!, description: '' }));
-    const data = await writeBeatSheet({ title: p.title as string, targetWords: target, densities: st.wordsPerPage, groups, beats: rows, profileName: prof.name });
+    const v = this.plan(projectId, 'beatsheet', true, hashOf({ rows, target, prof: prof.key }), newVersion);
+    const data = await writeBeatSheet({ title: p.title as string, targetWords: target, densities: st.wordsPerPage, groups, beats: rows, profileName: prof.name, stamp: v.where !== 'none' ? v.stamp : undefined, stampWhere: v.where === 'foot' ? 'foot' : 'title' });
     // Read it back: every beat row must be there.
     const ExcelJS = (await import('exceljs')).default;
     const wb = new ExcelJS.Workbook(); await wb.xlsx.load(data as unknown as ArrayBuffer);
     let found = 0; wb.worksheets[0]!.eachRow((r) => { const v = String(r.getCell(1).value ?? ''); if (rows.some((b) => v.endsWith(b.name))) found++; });
-    const safe = (p.title as string).replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'novel';
-    return { filename: `${safe} beat sheet.xlsx`, mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', data, losses: [], verification: { ok: found === rows.length, chaptersExpected: 0, chaptersFound: 0, wordsExpected: 0, wordsFound: 0, missing: [], note: found === rows.length ? `Checked: all ${rows.length} beats are in the sheet.` : `Only ${found} of ${rows.length} beats were found in the sheet.` } };
+    this.keepVersion(projectId, v);
+    return { filename: `${v.stem}.xlsx`, version: v.n, mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', data, losses: [], verification: { ok: found === rows.length, chaptersExpected: 0, chaptersFound: 0, wordsExpected: 0, wordsFound: 0, missing: [], note: found === rows.length ? `Checked: all ${rows.length} beats are in the sheet.` : `Only ${found} of ${rows.length} beats were found in the sheet.` } };
+  }
+
+  /** The version, file name and stamp this export would get, without making it. */
+  version(projectId: string, req: ExportRequest, book = deepClean(this.book(projectId, req)), newVersion?: boolean): VersionPlan {
+    const { key, whole } = docOf(req);
+    const content = req.manuscript ? book.chapters.map((c) => c.scenes.map((s) => s.blocks)) : book.extras;
+    const extra = req.manuscript && req.chapterIds?.length ? `(chapters ${book.chapters.map((c) => c.number).join(', ')})` : '';
+    return this.plan(projectId, key, whole, hashOf(content), newVersion ?? req.newVersion, extra, !!(req.manuscript && req.draftId));
+  }
+
+  /** The name a beat sheet would get now. */
+  beatSheetName(projectId: string, newVersion: boolean) { return this.plan(projectId, 'beatsheet', true, '', newVersion); }
+
+  private plan(projectId: string, key: DocKey | null, whole: boolean, hash: string, newVersion?: boolean, extra = '', draft = false): VersionPlan {
+    const p = this.brain.project(projectId);
+    const st = settingsOf(p.profile);
+    const title = ((p.title as string).replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'novel').slice(0, 80);
+    return planVersion({ vs: st.versions, state: (p.profile.version_state ?? {}) as VersionState, key, whole, hash, now: new Date(), newVersion, title, extra, draft });
+  }
+
+  /** After the file is made: the document's number and what was numbered are kept with the book. */
+  private keepVersion(projectId: string, v: VersionPlan) {
+    if (!v.state) return;
+    const p = this.brain.project(projectId);
+    const settings = (p.profile.settings ?? {}) as Record<string, unknown>;
+    const vs = readVersions(settings.versions);
+    if (v.key && v.number != null) vs.numbers[v.key] = v.number;
+    this.brain.updateProject(projectId, { profile: { ...p.profile, settings: { ...settings, versions: vs }, version_state: { ...((p.profile.version_state ?? {}) as VersionState), [v.key ?? 'other']: v.state } } });
   }
 
   presets(projectId: string) {

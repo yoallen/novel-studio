@@ -1,6 +1,7 @@
 // Per-novel settings live in the project's profile. Every value has a default, so a new novel in any
 // genre starts working immediately, and the author can change any of them (R-A-109: the program is editable).
 
+import { readVersions, type VersionSettings } from './io/versions.js';
 import { DEFAULT_STATUS_LABELS, DEFAULT_OWNED_LABEL, StatusKey } from './labels.js';
 import { EDITION_ID } from '../edition.js';
 import { ValidationError } from './store.js';
@@ -134,6 +135,8 @@ export interface ProjectSettings {
   foundSeenAt: string | null;
   /** The beats she says she is writing in now, by id. null: Story Canon follows the scene she is writing. */
   writingNow: string[] | null;
+  /** How this book's exported files are named and stamped, and the version each document is on. */
+  versions: VersionSettings;
 }
 
 const STORY_CANON_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
@@ -196,6 +199,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     coach: s.coach !== false,
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,
+    versions: readVersions(s.versions),
   };
 }
 

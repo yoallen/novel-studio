@@ -1,3 +1,4 @@
+import { dateAndTime } from './clock';
 import { DEFAULT_STATUS_LABELS } from '../core/labels';
 
 export type StatusKey = keyof typeof DEFAULT_STATUS_LABELS;
@@ -24,7 +25,7 @@ export function valueText(v: unknown): string {
 
 export function when(iso: string): string {
   const d = new Date(iso);
-  return isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return isNaN(d.getTime()) ? '' : dateAndTime(d);
 }
 
 /** The charge at the end of a value, as Snyder marks it: "Safety +" is a plus, "Hope -" a minus. */

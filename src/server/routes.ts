@@ -139,6 +139,12 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       nextPush: z.object({ id: z.string().max(64).optional(), name: z.string().max(60), start: z.string().max(10), end: z.string().max(10), words: z.number().nullable(), deadline: z.boolean().optional() }).nullable().optional(),
       targetWords: z.number().nullable().optional(),
       wordsPerPage: z.array(z.number()).min(1).max(4).optional(),
+      versions: z.object({
+        naming: z.enum(['title', 'datetime', 'version', 'version_datetime', 'date_letter']),
+        when: z.enum(['every', 'say_so']),
+        stamp: z.enum(['none', 'title', 'foot']),
+        numbers: z.object({ manuscript: z.number().int().min(0).max(99999), planning: z.number().int().min(0).max(99999), profiles: z.number().int().min(0).max(99999), beatsheet: z.number().int().min(0).max(99999) }),
+      }).optional(),
       statusLabels: z.partialRecord(z.enum(['established', 'developing', 'unanswered', 'illustrative', 'proposed', 'set_aside']), z.string().max(80)).optional(),
       ownedLabel: z.string().max(120).optional(),
       reservedMarkers: z.array(z.string().max(60)).max(30).optional(),
@@ -671,6 +677,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     includeExamples: z.boolean().default(true),
     chapterHeading: z.enum(['number_title', 'number', 'title']).default('number_title'),
     options: z.object({ sceneBreak: z.string().min(1).max(20).optional(), sceneTitles: z.boolean().optional(), titlePage: z.boolean().optional(), manuscriptFormat: z.boolean().optional(), chapterOnNewPage: z.boolean().optional() }).default({}),
+    newVersion: z.boolean().optional(),
   });
   app.get('/api/projects/:id/export/presets', async (req) => svc.exporter.presets(params(req, P).id));
   app.post('/api/projects/:id/export/presets', async (req) => { const b = body(req, z.object({ name: z.string().min(1).max(80), description: z.string().max(300).optional(), request: exportReq.partial() })); return svc.exporter.savePreset(params(req, P).id, b); });
@@ -680,16 +687,26 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const r = body(req, exportReq);
     const book = svc.exporter.book(pid, r);
     const { lossesFor, FORMAT_INFO } = await import('../core/io/writers.js');
-    return { losses: r.format === 'json' ? [] : [...lossesFor(book, r.format), ...svc.exporter.partsNote(pid, r)], label: r.format === 'json' ? 'Data (.json)' : FORMAT_INFO[r.format].label, chapters: book.chapters.map((c) => ({ number: c.number, heading: c.heading, scenes: c.scenes.length })), sections: book.extras.map((e) => e.heading) };
+    // The name the file will get, both ways: as the version it is on, and as a new version.
+    const ext = r.format === 'json' ? 'json' : FORMAT_INFO[r.format].ext;
+    const now = svc.exporter.version(pid, { ...r, newVersion: false });
+    const asNew = svc.exporter.version(pid, { ...r, newVersion: true });
+    const name = { key: now.key, whole: !!now.state, n: now.n, isNew: now.isNew, next: asNew.n, filename: `${now.stem}.${ext}`, filenameNew: `${asNew.stem}.${ext}`, stamp: now.where, when: brain.settings(pid).versions.when };
+    return { losses: r.format === 'json' ? [] : [...lossesFor(book, r.format), ...svc.exporter.partsNote(pid, r)], label: r.format === 'json' ? 'Data (.json)' : FORMAT_INFO[r.format].label, chapters: book.chapters.map((c) => ({ number: c.number, heading: c.heading, scenes: c.scenes.length })), sections: book.extras.map((e) => e.heading), name };
   });
   app.post('/api/projects/:id/export', async (req) => {
     const r = await svc.exporter.export(params(req, P).id, body(req, exportReq));
-    return { filename: r.filename, mime: r.mime, data: r.data.toString('base64'), bytes: r.data.length, losses: r.losses, verification: r.verification };
+    return { filename: r.filename, version: r.version, mime: r.mime, data: r.data.toString('base64'), bytes: r.data.length, losses: r.losses, verification: r.verification };
+  });
+  app.get('/api/projects/:id/export/beat-sheet/name', async (req) => {
+    const pid = params(req, P).id;
+    const now = svc.exporter.beatSheetName(pid, false), asNew = svc.exporter.beatSheetName(pid, true);
+    return { n: now.n, next: asNew.n, filename: `${now.stem}.xlsx`, filenameNew: `${asNew.stem}.xlsx`, when: brain.settings(pid).versions.when };
   });
   app.post('/api/projects/:id/export/beat-sheet', async (req) => {
-    const b = body(req, z.object({ profile: z.string().max(60).default('brody') }));
-    const r = await svc.exporter.beatSheet(params(req, P).id, b.profile);
-    return { filename: r.filename, mime: r.mime, data: r.data.toString('base64'), bytes: r.data.length, losses: r.losses, verification: r.verification };
+    const b = body(req, z.object({ profile: z.string().max(60).default('brody'), newVersion: z.boolean().optional() }));
+    const r = await svc.exporter.beatSheet(params(req, P).id, b.profile, b.newVersion);
+    return { filename: r.filename, version: r.version, mime: r.mime, data: r.data.toString('base64'), bytes: r.data.length, losses: r.losses, verification: r.verification };
   });
 
   // ----- backups and archives -----

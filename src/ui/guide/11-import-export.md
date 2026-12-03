@@ -301,7 +301,7 @@ Presets you saved yourself appear here too, with a **Remove** link (see [Saving 
 
 **The Manuscript** (ticked at first) includes your chapters. Under it:
 
-- **Version**, only when you have kept a draft: **The Book as It Is Now**, or any kept draft, "as kept." Choosing a kept draft exports the whole book as it stood then.
+- **Which Draft**, only when you have kept a draft: **The Book as It Is Now**, or any kept draft, "as kept." Choosing a kept draft exports the whole book as it stood then. Its file name carries the date and time, not a version number, because a kept draft is a moment in the book's past.
 - **Every Chapter** or **Only the Chapters I Pick** (see [Choosing Chapters to Export](#choosing-chapters-to-export)).
 
 Then the planning sections, each a tick box. Tick any to add them after the manuscript, or on their own with the manuscript unticked:
@@ -329,7 +329,7 @@ With any section ticked, two more choices appear:
 2. A list of every chapter appears, numbered and all ticked, under "Untick any chapter to leave it out."
 3. Untick the chapters you do not want.
 
-Click **Every Chapter** to go back to the whole book. The file's name says which chapters it holds, such as "The Keeper of Gull Point (chapters 1, 2, 3).docx". A file with planning sections and no manuscript has "planning" in its name. (When **Version** is set to a kept draft, the chapter list is not offered; the kept draft goes out whole.)
+Click **Every Chapter** to go back to the whole book. The file's name says which chapters it holds, such as "The Keeper of Gull Point (chapters 1, 2, 3) v7 2026-12-03 0655.docx". Chosen chapters carry the version of the manuscript they belong to. (When **Which Draft** is set to a kept draft, the chapter list is not offered; the kept draft goes out whole.)
 
 **When to use it:** sending the first three chapters to a contest or an agent, or one chapter to your writing group.
 
@@ -383,6 +383,25 @@ Read these before you click. They are the reason nothing surprises you after the
 
 **Example.** An agent asks for the first three chapters. You choose **Editorial Manuscript**, click **Only the Chapters I Pick**, untick everything after chapter 3, and read the summary: "3 chapters, as Word (.docx)." A note says one note for later is still in the text, so you go fix it, come back, and click **Export**. The notice says "Checked: all 3 chapters are in the file, in order, word for word."
 
+### Versions on the Export Page
+
+Every file you export is named and stamped the way you chose for this book in Settings, under **Versions and File Names** (see [Settings: Versions and File Names](#settings-versions-and-file-names)). Just above the **Export** button, one line shows the file's name before it is made, and where the stamp goes: "The file: The Keeper of Gull Point v7 2026-12-03 0655.docx, stamped on the title page."
+
+Four documents keep their own version numbers:
+
+| Document | Which exports count as it |
+| --- | --- |
+| **The Manuscript** | **Working Manuscript**, **Editorial Manuscript**, **Beta Reader Copy**, **Print Review**, **E-book**, and any choices of your own that include **The Manuscript** |
+| **Planning Binder** | The **Planning Binder** preset, or exactly its six sections ticked |
+| **Character Profiles** | The **Character Profiles** preset, or **Character Profiles** ticked on its own |
+| **Beat Sheet** | The spreadsheet on **Your Plotting Sheet** |
+
+Any other mix of planning sections is named with the words "Planning Notes" and the date and time.
+
+**When the version goes up only when you say so,** a tick box appears above the file name, such as **Make This Version 8**, or **Make This Planning Binder Version 4**. Tick it and the file is the new version; the name below it changes to show the new number. Leave it unticked and the file keeps the version the document is on, with today's date and time. After you export, the box clears itself, ready for next time.
+
+**Example.** Your Planning Binder is on version 3. You spend an evening settling the lighthouse keeper's past, then choose **Planning Binder**. The line above **Export** offers **Make This Planning Binder Version 4**. You tick it, and the file is "The Keeper of Gull Point Planning Binder v4 2026-12-03 2140.docx", with *Planning Binder, Version 4, December 3, 2026, 9:40 p.m.* on its title page.
+
 ### Saving Your Own Export Preset
 
 If you set up choices you will want again, such as "Contest entry: chapters 1 to 3, editorial format":
@@ -409,6 +428,8 @@ Your preset now appears under **Start From**, with a **Remove** link. Saved pres
    - **Screenplay Proportions (Snyder, 110 Pages Scaled)** uses Blake Snyder's original page numbers from *Save the Cat!*, written for a 110-page screenplay, scaled to your book's length.
    - Any placement you brought in from a spreadsheet also appears, by the name you gave it.
 3. Click **Export the Sheet (.xlsx)**. It saves the same way as any export, and the check says, for example, "Checked: all 15 beats are in the sheet."
+
+The sheet keeps its own version number, as the **Beat Sheet** (see [Versions on the Export Page](#versions-on-the-export-page)). Under the button, a line shows the file's name, and when the version goes up only when you say so, the box **Make This Beat Sheet Version** with the next number.
 
 If you are writing a novel and are unsure, choose **Novel Percentages (Brody)**.
 

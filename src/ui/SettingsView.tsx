@@ -1,5 +1,7 @@
 import { CafeSettingsPage } from './CafeSettings';
+import { clockTime } from './clock';
 import { Pages } from './Pages';
+import { VersionSettingsSection } from './VersionSettings';
 import { BRAND } from '../brand';
 import { HAS_AI, SOUNDING_BOARD_SWITCH, EDITION_ID } from '../edition';
 
@@ -56,11 +58,11 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       if (stages != null && stages !== orig.stages) { await api.patch('/api/author-profile', { stages: stages.split('\n').map((x) => x.trim()).filter(Boolean) }); setOrig((o) => ({ ...o, stages })); }
       if (about != null && JSON.stringify(about) !== orig.about) { await api.patch('/api/author-profile', { about: { ...about, asked: true } }); setOrig((o) => ({ ...o, about: JSON.stringify(about) })); }
       if (title.trim() && title !== ctx.project.title) await api.patch(`/api/projects/${ctx.projectId}`, { title });
-      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach, foundWhen } = s;
-      await api.patch(`/api/projects/${ctx.projectId}/settings`, { foundWhen, sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false });
+      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach, foundWhen, versions } = s;
+      await api.patch(`/api/projects/${ctx.projectId}/settings`, { foundWhen, sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false, versions });
       await ctx.refreshProject();
       setBase(JSON.stringify(s) + title);
-      setSaved(`Saved at ${new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`);
+      setSaved(`Saved at ${clockTime(new Date())}.`);
     } catch (e) { setError((e as Error).message); }
   }
   function setTheme2(t: string) {
@@ -117,6 +119,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         <p className="muted small">Leave empty and the program suggests one from where you left off.</p>
         <input type="text" value={s.nextWritingAction} onChange={(e) => setS({ ...s, nextWritingAction: e.target.value })} placeholder="For example: Draft the opening scene" />
       </section>
+
+      <VersionSettingsSection value={s.versions} onChange={(versions) => setS({ ...s, versions })} title={title} />
 
         </>) },
         { title: 'Goals and Focused Efforts', content: (<>

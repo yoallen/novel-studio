@@ -1,4 +1,5 @@
 import { Pages } from './Pages';
+import { clockTime } from './clock';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -36,7 +37,7 @@ export function NovelSetup({ ctx }: { ctx: Ctx }) {
     latest.current = { ...(latest.current ?? d.setup), ...patch };
     setD((x: any) => (x ? { ...x, setup: latest.current } : x));
     const mine = ++seq.current;
-    try { const res = await api.patch(`/api/projects/${ctx.projectId}/setup`, patch); if (mine !== seq.current) return; latest.current = null; setD(res); setActive(await api.get(`/api/projects/${ctx.projectId}/setup/active`)); if (note) setMsg(note); setSavedAt(new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' })); await ctx.refreshProject(); }
+    try { const res = await api.patch(`/api/projects/${ctx.projectId}/setup`, patch); if (mine !== seq.current) return; latest.current = null; setD(res); setActive(await api.get(`/api/projects/${ctx.projectId}/setup/active`)); if (note) setMsg(note); setSavedAt(clockTime(new Date(), true)); await ctx.refreshProject(); }
     catch (e) { setError((e as Error).message); }
   }
   if (!d) return <div className="content muted">{error || 'Opening…'}</div>;

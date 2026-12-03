@@ -25,7 +25,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 
 | Page | What is on it |
 | --- | --- |
-| **1 This Novel** | **Title**, **Your Name**, **Author Name on This Book**, **Target Length in Words**, **Words Per Page for Page Estimates**, and **Your Next Writing Action** |
+| **1 This Novel** | **Title**, **Your Name**, **Author Name on This Book**, **Target Length in Words**, **Words Per Page for Page Estimates**, **Your Next Writing Action**, and **Versions and File Names** |
 | **2 Goals and Focused Efforts** | **Guidance and Goals** (the guidance levels and your everyday goal), **A Writing Push**, and **Door Closed** |
 | **3 Writing** | **Scene Status Steps**, **New on Your Pages** and **Words for Decisions** |
 | **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
@@ -61,7 +61,7 @@ Most of this page is kept only when you press **Save Settings**. That button sit
 | --- | --- |
 | **Everything here is saved.** | Nothing to do. |
 | **You have changes not saved yet.** | You changed something. Press **Save Settings** before you leave this page, or the change is lost. |
-| **Saved at 3:25 PM.** | Your last press worked, at that time. |
+| **Saved at 3:25 p.m.** | Your last press worked, at that time. |
 | **Not saved.** followed by a reason, in red | Something on the page can't be kept as it is, such as a push whose last day comes before its first. The reason says what and where. Nothing on the page was saved: fix that one thing and press **Save Settings** again. |
 
 A few sections save the moment you change them, and their headings carry a small tag reading **Takes effect right away**: <!--ai--><!--canon-->**The Sounding Board**, <!--/canon--><!--/ai-->**Appearance** and **Backups**. Two more act at once through their own buttons, with no need for **Save Settings**: **Door Closed** and **Your Other Computers**.
@@ -70,11 +70,11 @@ A few sections save the moment you change them, and their headings carry a small
 
 **The common mistake** is changing your goal, clicking another view, and finding the old goal next time. Before you leave Settings, glance at the line beside **Save Settings**. If it says you have changes not saved yet, press the button.
 
-**Example.** You are writing *The Keeper of Gull Point*. You change the **Target Length** to 80000 on page **1 This Novel**, then click the tab **3 Writing** and rename **Developing** to "Pencil." The line says **You have changes not saved yet.** You press **Save Settings** once, and both changes are kept: **Saved at 9:12 PM.**
+**Example.** You are writing *The Keeper of Gull Point*. You change the **Target Length** to 80000 on page **1 This Novel**, then click the tab **3 Writing** and rename **Developing** to "Pencil." The line says **You have changes not saved yet.** You press **Save Settings** once, and both changes are kept: **Saved at 9:12 p.m.**
 
 ## Settings: This Novel
 
-Page **1 This Novel** starts with five boxes in two columns, then **Your Next Writing Action**. Everything on it belongs to this novel only.
+Page **1 This Novel** starts with five boxes in two columns, then **Your Next Writing Action**, then **Versions and File Names**. Everything on it belongs to this novel only.
 
 ### Settings: Title
 
@@ -132,6 +132,55 @@ Leave it empty and Story Canon suggests one from where you left off, usually the
 **Why it helps.** The hardest minute of a writing day is the first one, when you have to decide what to do. Writing tonight's decision down means tomorrow's you only has to start.
 
 **Example.** At the end of a session you type "Marisol rows out to the empty boat and finds the name scratched off the stern," and press **Save Settings**. Tomorrow, Where Was I? opens with that line under **Next**.
+
+## Settings: Versions and File Names
+
+**What it is.** The last section of page **1 This Novel** decides how this book's exported files are named, when a document moves to a new version, and where a small stamp goes inside each file. A **version** is a numbered draft of a document: version 7 of the manuscript is the seventh draft you sent out of the program. A **stamp** is one line inside the file that says which version it is and when it was made, such as *Version 7, December 3, 2026, 6:55 a.m.*
+
+**Why it matters.** Once a book has been exported a few times, the copies pile up: on your desk, in your Downloads folder, in a critique partner's inbox. The name and the stamp tell you at a glance which copy is the newest, even on paper, even a month later. Each book keeps its own choices, so one novel can count versions while another goes by date.
+
+**Do you need it?** It works from the start. A new book names its files with the version, date and time, counts a new version each time a document changes, and stamps the title page. Change any of it whenever you like.
+
+### Settings: How Files Are Named
+
+Five styles, each shown with an example built from this book's title:
+
+| Style | Example |
+| --- | --- |
+| **Title Only** | The Keeper of Gull Point.docx |
+| **Date and Time** | The Keeper of Gull Point 2026-12-03 0655.docx |
+| **Version Number** | The Keeper of Gull Point v7.docx |
+| **Version, Date and Time** | The Keeper of Gull Point v7 2026-12-03 0655.docx |
+| **Date, With a Letter When Needed** | The Keeper of Gull Point 2026-12-03 b.docx |
+
+The date is written year first, and the time on the 24-hour clock (0655 is 6:55 a.m., 1830 is 6:30 p.m.), so a folder sorted by name lists your files in the order you made them. With **Date, With a Letter When Needed**, the first file of the day has the date alone; a changed file later that day gets **b**, then **c**.
+
+Every document other than the manuscript adds its own name: "The Keeper of Gull Point Planning Binder v3 2026-12-03 0655.docx". So the Planning Binder and Character Profiles never share a name in your folder.
+
+### Settings: When the Version Number Goes Up
+
+- **Every Time I Export**: each time a document has changed since its last file, the next file is a new version. The same draft in another format keeps its number, so version 7 in Word and version 7 as a PDF hold the same words.
+- **Only When I Say So**: the number moves only when you say this is a new version. The Export page asks, each time, with a box such as **Make This Version 8** (see [Versions on the Export Page](#versions-on-the-export-page)). Choose this when you think in drafts: version 3 goes to beta readers, version 4 to the editor, and the working copies in between keep the number of the draft they belong to.
+
+### Settings: Where Each Document Stands
+
+Four boxes, one for each document that keeps a version number: **The Manuscript**, **Planning Binder**, **Character Profiles** and **Beat Sheet**. Each shows the version that document is on, the number on its last file. A document you have not exported yet is on 0, and its first file is version 1.
+
+Each document counts on its own, because each changes at its own pace. Your manuscript can be on version 7 while your Planning Binder is on 3 and your Character Profiles on 1. Every form of the manuscript shares one number: **Working Manuscript**, **Editorial Manuscript**, **Beta Reader Copy**, **Print Review** and **E-book** are the same story in different clothes.
+
+Type a number to set where a document stands. A book that already has drafts in the world can start at the right place: type 7 under **The Manuscript**, and the next new version is 8.
+
+### Settings: The Stamp Inside the File
+
+- **No Stamp**: nothing is added inside the file.
+- **On the Title Page**: under the title and your name. A file with no title page, such as **Character Profiles**, carries it at the top of the first page instead.
+- **At the Foot of Every Page**: small, at the bottom of each page. An e-book has no pages of its own, so the stamp goes at the end of the book. A spreadsheet shows it under its title, and prints it at the foot of each page.
+
+The stamp names the document, then the version, then the moment: *Planning Binder, Version 3, December 3, 2026, 6:55 a.m.* The manuscript's stamp starts with the version.
+
+At the bottom of the section, a shaded box shows how your manuscript and your Planning Binder will be named, and what the stamp will say. It changes as you choose. Press **Save Settings** to keep your choices.
+
+**Example.** You are about to send *The Keeper of Gull Point* to three beta readers, and you want to know later which draft each one read. You choose **Version, Date and Time**, **Only When I Say So**, and **On the Title Page**, type 2 under **The Manuscript** because two drafts are already out, and press **Save Settings**. On the Export page you tick **Make This Version 3** and export the **Beta Reader Copy**. Every reader's copy says *Version 3* on its title page, and when their notes come back, you know exactly which draft they mean.
 
 ## Settings: Guidance and Goals <!--ai-line-->
 ## Settings: Goals <!--noai-line-->
@@ -432,7 +481,7 @@ A brand-new second computer has no novels yet, so you cannot open Settings insid
 4. In **Call This Computer**, type a different name, such as *Office PC*.
 5. Click **Choose the Shared Folder** and pick **the same folder** you chose on the first computer (the folder you chose, not the **Story Canon shared** folder inside it).
 6. A message says "Sharing is on. Novels your other computer has shared appear in this Library under On Your Other Computers. Bring each one here once, and from then on it stays one book on both computers."
-7. Just above **Your Other Computers**, a list headed **On Your Other Computers** appears, with the line "Shared from another computer and not on this one yet. Bring one here and the two stay one book." Each novel shows its title, which computer shared it and when ("from Laptop, Tue 3:25 PM"), and **Bring to This Computer**.
+7. Just above **Your Other Computers**, a list headed **On Your Other Computers** appears, with the line "Shared from another computer and not on this one yet. Bring one here and the two stay one book." Each novel shows its title, which computer shared it and when ("from Laptop, Tue 3:25 p.m."), and **Bring to This Computer**.
 8. Click **Bring to This Computer** beside a novel. It says *Bringing it…*, then the novel opens. Do this once for each novel.
 
 From then on, the two computers keep each novel as one book.
@@ -454,7 +503,7 @@ From then on, the two computers keep each novel as one book.
 
 ### Sharing: Bringing In Work From Your Other Computer
 
-When you open a novel and your other computer has shared newer work on it, a notice appears above the page: "Your Office PC shared newer work on this novel (Tue 1:10 PM). Bring it in before you write." with **Bring It In**. Click it. Story Canon makes a backup first, then brings the newer work in and shows it. If you were typing at that very moment, it says "You were typing, so nothing was changed. Try again in a moment."
+When you open a novel and your other computer has shared newer work on it, a notice appears above the page: "Your Office PC shared newer work on this novel (Tue 1:10 p.m.). Bring it in before you write." with **Bring It In**. Click it. Story Canon makes a backup first, then brings the newer work in and shows it. If you were typing at that very moment, it says "You were typing, so nothing was changed. Try again in a moment."
 
 The tick box **Ask me before bringing in work from my other computer** decides how much waits for you:
 
@@ -474,7 +523,7 @@ Say you wrote at lunch on the work computer, and the laptop at home also had cha
 - **Keep This Computer's as the Main Version**
 - **Make the Office PC's the main version**
 
-Whichever you choose becomes the main novel on both computers. The other is not thrown away. It is kept in your Library beside the main one, on both computers, named for where it came from, such as "The Keeper of Gull Point (from Office PC, Oct 21, 1:10 PM)". A message tells you its exact name.
+Whichever you choose becomes the main novel on both computers. The other is not thrown away. It is kept in your Library beside the main one, on both computers, named for where it came from, such as "The Keeper of Gull Point (from Office PC, Oct 21, 1:10 p.m.)". A message tells you its exact name.
 
 Afterward, open the kept version, copy anything you want from it into the main one, then remove the kept version from the shelf if you like.
 

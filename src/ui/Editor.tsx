@@ -1,3 +1,4 @@
+import { dateAndTime } from './clock';
 import { cleanText } from '../core/cleantext';
 import { tagWord } from '../core/labels';
 import { doorClosed } from '../core/goals';
@@ -324,7 +325,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       )}
       {recovery && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="rec-h"><div className="dialog">
-          <h2 id="rec-h">Typing From {new Date(recovery.saved_at).toLocaleString()} Was Kept</h2>
+          <h2 id="rec-h">Typing From {dateAndTime(new Date(recovery.saved_at))} Was Kept</h2>
           <p>The program closed before this typing became a saved version. Nothing has been lost. Choose which one to keep; the other stays in this scene's earlier versions.</p>
           <h3>Kept Typing</h3><blockquote className="tail">{recovery.text.slice(-600) || '(empty)'}</blockquote>
           <div className="row"><button className="btn write" onClick={() => void useRecovered()}>Use the Kept Typing</button><button className="btn" onClick={() => void keepSaved()}>Keep the Saved Version</button></div>

@@ -53,10 +53,11 @@ test('a Word manuscript comes in after she looks it over, and goes out again as 
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const file = await dl;
-  expect(file.suggestedFilename()).toBe('Import Test.txt');
+  // Each book's files are named with their version, date and time, unless she chooses otherwise in Settings.
+  expect(file.suggestedFilename()).toMatch(/^Import Test v1 \d{4}-\d{2}-\d{2} \d{4}\.txt$/);
   const text = readFileSync((await file.path())!, 'utf8');
   expect(text).toContain('Kevin said it was not his fault, chapter 2.');
-  const done = page.getByRole('status').filter({ hasText: 'Import Test.txt' });
+  const done = page.getByRole('status').filter({ hasText: 'Import Test v1' });
   await expect(done).toContainText('Checked: all 3 chapters are in the file, in order, word for word.');
   await expect(done).toContainText('Your browser saved it where downloads go');
 });

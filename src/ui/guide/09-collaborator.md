@@ -28,7 +28,7 @@ Inside a conversation:
 
 - **All Conversations** (top left) goes back to the list. **Harvest** (top right) is explained in [Harvest: Gathering What a Conversation Produced](#harvest-gathering-what-a-conversation-produced).
 - Under the name, a line counts the messages and reminds you to select words to keep them.
-- Each message starts with who said it and when, such as "ChatGPT, Oct 14, 2026, 1:34 PM".
+- Each message starts with who said it and when, such as "ChatGPT, Oct 14, 2026, 1:34 p.m.".
 - Your own messages have a magenta line down the left and are set in the book's typeface. Messages from anyone else have a gray line and plain type, so you can tell your words from theirs at a glance.
 
 **Things that look odd but are working as designed:**

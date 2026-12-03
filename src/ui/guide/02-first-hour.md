@@ -274,7 +274,7 @@ Story Canon remembers which page you were on, for each novel, while the program 
 
 ### Novel Setup: Saving
 
-There is no Save button. Every tick, menu choice and typed box is kept the moment you make it (for typed boxes, when you click away from the box). A line near the top says *Every choice here is kept the moment you make it. There is nothing else to save.* A bar along the bottom of the window says *Every choice saves as you make it.*, and after a change it adds the time, such as *Saved at 3:19:42 PM.*
+There is no Save button. Every tick, menu choice and typed box is kept the moment you make it (for typed boxes, when you click away from the box). A line near the top says *Every choice here is kept the moment you make it. There is nothing else to save.* A bar along the bottom of the window says *Every choice saves as you make it.*, and after a change it adds the time, such as *Saved at 3:19:42 p.m.*
 
 ### Novel Setup: The Heart of the Book
 
