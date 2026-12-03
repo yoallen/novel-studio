@@ -37,6 +37,8 @@ export const RELATIONS = [
 export type Relation = (typeof RELATIONS)[number];
 
 export interface Speaker { kind: 'author' | 'assistant' | 'source'; name?: string }
+/** Another name someone goes by: who uses it (a character, or words like "The residents"), and how. */
+export interface AlsoCalled { name: string; whoId: string | null; who: string; how: string }
 
 export interface StatementInput {
   elementId: string;
@@ -536,7 +538,7 @@ export class Brain {
   }
 
   // ---------- proposals: suggestions wait for her (R-A-024, R-A-060, R-A-097) ----------
-  propose(projectId: string, input: { origin: string; kind: 'statement' | 'element' | 'link'; target: Record<string, unknown>; after: unknown; before?: unknown; rationale?: string; conversationId?: string | null; turnId?: string | null }) {
+  propose(projectId: string, input: { origin: string; kind: 'statement' | 'element' | 'link' | 'alias' | 'note'; target: Record<string, unknown>; after: unknown; before?: unknown; rationale?: string; conversationId?: string | null; turnId?: string | null }) {
     this.project(projectId);
     const id = newId();
     this.store.db.prepare('INSERT INTO proposals(id,project_id,origin,kind,target_json,before_json,after_json,rationale,status,created_at,conversation_id,turn_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
@@ -573,11 +575,18 @@ export class Brain {
       this.store.db.prepare('UPDATE statements SET qualifiers_json=? WHERE id=?').run(JSON.stringify({ accepted_by: 'author', accepted_at: nowIso(), proposal_id: id }), st.id);
     } else if (p.kind === 'element') {
       const a = after as Record<string, unknown>;
-      result = this.createElement(pid, { kind: String(a.kind), title: String(a.title), body: String(a.body ?? ''), attrs: { origin: 'assistant', accepted_by: 'author', proposal_id: id } }, actor);
+      result = this.createElement(pid, { kind: String(a.kind), title: String(a.title), body: String(a.body ?? ''), attrs: { origin: 'assistant', accepted_by: 'author', proposal_id: id, ...(t.bornIn ? { born_in: t.bornIn } : {}) } }, actor);
       if (t.aboutId) try { this.link(pid, { fromId: (result as Row).id as string, toId: t.aboutId as string, relation: 'relates_to' }, actor); } catch { /* what it was about may be gone */ }
     } else if (p.kind === 'link') {
       result = this.link(pid, { fromId: t.fromId as string, toId: t.toId as string, relation: t.relation as Relation, strength: 'inferred', note: p.rationale as string }, actor);
+    } else if (p.kind === 'alias') {
+      // Another name for someone she has: it joins their Also Called list.
+      const a = after as Record<string, unknown>;
+      const list = this.alsoCalled(t.elementId as string);
+      if (!list.some((x) => x.name.toLowerCase() === String(a.name).toLowerCase())) list.push({ name: String(a.name), whoId: (a.whoId as string) || null, who: String(a.who ?? ''), how: String(a.how ?? '') });
+      result = this.setAlsoCalled(t.elementId as string, list, actor);
     }
+    // A note (your pages did what the plan asks) changes nothing; accepting it just means she has seen it.
     this.store.db.prepare("UPDATE proposals SET status='accepted', decided_at=? WHERE id=?").run(nowIso(), id);
     return { proposal: this.proposal(id), result };
     });
@@ -588,6 +597,63 @@ export class Brain {
     if (p.status === 'accepted') throw new ConflictError('That suggestion was already accepted. Undo it from History instead.');
     this.store.db.prepare('UPDATE proposals SET status=?, decided_at=? WHERE id=?').run(status, status === 'pending' ? null : nowIso(), id);
     return this.proposal(id);
+  }
+
+  /**
+   * Her answer when her pages went another way from her plan (R-A-040). The page leads; the plan bends only when she says so.
+   * Update the Plan: the plan takes the page's version, and the old plan stays as history.
+   * Keep the Plan: nothing changes, and the difference is never raised again (R-A-006).
+   * I'm Not Sure Yet: it becomes a question in her Story Brain, still open.
+   */
+  answerPlanDifference(id: string, answer: 'update' | 'keep' | 'unsure', actor = ACTOR_AUTHOR) {
+    const p = this.proposal(id);
+    if (p.status === 'accepted' || p.status === 'rejected') throw new ConflictError('You already answered that one.');
+    const t = p.target;
+    const pid = p.project_id as string;
+    const mark = () => this.store.db.prepare('UPDATE proposals SET target_json=? WHERE id=?').run(JSON.stringify({ ...t, answer }), id);
+    if (answer === 'update') {
+      const was = this.field(t.elementId as string, t.field as string);
+      const keep = was.current ? 'established' : 'developing';
+      mark();
+      return this.acceptProposal(id, { status: keep }, actor);
+    }
+    if (answer === 'keep') { mark(); return { proposal: this.decideProposal(id, 'rejected'), result: null }; }
+    const a = (p.after ?? {}) as Record<string, unknown>;
+    const b = (p.before ?? {}) as Record<string, unknown>;
+    const el = this.store.get('elements', t.elementId as string);
+    const title = `${el?.title ?? 'The plan'}: the plan or the page?`;
+    const body = `Your plan says: ${String(b.value ?? '')}\nYour pages: ${String(a.value ?? '')}${t.quote ? `\nFrom your pages: "${String(t.quote)}"` : ''}`;
+    return this.store.batch({ projectId: pid, actor, reason: 'Not sure yet: plan or page' }, () => {
+      const q = this.createElement(pid, { kind: 'question', title, body, attrs: { origin: 'pages', proposal_id: id } }, actor);
+      if (el) try { this.link(pid, { fromId: q.id as string, toId: el.id as string, relation: 'relates_to' }, actor); } catch { /* fine */ }
+      mark();
+      this.store.db.prepare("UPDATE proposals SET status='rejected', decided_at=? WHERE id=?").run(nowIso(), id);
+      return { proposal: this.proposal(id), result: q };
+    });
+  }
+
+  // ---------- Also Called: every other name someone goes by, and who uses it (Yolanda, 2026-12-02) ----------
+  alsoCalled(elementId: string): AlsoCalled[] {
+    const e = this.element(elementId);
+    const attrs = JSON.parse((e.attrs_json as string) || '{}') as { also_called?: AlsoCalled[]; aliases?: string[] };
+    if (attrs.also_called) return attrs.also_called.map((x) => ({ name: x.name, whoId: x.whoId ?? null, who: x.who ?? '', how: x.how ?? '' }));
+    // Older records kept bare names only.
+    return (attrs.aliases ?? []).map((name) => ({ name, whoId: null, who: '', how: '' }));
+  }
+
+  setAlsoCalled(elementId: string, list: AlsoCalled[], actor = ACTOR_AUTHOR) {
+    const e = this.element(elementId);
+    const clean: AlsoCalled[] = [];
+    for (const x of list) {
+      const name = String(x.name ?? '').trim();
+      if (!name || clean.some((c) => c.name.toLowerCase() === name.toLowerCase())) continue;
+      const whoId = x.whoId ? (this.element(x.whoId, e.project_id as string).id as string) : null;
+      const who = whoId ? String(this.store.get('elements', whoId)?.title ?? '') : String(x.who ?? '').trim();
+      clean.push({ name: name.slice(0, 120), whoId, who: who.slice(0, 120), how: String(x.how ?? '').trim().slice(0, 300) });
+    }
+    // The names alone stay in aliases, which the name finder, the Cast and Read It Back already read.
+    this.updateElement(elementId, { attrs: { also_called: clean, aliases: clean.map((c) => c.name) } }, undefined, actor);
+    return this.alsoCalled(elementId);
   }
 
   // ---------- open decisions: a map of the choices ahead, never a to-do list (R-A-042) ----------

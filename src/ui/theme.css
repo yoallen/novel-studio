@@ -823,6 +823,25 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .found-names .row { margin-top: 0.3rem; }
 .found-end { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .where-found { margin-top: 1.5rem; }
+/* The Sounding Board's part of New on Your Pages. */
+.found-pages h3 { margin-top: 1.5rem; }
+.found-reading { margin: 1rem 0; font-style: italic; }
+.found-offers { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.found-eyes { margin-bottom: 1.2rem; }
+.page-offers { margin-top: 1.6rem; }
+.page-offers .list > li { padding-bottom: 0.9rem; }
+/* Also Called: every other name a character goes by. */
+.also-called { margin: 1.4rem 0 1.8rem; }
+.also-called h2 { margin: 0 0 0.2rem; }
+.also-called > p { margin: 0 0 0.9rem; }
+.also-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.also-table th { text-align: left; font-family: var(--book); font-style: italic; font-weight: normal; color: var(--margin); padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line); }
+.also-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.also-table th:first-child, .also-table td:first-child { padding-left: 0; }
+.also-table th:last-child, .also-table td:last-child { padding-right: 0; }
+.also-name { padding: 0; font-weight: 700; text-align: left; }
+.also-form { display: grid; gap: 0.6rem; margin-top: 0.9rem; max-width: 34rem; }
+.also-add { margin-top: 0.8rem; }
 .found-when { display: grid; gap: 0.55rem; margin: 0.6rem 0; }
 /* I've got it: the tag's three stages, each with its one line. */
 .tag-stages { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.4rem; margin: 0.4rem 0 0.5rem; }

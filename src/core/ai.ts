@@ -24,7 +24,7 @@ export interface AiMessage { role: 'user' | 'assistant'; content: unknown }
 export interface AiTool { name: string; description: string; input_schema: Record<string, unknown> }
 export interface AiResponse { content: { type: string; text?: string; id?: string; name?: string; input?: unknown }[]; stop_reason: string | null }
 /** The narrow surface the Sounding Board needs, so tests can run without the network. */
-export interface AiClient { create(req: { model: string; max_tokens: number; system: string; messages: AiMessage[]; tools?: AiTool[] }): Promise<AiResponse> }
+export interface AiClient { create(req: { model: string; max_tokens: number; system: string; messages: AiMessage[]; tools?: AiTool[]; tool_choice?: { type: 'tool'; name: string } }): Promise<AiResponse> }
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 
@@ -312,6 +312,27 @@ export class Collaborator {
       }
     }
     return { authorTurn, reply, suggestions };
+  }
+
+  /**
+   * One piece of work the program asks of the Sounding Board, answered through a single tool so the
+   * program can check every part of the answer before she sees it. Used to read her new pages.
+   */
+  async callTool(projectId: string, input: { system: string; content: string; tool: AiTool; maxTokens?: number }): Promise<Record<string, unknown> | null> {
+    const status = this.status(projectId);
+    if (!status.enabled) throw new ValidationError('The Sounding Board is off for this novel. Turn it on in Settings when you are ready; nothing is sent until you do.');
+    const client = this.client();
+    let res: AiResponse;
+    try {
+      res = await client.create({ model: status.model, max_tokens: input.maxTokens ?? 8000, system: input.system, messages: [{ role: 'user', content: input.content }], tools: [input.tool], tool_choice: { type: 'tool', name: input.tool.name } });
+    } catch (e) {
+      const code = (e as { status?: number }).status;
+      if (code === 401 || code === 403) throw new ValidationError('Claude did not accept the API key. Check it in Settings.');
+      if (code === 429 || code === 529) throw new ValidationError('Claude is busy right now. Try again in a minute.');
+      throw new ValidationError('The Sounding Board could not be reached. Check the internet connection.');
+    }
+    const use = res.content.find((c) => c.type === 'tool_use' && c.name === input.tool.name);
+    return (use?.input as Record<string, unknown> | undefined) ?? null;
   }
 
   /** Start a focused conversation for a craft question: critique a scene, check a causal chain, find resources. */

@@ -12,6 +12,8 @@ import { pagesFor, SPECIAL } from './recordPages';
 import { api } from './api';
 import type { Ctx } from './App';
 import { statusWord, AUTHOR_STATUSES, ownedWord, valueText, when } from './status';
+import { PageOffersList } from './PageOffers';
+import { AlsoCalled } from './AlsoCalled';
 import { RefText } from './RefText';
 import { RELATION_INFO, RELATION_GROUPS, relationInfo, relationPhrase } from '../core/relations';
 import { GROUP_PLAIN } from '../core/groupnames';
@@ -291,6 +293,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
         <div key={pg.title} className="record-page" role={pages.length > 1 ? 'tabpanel' : undefined} aria-label={pages.length > 1 ? `Page ${i + 1}: ${pg.title}` : undefined}>
           {pages.length > 1 && <p className="record-page-head"><span className="record-page-no">{i + 1}</span>{pg.title}{subject ? `: ${subject}` : ''}</p>}
           {i === leadPages.length && <KindTeach kind={el.kind} label={kindPlural(el.kind)} helpAnchor={slug(`${kindPlural(el.kind)}: every field`)} />}
+          {isChar && i === leadPages.length && <AlsoCalled ctx={ctx} el={el} tick={page} />}
           {pg.items.map((item) => <div key={item}>{renderItem(item)}</div>)}
           {isChar && !configured && pg.title === 'Goals, motives and values' && (
             <p className="small muted section">More places to write come with the methods you choose in Novel setup, such as goal and motive (Ingermanson) or the wound and its fallout. <button className="btn link small" onClick={() => ctx.go('setup')}>Open Novel setup</button></p>
@@ -479,12 +482,17 @@ function AddLine({ label, onAdd }: { label: string; onAdd: (text: string) => Pro
   return <form className="row" onSubmit={(e) => { e.preventDefault(); if (t.trim()) void onAdd(t.trim()).then(() => setT('')); }} style={{ marginTop: '0.5rem' }}><input type="text" value={t} onChange={(e) => setT(e.target.value)} aria-label={label} placeholder={label} /><button className="btn" type="submit">Add</button></form>;
 }
 
-export function Suggestions({ ctx, items, onDone, onAccepted }: { ctx: Ctx; items: any[]; onDone: () => void; onAccepted?: (field: string) => void }) {
+export function Suggestions({ ctx, items: all, onDone, onAccepted }: { ctx: Ctx; items: any[]; onDone: () => void; onAccepted?: (field: string) => void }) {
   const [error, setError] = useState('');
+  // What the Sounding Board found on her pages has its own buttons (Update the Plan, Add to Also Called, and so on).
+  const fromPages = all.filter((p) => p.target?.from === 'pages');
+  const items = all.filter((p) => p.target?.from !== 'pages');
+  if (fromPages.length && !items.length) return <PageOffersList ctx={ctx} items={fromPages} onDone={onDone} flat />;
   async function go(p: Promise<unknown>, field?: string) { try { await p; onDone(); if (field) onAccepted?.(field); } catch (e) { setError((e as Error).message); } }
   return (
     <>
       {error && <div className="notice error">{error}</div>}
+      {fromPages.length > 0 && <PageOffersList ctx={ctx} items={fromPages} onDone={onDone} flat />}
       <ul className="list">
         {items.map((p) => (
           <li key={p.id}>

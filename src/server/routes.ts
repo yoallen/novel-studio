@@ -350,6 +350,15 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     return svc.found.report(pid, { scene: q.scene, chapter: q.chapter, since: q.since === '1' });
   });
   app.post('/api/projects/:id/found/not-a-name', async (req) => svc.found.notAName(params(req, P).id, body(req, z.object({ name: z.string().min(1).max(120) })).name));
+  // The Sounding Board's part: it reads the new pages and offers what is new, as suggestions that wait for her.
+  app.post(onlyAi('/api/projects/:id/found/read'), async (req) => {
+    const b = body(req, z.object({ scene: id.optional(), chapter: id.optional(), since: z.boolean().optional(), again: z.boolean().optional() }));
+    return svc.pages.read(params(req, P).id, b);
+  });
+  app.get(onlyAi('/api/projects/:id/found/waiting'), async (req) => { const pid = params(req, P).id; brain.project(pid); return svc.pages.waiting(pid); });
+  app.put(onlyAi('/api/chapters/:id/narrator'), async (req) => svc.pages.setNarrator(params(req, P).id, body(req, z.object({ povElementId: id.nullable(), person: z.string().max(40).nullable().optional() }))));
+  app.get('/api/elements/:id/also-called', async (req) => brain.alsoCalled(params(req, P).id));
+  app.put('/api/elements/:id/also-called', async (req) => brain.setAlsoCalled(params(req, P).id, body(req, z.object({ list: z.array(z.object({ name: z.string().max(120), whoId: id.nullable().optional(), who: z.string().max(120).optional(), how: z.string().max(300).optional() })).max(100) })).list.map((x) => ({ name: x.name, whoId: x.whoId ?? null, who: x.who ?? '', how: x.how ?? '' }))));
   app.post('/api/projects/:id/found/seen', async (req) => svc.found.seen(params(req, P).id));
   app.get('/api/projects/:id/where-was-i', async (req) => desk.whereWasI(params(req, P).id));
   app.get('/api/projects/:id/next-action', async (req) => desk.nextWritingAction(params(req, P).id));
@@ -437,6 +446,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     return brain.propose(params(req, P).id, b);
   });
   app.post('/api/proposals/:id/accept', async (req) => brain.acceptProposal(params(req, P).id, body(req, z.object({ status: z.enum(['established', 'developing']).optional(), value: z.unknown().optional() }))));
+  app.post('/api/proposals/:id/plan', async (req) => brain.answerPlanDifference(params(req, P).id, body(req, z.object({ answer: z.enum(['update', 'keep', 'unsure']) })).answer));
   app.post('/api/proposals/:id/decide', async (req) => brain.decideProposal(params(req, P).id, body(req, z.object({ status: z.enum(['rejected', 'deferred', 'pending']) })).status));
 
   // ----- structure, Narrative Zoom, the Ripple Effect -----

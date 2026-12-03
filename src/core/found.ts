@@ -18,7 +18,7 @@ not no yes yeah oh ah okay ok well now just still even only also too very really
 all any both each every few many more most much none some such one two three four five six seven eight nine ten first second third last next other another
 let let's get got go going gone come came see saw look looked say said tell told know knew think thought want wanted make made take took give gave
 never always sometimes often again once twice ever soon later today tonight tomorrow yesterday morning evening night
-monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december
+monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays january february march april may june july august september october november december
 mr mrs ms miss dr sir madam ma'am god chapter scene part book the end`.split(/\s+/));
 
 const NAME = /(?<![\p{L}\p{N}'’])\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*)*/gu;
@@ -32,7 +32,7 @@ export class Found {
   constructor(private store: Store, private brain: Brain, private desk: WritingDesk) {}
 
   /** Every name her records already answer to: titles, a first or last name on its own, and aliases. */
-  private known(projectId: string): Set<string> {
+  known(projectId: string): Set<string> {
     const out = new Set<string>();
     for (const e of this.brain.elements(projectId, {})) {
       const title = String(e.title ?? '').trim();

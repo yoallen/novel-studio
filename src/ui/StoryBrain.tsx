@@ -13,6 +13,7 @@ import { ElementPage, Suggestions } from './ElementPage';
 import { NotesView } from './NotesView';
 import { statusWord, valueText } from './status';
 import { RefText } from './RefText';
+import { PageOffersList } from './PageOffers';
 
 // The Story Brain: one trusted place where the story lives (R-A-043). Kinds on the left, the chosen
 // record in the middle. Questions and ideas keep their own spaces (R-A-047 to R-A-050).
@@ -66,6 +67,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
   }, [els, sel, ctx.projectId]);
 
   const count = (k: string) => els.filter((e) => e.kind === k).length;
+  const fromPages = pending.filter((p) => p.target?.from === 'pages');
+  const fromTalk = pending.filter((p) => p.target?.from !== 'pages');
   // Guardrails show in the list: the ones for the whole book live nowhere else.
   const hidden = new Set(['arc', 'question', 'idea', 'thought', 'interview']);
   const world = worldbuildingOn(ctx.project?.profile?.setup);
@@ -120,8 +123,11 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
           <h1>Suggestions waiting</h1>
           <p className="muted">A suggestion is an idea someone else offered: {HAS_AI ? 'the Sounding Board, or a chat or document you brought in' : 'a document you brought in'}. Nothing here is part of your story until you accept it. Accept it as decided or as still developing, keep it waiting with "Not yet", or say no.</p>
           <Pages storeKey={`suggest:${ctx.projectId}`} label="Suggestions waiting" pages={[
-            ...(HAS_AI ? [{ title: `From the Sounding Board (${pending.length})`, filled: pending.length > 0, content: (<>
-          {pending.length === 0 ? <p className="muted small">None waiting.</p> : <Suggestions ctx={ctx} items={pending} onDone={() => void load()} />}
+            ...(HAS_AI ? [{ title: `From Your Pages (${fromPages.length})`, filled: fromPages.length > 0, content: (<>
+          <p className="muted small">What the Sounding Board found on pages you wrote. Each one shows the words it came from.</p>
+          <PageOffersList ctx={ctx} items={fromPages} onDone={() => void load()} />
+            </>) }, { title: `From the Sounding Board (${fromTalk.length})`, filled: fromTalk.length > 0, content: (<>
+          {fromTalk.length === 0 ? <p className="muted small">None waiting.</p> : <Suggestions ctx={ctx} items={fromTalk} onDone={() => void load()} />}
             </>) }] : []),
             { title: `From your planning documents (${slips.length})`, filled: slips.length > 0, content: (<>
           <p className="muted small">These came in marked as suggestions ("Here's a suggestion") in {HAS_CONVERSATIONS ? 'a document or chat' : 'a document'} you brought in. Each sits on its record as a slip.</p>

@@ -7,6 +7,7 @@ import type { Ctx } from './App';
 import { Editor } from './Editor';
 import { ScenePanel } from './ScenePanel';
 import { FoundPanel, type FoundReport } from './FoundPanel';
+import type { PageReading } from './PageOffers';
 import { RemindMe } from './RemindMe';
 import { flushEditor, currentEditor } from './flush';
 import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
@@ -61,11 +62,26 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     for (const c of outline?.chapters ?? []) for (const s of c.scenes) if (s.id === id) return { title: s.title as string, chapterId: c.id as string, chapterNo: c.number as number };
     return null;
   };
-  const show = (report: FoundReport, where: string) => { if (report.names.length || report.scene) setFound({ report, where }); };
+  const show = (report: FoundReport, where: string, scope?: Record<string, unknown>) => {
+    if (report.names.length || report.scene) setFound({ report, where });
+    if (scope) soundingRead(scope, where);
+  };
+  // With the Sounding Board on and her pages shared, it reads the same pages and adds what it finds to the panel.
+  const [reading, setReading] = useState<PageReading | null>(null);
+  const [readingNow, setReadingNow] = useState(false);
+  function soundingRead(scope: Record<string, unknown>, where: string) {
+    if (!HAS_AI || ctx.sprinting) return;
+    setReading(null); setReadingNow(true);
+    api.post(`/api/projects/${ctx.projectId}/found/read`, scope).then((r: PageReading) => {
+      if (r.state !== 'read' || (!r.offers.length && !r.narrators.length && !r.passing.length)) return;
+      setReading(r);
+      setFound((f) => f ?? { report: { names: [], scene: null }, where });
+    }).catch(() => {}).finally(() => setReadingNow(false));
+  }
   useEffect(() => {
     if (when !== 'session' || askedSince.current || ctx.sprinting) return;
     askedSince.current = true;
-    api.get(`/api/projects/${ctx.projectId}/found?since=1`).then((r: FoundReport) => show({ names: r.names, scene: null }, 'Found on your pages since you last looked.')).catch(() => {});
+    api.get(`/api/projects/${ctx.projectId}/found?since=1`).then((r: FoundReport) => show({ names: r.names, scene: null }, 'Found on your pages since you last looked.', { since: true })).catch(() => {});
   }, [when, ctx.projectId, ctx.sprinting]);
   useEffect(() => {
     const prev = prevScene.current;
@@ -74,12 +90,12 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     const was = sceneInfo(prev), now = sceneInfo(sceneId);
     // The scene she left is saved as the page closes; give that a moment before reading it.
     const t = window.setTimeout(() => {
-      if (when === 'scene') api.get(`/api/projects/${ctx.projectId}/found?scene=${prev}`).then((r: FoundReport) => show(r, `Found in ${was?.title ?? 'the scene you left'}, as you finished it.`)).catch(() => {});
-      else if (was && now && was.chapterId !== now.chapterId) api.get(`/api/projects/${ctx.projectId}/found?chapter=${was.chapterId}`).then((r: FoundReport) => show({ names: r.names, scene: null }, `Found in Chapter ${was.chapterNo}, as you finished it.`)).catch(() => {});
+      if (when === 'scene') api.get(`/api/projects/${ctx.projectId}/found?scene=${prev}`).then((r: FoundReport) => show(r, `Found in ${was?.title ?? 'the scene you left'}, as you finished it.`, { scene: prev })).catch(() => {});
+      else if (was && now && was.chapterId !== now.chapterId) api.get(`/api/projects/${ctx.projectId}/found?chapter=${was.chapterId}`).then((r: FoundReport) => show({ names: r.names, scene: null }, `Found in Chapter ${was.chapterNo}, as you finished it.`, { chapter: was.chapterId })).catch(() => {});
     }, 1200);
     return () => window.clearTimeout(t);
   }, [sceneId]);
-  function doneFound() { setFound(null); api.post(`/api/projects/${ctx.projectId}/found/seen`).catch(() => {}); }
+  function doneFound() { setFound(null); setReading(null); api.post(`/api/projects/${ctx.projectId}/found/seen`).catch(() => {}); }
 
   // "Show in Narrative Zoom" for a scene that is not on the plan says so here, plainly.
   const [notOnPlan, setNotOnPlan] = useState(false);
@@ -278,7 +294,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the chapter here</button><button className="btn" onClick={() => setSplit(null)}>Not now</button></div>
         </div></div>
       )}
-      {!quiet && found && sceneId && <aside className="panel" aria-label="New on your pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound}
+      {!quiet && found && sceneId && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read it back"><ReadBack ctx={ctx} /></aside>}
