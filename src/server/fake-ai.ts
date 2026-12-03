@@ -24,6 +24,15 @@ function readPages(content: string) {
 
 export const fakeAi = (): AiClient => ({
   async create(req) {
+    if (req.tool_choice?.name === 'suggest_songs') {
+      const songs = [
+        { title: 'Peace Piece', artist: 'Bill Evans', why: 'One quiet left-hand figure, and the right hand wandering above it.' },
+        { title: 'Blue in Green', artist: 'Miles Davis', why: 'A slow, shadowed trumpet over piano that never quite settles.' },
+        { title: 'Gymnopédie No. 1', artist: 'Erik Satie', why: 'Spare and patient, like counting drips.' },
+        { title: 'Says', artist: 'Nils Frahm', why: 'A pulse that builds without ever getting loud.' },
+      ];
+      return { content: [{ type: 'tool_use', id: 's1', name: 'suggest_songs', input: { songs } }], stop_reason: 'tool_use' };
+    }
     if (req.tool_choice?.name === 'report_pages') {
       return { content: [{ type: 'tool_use', id: 'r1', name: 'report_pages', input: readPages(String(req.messages[0]!.content)) }], stop_reason: 'tool_use' };
     }

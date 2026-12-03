@@ -1,3 +1,4 @@
+import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
 
 import { BRAND } from '../brand.js';
@@ -351,6 +352,21 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.post('/api/projects/:id/found/not-a-name', async (req) => svc.found.notAName(params(req, P).id, body(req, z.object({ name: z.string().min(1).max(120) })).name));
   // The Sounding Board's part: it reads the new pages and offers what is new, as suggestions that wait for her.
+  // The Café: music for the mood of the scene. Its settings are the writer's, kept for all her novels.
+  const mood = z.object({ name: z.string().min(1).max(40), feel: z.enum(['moody', 'light', 'tense', 'tender', 'joyful']), folder: z.string().max(1000), playlist: z.string().max(1000) });
+  app.get('/api/cafe', async () => svc.cafe.get());
+  app.put('/api/cafe', async (req) => svc.cafe.set(body(req, z.object({ on: z.boolean().optional(), source: z.enum(['builtin', 'mine', 'streaming', 'none']).optional(), volume: z.number().min(0).max(1).optional(), moods: z.array(mood).min(1).max(30).optional(), genres: z.array(z.string().max(60)).max(200).optional(), service: z.enum(['amazon', 'spotify', 'apple', 'youtube']).optional(), words: z.boolean().optional() }))));
+  app.get('/api/cafe/tracks', async (req) => svc.cafe.tracks(String((req.query as Record<string, string>).mood ?? '')));
+  app.get('/api/cafe/track', async (req, reply) => {
+    const q = req.query as Record<string, string>;
+    const f = svc.cafe.file(String(q.mood ?? ''), Number(q.n ?? -1));
+    return reply.type(f.type).header('cache-control', 'no-store').send(createReadStream(f.path));
+  });
+  app.post(onlyAi('/api/projects/:id/cafe/suggest'), async (req) => {
+    const b = body(req, z.object({ mood: z.string().min(1).max(40), exclude: z.array(z.string().max(300)).max(100).optional() }));
+    const pid = params(req, P).id; brain.project(pid);
+    return svc.cafe.suggest(pid, b.mood, b.exclude ?? []);
+  });
   app.post(onlyAi('/api/projects/:id/found/read'), async (req) => {
     const b = body(req, z.object({ scene: id.optional(), chapter: id.optional(), since: z.boolean().optional(), again: z.boolean().optional() }));
     return svc.pages.read(params(req, P).id, b);

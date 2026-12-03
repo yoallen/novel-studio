@@ -3,6 +3,7 @@
 
 import { Found } from '../core/found.js';
 import { PageReader } from '../core/pagereader.js';
+import { Cafe } from '../core/cafe.js';
 import { Progress } from '../core/progress.js';
 import { Coach } from '../core/coach.js';
 import { StoryTime } from '../core/storytime.js';
@@ -84,6 +85,7 @@ export interface Services {
   roadNotes: RoadNotes;
   found: Found;
   pages: PageReader;
+  cafe: Cafe;
   /** The novel open in her window right now, as last reported, so it is never replaced under her. */
   openNovel: () => string | null;
   hereNow: (pid: string | null) => void;
@@ -106,7 +108,7 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   const store = new Store(opts.dataPath);
   const brain = new Brain(store), ms = new Manuscript(store);
   const structure = new Structure(store, brain, ms), ripple = new Ripple(store, brain, ms, structure);
-  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
+  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, cafe: null as unknown as Cafe, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
   services.backupDir = () => {
     const r = store.db.prepare("SELECT value_json FROM settings WHERE key='backup_dir'").get() as { value_json: string } | undefined;
     const chosen = r ? (JSON.parse(r.value_json) as string) : '';
@@ -129,6 +131,7 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   services.ai = new Collaborator(store, brain, ms, services.convs, services.continuity, opts.aiClientFactory ?? anthropicClientFactory());
   services.ai.setKey(opts.aiKey ?? null);
   services.pages = new PageReader(store, brain, services.ai, services.found, services.continuity);
+  services.cafe = new Cafe(store, services.ai);
   const app = Fastify({ logger: opts.logger ?? false, bodyLimit: 60 * 1024 * 1024 });
 
   const allowedHosts = new Set([`127.0.0.1:${opts.port}`, `localhost:${opts.port}`]);

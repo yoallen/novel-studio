@@ -694,6 +694,30 @@ With two names or more, a button at the bottom adds them all as characters (**Ad
 
 **Example.** You finish the diner scene and click **Add Scene**. The column beside the page says *Found in The diner, as you finished it.* and lists *Uncle Ray, once*. You click **Add as a character**, and he joins your Story Brain, remembering the diner as where he began. The scene has no plan line yet. You leave that for tomorrow and start the next one.
 
+## Writing Room: The Café
+
+**What it is.** Music for the mood of the scene you are writing, like sitting in your own café with something soft playing while you work. Turn it on in **Settings**, on the page **The Café** (see [Settings: The Café](#settings-the-cafe)), and a small card with **The Café** written in pen appears at the foot of the Binder.
+
+**Why it helps.** Music that matches a scene carries you into it. A heavy scene gets something slow and shadowed; a light one gets something easy. You stop choosing music and keep writing.
+
+**How to use it.**
+
+1. Open a scene. In **Mood for This Scene**, choose its mood, such as **Moody**.
+2. The music fades in. The line under the mood says what is playing, such as *Moody, built in*.
+3. Move to another scene. A scene keeps the mood of the scene before it, so you only choose a mood where the mood changes. When it does, the music fades from one into the next.
+4. Slide the volume to taste. **Quiet** lets the music fade away until you click **Play**.
+<!--ai-->
+5. Click **Suggest Songs** for songs that fit this scene's mood and the music you love. They appear beside the page under **Songs for** and the mood's name. Each has **Find It on** and your music service; click it to find the song there. **More Like These** brings more, and **Close** puts the Scene Plan back.
+<!--/ai-->
+
+**In Focus.** The music keeps playing, and a small pen note in the corner says what is on.
+
+**Where it plays.** In the Writing Room. When you go elsewhere, the music fades away, and it comes back when you return to the page.
+
+**The common mistake** is setting a mood on every scene. Set it where the mood turns, and the scenes after it follow.
+
+**Example.** Marisol's writer marks the storm scene in Chapter 7 **Moody**. The next three scenes are still the storm, so they play Moody too. At the morning-after scene she chooses **Tender**, and the piano softens.
+
 ## Writing Room: When the Program Closed or Two Windows Disagree
 
 These two boxes are rare. When one appears, the page will not take typing until you choose. That is on purpose: it means nothing can be overwritten by accident.

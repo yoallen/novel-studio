@@ -1,3 +1,4 @@
+import { CafeSettingsPage } from './CafeSettings';
 import { Pages } from './Pages';
 import { BRAND } from '../brand';
 import { HAS_AI, SOUNDING_BOARD_SWITCH, EDITION_ID } from '../edition';
@@ -82,7 +83,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups'], ['set-cafe', 'The Café']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -253,6 +254,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       </section>
 
         </>) },
+        { title: 'The Café', content: <CafeSettingsPage /> },
       ]} />
 
       <p className="small faint" style={{ margin: '2rem 0 1rem' }}>{BRAND.name}, version {__APP_VERSION__}</p>

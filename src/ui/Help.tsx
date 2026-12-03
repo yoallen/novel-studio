@@ -9,7 +9,7 @@ import { forEdition } from '../editionText';
 const files = import.meta.glob('./guide/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 const decode = (s: string) => s.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-export const slug = (s: string) => decode(s.replace(/<[^>]+>/g, '')).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (s: string) => decode(s.replace(/<[^>]+>/g, '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 interface Chapter { id: string; title: string; md: string; heads: { level: number; text: string; id: string }[] }
 

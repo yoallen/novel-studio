@@ -19,7 +19,7 @@ The page is headed **Settings for This Novel**. That heading matters: most of wh
 5. A small line with the program's version number. You may be asked for it if you ever report a problem.
 6. At the very bottom of the window, the bar with **Save Settings**.
 
-### Settings: The <!--ai-->Eight<!--/ai--><!--noai Seven--> Pages
+### Settings: The <!--ai-->Nine<!--/ai--><!--noai Eight--> Pages
 
 Settings holds a lot, so it is laid out like a notebook with numbered pages, the same way a record is (see [Record Pages: The Numbered Tabs](#record-pages-the-numbered-tabs)). One page shows at a time, with its number and name at the top.
 
@@ -34,6 +34,8 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | **6 All My Novels** | **For All My Novels**: My Craft Shelf, My Methods, and the stages a book can be in |
 | **7 Appearance** | Light, dark, or matching Windows |
 | **8 Other Computers and Backups** | **Your Other Computers** (sharing) and **Backups** |
+| **9 The Café** | Music for the mood of each scene: where it comes from, your moods, and the music you love <!--ai-line-->
+| **8 The Café** | Music for the mood of each scene: where it comes from, and your moods <!--noai-line-->
 
 **How to move around:**
 
@@ -631,6 +633,43 @@ Novel Setup saves each choice as you make it. Novel Setup itself is taught in [Y
 **Changing a method later.** Edit it in **My Methods** and save. If the open novel uses it, the message adds: "This novel has been updated to match; anything placed on its beats stays where it is."
 
 **Example.** Your workshop teacher uses a five-beat shape called Five Walls: Wound, Want, Wall, Wreck, Win. Start from **A Blank Page** and add five beats at 0, 25, 50, 75 and 95 percent. Line Wall up with **The midpoint** and Wreck with **The lowest point**. Add a field on **Each Character** called "The wound" with the prompt "What happened before page one?" Save, then tick Five Walls in Novel Setup for *The Keeper of Gull Point*. Marisol's record now has a place to write about the night Eli drowned, and the Board shows your five beats.
+
+## Settings: The Café
+
+**Where:** **Settings**, the last page, **The Café**. Everything on it takes effect the moment you change it, and it holds for all your novels.
+
+**What it is.** The Café plays music for the mood of the scene you are writing. You give a scene its mood, and the music follows you from scene to scene, fading from one mood into the next. How to use it while you write is in [Writing Room: The Café](#writing-room-the-cafe).
+
+**Turn On The Café.** One tick starts it. The Café's card appears at the foot of the Binder in the Writing Room.
+
+**The Music.** Choose where the music comes from:
+
+| Choice | What plays |
+| --- | --- |
+| **Built In** | Soft instrumental music, piano over a warm hush, written for each mood as it plays. It never repeats itself. |
+| **My Music** | The songs in the folder you choose for each mood, from your own computer, one after another in shuffled order. |
+| **My Streaming Playlists** | A playlist for each mood. When a scene's mood changes, The Café opens that mood's playlist in your music app: Amazon Music, Spotify, Apple Music or YouTube Music. |
+| **No Music** | The moods stay with your scenes, quietly, until you want music again. |
+
+**Your Moods.** The Café starts with five: **Moody**, **Light**, **Tense**, **Tender** and **Joyful**. Each is a row with:
+
+- **Mood**: its name. Rename it to anything; every scene with that mood keeps it under the new name.
+- **Sounds Like**: which of the five kinds of built-in music it plays.
+- **Playlist Link**: the playlist for this mood, pasted from your music service.
+- **My Music**: the folder of songs for this mood. Click **Choose a Folder**. Songs in folders inside it play too.
+- **Remove This Mood**: takes the mood off the list.
+
+Click **Add a Mood** to make your own. A thriller writer might add *Dread* that sounds like Tense; a romance writer might add *Longing* that sounds like Tender.
+<!--ai-->
+
+**Song Suggestions.** The Sounding Board suggests songs for a mood, shaped by the music you love. Choose **Your Music Service**, and every suggestion opens a search for that song there. Tick **Include Songs With Words** if you write well to songs with singing; otherwise suggestions are instrumental.
+
+**Music You Love.** Seventeen families of music, from Jazz, Gospel and Classical to Africa, the Caribbean and Latin America, each with its own kinds: Modal Jazz, Quiet Storm, Highlife, Bossa Nova, Romantic Piano and more than two hundred others. Click any to choose it; click again to let it go. The first families show at once; **Show Every Family** shows the rest. Under **Your Own**, type any kind of music in your own words and click **Add Your Own**.
+
+Song suggestions come from the Sounding Board, so it needs to be on (see [Settings: The Sounding Board](#settings-the-sounding-board)).
+<!--/ai-->
+
+**Example.** Marisol Vega's writer chooses **My Streaming Playlists**, pastes her rainy-day Amazon Music playlist into **Moody**, and adds a mood called *Storm* that sounds like Tense.
 
 ## Drafts: Keeping a Whole Version of the Book
 

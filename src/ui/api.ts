@@ -42,6 +42,8 @@ export const api = {
   patch: <T = any>(url: string, body: unknown) => call<T>('PATCH', url, body),
   del: <T = any>(url: string) => call<T>('DELETE', url),
   hasToken: () => !!token,
+  /** A file from the service as a Blob (a song for The Café). */
+  blob: async (url: string) => { const r = await fetch(url, { headers: { 'x-studio-token': token } }); if (!r.ok) throw new ApiError(r.status, 'error', 'That song could not be played.'); return r.blob(); },
   /** Fire-and-forget request that survives the window closing. */
   beacon: (url: string, body: unknown = {}) => { fetch(url, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', 'x-studio-token': token }, body: JSON.stringify(body) }).catch(() => {}); },
 };

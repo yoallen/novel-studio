@@ -91,6 +91,13 @@ export class Cafe {
       if (!next.moods.length) throw new ValidationError('The Café needs at least one mood.');
       for (const m of next.moods) if (m.playlist && !/^https:\/\//i.test(m.playlist)) throw new ValidationError(`The playlist for ${m.name} needs to be a link that starts with https://.`);
     }
+    // A renamed mood keeps its scenes: every scene that had the old name takes the new one.
+    if (patch.moods && patch.moods.length === now.moods.length) {
+      now.moods.forEach((old, i) => {
+        const nu = next.moods[i];
+        if (nu && old.name !== nu.name) this.store.db.prepare('UPDATE scenes SET cafe_mood=? WHERE cafe_mood=?').run(nu.name, old.name);
+      });
+    }
     this.store.db.prepare("INSERT INTO settings(key,value_json) VALUES ('cafe',?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json").run(JSON.stringify(next));
     return this.get();
   }

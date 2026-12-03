@@ -1115,3 +1115,29 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 
 /* The links above the page stay in reach: the pages scroll under them, never away with them. */
 .pagewrap > .row:first-child { position: sticky; top: 0; z-index: 5; background: var(--page); padding-bottom: 0.5rem; box-shadow: 0 1px 0 var(--line), 0 6px 10px -8px rgba(82, 40, 117, 0.25); }
+
+/* The Café: music for the mood of the scene. */
+.cafe-card { position: sticky; bottom: 0; margin: 1.6rem -4px 0; padding: 14px 16px 12px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 10px 26px -14px rgba(40,20,50,.45); font-size: 0.9rem; }
+.cafe-title { margin: 0 0 0.4rem; font-family: var(--pen); font-weight: normal; font-size: 1.75rem; line-height: 1; color: var(--margin); }
+.cafe-mood { display: grid; gap: 3px; font-size: 0.84rem; color: var(--muted); }
+.cafe-mood select { font: inherit; color: var(--ink); }
+.cafe-now { margin: 0.55rem 0 0.25rem; font-size: 0.84rem; color: var(--muted); min-height: 1.2em; }
+.cafe-card input[type=range] { width: 100%; accent-color: var(--margin); }
+.cafe-links { display: flex; gap: 14px; margin-top: 0.4rem; }
+.cafe-note { position: fixed; z-index: 40; right: 26px; bottom: 18px; margin: 0; font-family: var(--pen); font-size: 1.5rem; color: var(--margin); opacity: 0.8; pointer-events: none; }
+.cafe-note span { font-family: var(--ui); font-size: 0.78rem; margin-left: 8px; color: var(--muted); }
+.songs-panel h2 { margin-bottom: 0.3rem; }
+.songs-panel .songs { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 1rem; }
+.songs-panel .why { font-size: 0.86rem; color: var(--muted); margin: 0.15rem 0 0.3rem; }
+/* Settings: the music you love. */
+.genre-family { margin: 0.6rem 0 0; font-family: var(--book); font-style: italic; color: var(--margin); font-size: 1.02rem; }
+.genre-family small { font-family: var(--ui); font-style: normal; color: var(--muted); font-size: 0.8rem; margin-left: 0.4rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0.35rem 0 0.8rem; }
+.chip { padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--sheet); cursor: pointer; }
+.chip[aria-pressed=true] { background: var(--margin); border-color: var(--margin); color: var(--sheet); }
+.cafe-moods { display: grid; gap: 0.9rem; margin: 0.6rem 0 1rem; }
+.cafe-moods .mood-row { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(8rem, 10rem) minmax(0, 1fr); gap: 0.5rem 0.8rem; align-items: end; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.cafe-moods .mood-row label { display: grid; gap: 3px; font-size: 0.84rem; color: var(--muted); }
+.cafe-moods .mood-row input, .cafe-moods .mood-row select { font: inherit; color: var(--ink); }
+.cafe-moods .mood-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; font-size: 0.86rem; }
+.songs-panel a { color: var(--margin); text-underline-offset: 3px; }

@@ -488,7 +488,7 @@ export class Manuscript {
   outline(projectId: string) {
     const chapters = this.store.db.prepare('SELECT * FROM chapters WHERE project_id=? AND deleted_at IS NULL ORDER BY position').all(projectId) as Row[];
     const scenes = this.store.db.prepare(
-      'SELECT id, chapter_id, title, position, word_count, status, pov_element_id, plan_element_id, version, updated_at FROM scenes WHERE project_id=? AND deleted_at IS NULL ORDER BY position',
+      'SELECT id, chapter_id, title, position, word_count, status, pov_element_id, plan_element_id, cafe_mood, version, updated_at FROM scenes WHERE project_id=? AND deleted_at IS NULL ORDER BY position',
     ).all(projectId) as Row[];
     let running = 0;
     return chapters.map((c, ci) => {

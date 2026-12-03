@@ -8,6 +8,8 @@ import { Editor } from './Editor';
 import { ScenePanel } from './ScenePanel';
 import { FoundPanel, type FoundReport } from './FoundPanel';
 import type { PageReading } from './PageOffers';
+import { CafeCard, CafeNote, SongsPanel, useCafe } from './Cafe';
+import { cafe, moodOf } from './cafePlayer';
 import { RemindMe } from './RemindMe';
 import { flushEditor, currentEditor } from './flush';
 import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
@@ -18,14 +20,14 @@ import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
 export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   const [outline, setOutline] = useState<any>(null);
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
-  const [side, setSide] = useState<'plan' | 'read' | 'remind'>('plan');
-  const toggleSide = (s: 'plan' | 'read' | 'remind') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
+  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs'>('plan');
+  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
   const [panel, setPanel] = useState<boolean>(() => { try { return localStorage.getItem('ns-panel') !== '0'; } catch { return true; } });
   const [focus, setFocus] = useState(false);
   const [error, setError] = useState('');
   const [tick, setTick] = useState(0);
   const newChapterRef = useRef<() => Promise<void>>(async () => {});
-  const toggleSideRef = useRef<(s: 'plan' | 'read' | 'remind') => void>(() => {});
+  const toggleSideRef = useRef<(s: 'plan' | 'read' | 'remind' | 'songs') => void>(() => {});
   const [live, setLive] = useState<{ id: string; words: number } | null>(null);
 
   const loadOutline = useCallback(() => api.get(`/api/projects/${ctx.projectId}/outline`).then(setOutline).catch((e) => setError(e.message)), [ctx.projectId]);
@@ -134,6 +136,16 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   }
   newChapterRef.current = newChapter;
   toggleSideRef.current = toggleSide;
+  // The Café: music for the mood of the scene. It plays here in the Writing Room and fades away when she leaves.
+  const [cafeSettings] = useCafe();
+  const sceneMood = cafeSettings?.on ? moodOf(outline, sceneId, cafeSettings.moods) : null;
+  useEffect(() => { if (cafeSettings) cafe.configure(cafeSettings); }, [cafeSettings]);
+  useEffect(() => { if (cafeSettings?.on) cafe.setMood(sceneMood); }, [cafeSettings, sceneMood]);
+  useEffect(() => () => cafe.stop(), []);
+  async function setSceneMood(m: string) {
+    if (!sceneId) return;
+    try { await api.patch(`/api/scenes/${sceneId}`, { cafeMood: m }); setTick((t) => t + 1); } catch (e) { setError((e as Error).message); }
+  }
   // Split the chapter here: asks first, then cuts at the cursor in one undoable step.
   const [split, setSplit] = useState<SplitPlan | null>(null);
   async function askSplit(s: any) {
@@ -261,6 +273,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
               )}
             </>
           )}
+          {cafeSettings?.on && <CafeCard settings={cafeSettings} sceneId={sceneId} sceneMood={sceneMood} onMood={(m) => void setSceneMood(m)} onSuggest={() => { setSide('songs'); setPanel(true); }} />}
         </aside>
       )}
       <div className="pagewrap">
@@ -294,6 +307,8 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the Chapter Here</button><button className="btn" onClick={() => setSplit(null)}>Not Now</button></div>
         </div></div>
       )}
+      {focus && cafeSettings?.on && <CafeNote />}
+      {!quiet && !found && panel && side === 'songs' && cafeSettings?.on && sceneMood && <aside className="panel" aria-label="Song Suggestions"><SongsPanel ctx={ctx} settings={cafeSettings} mood={sceneMood} onClose={() => setSide('plan')} /></aside>}
       {!quiet && found && sceneId && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}

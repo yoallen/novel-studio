@@ -22,7 +22,7 @@ async function as(edition: 'canon' | 'mosaic') {
 }
 afterEach(() => { delete process.env.STORY_EDITION; vi.resetModules(); });
 
-const slug = (s: string) => s.replace(/<[^>]+>/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s: string) => s.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function guide(forEdition: (t: string) => string, skip: string[]) {
   return readdirSync(GUIDE).filter((f) => f.endsWith('.md') && !skip.includes(f)).sort().map((f) => [f, forEdition(readFileSync(join(GUIDE, f), 'utf8'))] as const);
 }
