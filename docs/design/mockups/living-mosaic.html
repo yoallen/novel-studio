@@ -78,7 +78,48 @@ function loose(x,y,s,rot,kind){ // in pencil: unset, matte, resting on top
   el('rect',{x:-s/2+3.5,y:-s/2+3.5,width:s-7,height:s-7,rx:1.5,fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':1,'stroke-dasharray':'3 3'},grp);}
 let ink=0,pen=0,hover=null;
 
-if(V==='emblema'){
+if(V==='blend'){
+  const cx=850,cy=505,TAU=Math.PI*2;
+  // the heart: a jewel medallion, gold smalti ring, title in cloth-ink
+  const hg=el('radialGradient',{id:'heart',cx:'.38',cy:'.32',r:'.8'},defs);
+  el('stop',{offset:'0','stop-color':'#7a46a6'},hg);el('stop',{offset:'.55','stop-color':'#522875'},hg);el('stop',{offset:'1','stop-color':'#2e1544'},hg);
+  const gg=el('radialGradient',{id:'goldleaf',cx:'.3',cy:'.25',r:'.9'},defs);
+  el('stop',{offset:'0','stop-color':'#f3d58a'},gg);el('stop',{offset:'.45','stop-color':'#d4a440'},gg);el('stop',{offset:'1','stop-color':'#8a6216'},gg);
+  const hR=92;
+  el('circle',{cx,cy,r:hR+30,fill:'#b8862b',opacity:.12});
+  // outer gold smalti ring
+  const nG=34;for(let i=0;i<nG;i++){const a0=i/nG*TAU,a1=(i+.8)/nG*TAU,r0=hR+2,r1=hR+19;
+    const g=el('g',{filter:'url(#set)'});el('polygon',{points:poly([[r0,a0],[r1,a0],[r1,a1],[r0,a1]].map(([r,a])=>jit([cx+r*Math.cos(a),cy+r*Math.sin(a)],1.4))),fill:'url(#goldleaf)',stroke:'#7a5512','stroke-width':.6},g);}
+  el('circle',{cx,cy,r:hR-2,fill:'url(#heart)',filter:'url(#loose)'});
+  // inner ring of tiny jewel tesserae, all five
+  const ks=['amethyst','ruby','sapphire','emerald','gold'];const nI=40;
+  for(let i=0;i<nI;i++){const a0=i/nI*TAU,a1=(i+.72)/nI*TAU,r0=hR-15,r1=hR-7;
+    el('polygon',{points:poly([[r0,a0],[r1,a0],[r1,a1],[r0,a1]].map(([r,a])=>[cx+r*Math.cos(a),cy+r*Math.sin(a)])),fill:i%5===4?'url(#goldleaf)':mix(J[ks[i%5]],.18,'w'),opacity:.95});}
+  el('circle',{cx,cy,r:hR-22,fill:'none',stroke:'#e0b64e','stroke-opacity':.55,'stroke-width':1});
+  const tt=(y,txt,size)=>{const t=el('text',{x:cx,y,'text-anchor':'middle','font-family':'Libre Caslon Display','font-size':size,fill:'#f1e8f8'});t.textContent=txt;};
+  tt(cy-6,'I Declare',27);tt(cy+26,'War',27);
+  el('path',{d:`M${cx-16} ${cy+40} L${cx} ${cy+46} L${cx+16} ${cy+40}`,fill:'none',stroke:'#e0b64e','stroke-width':1.2,'stroke-linecap':'round'});
+  // one current, coiling outward from the heart in the order the pieces were made
+  const b=25,r0=hR+35,total=262,months=[['September',0],['October',58],['November',126],['December',214]];
+  let th=-Math.PI/2,n=0,last=null;const starts={};
+  while(n<total){const r=r0+b*(th+Math.PI/2)/TAU,dth=24/r,a1=th+dth*.84;
+    const pts=[[r-10.5,th],[r+10.5,th],[r+10.5,a1],[r-10.5,a1]].map(([rr,aa])=>jit([cx+rr*Math.cos(aa),cy+rr*Math.sin(aa)],2));
+    tile(pts,pick());if(n>195){const c=pts.reduce((a,q)=>a+q[0],0)/4,y=pts.reduce((a,q)=>a+q[1],0)/4;if(!hover||c>hover.c&&y>cy-140&&y<cy-60){hover=pts;hover.c=c;}}
+    for(const [m,i] of months) if(i===n) starts[m]=[r,th];
+    last=[r,a1];th+=dth;n++;ink++;}
+  if(hover){const h=hover;tile(h,'sapphire');hover=h;}
+  // where each month begins, a quiet leader out to its name
+  const outerR=last[0]+46;
+  for(const [m] of months){const [r,a]=starts[m];const p=[cx+(r)*Math.cos(a),cy+(r)*Math.sin(a)];
+    const q=[cx+outerR*Math.cos(a),cy+outerR*Math.sin(a)];
+    el('circle',{cx:p[0],cy:p[1],r:3.2,fill:'#fff',stroke:'#522875','stroke-width':1.6});
+    el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#4a4352','stroke-width':1,'stroke-dasharray':'1 4','stroke-linecap':'round'});
+    const d=document.createElement('div');d.className='when';d.textContent=m;d.style.left=(q[0]+(Math.cos(a)<0?-90:8))+'px';d.style.top=(q[1]-10)+'px';document.body.appendChild(d);}
+  const [lr,la]=last;
+  for(let i=0;i<12;i++){const a=la+.06+i*.085,r=lr+16+R()*30;pen++;loose(cx+r*Math.cos(a),cy+r*Math.sin(a),19,R()*50-25,pick());}
+  const d=document.createElement('div');d.className='when now';d.textContent='Today';d.style.left=(cx+(lr+60)*Math.cos(la+.5)+6)+'px';d.style.top=(cy+(lr+60)*Math.sin(la+.5)-8)+'px';document.body.appendChild(d);
+  document.getElementById('note').textContent='Your book is the jewel at the heart. Every piece you set in ink joins one current that coils outward in the order you made it, so the rings are also your story\'s history. Pieces still in pencil rest loose at the edge until you decide.';
+}else if(V==='emblema'){
   const cx=930,cy=500;
   // the emblema: the book at the heart, ringed in gold
   const ringR=78,nG=26;
@@ -135,7 +176,7 @@ lg.appendChild(sw('sapphire',true));lg.appendChild(Object.assign(document.create
 // the piece under the pointer names itself
 if(hover){el('polygon',{points:poly(hover),fill:'none',stroke:'#7a3fb0','stroke-width':2.5,'stroke-linejoin':'round'});
   const mx=Math.max(...hover.map(p=>p[0])),my=Math.min(...hover.map(p=>p[1]));
-  const t=document.createElement('div');t.className='tip';t.style.left=(mx+14)+'px';t.style.top=(my-150)+'px';
+  const t=document.createElement('div');t.className='tip';t.style.left=(mx+14)+'px';t.style.top=(V==='blend'?my-170:my-150)+'px';
   t.innerHTML='<div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s"><i></i>Decided</div><div class="o">Click to Open Its Scene Card</div>';document.body.appendChild(t);}
 </script>
 </body></html>
