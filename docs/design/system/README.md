@@ -1,5 +1,28 @@
 Mosaic & Ink is a writer's study for planning, writing and finishing a novel. Many small pieces become one picture when you step back, the way notes and scraps become one story; ink is the writing that stays. Every screen is built from this system and nothing else. The bar is a finished, deliberate product, as polished as a premium theme or a well-made app a person lives in for hours. Never the generic default.
 
+## The Brand
+
+Every choice in this system, from the jewels to the movement to the words, comes from who Mosaic & Ink is. When a choice is unclear, ask which of these it serves.
+
+**The name.** A mosaic is a picture made of many small pieces of glass, stone or tile. Up close each piece is a fragment; step back and they become one image. The writer's notes, ideas, characters and decisions are the pieces; the finished book is the picture. "Mosaic" comes from the Greek for "of the Muses," so the Muse lives inside the word. Ink is the writing that stays: once it's in ink, it's done.
+
+**The line.** `. . . until the book is finished.` Always with the leading ellipsis and a lowercase "until": it carries the feeling.
+
+**Who it is for.** Plotters, pantsers and every writer in between. Each should feel seen: no matter how I write, this might just work for me.
+
+**The archetypes, in order.**
+
+1. **Magician.** Transformation with wonder and delight. The writer arrives with mumbles of thoughts and good notes, all the ingredients and even a recipe, and leaves with the gorgeous dinner: a finished draft. Never spells, darkness or horror.
+2. **Caregiver.** Nothing is lost. Her information is safe and organized, she knows where everything is, she has the help she needs, and nothing is missing from her story idea. When she closes the program for the day she feels: I did it.
+3. **Maverick.** Not done like everyone else. The writer chooses whether the technology is on or off, and uses it responsibly and honestly. The program makes its own way rather than copying other writing tools.
+4. **Explorer.** An essential part of the brand, not a flavor. The writer is never hemmed in or locked into a decision before she is ready. Ideas stay in pencil until she inks them; the plan is a guide, and the page can go somewhere new.
+
+**What the writer fears, and the brand answers.** Losing information. Not knowing where things are. Not making sense of what she is doing. Being locked into decisions too early. Being accused of using AI. Every screen should quiet at least one of these and raise none.
+
+**The promises.** The book is hers: it lives on her computer, leaves in standard files whenever she wants, and nothing in it marks her work as AI. The Sounding Board is built to coach, not to write her book; its line is `Use it responsibly.` Copy says what the program is built to do and makes no absolute claims.
+
+**Still to choose.** The one-sentence brand promise and three or four personality words are the brand owner's to write; leave them open until she does.
+
 ## Voice
 
 - Write to an excited new writer, warmly and plainly. Say what something is and does; never what it is not, never a workaround.

@@ -254,6 +254,13 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Sharpened 2026-12-05, 6:25 a.m. (YouVersion and Delta app screenshots): containers are fine; those apps use cards and still look like a normal application. What reads as AI is the faded, almost clip-art-flat finish. What makes the normal look: strong contrast (near-black text, bold headings, white surfaces); real depth (white cards lifted off a soft gray ground by a soft shadow, not drawn with hairline outlines); confident type sizes with clear jumps; rich full-color images; crisp icons with weight; few muted grays. Where Story Canon is faded today: many small gray labels and hints, hairline outlines on fields, tabs and buttons, small type, cream on cream with no lift.
 - Her quality bar (2026-12-05, 7:28 a.m.): as good as Ollie Pro (olliewp.com) can make a website look, or premium Envato/Elementor themes such as Literature by AxiomThemes (literature.axiomthemes.com). Method agreed in principle: a tokenized style guide first (Brad Hussey's approach), then screens built only from it. Draft 1: docs/design/style-guide.html (colors with jobs, four type sizes plus prose, one spacing scale, two lifts, controls, the Writing Room put together, a Never list). Waiting on her.
 
+## How Did Today Feel? A check-in at the end of each session (Yolanda, 2026-12-05, 8:25 a.m.; wanted)
+
+- From the Caregiver: she should close the program feeling "I did it!" When the coach or the Sounding Board is on, just before she shuts the program down, it asks how she feels about the session: she rates it or tells it in her own words, or both.
+- It then answers what she actually said, never a stock line ("Good work today!", "Today was hard, but you saw it through!" are the tone, not the text): encouragement, plus a little advice or knowledge about writing in general that fits what she said.
+- With the Sounding Board on, it can read her words. With only the coach on (no AI), the answer comes from what she chose and what the session held (words written, time, the scene), written in the coach's voice; to work out with her.
+- Open: whether it asks every time or only after a real session; a way to skip it; whether her answers are kept as a journal. Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
