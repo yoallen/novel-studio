@@ -316,3 +316,13 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 - 12:24 p.m.: she asked for her reference tile style in the jewel palette, filling a book, a head or a brain rather than a circle. Mockup: an open book whose pages fill with pieces in lines like words, left page first; Room to Grow outlines on the pages ahead, pencil pieces resting loose on the page past the last set piece; Manuscript, Decisions and Possibilities numbers and Your Story Grew Today under it (docs/design/mockups/living-mosaic-book.html).
 - 12:28 p.m.: she meant the outline of a book cover, and asked for the human head for the Story Brain. Mockup: a head in profile whose mind fills with her reference tiles in the jewel palette, from the crown outward; Room to Grow outlines in the rest of the head; pencil pieces at the growing edge (docs/design/mockups/living-mosaic-head.html).
 - Decided (12:30 p.m.): go with the head (living-mosaic-head.html) as The Living Mosaic. Refinements when built: a clean shoulder line instead of the fade; pieces grow smaller past about 500 so the head keeps filling.
+
+## BUILT 2026-12-05 (pushed to main for both installers, after "push the build; everything we discussed")
+- The design system rebuild in both editions (jewels on pearl, pen only for the coach, ground and lifted sheets, word tabs, Story Strip in mosaic colors).
+- The Living Mosaic view (the head), Your Book Map removed, the one line on Where Was I?, The Stakes, Scene by Scene.
+- Scene card: What's at Stake in This Scene, Opening Value, Ending Value, the card face, and the turn's teaching moment (no AI needed).
+- Scratch Pad beside the page (the name used: Scratch Pad). How Did Today Feel? on closing after a real session, kept in the pad (rules-based reply; the Sounding Board's reading of her words is still to come).
+- Scene Ideas with Becoming a Scene, Brainstorming, Undecided, Set Aside; every scene card grows from an idea.
+- Narrative Zoom: Kishotenketsu, Romancing the Beat, Freytag's Pyramid, Set Your Own; both meanings of beat taught.
+- Grow Your Story: the Snowflake Method's ten steps, each landing where it belongs (the name used: Grow Your Story).
+- Still to build (round 2): Book Design, Plot Holes (three questions open), Read Aloud, the Pitch Kit, the Beta Reader Inbox, Series Memory, archetypes and the Enneagram, the question sets, the self-editing pass, the Sounding Board part of New on Your Pages, the Sounding Board's version of the check-in and the stake teaching, color presets, Choices Ahead.
