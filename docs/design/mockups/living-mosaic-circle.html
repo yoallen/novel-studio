@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic Mockup</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{--ground:#f6f4f0;--sheet:#fff;--ink:#1a1a1a;--ink-quiet:#4a4352;--heading:#522875;--yours:#b3124e;--decided:#1f4e9c;
+--display:'Libre Caslon Display',Georgia,serif;--book:'Libre Caslon Text',Georgia,serif;--ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+--lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22)}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--ui);width:1440px;height:1000px;overflow:hidden;position:relative}
+canvas{position:absolute;left:0;top:0}
+header{position:absolute;left:96px;top:72px;width:1240px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.tally{margin:28px 0 0;font:400 20px/1.6 var(--book);color:var(--ink)}
+.more{display:inline-block;margin-top:14px;font:17px/1.4 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--yours);text-underline-offset:5px;text-decoration-thickness:2px}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:240px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+.cap{position:absolute;text-align:center;width:420px}
+.cap b{display:block;font:400 21px/1.3 var(--book);color:var(--ink)}
+.cap span{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.sheet-h{position:absolute;left:96px;font:700 26px/1.2 var(--book);color:var(--heading)}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search),MODE=Q.get('mode')||'page';
+const W=1440,H=MODE==='sheet'?1500:1000,dpr=window.devicePixelRatio||1,cv=document.getElementById('c');
+document.body.style.height=H+'px';
+cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+const x=cv.getContext('2d');x.scale(dpr,dpr);
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let R=seed('x');
+const J={ruby:'#b3124e',sapphire:'#1f4e9c',emerald:'#1e6b4f',amethyst:'#522875',gold:'#b8862b'};
+const rgb=h=>{const a=parseInt(h.slice(1),16);return[a>>16,a>>8&255,a&255]};
+const css=(c,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')},${a})`;
+const shade=(c,t)=>c.map(v=>t>0?v+(255-v)*t:v*(1+t));
+function polyPath(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.closePath();}
+function grow(p,d){const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);return p.map(q=>{const dx=q[0]-c[0],dy=q[1]-c[1],m=Math.hypot(dx,dy)||1;return[q[0]+dx/m*d,q[1]+dy/m*d]})}
+function glass(p,hex,opt={}){
+  const base=shade(rgb(hex),(R()-.5)*.14+(opt.lift||0));
+  const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);
+  const span=Math.max(...p.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));
+  const ang=-2.4+(R()-.5)*1.6,gx=Math.cos(ang)*span,gy=Math.sin(ang)*span;
+  x.save();polyPath(p);x.clip();
+  const g=x.createLinearGradient(c[0]+gx,c[1]+gy,c[0]-gx,c[1]-gy);
+  g.addColorStop(0,css(shade(base,opt.gold?.42:.2)));g.addColorStop(.45,css(base));g.addColorStop(1,css(shade(base,-.32)));
+  x.fillStyle=g;x.fillRect(c[0]-span-2,c[1]-span-2,span*2+4,span*2+4);
+  const nm=span>8?4:1;for(let i=0;i<nm;i++){const r=span*(.25+R()*.45);const m=x.createRadialGradient(c[0]+(R()-.5)*span*1.4,c[1]+(R()-.5)*span*1.4,0,c[0],c[1],r);
+    m.addColorStop(0,css(shade(base,(R()-.45)*.3),.5));m.addColorStop(1,css(base,0));x.fillStyle=m;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);}
+  const gl=x.createRadialGradient(c[0]+gx*.55,c[1]+gy*.55,0,c[0]+gx*.55,c[1]+gy*.55,span*(opt.gold?.9:.6));
+  gl.addColorStop(0,`rgba(255,255,255,${opt.gold?.55:.3})`);gl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);
+  x.restore();polyPath(p);x.strokeStyle=css(shade(base,-.45),.55);x.lineWidth=.6;x.stroke();}
+function soft(p,hex,opt={}){const base=shade(rgb(hex),(R()-.5)*.12+(opt.lift||0));
+  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),x1=Math.max(...xs),y1=Math.max(...ys);
+  const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,css(shade(base,opt.gold?.28:.1)));g.addColorStop(.6,css(base));g.addColorStop(1,css(shade(base,-.2)));
+  polyPath(p);x.fillStyle=g;x.fill();
+  x.save();polyPath(p);x.clip();for(let i=0;i<2;i++){const cxm=x0+(x1-x0)*R(),cym=y0+(y1-y0)*R(),r=(x1-x0)*(.3+R()*.3);const m=x.createRadialGradient(cxm,cym,0,cxm,cym,r);m.addColorStop(0,css(shade(base,(R()-.5)*.18),.45));m.addColorStop(1,css(base,0));x.fillStyle=m;x.fillRect(x0,y0,x1-x0,y1-y0);}
+  polyPath(grow(p,-1.2));x.strokeStyle=`rgba(255,255,255,${opt.gold?.35:.18})`;x.lineWidth=1;x.stroke();x.restore();
+  polyPath(p);x.strokeStyle=css(shade(base,-.4),.5);x.lineWidth=.6;x.stroke();}
+function cut(q,j){let p=q.map(v=>[v[0]+(R()-.5)*j,v[1]+(R()-.5)*j]);
+  if(R()<.25){const i=Math.floor(R()*4),a=p[i],n=p[(i+1)%4],pr=p[(i+3)%4],t=.22+R()*.18;p.splice(i,1,[a[0]+(pr[0]-a[0])*t,a[1]+(pr[1]-a[1])*t],[a[0]+(n[0]-a[0])*t,a[1]+(n[1]-a[1])*t]);}return p;}
+const kinds=['ruby','sapphire','emerald','amethyst'];
+function rr(cx,cy,w,rot){const s=w/2,r=w*.16,pts=[];for(const [qx,qy,a0] of [[s-r,-s+r,-Math.PI/2],[s-r,s-r,0],[-s+r,s-r,Math.PI/2],[-s+r,-s+r,Math.PI]])for(let i=0;i<=4;i++){const a=a0+i/4*Math.PI/2;pts.push([qx+r*Math.cos(a),qy+r*Math.sin(a)]);}
+  return pts.map(([u,v])=>[cx+u*Math.cos(rot)-v*Math.sin(rot),cy+u*Math.sin(rot)+v*Math.cos(rot)]);}
+const V=Q.get('v')||'a';
+document.body.insertAdjacentHTML('afterbegin',`<header><h1>Your Story Taking Shape</h1><p class="lead">I Declare War</p><p class="tally">41,280 words written, 262 pieces set in ink, and 12 possibilities still in pencil.</p><a class="more">What the Colors Mean</a></header>`);
+R=seed('I Declare War');
+const cx=920,cy=625,TAU=Math.PI*2;
+const tile=V==='a'?22:26,gap=6,pitch=tile+gap;
+const inkN=262,penN=34;
+// the circle holds the grid; in B it is sized to hold exactly what she has made
+const total=V==='a'?inkN+penN+150:inkN+penN;
+let Rad=Math.sqrt(total*pitch*pitch/Math.PI);
+if(V==='b'){const cnt=r=>{let n=0;const m=Math.ceil(r/pitch)+1;for(let gy=-m;gy<=m;gy++)for(let gx=-m;gx<=m;gx++)if(Math.hypot(gx*pitch,gy*pitch)<r+tile*.35)n++;return n};let lo=Rad*.7,hi=Rad*1.3;for(let k=0;k<30;k++){const m=(lo+hi)/2;cnt(m)<total?lo=m:hi=m;}Rad=lo;}
+const cells=[];for(let gy=-Math.ceil(Rad/pitch)-1;gy<=Math.ceil(Rad/pitch)+1;gy++)for(let gx=-Math.ceil(Rad/pitch)-1;gx<=Math.ceil(Rad/pitch)+1;gx++){
+  const px=cx+gx*pitch,py=cy+gy*pitch;const d=Math.hypot(px-cx,py-cy);if(d<Rad+tile*.35)cells.push({px,py,d,o:(gx+gy)+R()*2.2,edge:d>Rad-tile*.5});}
+// the order she made things: from the upper left, flowing down and across
+cells.sort((p,q)=>p.o-q.o);
+const sess=[];while(sess.length<cells.length){const m=kinds[Math.floor(R()*4)],n=3+Math.floor(R()*7);for(let i=0;i<n;i++)sess.push(R()<.75?m:R()<.12?'gold':kinds[Math.floor(R()*4)]);}
+x.save();x.beginPath();x.arc(cx,cy,Rad,0,TAU);x.clip();
+let hover=null;
+cells.forEach((c,i)=>{const rot=(R()-.5)*.09,p=rr(c.px+(R()-.5)*1.5,c.py+(R()-.5)*1.5,tile,rot);
+  if(i<inkN){const k=i===140?'sapphire':sess[i];polyPath(grow(p,1.4));x.fillStyle='#d8d0c4';x.fill();soft(p,J[k],{gold:k==='gold'});if(i===140)hover=p;}
+  else if(i<inkN+penN){ // developing: in place, matte, a pencil line inside
+    const k=sess[i];polyPath(p);x.fillStyle=css(shade(rgb(J[k]),.62));x.fill();
+    polyPath(grow(p,-4));x.setLineDash([3,3]);x.strokeStyle=css(shade(rgb(J[k]),-.1),.9);x.lineWidth=1.2;x.stroke();x.setLineDash([]);}
+  else{polyPath(p);x.strokeStyle='#cfc5db';x.lineWidth=1.2;x.setLineDash(c.edge?[]:[4,4]);x.stroke();x.setLineDash([]);}});
+x.restore();
+// new possibilities, loose around the stone, catching the light
+for(let i=0;i<9;i++){const a=-.9+i*(TAU/9)+(R()-.5)*.4,d=Rad+50+R()*70;const k=kinds[i%4];const p=rr(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.9,tile*(.95+R()*.2),(R()-.5)*.8);
+  x.save();x.shadowColor='rgba(30,16,44,.3)';x.shadowBlur=12;x.shadowOffsetY=7;polyPath(p);x.fillStyle=J[k];x.fill();x.restore();soft(p,J[k],{lift:.04});
+  polyPath(grow(p,-5));x.setLineDash([3,3]);x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.1;x.stroke();x.setLineDash([]);}
+if(hover){polyPath(grow(hover,3));x.strokeStyle='#7a3fb0';x.lineWidth=2.5;x.stroke();
+  const mx=Math.min(...hover.map(p=>p[0]))-300,my=Math.min(...hover.map(p=>p[1]));
+  document.body.insertAdjacentHTML('beforeend',`<div class="tip" style="left:${mx+18}px;top:${my-50}px"><div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s" style="color:#1f4e9c"><i style="background:#1f4e9c"></i>Decided</div><div class="o">Set in ink on November 30. Click to open its scene card.</div></div>`);}
+</script></body></html>
