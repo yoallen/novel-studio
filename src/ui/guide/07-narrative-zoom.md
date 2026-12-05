@@ -111,7 +111,20 @@ A method with beats appears in the beat sheet list the next time you choose one.
 
 **The common mistake.** Copying a whole published beat sheet word for word. Write each beat's description in your own words: what it does and how you'll know it's working. That's the version that will actually help you at two in the morning.
 
-### Choosing a Beat Sheet for a Novel
+### Two Meanings of "Beat"
+
+**What it is.** The word **beat** means two different things in books on craft, and Story Canon uses both, always saying which one it means.
+
+- **A milestone in a plan.** In a method such as Save the Cat or Romancing the Beat, a beat is one of the turns the method expects the whole story to reach, such as the Midpoint or the Grand Gesture. This is the meaning in Narrative Zoom, on the Board and on the Story Strip.
+- **The smallest change in a scene.** Robert McKee uses beat for one exchange of action and reaction inside a scene: she asks, he refuses, she pushes. Beats build scenes, scenes build sequences, sequences build acts, and acts build the story.
+
+**Why it matters.** When you read a craft book, you will meet one meaning or the other, and knowing both lets you translate between them. A Save the Cat beat may hold many scenes; a McKee beat is a moment inside one.
+
+**The common mistake** is trying to plan McKee beats the way you plan milestones. Milestones are planned; McKee beats are mostly found as you write the scene.
+
+**Example.** In *The Empty Boat*, the milestone is the Catalyst: the boat arrives. Inside that scene, one McKee beat is Marisol asking Cyrus whose boat it is, and Cyrus turning away.
+
+### Choosing a Method for a Novel
 
 This is the one place in the guide that says where a beat sheet is chosen and changed. Other chapters link here.
 
@@ -119,9 +132,9 @@ This is the one place in the guide that says where a beat sheet is chosen and ch
 
 **Where you choose one.** There are two places, and they do the same thing:
 
-- **In Narrative Zoom**, while the novel has no beat sheet. The **Zoom** tab (and the **Board** tab) says "This novel has no beat sheet. Frameworks are lenses you choose, never requirements. Your story works without one."
-  1. Open the dropdown beside that message. It lists the five built-in sheets, then any of your own methods that have beats.
-  2. Click **Use This Beat Sheet**.
+- **In Narrative Zoom**, while the novel has no beat sheet. The **Zoom** tab (and the **Board** tab) says "Choose a method to shape this book, make your own, or work with no plan at all."
+  1. Open the dropdown beside that message. It lists the built-in methods (Save the Cat, The Hero's Journey, Story Circle, Seven-Point Structure, Three-Act Structure, McKee's Five Parts, Kishōtenketsu, Romancing the Beat and Freytag's Pyramid), then any of your own methods that have beats.
+  2. Click **Use This Method**. To build your own instead, click **Set Your Own**, which opens My Methods.
   3. The beats appear at once: on the Zoom page, on the Board, and on the Story Strip at the top of the window.
 - **In Novel Setup** (open **Settings**, then **Open Novel Setup**), on its page **5 My Storytelling Toolkit**. Tick a beat sheet, such as **Save the Cat (Brody for Novels)**. If the novel had none, a message says it "is now the beat sheet for this novel". Your own methods that have beats are listed here too, marked *yours*.
 
@@ -173,7 +186,7 @@ Hold the mouse over a beat, and a small label gives its name and what is there, 
 ### Story Strip: When It Looks Wrong but Is Working
 
 - **No pink pin.** No scene has been opened in the Writing Room yet, or the open scene's card is not decided on a beat (it only might go there, or the scene has no card).
-- **The strip shows only "Chapter 1".** Your novel has no beat sheet yet. Choose one as [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel) explains, and the acts and beats appear.
+- **The strip shows only "Chapter 1".** Your novel has no beat sheet yet. Choose one as [Choosing a Method for a Novel](#choosing-a-method-for-a-novel) explains, and the acts and beats appear.
 - **The strip is empty.** The novel has no chapters and no beat sheet yet.
 - **The strip disappeared.** A writing sprint is running, or the Writing Room's **Focus** is on. Both hide everything but the page, and the strip comes back when they end.
 

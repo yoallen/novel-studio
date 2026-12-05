@@ -69,6 +69,44 @@ export const MCKEE_FIVE: StructBeat[] = [
   s('resolution', 5, 'Resolution', 'III', 'span', [0.95, 1], 'Whatever follows the climax: the change spreading through the hero\'s world, and a moment for the reader to feel it.', { moment: 'ending' }),
 ];
 
+/** Kishōtenketsu: the four-part shape of classical Chinese and Japanese poetry and story. Its turn is a
+ *  surprise or a new angle, not a fight: a story can move without conflict at its center. */
+export const KISHOTENKETSU: StructBeat[] = [
+  s('ki', 1, 'Ki: Introduction', 'I', 'span', [0, 0.25], 'Meet the people and the world as they are. Nothing needs to be wrong yet; the reader simply settles in.', { moment: 'opening' }),
+  s('sho', 2, 'Shō: Development', 'IIA', 'span', [0.25, 0.5], 'The same world, deepened. What was introduced grows richer and closer, so the reader knows it well enough to feel the turn.', { moment: 'fun' }),
+  s('ten', 3, 'Ten: Twist', 'IIB', 'point', [0.5, 0.75], 'Something new and unexpected arrives, often from somewhere unrelated, and casts everything before it in a different light. A surprise, not necessarily a conflict.', { moment: 'midpoint', test: 'Does it change how the reader sees the first two parts?' }),
+  s('ketsu', 4, 'Ketsu: Reconciliation', 'III', 'span', [0.75, 1], 'The twist and the world are brought together into a new understanding. The reader sees the whole picture at last.', { moment: 'ending' }),
+];
+
+/** Romancing the Beat: a romance shaped as four phases of the love story itself. Taught in Mosaic & Ink's own
+ *  words, after Gwen Hayes's book of the same name; this program is not affiliated with her. */
+export const ROMANCING_THE_BEAT: StructBeat[] = [
+  s('setup_hero_one', 1, 'Introduce the First Lead', 'I', 'span', [0, 0.06], 'The first of the pair in their own life, with the wound or lack that love will have to reach.', { moment: 'opening' }),
+  s('setup_hero_two', 2, 'Introduce the Second Lead', 'I', 'span', [0.06, 0.1], 'The second of the pair, just as whole and just as incomplete.'),
+  s('meet', 3, 'The Meet', 'I', 'point', [0.1, 0.12], 'They meet, and something sparks, whether attraction, friction or both.', { moment: 'inciting' }),
+  s('no_way', 4, 'No Way', 'I', 'span', [0.12, 0.2], 'Every reason this could never work, said aloud or held close.', { moment: 'debate' }),
+  s('adhesion', 5, 'Adhesion', 'IIA', 'point', [0.2, 0.25], 'Something keeps them together: a job, a trip, a secret, a bet. They cannot simply walk away.', { moment: 'threshold' }),
+  s('falling', 6, 'Falling in Love', 'IIA', 'span', [0.25, 0.5], 'Inklings of desire grow into something deeper. Each sees the other more truly, and likes it more than they meant to.', { moment: 'fun' }),
+  s('midpoint_of_love', 7, 'The Midpoint of Love', 'IIB', 'point', [0.5, 0.5], 'A moment of real intimacy, emotional or physical. For a while, it seems this could work.', { moment: 'midpoint' }),
+  s('doubt', 8, 'Inklings of Doubt', 'IIB', 'span', [0.5, 0.65], 'The old wound stirs. Fear returns as reasons, and both begin to hold back.'),
+  s('retreat', 9, 'Retreat and Shields Up', 'IIB', 'span', [0.65, 0.75], 'Each protects themselves the way they always have, and the distance grows.'),
+  s('break_up', 10, 'The Breakup', 'IIB', 'point', [0.75, 0.8], 'They part, or the relationship breaks, because the wound won over love.', { moment: 'lowest' }),
+  s('dark_night', 11, 'The Dark Night', 'III', 'span', [0.8, 0.85], 'Alone with what they lost, each faces the truth about themselves.', { moment: 'third' }),
+  s('grand_gesture', 12, 'Fighting for Love: The Grand Gesture', 'III', 'span', [0.85, 0.95], 'One or both risks everything to show the change is real. Love is chosen, out loud.', { moment: 'climax' }),
+  s('whole', 13, 'What Whole Looks Like', 'III', 'span', [0.95, 1], 'The pair together, healed enough to love well. The reader gets to rest in it.', { moment: 'ending' }),
+];
+
+/** Freytag's Pyramid: Gustav Freytag's 1863 shape of a drama, rising to a peak in the middle and falling to the end. */
+export const FREYTAG: StructBeat[] = [
+  s('exposition', 1, 'Exposition', 'I', 'span', [0, 0.12], 'The setting, the people and what they want, before the trouble starts.', { moment: 'opening' }),
+  s('exciting_force', 2, 'Inciting Moment', 'I', 'point', [0.12, 0.15], 'The event that sets the struggle going.', { moment: 'inciting' }),
+  s('rising_action', 3, 'Rising Action', 'IIA', 'span', [0.15, 0.45], 'Complications pile up and the tension climbs toward the peak.', { moment: 'fun' }),
+  s('climax_freytag', 4, 'Climax', 'IIB', 'point', [0.45, 0.55], 'The peak of the pyramid, at the middle: the turning point where the hero\'s fortunes change for good or ill.', { moment: 'midpoint', test: 'In Freytag the peak is the turn in the middle, not the final battle.' }),
+  s('falling_action', 5, 'Falling Action', 'IIB', 'span', [0.55, 0.85], 'The consequences of the turn unfold, and the end comes into view.', { moment: 'third' }),
+  s('final_suspense', 6, 'Moment of Final Suspense', 'III', 'point', [0.85, 0.9], 'One last doubt about how it will end.', { moment: 'climax' }),
+  s('denouement', 7, 'Dénouement', 'III', 'span', [0.9, 1], 'The knot untied: the catastrophe of a tragedy, or the resolution of a happier story.', { moment: 'ending' }),
+];
+
 /** Save the Cat beats mapped to the same moments, for translation between frameworks. */
 export const SAVE_THE_CAT_MOMENTS: Record<string, string> = {
   opening_image: 'opening', catalyst: 'inciting', debate: 'debate', break_into_two: 'threshold', fun_and_games: 'fun', midpoint: 'midpoint',
@@ -77,8 +115,10 @@ export const SAVE_THE_CAT_MOMENTS: Record<string, string> = {
 
 export const STRUCTURE_NAMES: Record<string, string> = {
   save_the_cat: 'Save the Cat', heros_journey: "The Hero's Journey", story_circle: 'Story Circle', seven_point: 'Seven-Point Structure', three_act: 'Three-Act Structure', mckee_five: "McKee's Five Parts",
+  kishotenketsu: 'Kishōtenketsu', romancing_the_beat: 'Romancing the Beat', freytag: "Freytag's Pyramid",
 };
 
 export const OTHER_STRUCTURES: Record<string, StructBeat[]> = {
   heros_journey: HEROS_JOURNEY, story_circle: STORY_CIRCLE, seven_point: SEVEN_POINT, three_act: THREE_ACT, mckee_five: MCKEE_FIVE,
+  kishotenketsu: KISHOTENKETSU, romancing_the_beat: ROMANCING_THE_BEAT, freytag: FREYTAG,
 };

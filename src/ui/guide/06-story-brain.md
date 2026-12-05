@@ -71,7 +71,7 @@ Other kinds join this part of the list on their own, as soon as your book has a 
 
 | Kind | When it shows up here |
 | --- | --- |
-| **Beats** | When your book has a beat sheet. A **beat** is one turning point the story must reach, and a **beat sheet** is a writing method's list of them in order (Save the Cat, for example, has fifteen). Where to choose one: [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel). |
+| **Beats** | When your book has a beat sheet. A **beat** is one turning point the story must reach, and a **beat sheet** is a writing method's list of them in order (Save the Cat, for example, has fifteen). Where to choose one: [Choosing a Method for a Novel](#choosing-a-method-for-a-novel). |
 | **Notes** | When notes came in from your planning documents, or you made one. |
 | **Story World** | When your book has its Story World record, the one record that holds decisions about the whole book. See [The Story World Record: The Heart of the Book](#the-story-world-record-the-heart-of-the-book). |
 | **Secret Operations** | When anyone in your book has a hidden move. See [Secret Operations and Hidden Moves](#secret-operations-and-hidden-moves). |
@@ -170,7 +170,7 @@ The new record's page opens right away, ready for you.
 
 **The common mistake** is waiting until you know enough. You don't need to know anything but the name. A record with one line is still findable, and it can be connected to scenes.
 
-**Adding a beat here.** On the Beats page, under the add box, a note says that a beat you add here joins the Board after the last beat, and that to change the beat sheet itself you use **My Methods**, with an **Open My Methods** link. **My Methods** is the screen where you build methods of your own, including their beats; it is where you change the beats of a beat sheet you made yourself. Choosing which beat sheet your novel uses, or switching to another, happens in Novel Setup or Narrative Zoom, as [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel) explains. Add a beat here only for a one-off turn in this book.
+**Adding a beat here.** On the Beats page, under the add box, a note says that a beat you add here joins the Board after the last beat, and that to change the beat sheet itself you use **My Methods**, with an **Open My Methods** link. **My Methods** is the screen where you build methods of your own, including their beats; it is where you change the beats of a beat sheet you made yourself. Choosing which beat sheet your novel uses, or switching to another, happens in Novel Setup or Narrative Zoom, as [Choosing a Method for a Novel](#choosing-a-method-for-a-novel) explains. Add a beat here only for a one-off turn in this book.
 
 **Example.** While drafting the harbor chapter, Marisol's writer realizes the ferry pilot will matter later. She clicks **Characters**, types "Tomás the ferry pilot" in the box, and clicks **Add Character**. That's all. Three weeks later she connects him to the storm scene.
 
@@ -1423,7 +1423,7 @@ When you open a scene card in Narrative Zoom instead of here, one or two pages c
 
 When you open a beat in Narrative Zoom instead of here, two pages come first, **About This Beat** and **Scenes Here**, and these pages follow them, numbered after them. See [Zoom: A Beat Page](#zoom-a-beat-page).
 
-The Beats list explains when some beats have smaller steps inside them. At the bottom of a beat is **Remove This Beat From the Novel** instead of Delete (see [Delete at the Bottom of a Record](#delete-at-the-bottom-of-a-record)). To choose or change the beat sheet itself, see [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel).
+The Beats list explains when some beats have smaller steps inside them. At the bottom of a beat is **Remove This Beat From the Novel** instead of Delete (see [Delete at the Bottom of a Record](#delete-at-the-bottom-of-a-record)). To choose or change the beat sheet itself, see [Choosing a Method for a Novel](#choosing-a-method-for-a-novel).
 
 ### Event and Reveal Records
 

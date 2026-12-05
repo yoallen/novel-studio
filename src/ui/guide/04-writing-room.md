@@ -497,7 +497,7 @@ While the door is closed (a setting that stops Story Canon judging your draft un
 
 **What it is.** **I'm Stuck** opens a box that offers one small thing to do, so the empty page becomes a single sentence.
 
-**What it shows.** If your book has a beat sheet (a writing method's list of beats, in order; where to choose one is in [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel)), the box shows one beat:
+**What it shows.** If your book has a beat sheet (a writing method's list of beats, in order; where to choose one is in [Choosing a Method for a Novel](#choosing-a-method-for-a-novel)), the box shows one beat:
 
 - A line at the top: *Read only this beat. Do not look at the others.* If the open scene sits at this beat, the line starts by saying so. The point is to shrink the problem to one beat.
 - The beat's number and name, such as **4. Catalyst**.

@@ -97,7 +97,7 @@ export function NarrativeZoom({ ctx, request }: { ctx: Ctx; request: ZoomRequest
   );
 }
 
-const SHEETS: [string, string][] = [['save_the_cat', 'Save the Cat (Brody for Novels)'], ['heros_journey', "The Hero's Journey"], ['story_circle', 'Story Circle'], ['seven_point', 'Seven-Point Structure'], ['three_act', 'Three-Act Structure'], ['mckee_five', "McKee's Five Parts"]];
+const SHEETS: [string, string][] = [['save_the_cat', 'Save the Cat (Brody for Novels)'], ['heros_journey', "The Hero's Journey"], ['story_circle', 'Story Circle'], ['seven_point', 'Seven-Point Structure'], ['three_act', 'Three-Act Structure'], ['mckee_five', "McKee's Five Parts"], ['kishotenketsu', 'Kishōtenketsu'], ['romancing_the_beat', 'Romancing the Beat'], ['freytag', "Freytag's Pyramid"]];
 function NoBeats({ ctx, refresh }: { ctx: Ctx; refresh: () => void }) {
   const [pick, setPick] = useState('save_the_cat');
   const [mine, setMine] = useState<[string, string][]>([]);
@@ -109,13 +109,14 @@ function NoBeats({ ctx, refresh }: { ctx: Ctx; refresh: () => void }) {
   }
   return (
     <div className="notice">
-      <p style={{ marginTop: 0 }}>This novel has no beat sheet. Frameworks are lenses you choose, never requirements. Your story works without one.</p>
+      <p style={{ marginTop: 0 }}>Choose a method to shape this book, make your own, or work with no plan at all. Every method is a guide you choose, never a requirement. Its <strong>beats</strong> are its milestones: the turns the method expects your story to reach. (In a scene, a beat means something smaller: one action and its reaction. The guide teaches both.)</p>
       <div className="row">
         <select aria-label="Beat Sheet" value={pick} onChange={(e) => setPick(e.target.value)} style={{ width: 'auto' }}>
           {[...SHEETS, ...mine].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
-        <button className="btn" onClick={() => void use()}>Use This Beat Sheet</button>
-        <span className="small muted">You can change it later in Novel setup.</span>
+        <button className="btn" onClick={() => void use()}>Use This Method</button>
+        <button className="btn link" onClick={() => ctx.go('methods')}>Set Your Own</button>
+        <span className="small muted">You can change it later in Novel Setup.</span>
       </div>
     </div>
   );

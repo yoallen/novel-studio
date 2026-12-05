@@ -399,7 +399,7 @@ When two or more beat sheets are ticked, a line appears at the bottom of the too
 
 Beside it, **Offer my placed scenes on the matching beats** (ticked at first) means: when you switch beat sheets, scene cards you had placed are offered on the matching beats of the new sheet as suggestions, waiting for you to decide. A message says so when it happens.
 
-**Where a beat sheet is chosen.** This page is where you choose and change your beat sheets. There is one shortcut: in a novel with no beat sheet yet, Narrative Zoom offers a menu to pick one on the spot (see [Choosing a Beat Sheet for a Novel](#choosing-a-beat-sheet-for-a-novel)). To change your beat sheet later, or add another, come back to this page.
+**Where a beat sheet is chosen.** This page is where you choose and change your beat sheets. There is one shortcut: in a novel with no beat sheet yet, Narrative Zoom offers a menu to pick one on the spot (see [Choosing a Method for a Novel](#choosing-a-method-for-a-novel)). To change your beat sheet later, or add another, come back to this page.
 
 ### Novel Setup: What Your Choices Switch On
 
