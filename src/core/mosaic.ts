@@ -33,6 +33,9 @@ export function mosaicOf(store: Store, ms: Manuscript, projectId: string, opts: 
        AND s.status IN ('established','developing','proposed') ORDER BY s.made_at, s.id`,
   ).all(projectId) as { id: string; status: string; made_at: string; kind: string; title: string; eid: string }[];
   for (const r of st) pieces.push({ id: r.id, kind: KIND_OF[r.kind] ?? 'idea', title: r.title, elementId: r.eid, sceneId: null, at: r.made_at, ink: r.status === 'established' });
+  // A scene idea is a piece too: set when it is becoming a scene, resting loose while she is still deciding.
+  const ideas = db.prepare(`SELECT id, title, state, created_at FROM elements WHERE project_id = ? AND kind = 'scene_idea' AND deleted_at IS NULL AND state != 'set_aside'`).all(projectId) as { id: string; title: string; state: string; created_at: string }[];
+  for (const i of ideas) pieces.push({ id: `idea:${i.id}`, kind: 'scene', title: i.title, elementId: i.id, sceneId: null, at: i.created_at, ink: i.state === 'becoming' });
   // A scene with words on the page is a piece of the book itself.
   const scenes = db.prepare(
     `SELECT s.id, s.title, s.status, s.word_count, s.created_at, s.updated_at, s.chapter_id, c.title AS ctitle FROM scenes s JOIN chapters c ON c.id = s.chapter_id

@@ -243,7 +243,12 @@ export const BEAT_BOARD_FIELDS: Record<string, string[]> = {
   midpoint: ['polarity'], all_is_lost: ['polarity', 'whiff_of_death'], break_into_three: ['need'], final_image: ['final_change'],
 };
 
+const SCENE_IDEA: FieldDef[] = [
+  f('The idea', 'spark', 'The Idea', { prompt: 'A line or a paragraph: the moment, the image, the question. No fields to fill, no place to choose.' }),
+];
+
 const SCENE_PLAN: FieldDef[] = [
+  f('The scene', 'idea', 'The Idea It Grew From', { prompt: 'The scene idea this card began as, in your words.' }),
   f('The scene', 'purpose', 'What This Scene Must Do'),
   f('The scene', 'objective', "The Viewpoint Character's Objective"),
   f('The scene', 'conflict', 'The Conflict', { prompt: 'Who is up against whom: the players, what each wants, what is in the way, and who wins.' }),
@@ -440,6 +445,7 @@ export const TEMPLATES: Record<string, FieldDef[]> = {
   payoff: CLUE,
   line: LINE,
   beat: BEAT,
+  scene_idea: SCENE_IDEA,
   scene_plan: SCENE_PLAN,
   storyworld: STORYWORLD,
   hidden_move: HIDDEN_MOVE,
@@ -497,6 +503,7 @@ export const KIND_LABELS: Record<string, { label: string; plural: string }> = {
   act: { label: 'Act', plural: 'Acts' },
   sequence: { label: 'Sequence', plural: 'Sequences' },
   beat: { label: 'Beat', plural: 'Beats' },
+  scene_idea: { label: 'Scene Idea', plural: 'Scene Ideas' },
   scene_plan: { label: 'Scene Card', plural: 'Scene Cards' },
   storyworld: { label: 'Story World', plural: 'Story World' },
   hidden_move: { label: 'Hidden Move', plural: 'Secret Operations' },

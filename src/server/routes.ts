@@ -1,3 +1,4 @@
+import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
@@ -404,6 +405,15 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
     return svc.progress.progress(pid, { tz });
   });
+  // Scene Ideas: before they are plans, each with its purpose.
+  const ideas = new SceneIdeas(store, brain);
+  app.get('/api/projects/:id/scene-ideas', async (req) => { const pid = params(req, P).id; brain.project(pid); return { ideas: ideas.list(pid), purposes: PURPOSES }; });
+  app.post('/api/projects/:id/scene-ideas', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ text: z.string().max(20_000), purpose: z.enum(['becoming', 'brainstorming', 'undecided', 'set_aside']).optional() }));
+    return ideas.add(pid, b.text, b.purpose);
+  });
+  app.post('/api/scene-ideas/:id/card', async (req) => ideas.toCard(params(req, P).id));
   // The Scratch Pad: dated pages to think on beside the manuscript.
   app.get('/api/projects/:id/pad', async (req) => { const pid = params(req, P).id; brain.project(pid); return pad.list(pid); });
   app.post('/api/projects/:id/pad', async (req) => {

@@ -46,6 +46,9 @@ export const ARCHIVE_TABLES: { table: string; scope: string }[] = [
   { table: 'pad_entries', scope: 'project_id = :p' },
 ];
 
+/** Sections added after archives were first made: an older archive simply has none. */
+const ADDED_LATER = new Set(['pad_entries']);
+
 /** Columns holding ids of other rows, remapped when importing as a copy. */
 const REF_COLUMNS = new Set([
   'id', 'project_id', 'source_id', 'excerpt_id', 'element_id', 'parent_id', 'from_id', 'to_id', 'chapter_id',
@@ -108,7 +111,7 @@ function validateArchive(store: Store, a: unknown): { archive: Archive; problems
   if (!archive.tables || typeof archive.tables !== 'object') throw new ValidationError('The archive is missing its contents.');
   for (const { table } of ARCHIVE_TABLES) {
     const rows = archive.tables[table];
-    if (!Array.isArray(rows)) { problems.push(`Missing section: ${table}`); continue; }
+    if (!Array.isArray(rows)) { if (!ADDED_LATER.has(table)) problems.push(`Missing section: ${table}`); continue; }
     if (archive.checksums?.[table] !== sha(canonical(rows))) problems.push(`The ${table} section does not match its checksum. The file may be damaged or edited.`);
     const known = new Set((store.db.prepare(`PRAGMA table_info(${table})`).all() as Row[]).map((c) => c.name as string));
     for (const r of rows) for (const k of Object.keys(r)) if (!known.has(k)) { problems.push(`Unknown column ${table}.${k}`); break; }

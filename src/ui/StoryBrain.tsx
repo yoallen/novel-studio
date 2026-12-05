@@ -1,3 +1,4 @@
+import { SceneIdeas } from './SceneIdeas';
 import { tagWord } from '../core/labels';
 import { KIND_LABELS } from '../core/templates';
 import { HAS_AI, HAS_CONVERSATIONS, EDITION_ID } from '../edition';
@@ -18,10 +19,11 @@ import { PageOffersList } from './PageOffers';
 
 // The Story Brain: one trusted place where the story lives (R-A-043). Kinds on the left, the chosen
 // record in the middle. Questions and ideas keep their own spaces (R-A-047 to R-A-050).
-const MAIN = ['character', 'relationship', 'location', 'event', 'clue', 'object', 'storyline', 'theme', 'motif', 'line', 'song', 'scene_plan'];
+const MAIN = ['character', 'relationship', 'location', 'event', 'clue', 'object', 'storyline', 'theme', 'motif', 'line', 'song', 'scene_idea', 'scene_plan'];
 /** One line under a kind's heading where the kind lives partly somewhere else or needs a word of context. */
 const KIND_NOTE: Record<string, string> = {
-  scene_plan: 'Scene cards live on the Board in Narrative Zoom, placed on their beats. Each one also has a record here, with everything you know about it.',
+  scene_idea: 'Write as many scene ideas as you like, before they are plans. Each one says where it is headed: Becoming a Scene, Brainstorming, Undecided or Set Aside. When one is ready, make it a scene card.',
+  scene_plan: 'Every scene card grows from a scene idea. Scene cards live on the Board in Narrative Zoom, placed on their beats. Each one also has a record here, with everything you know about it.',
   act: "Your book's acts come from its beat sheet and show in Narrative Zoom. An act record here holds notes of your own about one act.",
   sequence: 'A sequence is a run of scenes that works as one movement, such as a chase or a wedding day. Records here hold your notes about them.',
   hidden_move: 'A hidden move is something a character does in secret, offstage, that the reader does not see yet. Only you see these. They also show in Narrative Zoom, under Who knows what, in story order.',
@@ -161,13 +163,13 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
               return subs.length > 0 ? <p className="kind-note">{all.length - subs.length} beats, plus {subs.length} smaller step{subs.length === 1 ? '' : 's'} inside them (the steps of {[...new Set(subs.map((x) => els.find((p) => p.id === x.parent_id)?.title))].join(' and ')}). The count beside Beats includes both; the Board shows the {all.length - subs.length} beats.</p> : null;
             })()}
             <KindTeach kind={sel.key} label={kindLabel(sel.key)?.plural ?? sel.key} helpAnchor={slug(`${kindLabel(sel.key)?.plural ?? sel.key}: every field`)} />
-            <KindList els={els.filter((e) => e.kind === sel.key)} all={els} summaries={summaries} onOpen={(id) => setSel({ kind: 'element', id })} />
-            {!(sel.key === 'storyworld' && count('storyworld') > 0) && (
+            {sel.key === 'scene_idea' ? <SceneIdeas ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} /> : <KindList els={els.filter((e) => e.kind === sel.key)} all={els} summaries={summaries} onOpen={(id) => setSel({ kind: 'element', id })} />}
+            {!(sel.key === 'storyworld' && count('storyworld') > 0) && sel.key !== 'scene_idea' && (
             <form className="row" onSubmit={addElement} style={{ marginTop: '1.5rem' }}>
               <input type="text" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="A name is enough to start" aria-label={`New ${kindLabel(sel.key)?.label ?? 'item'}`} style={{ maxWidth: 360 }} />
               <button className="btn" type="submit">Add {kindLabel(sel.key)?.label ?? 'Item'}</button>
             </form>)}
-            {!(sel.key === 'storyworld' && count('storyworld') > 0) && (
+            {!(sel.key === 'storyworld' && count('storyworld') > 0) && sel.key !== 'scene_idea' && (
               <div className="bring-row">
                 <button className="btn small" disabled={others.length === 0} aria-describedby={others.length === 0 ? 'bring-none' : undefined} onClick={() => setBringing(true)}>Bring From Another Novel</button>
                 {others.length === 0 && <span id="bring-none" className="small muted"> There is no other novel on your shelf to bring from yet.</span>}

@@ -13,7 +13,7 @@ import { Store, Row, IdRow, withFields, NotFoundError, ValidationError, Conflict
 export const ELEMENT_KINDS = [
   'character', 'relationship', 'storyline', 'act', 'beat', 'sequence', 'scene_plan', 'event',
   'location', 'object', 'clue', 'reveal', 'payoff', 'theme', 'value', 'motif', 'rule', 'research',
-  'question', 'idea', 'thought', 'note', 'arc', 'guardrail', 'line', 'storyworld', 'hidden_move', 'set_piece', 'song', 'interview',
+  'question', 'idea', 'thought', 'note', 'arc', 'guardrail', 'line', 'storyworld', 'hidden_move', 'set_piece', 'song', 'interview', 'scene_idea',
   'being', 'magic', 'culture', 'faction', 'belief', 'language', 'source', 'document', 'era',
 ] as const;
 export type ElementKind = (typeof ELEMENT_KINDS)[number];
@@ -25,6 +25,8 @@ export const LIFECYCLE: Partial<Record<ElementKind, string[]>> = {
   question: ['open', 'answered', 'not_relevant'],
   idea: ['considering', 'adopted', 'set_aside'],
   thought: ['inbox', 'filed'],
+  // Every scene idea carries its plan: on its way to a card and a scene, or purposely something else.
+  scene_idea: ['undecided', 'becoming', 'brainstorming', 'set_aside'],
 };
 
 export const RELATIONS = [
@@ -203,6 +205,11 @@ export class Brain {
     const state = input.state ?? (LIFECYCLE[kind]?.[0] ?? '');
     if (LIFECYCLE[kind] && !LIFECYCLE[kind]!.includes(state)) throw new ValidationError(`Invalid state for ${kind}`);
     if (input.parentId) this.element(input.parentId, projectId);
+    // No scene card without a scene idea: a card made any other way grows from an idea made of its own words.
+    if (kind === 'scene_plan' && !input.attrs?.fromIdea) {
+      const idea = this.createElement(projectId, { kind: 'scene_idea', title, body: input.body ?? '', state: 'becoming' }, actor);
+      input = { ...input, attrs: { ...(input.attrs ?? {}), fromIdea: idea.id } };
+    }
     return this.store.batch({ projectId, actor, reason: `Add ${kind} "${title}"` }, (w) =>
       w.insert('elements', { project_id: projectId, kind, title, body: input.body ?? '', state, parent_id: input.parentId ?? null, sort_key: input.sortKey ?? Date.now(), attrs_json: JSON.stringify(input.attrs ?? {}), reserved: input.reserved ?? null }));
   }
