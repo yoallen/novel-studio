@@ -277,7 +277,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
         </aside>
       )}
       <div className="pagewrap">
-        <div className="row" style={{ justifyContent: 'flex-end', padding: '0.5rem 1rem 0' }}>
+        <div className="row page-tools">
           {!quiet && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide Scene Plan' : 'Show Scene Plan'}</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}

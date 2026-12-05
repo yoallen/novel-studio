@@ -1,0 +1,35 @@
+import { test, expect, Page } from '@playwright/test';
+import { open, newNovel, editor, waitSaved } from './helpers';
+
+// A contact sheet of every main screen, day and night, for the aesthetic check before a release.
+// Runs only when SHOT_DIR is set.
+const nav = (p: Page) => p.getByRole('navigation', { name: 'Views' });
+const shot = async (p: Page, name: string) => { await p.waitForTimeout(350); await p.screenshot({ path: `${process.env.SHOT_DIR}/${name}.png` }); };
+
+test('contact sheet', async ({ page }) => {
+  test.skip(!process.env.SHOT_DIR, 'only for the aesthetic check');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await open(page);
+  await shot(page, '00-library-empty');
+  await newNovel(page, 'The Keeper of Gull Point');
+  await page.getByRole('button', { name: 'Write' }).first().click();
+  await editor(page).click();
+  await page.keyboard.type('The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her, one for each year the light had gone dark.');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Below her, the harbor kept its secrets. The empty boat had come in on the tide, and no one in Gull Point would say whose it was.');
+  await waitSaved(page);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const s = scheme === 'dark' ? '-night' : '';
+    await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
+    await expect(editor(page)).toBeVisible();
+    await shot(page, `01-writing-room${s}`);
+    for (const [name, file] of [['Where was I', '02-where-was-i'], ['Story Brain', '03-story-brain'], ['Narrative Zoom', '04-narrative-zoom'], ['Settings', '05-settings'], ['Help', '06-help']] as const) {
+      const b = nav(page).getByRole('button', { name: new RegExp(`^${name}`, 'i') });
+      if (await b.count()) { await b.first().click(); await shot(page, `${file}${s}`); }
+    }
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Library', exact: true }).first().click();
+  await shot(page, '07-library');
+});

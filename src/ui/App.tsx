@@ -260,7 +260,7 @@ export function App() {
       <nav aria-label="Views" className="thumbs">
         <span className="and views-name" aria-hidden="true">Views</span>
         {PRIMARY.map(tab)}
-        <span className="and" aria-hidden="true">and</span>
+        <span className="and" aria-hidden="true" />
         <div className="minor">{SECONDARY.map(tab)}</div>
       </nav>
       {sprint && !sprintEnd && (
