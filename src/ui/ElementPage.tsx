@@ -1,4 +1,4 @@
-import { sceneTurn } from '../core/turn';
+import { sceneTurn, chargeOf } from '../core/turn';
 import { tagWord } from '../core/labels';
 import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
@@ -222,6 +222,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           <input className="record-title grow" aria-label="Name" defaultValue={el.title} onBlur={(e) => { if (e.target.value.trim() && e.target.value !== el.title) void act(api.patch(`/api/elements/${el.id}`, { title: e.target.value })); }} />
         </div>
       )}
+      {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
       {el.kind === 'hidden_move' && (
         <label className="row small record-between">Whose move is this?
           <select value={el.parent_id ?? ''} onChange={(e) => void act(api.patch(`/api/elements/${el.id}`, { parentId: e.target.value || null }))} style={{ width: 'auto' }}>
@@ -760,5 +761,39 @@ function TurnTeach({ value }: { value: (field: string) => string }) {
       <p className="turn-teach-q">What if {stake ? <>{stake.replace(/[.!?]+$/, '').replace(/^./, (c) => c.toLowerCase())}</> : 'the stake'} stood somewhere new by the end?</p>
       <p className="small">This scene opens at <strong>{start}</strong> and ends at <strong>{end}</strong>. Robert McKee teaches that a scene turns when the value at stake changes charge: a + that ends -, or a - that ends +. A scene that ends where it began can still be doing real work, such as a breath before a storm. If you want it to turn, ask what your viewpoint character loses or gains here.</p>
     </aside>
+  );
+}
+
+/** A scene card's face: the scene at a glance, like a real index card. Its job, whose goal, what stands in the
+ *  way, what is at stake and how it turns, with the idea it grew from and where it lives in the book. */
+function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; onOpen: (id: string) => void; value: (field: string) => { text: string; decided: boolean } }) {
+  const [place, setPlace] = useState<any>(null);
+  useEffect(() => { api.get(`/api/elements/${cardId}/card-place`).then(setPlace).catch(() => setPlace(null)); }, [cardId]);
+  const row = (label: string, field: string) => { const v = value(field); return (
+    <div className="face-row"><dt>{label}</dt><dd className={v.text ? (v.decided ? 'decided' : 'pencil') : 'empty'}>{v.text || 'Not written yet'}</dd></div>); };
+  const start = value('value_start').text, end = value('value_end').text, stake = value('stake').text;
+  const charge = (t: string) => { const c = chargeOf(t); return c ? <span className={c === '+' ? 'plus' : 'minus'} aria-label={c === '+' ? 'plus' : 'minus'}>{c === '+' ? '+' : '\u2212'}</span> : null; };
+  const words = (t: string) => t.replace(/\s*[,;:]?\s*\(?\s*([+\-\u2212\u2013]|plus|minus|positive|negative)\s*\)?\s*$/i, '');
+  return (
+    <section className="card-face" aria-label="The Scene at a Glance">
+      <p className="face-ladder">
+        {place?.idea && <>Grew from the idea <button className="btn link small" onClick={() => onOpen(place.idea.id)}>{place.idea.title}</button>. </>}
+        {place?.scene ? <>Written in {place.scene.chapter}, as <button className="btn link small" onClick={() => ctx.openScene(place.scene.id)}>{place.scene.title}</button>.</>
+          : place?.beat ? <>Placed on {place.beat.name}. Not written yet.</>
+          : <>Not placed in the book yet. <button className="btn link small" onClick={() => ctx.go('zoom')}>Give It a Place</button></>}
+      </p>
+      <dl className="face-grid">
+        {row('What This Scene Must Do', 'purpose')}
+        {row("The Viewpoint Character's Objective", 'objective')}
+        {row('The Conflict', 'conflict')}
+        {row('Where', 'location')}
+      </dl>
+      <div className="face-stake"><span className="sh">What's at Stake in This Scene</span><span className={stake ? 'sv' : 'sv empty'}>{stake || 'Not written yet'}</span></div>
+      <div className="face-turn">
+        <div><span className="tl">Opening Value</span><span className="tv">{start ? <>{words(start)} {charge(start)}</> : <span className="empty">Not written yet</span>}</span></div>
+        <span className="arrow" aria-hidden="true" />
+        <div><span className="tl">Ending Value</span><span className="tv">{end ? <>{words(end)} {charge(end)}</> : <span className="empty">Not written yet</span>}</span></div>
+      </div>
+    </section>
   );
 }

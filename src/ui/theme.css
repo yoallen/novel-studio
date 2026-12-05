@@ -1296,3 +1296,25 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .idea-purpose .btn.link { text-decoration: none; color: var(--muted); }
 .idea-purpose .btn.link[aria-pressed='true'] { color: var(--struct); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yours); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .idea-card { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--muted); }
+/* ---------- The scene card face: an index card, with a ruby rule like the red line on a real one ---------- */
+.card-face { position: relative; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.25rem 1.75rem 1.5rem; margin: 0.75rem 0 2rem; max-width: 820px; }
+.card-face::before { content: ''; position: absolute; left: 1.75rem; right: 1.75rem; top: 3.1rem; height: 1.5px; background: var(--yours); opacity: .6; }
+.face-ladder { margin: 0 0 1.4rem; font-size: 0.9375rem; color: var(--muted); }
+.face-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.5rem; margin: 0; }
+.face-row dt { font-weight: 700; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.2rem; }
+.face-row dd { margin: 0; font-family: var(--book); font-size: 1.125rem; line-height: 1.4; }
+.face-row dd.decided { color: var(--st-decided); }
+.face-row dd.pencil { color: var(--pencil); font-style: italic; }
+.face-row dd.empty, .card-face .empty { color: var(--muted); font-family: var(--ui); font-size: 0.9375rem; font-style: normal; }
+.face-stake { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.face-stake .sh { font-family: var(--book); font-style: italic; font-size: 1.1875rem; color: var(--struct); }
+.face-stake .sv { font-family: var(--book); font-size: 1.1875rem; }
+.face-turn { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; align-items: center; gap: 1rem; margin-top: 0.9rem; }
+.face-turn > div { display: flex; flex-direction: column; }
+.face-turn .tl { font-weight: 700; font-size: 0.875rem; color: var(--muted); }
+.face-turn .tv { font-family: var(--book); font-size: 1.25rem; }
+.face-turn .arrow { height: 2px; background: linear-gradient(90deg, var(--jewel-emerald), var(--yours)); border-radius: 2px; position: relative; }
+.face-turn .arrow::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--yours); }
+.face-turn .plus { color: var(--jewel-emerald); font-weight: 700; }
+.face-turn .minus { color: var(--yours-text); font-weight: 700; }
+@media (max-width: 760px) { .face-grid { grid-template-columns: 1fr; } }

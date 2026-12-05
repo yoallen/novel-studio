@@ -507,6 +507,17 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/structure-questions', async (req) => structure.questions(params(req, P).id, query(req, z.object({ profile: z.string().max(60).optional() })).profile));
   app.post('/api/projects/:id/cards', async (req) => structure.addCard(params(req, P).id, body(req, z.object({ title: z.string().min(1).max(300), beatId: id.nullable().optional(), mode: z.enum(['decide', 'candidate']).optional() }))));
   app.post('/api/elements/:id/place', async (req) => { const b = body(req, z.object({ beatId: id, mode: z.enum(['decide', 'candidate']).optional() })); return structure.place(params(req, P).id, b.beatId, b.mode); });
+  // Where a scene card stands: its idea, the beat it is placed on, and the scene written from it.
+  app.get('/api/elements/:id/card-place', async (req) => {
+    const el = brain.element(params(req, P).id);
+    if (el.kind !== 'scene_plan') throw new NotFoundError('scene card');
+    let a: any = {}; try { a = JSON.parse(String((el as any).attrs_json ?? '{}')); } catch { /* none */ }
+    const idea = a.fromIdea ? store.db.prepare("SELECT id, title FROM elements WHERE id=? AND deleted_at IS NULL").get(a.fromIdea) as any : null;
+    const beatId = structure.placements(el.id as string).decided?.beatId ?? null;
+    const beat = beatId ? store.db.prepare("SELECT id, title FROM elements WHERE id=? AND deleted_at IS NULL").get(beatId) as any : null;
+    const sc = store.db.prepare('SELECT s.id, s.title, s.word_count, c.title AS chapter FROM scenes s JOIN chapters c ON c.id = s.chapter_id WHERE s.plan_element_id=? AND s.deleted_at IS NULL').get(el.id) as any;
+    return { idea: idea ?? null, beat: beat ? { id: beat.id, name: beat.title } : null, scene: sc ? { id: sc.id, title: sc.title, words: sc.word_count, chapter: sc.chapter } : null };
+  });
   app.post('/api/elements/:id/write-scene', async (req) => {
     const planId = params(req, P).id;
     const el = brain.element(planId);
