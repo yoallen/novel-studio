@@ -8,7 +8,7 @@ The aesthetic: a writer's study. Cream paper, purple cloth, Caslon (body and dis
 
 Names and labels (hers): anything with an official name in Story Canon, a name the guide uses for it, shows that name on screen, labeled where it is. The guide and the screen always use the same words.
 
-The design system is docs/design/style-guide.html (draft, for her approval): once approved, screens use only its colors, sizes, spacing, lift and controls, and nothing on its Never list. Her bar: as good as Ollie Pro or a premium Elementor theme, never the generic AI default.
+The design system is docs/design/system (tokens.json, README.md, components), mirrored from her Mosaic & Ink Design System artifact (draft, for her approval; docs/design/style-guide.html is the earlier draft): once approved, screens use only its colors, sizes, spacing, lift and controls, and nothing on its Never list. Her bar: as good as Ollie Pro or a premium Elementor theme, never the generic AI default.
 
 Check by looking at real screenshots (SHOT_DIR with the e2e specs), including hard cases, not only by tests.
 

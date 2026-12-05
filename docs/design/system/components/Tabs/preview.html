@@ -1,0 +1,9 @@
+<!-- @dsCard group="Navigation" height=90 subtitle="Click a tab: the line slides" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Just+Another+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap"><style>html,body{margin:0}body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--font-ui);padding:24px 28px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.tabs{position:relative;display:flex;gap:var(--space-6);border-bottom:1.5px solid var(--edge);max-width:560px}
+.tabs button{all:unset;cursor:pointer;padding:0 0 var(--space-3);font:700 17px/1.2 var(--font-ui);color:var(--ink-quiet);transition:color var(--time-quick) var(--ease-page)}
+.tabs button[aria-selected=true]{color:var(--heading)}
+.tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.line{position:absolute;bottom:-1.5px;height:3px;background:var(--yours);transition:left var(--time-turn) var(--ease-page),width var(--time-turn) var(--ease-page)}
+</style></head><body><div class="tabs" role="tablist"><button role="tab" aria-selected="true">The Plan</button><button role="tab" aria-selected="false">About It</button><button role="tab" aria-selected="false">Notes</button><span class="line"></span></div>
+<script>{const t=document.querySelector('.tabs'),l=t.querySelector('.line'),bs=[...t.querySelectorAll('button')];const put=b=>{l.style.left=b.offsetLeft+'px';l.style.width=b.offsetWidth+'px'};bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));put(b)}));document.fonts.ready.then(()=>put(t.querySelector('[aria-selected=true]')));put(bs[0]);}</script></body></html>

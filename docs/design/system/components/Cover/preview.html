@@ -1,0 +1,60 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mosaic &amp; Ink</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Libre+Caslon+Display&display=swap">
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-ui);overflow:hidden}
+.cover{position:relative;height:288px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+.art svg{display:block;width:480px;height:288px}
+.cloth{fill:var(--heading)}.garnet{fill:var(--tessera-garnet)}.lapis{fill:var(--tessera-lapis)}.malachite{fill:var(--tessera-malachite)}.gold{fill:var(--tessera-gold)}
+.slab{rx:var(--radius-sheet)}.tile{rx:var(--radius-control)}
+.words{position:absolute;left:var(--space-7);bottom:var(--space-6);max-width:440px}
+.name{margin:0;font-family:var(--font-display);font-weight:400;font-size:96px;line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.tag{margin:var(--space-3) 0 0 4px;font-size:14px;line-height:20px;color:var(--ink-quiet)}
+</style></head><body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      heading 160x248 slab bled off the top (the cloth purple by day, its light lavender at night so it never vanishes) plus 30 tessera tiles in garnet, lapis, malachite, gold and cloth; about a third of 960x288
+  arrangement one tall cloth slab with a mosaic field beside it, the field thinning toward the slab so the ground breathes between
+  pattern     tiles, because the brand is a mosaic: many small pieces that become one picture; some tiles merged two wide
+  scales      tiles space-6 square at a space-6 plus space-2 pitch; slab corners radius-sheet, tiles radius-control
+-->
+<rect class="cloth slab" x="16" y="-16" width="160" height="248"/>
+<rect class="garnet tile" x="272" y="24" width="32" height="32"/>
+<rect class="cloth tile" x="352" y="24" width="72" height="32"/>
+<rect class="cloth tile" x="232" y="64" width="32" height="32"/>
+<rect class="garnet tile" x="272" y="64" width="32" height="32"/>
+<rect class="cloth tile" x="312" y="64" width="32" height="32"/>
+<rect class="gold tile" x="352" y="64" width="72" height="32"/>
+<rect class="cloth tile" x="432" y="64" width="32" height="32"/>
+<rect class="malachite tile" x="192" y="104" width="32" height="32"/>
+<rect class="cloth tile" x="232" y="104" width="32" height="32"/>
+<rect class="lapis tile" x="272" y="104" width="72" height="32"/>
+<rect class="lapis tile" x="352" y="104" width="32" height="32"/>
+<rect class="garnet tile" x="392" y="104" width="32" height="32"/>
+<rect class="gold tile" x="432" y="104" width="32" height="32"/>
+<rect class="gold tile" x="192" y="144" width="32" height="32"/>
+<rect class="gold tile" x="232" y="144" width="32" height="32"/>
+<rect class="lapis tile" x="272" y="144" width="32" height="32"/>
+<rect class="cloth tile" x="312" y="144" width="32" height="32"/>
+<rect class="malachite tile" x="352" y="144" width="32" height="32"/>
+<rect class="garnet tile" x="392" y="144" width="72" height="32"/>
+<rect class="lapis tile" x="232" y="184" width="32" height="32"/>
+<rect class="garnet tile" x="272" y="184" width="32" height="32"/>
+<rect class="malachite tile" x="312" y="184" width="32" height="32"/>
+<rect class="gold tile" x="352" y="184" width="32" height="32"/>
+<rect class="garnet tile" x="392" y="184" width="32" height="32"/>
+<rect class="garnet tile" x="432" y="184" width="32" height="32"/>
+<rect class="cloth tile" x="232" y="224" width="32" height="32"/>
+<rect class="malachite tile" x="272" y="224" width="32" height="32"/>
+<rect class="malachite tile" x="312" y="224" width="72" height="32"/>
+<rect class="lapis tile" x="392" y="224" width="32" height="32"/>
+<rect class="lapis tile" x="432" y="224" width="32" height="32"/>
+</svg>
+</div>
+<div class="words"><h1 class="name">Mosaic &amp;<br>Ink</h1><p class="tag">. . . until the book is finished.</p></div>
+</div>
+</body></html>

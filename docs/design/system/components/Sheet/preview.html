@@ -1,0 +1,11 @@
+<!-- @dsCard group="Surfaces" height=260 subtitle="Ground, lifted, held; the page rises" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Just+Another+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap"><style>html,body{margin:0}body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--font-ui);padding:24px 28px}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);align-items:start}
+.s{border-radius:var(--radius-sheet);padding:var(--space-5);min-height:150px}
+.s h3{font:700 20px/1.2 var(--font-book);color:var(--heading);margin:0 0 var(--space-2)}
+.s p{margin:0;font-size:14px;color:var(--ink-quiet)}
+.g{background:var(--ground-deep)}
+.l{background:var(--sheet);box-shadow:var(--shadow-lift)}
+.h{background:var(--sheet);box-shadow:var(--shadow-held);animation:rise var(--time-turn) var(--ease-page) both .2s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style></head><body><div class="row"><div class="s g"><h3>Ground Deep</h3><p>A side column or band. A change of ground, never a box.</p></div><div class="s l"><h3>Lifted</h3><p>Cards, panels, the selected scene. No outline needed.</p></div><div class="s h"><h3>Held</h3><p>The page while you write, and windows over everything. It rises into place.</p></div></div></body></html>

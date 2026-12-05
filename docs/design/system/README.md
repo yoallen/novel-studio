@@ -1,0 +1,65 @@
+Mosaic & Ink is a writer's study for planning, writing and finishing a novel. Many small pieces become one picture when you step back, the way notes and scraps become one story; ink is the writing that stays. Every screen is built from this system and nothing else. The bar is a finished, deliberate product, as polished as a premium theme or a well-made app a person lives in for hours. Never the generic default.
+
+## Voice
+
+- Write to an excited new writer, warmly and plainly. Say what something is and does; never what it is not, never a workaround.
+- Chicago title case for every name, heading, button and tab: `Return to Writing`, `What This Scene Must Do`.
+- Things with an official name show that name on screen, labeled where it is, and the guide uses the same words.
+- Clock times always carry a.m. or p.m.: `6:55 a.m.`
+- No em dashes. No borrowed AI phrasing ("unlock", "seamless", "robust", "in this space").
+- The coach speaks in questions and what-ifs, never in verdicts: `What if she doesn't climb the stairs?`
+
+## Color
+
+Each color has one job; use it for that job only.
+
+- Screens sit on `ground`. Separate areas by changing ground (`ground` to `ground-deep`), never by drawing a box around them.
+- Anything read or typed on is a `sheet`, lifted with `shadow-lift` (cards, panels) or `shadow-held` (the page while writing, windows over everything). A lifted sheet needs no outline.
+- Text is `ink`. Labels and notes are `ink-quiet`. Nothing lighter carries words.
+- Headings, screen names and the current place are `heading`.
+- The window's cover is `cloth`, with names on it in `cloth-ink`.
+- One main action per screen: a filled `action` button with `on-action` text and `shadow-action`.
+- `yours` marks what belongs to the writer and the current choice: underlines, dashes, the selected tab's line. When a yours word must be read, use `yours-text`.
+- Status is `decided` (ink) or `pencil` (thinking), always with its shape and its word (see StatusMark).
+- The tessera colors (`tessera-garnet`, `tessera-lapis`, `tessera-malachite`, `tessera-gold`) are the mosaic: the cover, Book Design's inks, illustrations. Never status, never text.
+
+## Type
+
+- `display` names a screen. `poster` sets the book's own title as the picture, once per screen at most, where the book itself is the subject (Where Was I?, Book Design).
+- `title` heads sections and panels (Binder, Scene Plan) in `heading`. `lead` is one italic line under a screen's name.
+- `body` is all program text at 17px. `small` (14px, bold) is for labels; nothing is smaller.
+- `manuscript` is the writer's own words, on `sheet`.
+- `coach` is the coach's pen, in `coach` ink, only when the coach is showing the writer something. Never a label, heading or button.
+- Scale contrast is the point: a screen uses a large name, a clear title, then body. Never many sizes close together.
+
+## Space, Lift and Corners
+
+- One scale: `space-1` to `space-8`. Breathe: `space-8` above a screen's name, `space-7` between sections, `space-5` inside panels.
+- Corners: `radius-control` for buttons and fields, `radius-sheet` for sheets, `radius-none` for tabs and rules.
+- Lift comes from `shadow-lift` and `shadow-held` only. No other shadows, no glows.
+
+## Movement
+
+The program is calm but alive. Movement always answers the writer or shows what changed; it is never decoration, and all of it stops under reduced motion.
+
+- A sheet rises into place when it opens: 8px up and from transparent, over `time-turn` with `ease-page`.
+- A list lights as you move through it: the row under the pointer or keyboard is `ink`, the rest settle to `ink-quiet`, over `time-quick` (see LitList).
+- A tab's `yours` line slides to the chosen tab over `time-turn`.
+- The coach's note writes itself in once, left to right, over `time-pen` (see CoachNote).
+- Buttons sink 1px when pressed.
+
+## What Mosaic & Ink Never Does
+
+- Thin outlines drawn around things to separate them; boxes inside boxes.
+- Grain, noise or fake paper texture.
+- Faded, washed-out tints over whole areas; gray text lighter than `ink-quiet`.
+- Text smaller than 14px.
+- More than one main action on a screen.
+- Color as the only signal.
+- Rounded pill shapes for lists or tabs.
+- The pen on a label, heading or button.
+- A generic default where a choice was never made: a color, size, shadow or corner not in this system.
+
+## Iconography
+
+No icon set is chosen yet. Until one is, actions are words. The brand mark (a lyre with roses, set in a jewel-tone mosaic, with an M&I monogram) is being drawn by the brand's designer; until it arrives, the name is set in `display` type.
