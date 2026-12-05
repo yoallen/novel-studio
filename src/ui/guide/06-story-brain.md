@@ -1935,3 +1935,34 @@ These words describe two characters set side by side. You meet them when you rea
 **Why it matters.** None of these is wrong, but you should know which you have. Two characters you meant as foils who turn out to be doubles will feel repetitive on the page. Doubles you chose on purpose can show the reader the road the hero did not take.
 
 **Example.** Marisol and Ana are foils: one fears being left, the other fears staying. Cyrus and Marisol are closer to mirrors: both have carried the night Eli drowned alone for twelve years, and they choose differently about what to do with it.
+
+## Scene Ideas
+
+**What it is.** **Scene Ideas** is a kind in the Story Brain for every scene you can see before you plan it: a moment, an image, a question. Write as many as you like. Each idea says where it is headed:
+
+| Where It's Headed | What it means |
+| --- | --- |
+| **Becoming a Scene** | You mean to write it. When you are ready, **Make a Scene Card** turns it into a card. |
+| **Brainstorming** | You are playing with it on purpose, to see where it goes. |
+| **Undecided** | You haven't chosen yet. New ideas start here. |
+| **Set Aside** | Kept, not used for now. |
+
+**Every scene card grows from a scene idea.** When you make a card from an idea, the card keeps the idea's words under **The Idea It Grew From** and remembers where it came from. A card made any other way (on the Board, from the Scene Plan) gets an idea of its own words, marked Becoming a Scene, so nothing is ever a card with no reason to be there.
+
+**How to add one.** Open **Story Brain**, click **Scene Ideas**, write the idea in **A New Scene Idea**, and click **Keep This Idea**. Use the words above the list (**All Ideas**, **Becoming a Scene**, **Brainstorming**, **Undecided**, **Set Aside**) to see one group at a time.
+
+**Why it helps.** Ideas arrive before plans do. Keeping them, each with its purpose, means none are lost and none sit around without a reason.
+
+**The common mistake** is making every idea a card at once. An idea can stay an idea for as long as you need.
+
+**Example.** You write *The lamp room at midnight, and someone is already there.* It starts as Undecided. A week later you know it belongs in Act Two, mark it **Becoming a Scene**, and click **Make a Scene Card**.
+
+## The Scene Card's Face
+
+**What it is.** Open any scene card and the top of its record is its face, like a real index card with a ruby rule across it. It shows the scene at a glance: **What This Scene Must Do**, **The Viewpoint Character's Objective**, **The Conflict**, **Where**, then **What's at Stake in This Scene**, and the turn from **Opening Value** to **Ending Value**, with each charge in color (+ in emerald, − in ruby). Words you have decided are in ink blue; words still in pencil are slanted gray; a blank says *Not written yet*.
+
+Above the face, one line says where the card stands: the idea it grew from, and either *Not placed in the book yet* with **Give It a Place**, the beat it is placed on, or the chapter it is written in. The card's pages below hold every detail.
+
+**Why it helps.** You see what the scene is for without scrolling through every field.
+
+**Example.** *The Empty Boat*: Grew from the idea *The empty boat comes in on the tide*. Placed on Catalyst. Not written yet.

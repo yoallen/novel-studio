@@ -425,3 +425,25 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 **The common mistake** is reading the empty squares as work you owe. They are room, not a quota. A book can be finished with half the head filled, and a big book simply makes its tiles smaller.
 
 **Example.** You spend an evening on Marisol: what she wants, what she fears, why she climbs to the lamp room. You set three of those in ink and leave one in pencil. Tomorrow, Where Was I? says *Your mosaic grew by 4 pieces today*, and in The Living Mosaic three ruby tiles sit at the edge of the mind, with one loose ruby tile resting beside them, waiting for you to decide.
+
+## The Stakes, Scene by Scene
+
+**What it is.** Under the numbers in **The Living Mosaic** is **The Stakes, Scene by Scene**: every scene card's **What's at Stake in This Scene**, in story order, with its Opening Value and Ending Value under it. A card with no stake yet says *No stake named yet*.
+
+**Why it helps.** One card shows one scene's stake. Read in order, the stakes show patterns no single card can: several scenes in a row on nearly the same stake, a stretch where nothing is at stake, or stakes that grow as the book goes on.
+
+**The common mistake** is reading a repeated stake as a mistake. A run of scenes on one stake can be a deliberate siege. The list only shows you the pattern; you decide what it means.
+
+**Example.** You read down the list and see five scenes in a row at stake: *Marisol keeping her job*. You decide the fourth should risk something bigger, and change its stake to *Marisol keeping her father's trust*.
+
+## How Did Today Feel?
+
+**What it is.** When the coach is on<!--ai-->, or the Sounding Board<!--/ai-->, closing the program after a real session (some words written, or ten minutes or more) asks **How Did Today Feel?** Choose a word (**Wonderful**, **Good**, **Steady**, **Hard** or **Stuck**), tell it in your own words, or both, then click **Tell the Coach**.
+
+**What happens next.** The coach answers what you actually said, in a sentence or two: what the session held, and a little about writing that fits. Your answer and the coach's reply are kept in your Scratch Pad, dated, so the pad becomes a journal of how the book felt to write. Click **Close** when you are ready, or **Close Without Answering** to skip it.
+
+**Why it helps.** Ending a session on what went right, or naming what was hard, makes it easier to come back tomorrow.
+
+**The common mistake** is feeling you must answer. It is a question, not a task. Skip it any day you like.
+
+**Example.** You choose **Hard** and type *so tired tonight*. The coach says how many words you put on the page, then: *Tired writing still counts. Rest is part of the work, and tomorrow's page will be easier to start because today's is there.*

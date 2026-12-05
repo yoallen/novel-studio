@@ -917,3 +917,26 @@ If your novel has no beat sheet, **I'm Stuck** opens as **Start Here** instead: 
 ## The Continuity Checks Bar
 
 The second row of tabs in Narrative Zoom, labeled *Continuity Checks*, holds the checks that look across your whole book for problems: **Timelines**, **Viewpoint**, **Who Knows What**, **Setups and Payoffs**, **Storylines**, **Cast**, **Pacing**, **Reader Response**, **Soundtrack**, **Names** and **Story Review**. They read what you've placed and connected in this chapter (cards on beats, story times, values, connections) and ask questions, never give orders. Each one has its own section in [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks).
+
+## Grow Your Story: Step by Step
+
+**What it is.** **Grow Your Story** (in the smaller names under Views) is a way of growing a novel from one sentence to a whole book, after Randy Ingermanson's Snowflake Method, taught in Story Canon's own words. Story Canon is not affiliated with him. It has ten steps, listed down the left. Each step teaches what to write, why it helps, the common mistake and an example, then gives you the place to write it.
+
+**Where each step lands.** Every step's words go where they belong, in pencil until you decide them:
+
+| Step | Lands in |
+| --- | --- |
+| 1 One Sentence, 2 One Paragraph | The One Sentence and The One Paragraph in the Story World |
+| 3 The Characters, in Brief | Each character's record: storyline, goal, ambition, conflict, epiphany |
+| 4 One Page, 6 The Longer Synopsis | The One-Page Synopsis and The Longer Synopsis in the Story World |
+| 5 Their Own Stories | Each character's record: The Story as They Tell It |
+| 7 Full Character Charts | Each character's full record in the Story Brain |
+| 8 The Scene List | Scene Ideas, each marked Becoming a Scene |
+| 9 Each Scene, Described | Each scene card's What This Scene Must Do |
+| 10 The First Draft | The Writing Room |
+
+**Going back is part of it.** A later step often changes an earlier one. Click any step to return to it; your words are there, and changing them keeps the earlier wording in history.
+
+**Why it helps.** It turns the big question, what is this book, into ten small ones, and everything you write feeds the rest of the program.
+
+**The common mistake** is treating it as a form to finish before writing. Stop at any step and draft; come back when you need to.

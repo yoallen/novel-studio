@@ -160,6 +160,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [The Story Brain](#the-story-brain) | Everything you know about your story, including characters and how they change. |
 | [Narrative Zoom](#narrative-zoom) | The shape of your plot, from the whole book down to one scene. |
 | [The Living Mosaic](#the-living-mosaic) | Your story taking shape, piece by piece. |
+| [Grow Your Story](#grow-your-story-step-by-step) | Grow a novel from one sentence to a whole book, step by step. |
 | [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
 | [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding Things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |

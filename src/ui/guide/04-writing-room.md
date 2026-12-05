@@ -780,3 +780,20 @@ If the same scene is open in two Story Canon windows and you type in both, the s
 | A card you already wrote is still in Planned, Not Written Yet | Its page was made with **Add Scene**, so they are not joined. Use **Is This Scene on Your Plan?** on page **1 The Plan** of the scene plan |
 | A note for later isn't in the Left for Later list yet | The list reads the saved scene. Pause a moment, or leave the scene, and it appears |
 | No Return to Writing ribbon | You are in the Writing Room already, no scene is open, or there is no writing to return to yet |
+
+## The Scratch Pad
+
+**What it is.** The **Scratch Pad** is a lined page to think on, beside your manuscript and never in it. Open it with **Scratch Pad** in the row of tools above the page. Each entry is dated, so the pad doubles as a writing journal. Nothing you write there counts as manuscript words, and nothing in it takes a status.
+
+**How to use it.**
+
+1. Click **Scratch Pad** above the page. It opens on the right, where the Scene Plan usually sits.
+2. Click **New Entry**. A page dated today opens; start typing. It saves itself as you go.
+3. To send something to the Story Brain, select the words, then right-click (or press **Ctrl+Shift+A**). **Add to Story Brain** offers a new character, a place or object, a field on a record you already have, or a question or an idea.
+4. **Lines Off** hides the ruled lines if you prefer a plain page; **Lines On** brings them back.
+
+**Why it helps.** Drafting raises questions you need to think through without breaking into the story itself. The pad keeps that thinking close, and out of your word count.
+
+**The common mistake** is using Capture for long thinking. Capture is a slip for one quick thought, filed as a thought, question or idea. The pad is for working something out.
+
+**Example.** Mid-scene, you are not sure why Cyrus lies about the boat. You open the Scratch Pad and write it out for ten minutes. The answer arrives: he owes the boat's owner money. You select that line and add it to Cyrus's record, then go back to the page.
