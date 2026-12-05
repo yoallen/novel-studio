@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic Mockup</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{--ground:#f6f4f0;--sheet:#fff;--ink:#1a1a1a;--ink-quiet:#4a4352;--heading:#522875;--yours:#b3124e;--decided:#1f4e9c;
+--display:'Libre Caslon Display',Georgia,serif;--book:'Libre Caslon Text',Georgia,serif;--ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+--lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22)}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--ui);width:1440px;height:1000px;overflow:hidden;position:relative}
+canvas{position:absolute;left:0;top:0}
+header{position:absolute;left:96px;top:72px;width:1240px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.tally{margin:28px 0 0;font:400 20px/1.6 var(--book);color:var(--ink)}
+.more{display:inline-block;margin-top:14px;font:17px/1.4 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--yours);text-underline-offset:5px;text-decoration-thickness:2px}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:240px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+.cap{position:absolute;text-align:center;width:420px}
+.cap b{display:block;font:400 21px/1.3 var(--book);color:var(--ink)}
+.cap span{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.sheet-h{position:absolute;left:96px;font:700 26px/1.2 var(--book);color:var(--heading)}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search),MODE=Q.get('mode')||'page';
+const W=1440,H=MODE==='sheet'?1560:1000,dpr=window.devicePixelRatio||1,cv=document.getElementById('c');
+document.body.style.height=H+'px';
+cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+const x=cv.getContext('2d');x.scale(dpr,dpr);
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let R=seed('x');
+const J={ruby:'#b3124e',sapphire:'#1f4e9c',emerald:'#1e6b4f',amethyst:'#522875',gold:'#b8862b'};
+const rgb=h=>{const a=parseInt(h.slice(1),16);return[a>>16,a>>8&255,a&255]};
+const css=(c,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')},${a})`;
+const shade=(c,t)=>c.map(v=>t>0?v+(255-v)*t:v*(1+t));
+function polyPath(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.closePath();}
+function grow(p,d){const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);return p.map(q=>{const dx=q[0]-c[0],dy=q[1]-c[1],m=Math.hypot(dx,dy)||1;return[q[0]+dx/m*d,q[1]+dy/m*d]})}
+function glass(p,hex,opt={}){
+  const base=shade(rgb(hex),(R()-.5)*.14+(opt.lift||0));
+  const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);
+  const span=Math.max(...p.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));
+  const ang=-2.4+(R()-.5)*1.6,gx=Math.cos(ang)*span,gy=Math.sin(ang)*span;
+  x.save();polyPath(p);x.clip();
+  const g=x.createLinearGradient(c[0]+gx,c[1]+gy,c[0]-gx,c[1]-gy);
+  g.addColorStop(0,css(shade(base,opt.gold?.42:.2)));g.addColorStop(.45,css(base));g.addColorStop(1,css(shade(base,-.32)));
+  x.fillStyle=g;x.fillRect(c[0]-span-2,c[1]-span-2,span*2+4,span*2+4);
+  const nm=span>8?4:1;for(let i=0;i<nm;i++){const r=span*(.25+R()*.45);const m=x.createRadialGradient(c[0]+(R()-.5)*span*1.4,c[1]+(R()-.5)*span*1.4,0,c[0],c[1],r);
+    m.addColorStop(0,css(shade(base,(R()-.45)*.3),.5));m.addColorStop(1,css(base,0));x.fillStyle=m;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);}
+  const gl=x.createRadialGradient(c[0]+gx*.55,c[1]+gy*.55,0,c[0]+gx*.55,c[1]+gy*.55,span*(opt.gold?.9:.6));
+  gl.addColorStop(0,`rgba(255,255,255,${opt.gold?.55:.3})`);gl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);
+  x.restore();polyPath(p);x.strokeStyle=css(shade(base,-.45),.55);x.lineWidth=.6;x.stroke();}
+function cut(q,j){let p=q.map(v=>[v[0]+(R()-.5)*j,v[1]+(R()-.5)*j]);
+  if(R()<.25){const i=Math.floor(R()*4),a=p[i],n=p[(i+1)%4],pr=p[(i+3)%4],t=.22+R()*.18;p.splice(i,1,[a[0]+(pr[0]-a[0])*t,a[1]+(pr[1]-a[1])*t],[a[0]+(n[0]-a[0])*t,a[1]+(n[1]-a[1])*t]);}return p;}
+
+const MOTIFS={"long-sweep": {"name": "Long Sweep", "d": "M100 184 C75 190 48 174 48 145 C48 110 86 89 122 69 C151 53 163 36 151 25 C141 15 125 22 127 36 C117 29 119 15 132 10 C155 1 179 20 174 47 C168 83 127 101 105 126 C87 145 88 169 100 184 Z"}, "short-curl": {"name": "Short Curl", "d": "M100 184 C65 190 38 163 39 128 C40 93 66 65 100 54 C130 44 161 54 168 76 C175 97 160 115 142 111 C130 109 125 99 129 92 C133 103 146 103 151 94 C159 79 141 68 124 73 C100 80 88 100 94 121 C99 139 121 151 121 165 C121 177 111 183 100 184 Z"}, "s-curve": {"name": "S Curve", "d": "M100 184 C72 191 44 175 45 149 C46 117 79 99 113 86 C146 73 164 54 151 34 C142 20 121 21 116 37 C111 23 122 11 138 12 C165 13 181 35 174 60 C166 91 130 105 100 118 C72 130 63 147 75 163 C84 176 104 176 111 165 C118 154 110 145 102 149 C109 137 126 143 130 156 C136 173 118 184 100 184 Z"}, "double-curl": {"name": "Double Curl", "d": "M100 184 C74 190 53 176 55 150 C57 126 80 107 88 86 C95 67 84 53 70 55 C56 57 53 70 62 77 C46 76 39 60 49 47 C63 30 90 35 102 53 C111 67 109 82 102 95 C126 82 153 63 151 42 C150 27 135 21 125 32 C126 15 145 9 159 19 C183 37 176 67 154 89 C135 108 104 126 95 147 C89 161 91 175 100 184 Z"}, "wide-fan": {"name": "Wide Fan", "d": "M100 184 C61 190 35 170 27 143 C19 116 31 89 51 72 C44 93 48 111 60 119 C51 83 66 48 91 32 C81 55 84 77 98 91 C103 56 123 23 150 17 C169 13 183 26 179 42 C174 29 158 28 150 41 C135 64 148 97 131 132 C122 153 108 169 100 184 Z"}, "slender-feather": {"name": "Slender Feather", "d": "M100 184 C83 188 70 174 73 153 C78 117 114 93 133 65 C145 47 147 30 136 24 C127 19 117 25 119 35 C109 27 114 15 126 11 C146 4 163 20 161 43 C158 78 130 105 111 136 C99 155 96 173 100 184 Z"}, "tight-spiral": {"name": "Tight Spiral", "d": "M100 184 C65 188 30 163 24 124 C17 80 41 36 82 23 C126 8 174 33 181 76 C188 114 163 143 130 145 C100 147 77 126 81 100 C84 80 102 68 119 74 C135 79 139 95 128 105 C120 112 108 107 107 98 C113 104 122 99 120 91 C117 82 104 85 100 94 C91 113 110 130 130 125 C157 119 166 93 155 69 C143 43 110 36 84 49 C51 65 43 102 55 131 C64 153 83 170 100 184 Z"}, "broad-wave": {"name": "Broad Wave", "d": "M100 184 C68 190 31 178 19 153 C5 124 22 88 55 75 C83 64 107 82 131 82 C151 82 169 66 162 48 C157 35 142 33 134 44 C134 27 151 20 165 28 C187 40 190 68 175 90 C154 120 121 123 91 112 C66 103 44 116 44 136 C44 155 69 173 100 184 Z"}};
+const kinds=['ruby','sapphire','emerald','amethyst'];
+const TAU=Math.PI*2,ROW=10,AX=100,AY=184;
+const IDS=Object.keys(MOTIFS);
+const BASE={};for(const id of IDS)BASE[id]=new Path2D(MOTIFS[id].d);
+
+// sample points inside each motif, in its own 200 by 200 space, for spacing the composition
+const SAMPLES={},AREA={};
+{const c=document.createElement('canvas');c.width=200;c.height=200;const g=c.getContext('2d');
+ for(const id of IDS){g.clearRect(0,0,200,200);g.fillStyle='#000';g.fill(BASE[id]);const a=g.getImageData(0,0,200,200).data;const pts=[];let n=0;
+  for(let y=0;y<200;y++)for(let xx=0;xx<200;xx++)if(a[(y*200+xx)*4+3]>128){n++;if(xx%3===0&&y%3===0)pts.push([xx-AX,y-AY]);}
+  SAMPLES[id]=pts;AREA[id]=n;}}
+
+function xf(m,lx,ly){const X=(m.mir?-lx:lx)*m.s,Y=ly*m.s;return[m.x+X*Math.cos(m.rot)-Y*Math.sin(m.rot),m.y+X*Math.sin(m.rot)+Y*Math.cos(m.rot)];}
+function worldPath(m){const M=new DOMMatrix().translate(m.x,m.y).rotate(m.rot*180/Math.PI).scale(m.mir?-m.s:m.s,m.s).translate(-AX,-AY);const p=new Path2D();p.addPath(BASE[m.id],M);return p;}
+
+// Fill one placed motif with tiles: rows run parallel to its outline (the mosaicist's flow), fine tips stay gold.
+function tileMotif(m,RL){
+  const pts=SAMPLES[m.id].map(([a,b])=>xf(m,a,b));const pad=4;
+  const x0=Math.floor(Math.min(...pts.map(p=>p[0]))-m.s*4-pad),y0=Math.floor(Math.min(...pts.map(p=>p[1]))-m.s*4-pad);
+  const w=Math.ceil(Math.max(...pts.map(p=>p[0]))+m.s*4+pad-x0),h=Math.ceil(Math.max(...pts.map(p=>p[1]))+m.s*4+pad-y0);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.translate(-x0,-y0);g.fillStyle='#000';g.fill(worldPath(m));
+  const a=g.getImageData(0,0,w,h).data;const N=w*h,D=new Float32Array(N);
+  for(let i=0;i<N;i++)D[i]=a[i*4+3]>128?1e6:0;
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=y*w+xx;if(!D[i])continue;let v=D[i];if(xx>0)v=Math.min(v,D[i-1]+1);if(y>0){v=Math.min(v,D[i-w]+1);if(xx>0)v=Math.min(v,D[i-w-1]+1.414);if(xx<w-1)v=Math.min(v,D[i-w+1]+1.414);}D[i]=v;}
+  for(let y=h-1;y>=0;y--)for(let xx=w-1;xx>=0;xx--){const i=y*w+xx;if(!D[i])continue;let v=D[i];if(xx<w-1)v=Math.min(v,D[i+1]+1);if(y<h-1){v=Math.min(v,D[i+w]+1);if(xx<w-1)v=Math.min(v,D[i+w+1]+1.414);if(xx>0)v=Math.min(v,D[i+w-1]+1.414);}D[i]=v;}
+  const dAt=(px,py)=>{const X=px-x0,Y=py-y0;const i=Math.floor(X),j=Math.floor(Y);if(i<1||j<1||i>=w-2||j>=h-2)return 0;const fx=X-i,fy=Y-j,k=j*w+i;
+    return D[k]*(1-fx)*(1-fy)+D[k+1]*fx*(1-fy)+D[k+w]*(1-fx)*fy+D[k+w+1]*fx*fy;};
+  const gAt=(px,py)=>{const gx=dAt(px+1,py)-dAt(px-1,py),gy=dAt(px,py+1)-dAt(px,py-1),m2=Math.hypot(gx,gy)||1;return[gx/m2,gy/m2];};
+  const claim=new Uint8Array(N);const isClaimed=(px,py)=>{const i=Math.floor(px-x0),j=Math.floor(py-y0);return i<0||j<0||i>=w||j>=h||claim[j*w+i];};
+  const doClaim=(q,r)=>{const cx=q.reduce((s,p)=>s+p[0],0)/q.length,cy=q.reduce((s,p)=>s+p[1],0)/q.length;
+    for(let j=Math.floor(cy-r);j<=cy+r;j++)for(let i=Math.floor(cx-r);i<=cx+r;i++){const I=i-x0,J=j-y0;if(I>=0&&J>=0&&I<w&&J<h&&Math.hypot(i-cx,j-cy)<=r)claim[J*w+I]=1;}};
+  const hh=ROW*.43,tiles=[];let maxD=0;for(let i=0;i<N;i++)if(D[i]>maxD)maxD=D[i];
+  const quad=(p,q)=>{const n1=gAt(p[0],p[1]),n2=gAt(q[0],q[1]);return[[p[0]-n1[0]*hh,p[1]-n1[1]*hh],[p[0]+n1[0]*hh,p[1]+n1[1]*hh],[q[0]+n2[0]*hh,q[1]+n2[1]*hh],[q[0]-n2[0]*hh,q[1]-n2[1]*hh]];};
+  for(let k=0;(k+.5)*ROW<=maxD+.01;k++){const ck=(k+.5)*ROW;
+    for(let y=0;y<h;y+=2)for(let xx=0;xx<w;xx+=2){const i=y*w+xx;if(Math.abs(D[i]-ck)>.7||claim[i])continue;
+      let p=[xx+x0,y+y0],prevT=null;const seed=p;
+      for(let step=0;step<400;step++){const gr=gAt(p[0],p[1]);let t=[-gr[1],gr[0]];if(prevT&&t[0]*prevT[0]+t[1]*prevT[1]<0)t=[-t[0],-t[1]];
+        const L=ROW*(1+RL()*.45);let q=[p[0]+t[0]*L,p[1]+t[1]*L];
+        for(let it=0;it<3;it++){const g2=gAt(q[0],q[1]);const d=dAt(q[0],q[1]);q=[q[0]+g2[0]*(ck-d),q[1]+g2[1]*(ck-d)];}
+        if(Math.abs(dAt(q[0],q[1])-ck)>ROW*.3||Math.hypot(q[0]-p[0],q[1]-p[1])<ROW*.6)break;
+        const mid=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(isClaimed(mid[0],mid[1]))break;
+        const tq=quad(p,q);tiles.push(tq);doClaim(tq,ROW*.5);prevT=t;p=q;if(step>2&&Math.hypot(p[0]-seed[0],p[1]-seed[1])<ROW*.7)break;}}}
+  // the spine between rows: short pieces wherever there is room
+  for(let y=0;y<h;y+=2)for(let xx=0;xx<w;xx+=2){const i=y*w+xx;if(D[i]<hh+.5||claim[i])continue;const p=[xx+x0,y+y0];const gr=gAt(p[0],p[1]),t=[-gr[1],gr[0]],L=ROW*.45;
+    const A=[p[0]-t[0]*L,p[1]-t[1]*L],B=[p[0]+t[0]*L,p[1]+t[1]*L];if(isClaimed(A[0],A[1])||isClaimed(B[0],B[1])||dAt(A[0],A[1])<hh*.8||dAt(B[0],B[1])<hh*.8)continue;
+    const tq=quad(A,B);tiles.push(tq);doClaim(tq,ROW*.5);}
+  // oldest at the base, newest toward the curl
+  const base=[m.x,m.y];tiles.forEach(q=>{q.c=q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);q.o=Math.hypot(q.c[0]-base[0],q.c[1]-base[1]);});
+  const area=q=>Math.abs(q.reduce((s,p,i)=>{const n=q[(i+1)%q.length];return s+p[0]*n[1]-n[0]*p[1]},0))/2;
+  const keep=tiles.filter(q=>area(q)>ROW*ROW*.38);keep.sort((p,q)=>p.o-q.o);return keep;}
+
+// tiles per motif at scale 1, measured once
+const PER={};
+function calibrate(){for(const id of IDS){PER[id]=tileMotif({id,x:300,y:300,rot:0,s:1,mir:false},seed('cal')).length;}}
+
+// Grow a book: each working session becomes one motif, sized to hold exactly that session's pieces,
+// set where it fits closest to the work already there, all flowing one way like feathers in flight.
+function growBook(book,N,profile){
+  const RB=seed(book);const sessions=[];let left=N;const avg=Math.max(5,14+Math.sqrt(N)*1.1);
+  while(left>0){const n=Math.min(left,Math.max(5,Math.round(avg*(.55+RB()*.9))));sessions.push(n);left-=n;}
+  const flow=-Math.PI/2+(RB()-.5)*1.2,F=[Math.cos(flow),Math.sin(flow)];
+  const cell=4,occ=new Set(),key=(a,b)=>Math.floor(a/cell)*100003+Math.floor(b/cell);
+  const hits=m=>{let k=0;const P=SAMPLES[m.id];for(let i=0;i<P.length;i+=2){const p=xf(m,P[i][0],P[i][1]);if(occ.has(key(p[0],p[1])))k++;}return k/(P.length/2);};
+  const mark=m=>{const r=Math.max(2,m.s*1.6);for(const [a,b] of SAMPLES[m.id]){const p=xf(m,a,b);for(let dy=-r;dy<=r;dy+=cell)for(let dx=-r;dx<=r;dx+=cell)occ.add(key(p[0]+dx,p[1]+dy));}};
+  const placed=[];let cx=0,cy=0,cw=0;const prefer=[...IDS].sort(()=>RB()-.5);
+  sessions.forEach((n,si)=>{
+    const pool=si===0?['long-sweep','s-curve','broad-wave']:n<14?['slender-feather','long-sweep','broad-wave']:prefer;
+    const id=pool[Math.floor(Math.pow(RB(),1.3)*pool.length)];
+    // the smallest size whose tiles hold every piece of the session: a full motif, never an empty outline
+    let lo=.2,hi=Math.max(.5,Math.sqrt(n/PER[id])*2.2);for(let it=0;it<9;it++){const md=(lo+hi)/2;tileMotif({id,x:300,y:300,rot:0,s:md,mir:false},seed('t'+si+id)).length>=n?hi=md:lo=md;}const s=hi;const mir=RB()<.22;let best=null;
+    if(!placed.length)best={id,s,mir,x:0,y:0,rot:Math.atan2(F[1],F[0])+Math.PI/2};
+    else{const C=[cx/cw,cy/cw];
+      for(let tr=0;tr<7;tr++){const phi=si*2.39996+tr*.9+RB()*.5,u=[Math.cos(phi),Math.sin(phi)*.8];
+        const d=[.25*u[0]+.75*F[0],.25*u[1]+.75*F[1]];const rot=Math.atan2(d[1],d[0])+Math.PI/2+(RB()-.5)*.6;
+        for(let r=0;r<3000;r+=3){const m={id,s,mir,rot,x:C[0]+u[0]*r,y:C[1]+u[1]*r*.8};if(hits(m)<.03){const sc=r+RB()*8;if(!best||sc<best.sc)best={...m,sc};break;}}}}
+    best.n=n;best.i=si;best.main=(()=>{let r=RB()*profile.reduce((a,v)=>a+v,0);for(let i=0;i<4;i++)if((r-=profile[i])<0)return kinds[i];return kinds[3]})();
+    best.chapter=si>0&&RB()<.14;mark(best);placed.push(best);
+    for(const [a,b] of SAMPLES[id].filter((_,i)=>i%6===0)){const p=xf(best,a,b);cx+=p[0];cy+=p[1];cw++;}});
+  return placed;}
+
+function goldGrad(g,x0,y0,x1,y1){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#ecd08a');gr.addColorStop(.35,'#c79a3e');gr.addColorStop(.62,'#e4c374');gr.addColorStop(1,'#9a6e1f');return gr;}
+function drawBook(placed,box,{pencil=0,hover=null}={}){
+  const all=placed.flatMap(m=>SAMPLES[m.id].filter((_,i)=>i%4===0).map(([a,b])=>xf(m,a,b)));
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),pad=14;const X0=Math.min(...xs)-pad,X1=Math.max(...xs)+pad,Y0=Math.min(...ys)-pad,Y1=Math.max(...ys)+pad;
+  const k=Math.min(box.w/(X1-X0),box.h/(Y1-Y0),box.max||3);const ox=box.x+box.w/2-(X0+X1)/2*k,oy=box.y+box.h/2-(Y0+Y1)/2*k;
+  x.save();x.translate(ox,oy);x.scale(k,k);R=seed('glass');let hv=null;
+  for(const m of placed){const wp=worldPath(m);x.save();x.shadowColor='rgba(60,30,10,.25)';x.shadowBlur=6*k;x.shadowOffsetY=2*k;x.fillStyle=goldGrad(x,m.x-100*m.s,m.y-180*m.s,m.x+100*m.s,m.y);x.fill(wp);x.restore();
+    x.lineWidth=1.1/k+.4;x.strokeStyle='#8a6119';x.stroke(wp);
+    const tiles=tileMotif(m,seed('t'+m.i+m.id)).slice(0,m.n);const RS=seed('c'+m.i);
+    tiles.forEach((q,j)=>{let kk=RS()<.74?m.main:kinds[Math.floor(RS()*4)];if(m.chapter&&j>=tiles.length-3)kk='gold';
+      const isH=hover&&m.i===hover[0]&&j===hover[1];if(isH)kk='sapphire';const p=cut(q,.9);glass(grow(p,-.7),J[kk],{gold:kk==='gold'});
+      if(isH)hv=p.map(([a,b])=>[ox+a*k,oy+b*k]);});}
+  const last=placed.at(-1),RP=seed('pen');
+  for(let i=0;i<pencil;i++){const P=SAMPLES[last.id][Math.floor(RP()*SAMPLES[last.id].length)];const c=xf(last,P[0],P[1]);const a=RP()*TAU,d=ROW*(1.5+RP()*2.5)*(.6+last.s*.4);
+    const cx=c[0]+Math.cos(a)*d,cy=c[1]+Math.sin(a)*d,s2=ROW*.5,r=(RP()-.5)*.9;
+    const q=[[-s2,-s2],[s2,-s2],[s2,s2],[-s2,s2]].map(([u,v])=>[cx+u*Math.cos(r)-v*Math.sin(r),cy+u*Math.sin(r)+v*Math.cos(r)]);
+    const kk=kinds[i%4];x.save();x.shadowColor='rgba(30,16,44,.35)';x.shadowBlur=6*k;x.shadowOffsetY=3*k;x.fillStyle=J[kk];polyPath(q);x.fill();x.restore();glass(q,J[kk],{lift:.06});
+    if(ROW*k>8){polyPath(grow(q,-2.2));x.setLineDash([2/k*1.3,2/k*1.3]);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1/k;x.stroke();x.setLineDash([]);}}
+  x.restore();return hv;}
+
+calibrate();
+const PROFILES={war:[3,4,2,3],quiet:[5,3,1,2],world:[1,3,5,3]};
+const cap=(l,t,label,sub)=>document.body.insertAdjacentHTML('beforeend',`<div class="cap" style="left:${l-210}px;top:${t}px"><b>${label}</b><span>${sub}</span></div>`);
+if(MODE==='page'){
+  document.body.insertAdjacentHTML('afterbegin',`<header style="width:420px"><h1>Your Story Taking Shape</h1><p class="lead">I Declare War</p><p class="tally">41,280 words written, 262 pieces set in ink, and 12 possibilities still in pencil.</p><a class="more">What the Colors Mean</a></header>`);
+  const hv=drawBook(growBook('I Declare War',262,PROFILES.war),{x:560,y:90,w:820,h:840,max:2.6},{pencil:5,hover:[6,8]});
+  if(hv){polyPath(grow(hv,2.5));x.strokeStyle='#7a3fb0';x.lineWidth=2.5;x.stroke();
+    const mx=Math.max(...hv.map(p=>p[0])),my=Math.min(...hv.map(p=>p[1]));const left=mx+280>1420?Math.min(...hv.map(p=>p[0]))-275:mx+18;
+    document.body.insertAdjacentHTML('beforeend',`<div class="tip" style="left:${left}px;top:${my-40}px"><div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s" style="color:#1f4e9c"><i style="background:#1f4e9c"></i>Decided</div><div class="o">Set in ink on November 30. Click to open its scene card.</div></div>`);}
+}else if(MODE==='motifs'){
+  document.body.insertAdjacentHTML('beforeend',`<div class="sheet-h" style="top:56px">The Eight Motifs, Filled</div>`);
+  IDS.forEach((id,i)=>{const col=i%4,row=Math.floor(i/4),bx=96+col*320,by=130+row*430;
+    drawBook([{id,x:0,y:0,rot:0,s:1.35,mir:false,n:999,i,main:kinds[i%4]}],{x:bx,y:by,w:280,h:300,max:1.25});cap(bx+140,by+320,MOTIFS[id].name,PER[id]+' pieces at full size');});
+}else{
+  document.body.insertAdjacentHTML('beforeend',`<div class="sheet-h" style="top:56px">One Book as It Grows</div><div class="sheet-h" style="top:820px">Three Books, 262 Pieces Each</div>`);
+  [[5,'Her First Session',110],[30,'First Week',160],[262,'Now',230],[1000,'Its Third Draft',260],[5000,'An Epic, Years In',290]].forEach(([n,label,w],i)=>{
+    const cxp=[140,345,600,900,1230][i];drawBook(growBook('I Declare War',n,PROFILES.war),{x:cxp-w/2,y:150+(560-w*1.6)/2,w,h:Math.min(520,w*1.6),max:2.4},{pencil:n<20?2:4});
+    cap(cxp,690,label,n.toLocaleString('en-US')+' pieces');});
+  [['I Declare War','war','Characters and Scenes, Evenly'],['The Keeper of Gull Point','quiet','Mostly Characters'],['The Salt Kingdoms','world','Mostly Places']].forEach(([bk,pr,label],i)=>{const cxp=270+i*450;
+    drawBook(growBook(bk,262,PROFILES[pr]),{x:cxp-200,y:880,w:400,h:540,max:2.4},{pencil:4});cap(cxp,1450,bk,label);});
+}
+</script></body></html>
