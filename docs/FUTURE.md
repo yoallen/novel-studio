@@ -274,6 +274,13 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Where each step lands: 1 the book's one line (and later the Pitch Kit); 2 the three disasters as turning points (cards in Narrative Zoom if she wants them); 3, 5, 7 the character records' pages in the Story Brain; 4, 6 the synopsis in the Planning Binder; 8 scenes in the Binder with Scene Plans; 9 each Scene Plan; 10 the Writing Room. Everything lands in pencil until she inks it, and every piece becomes a tile in The Living Mosaic.
 - It must allow going back: Snowflake grows by revisiting earlier steps (step 4 can change step 1). Open: its name in the program, whether it is its own view, and the rights review on the method's name. Mockup and her approval first.
 
+## Scene Ideas: as many as she wants, before they are plans (Yolanda, 2026-12-05, 9:06 a.m.; wanted, to design)
+
+- Her ask: a place to write as many scenes or scene ideas as she wants; not quite a scene card, but able to tie to one.
+- Proposed ladder, pencil to ink: a Scene Idea (a spark: a line or a paragraph, no fields, no placement, as many as she likes) becomes a Scene Card when she is ready to plan it (one click; the card keeps the idea's words and remembers it grew from it), and the card becomes a Scene when she writes the page. An idea can also join an existing card, or stay an idea forever.
+- Each idea can carry loose ties (characters, a storyline, a set piece) but needs none. Each is a tile in The Living Mosaic. Snowflake's scene list can land here or as cards, her choice.
+- Different from Captured Thoughts (any thought, sorted later) and from Set Pieces (the few big sequences readers retell). Open: its name, where it lives (the Story Brain, Narrative Zoom, or both), and whether a set piece can begin as a scene idea. Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
