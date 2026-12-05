@@ -246,6 +246,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Ideas to try (Claude's, not her rules; she corrected Dec 3 that she never asked to limit actions per screen): things she can drag and rearrange (scenes, cards, panels she can resize); panels that slide rather than pop; a gentle answer when the cursor passes over something; grouped settings instead of long stacked forms; a desk-tool feel rather than a centered web card; her own icons and button style instead of stock parts. No limit on how many actions a screen has, and the teaching stays in the program (she wants a program that teaches as you go).
 - Signature moments only Mosaic & Ink has, such as the mosaic filling in tile by tile as she writes. Purposeful motion, never decoration.
 - Start with a mockup of one screen reworked (Settings or the Writing Room) to compare side by side; ask her for two or three apps whose look she loves as a target. Goes with the jewel-tone palette idea above. Her approval before building.
+- Sites she named 2026-12-04, 11:14 p.m., as not looking AI-built: helpingwritersbecomeauthors.com (K.M. Weiland), berryreader.com (Berry, a calm e-reader app), etoile.com (vanity cases). Read as text only so far; look at them with her before drawing lessons.
 
 ## Already approved, not yet built
 
