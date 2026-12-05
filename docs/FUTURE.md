@@ -261,6 +261,11 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - With the Sounding Board on, it can read her words. With only the coach on (no AI), the answer comes from what she chose and what the session held (words written, time, the scene), written in the coach's voice; to work out with her.
 - Open: whether it asks every time or only after a real session; a way to skip it; whether her answers are kept as a journal. Mockup and her approval first.
 
+## The Living Mosaic: replacing Your Book Map as the heart of Where Was I? (Yolanda, 2026-12-05, 8:40 a.m.; idea under discussion)
+
+- Her point: release the mile markers. Your Book Map says where the writer is supposed to be in the story; Mosaic & Ink should show what she is bringing to life. Brought ChatGPT's take: combine a Living Mosaic (every character, scene, discovery and idea adds a tile) with From Pencil to Ink (tiles start in pencil and become ink as she decides; any can go back to pencil). Progress means what is taking shape, not distance traveled. Keep the structural beat map in the planning area, not as the main picture. No scores, percentages or readiness judgments. Changing her mind and returning something to pencil count as progress. Word counts stay available.
+- Claude's notes for the mockup: tiles must come from real records (the Story Brain already knows pencil from ink); each tile opens its record; color by kind of thing, in the jewels; pencil drawn as a pencil sketch of the tile, ink as the full jewel; no empty or dashed placeholder tiles (they imply a set shape); words instead of a row of numbers; the day's summary joins the end-of-session check-in; writers who like the beat map can still choose it. Name to choose (candidates: Your Story Taking Shape, The Living Mosaic). Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
