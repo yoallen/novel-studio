@@ -37,6 +37,27 @@ test('contact sheet', async ({ page }) => {
     }
   }
   await page.emulateMedia({ colorScheme: 'light' });
+  // The new rooms: the Scratch Pad, Scene Ideas, a scene card's face, Grow Your Story.
+  await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
+  await page.getByRole('button', { name: 'Scratch Pad' }).click();
+  await page.getByRole('button', { name: 'New Entry' }).click();
+  await expect(page.locator('.pad-entry textarea').first()).toBeFocused();
+  await page.keyboard.type('Why does Cyrus lie about the boat? Maybe he owes its owner money.');
+  await shot(page, '09-scratch-pad');
+  await nav(page).getByRole('button', { name: 'Story Brain' }).click();
+  await page.getByRole('button', { name: /^Scene Ideas/ }).first().click();
+  for (const t of ['The empty boat comes in on the tide', 'The lamp room at midnight, and someone is already there']) { await page.getByLabel('A New Scene Idea').fill(t); await page.getByRole('button', { name: 'Keep This Idea' }).click(); }
+  await page.getByRole('group', { name: /Where "The empty boat/ }).getByRole('button', { name: 'Becoming a Scene' }).click();
+  await shot(page, '10-scene-ideas');
+  await page.getByRole('button', { name: 'Make a Scene Card' }).first().click();
+  await page.waitForTimeout(500);
+  await shot(page, '11-card-face');
+  await nav(page).getByRole('button', { name: 'Grow Your Story' }).click();
+  await page.getByRole('button', { name: /^3 The Characters/ }).click();
+  await shot(page, '12-grow');
+  await nav(page).getByRole('button', { name: 'The Living Mosaic' }).click();
+  await page.locator('.stakes').scrollIntoViewIfNeeded().catch(() => {});
+  await shot(page, '13-stakes');
   await page.getByRole('button', { name: 'Library', exact: true }).first().click();
   await shot(page, '07-library');
 });

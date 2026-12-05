@@ -50,7 +50,7 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
       </div>
       <p className="small muted">A page to think on. It stays outside your manuscript, and nothing here counts as story words. Select words, then right-click, to add them to the Story Brain.</p>
       <div className="row pad-actions">
-        <button className="btn small" onClick={() => void newEntry()}>New Entry</button>
+        <button className="btn small" onClick={(e) => { e.currentTarget.blur(); void newEntry(); }}>New Entry</button>
         <button className="btn link small" aria-pressed={!lines} onClick={toggleLines}>{lines ? 'Lines Off' : 'Lines On'}</button>
       </div>
       {error && <div className="notice error small" role="alert">{error}</div>}

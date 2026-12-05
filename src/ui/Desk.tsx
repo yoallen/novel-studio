@@ -311,10 +311,10 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       )}
       {focus && cafeSettings?.on && <CafeNote />}
       {!quiet && !found && panel && side === 'songs' && cafeSettings?.on && sceneMood && <aside className="panel" aria-label="Song Suggestions"><SongsPanel ctx={ctx} settings={cafeSettings} mood={sceneMood} onClose={() => setSide('plan')} /></aside>}
-      {!quiet && found && sceneId && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
+      {!quiet && found && sceneId && !(panel && side === 'pad') && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
-      {!found && panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
+      {panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
