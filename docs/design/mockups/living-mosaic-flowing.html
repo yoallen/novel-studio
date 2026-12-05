@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{--ground:#f6f4f0;--sheet:#fff;--ink:#1a1a1a;--ink-quiet:#4a4352;--heading:#522876;--decided:#1e4f9c;
+--display:'Libre Caslon Display',Georgia,serif;--book:'Libre Caslon Text',Georgia,serif;--ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+--lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22)}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--ui);width:1440px;height:1000px;overflow:hidden;position:relative}
+aside{position:absolute;left:96px;top:96px;width:330px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.nums{display:flex;gap:32px;margin-top:40px}
+.nums div{display:flex;flex-direction:column}
+.nums b{font:400 30px/1.1 var(--display);color:var(--ink)}
+.nums span{font:700 14px/1.4 var(--ui);color:var(--ink-quiet);margin-top:6px}
+.legend{margin-top:48px;display:grid;grid-template-columns:24px 1fr;gap:12px 14px;align-items:center}
+.legend .w{font:17px/1.3 var(--ui)}
+.legend .gap{grid-column:1/-1;height:10px}
+.note{margin-top:40px;color:var(--ink-quiet);max-width:330px}
+svg.art{position:absolute;left:420px;top:0}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:240px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);color:var(--decided);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%;background:var(--decided)}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+</style></head><body>
+<aside>
+  <h1>Your Story Taking Shape</h1>
+  <p class="lead">I Declare War</p>
+  <div class="nums"><div><b>41,280</b><span>Words Written</span></div><div><b>262</b><span>Pieces in Ink</span></div><div><b>12</b><span>In Pencil</span></div></div>
+  <div class="legend" id="legend"></div>
+  <p class="note">Every piece you set in ink takes its place in your mosaic, in the order you made it. Pieces still in pencil rest loose around it until you decide.</p>
+</aside>
+<svg class="art" id="art" width="970" height="1000" viewBox="0 0 970 1000"></svg>
+<script>
+// Palette 1, the colors of the cover she loves
+const J={ruby:'#B3134F',sapphire:'#1E4F9C',emerald:'#1F6A4E',amethyst:'#522876',gold:'#B7862C'};
+const KINDS=[['ruby','Characters'],['sapphire','Scenes'],['emerald','Places'],['amethyst','Ideas'],['gold','Finished Chapters']];
+const NS='http://www.w3.org/2000/svg';
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const R=seed('I Declare War');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const tone=(hex,t)=>{const a=parseInt(hex.slice(1),16),c=[a>>16,a>>8&255,a&255].map(v=>Math.round(t>0?v+(255-v)*t:v*(1+t)));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const art=document.getElementById('art');
+const defs=el('defs',{},art);{const f=el('filter',{id:'loose',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feDropShadow',{dx:0,dy:4,stdDeviation:3.5,'flood-color':'#1e102c','flood-opacity':.28},f);}
+const N=262,ROWW=27,GROUT=3.2,cx=440,cy=500;
+// one jewel tile: gently glazed, lighter where the light falls, deeper on the far edge
+let gid=0,R2;function glazed(pts,hex,parent){const id='g'+(gid++);const lg=el('linearGradient',{id,x1:0,y1:0,x2:1,y2:1},defs);
+  el('stop',{offset:'0','stop-color':tone(hex,.16)},lg);el('stop',{offset:'.55','stop-color':hex},lg);el('stop',{offset:'1','stop-color':tone(hex,-.16)},lg);
+  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';el('path',{d,fill:`url(#${id})`,stroke:tone(hex,-.3),'stroke-width':.5,'stroke-linejoin':'round'},parent);
+  return d;}
+// lay tiles along a curve: each piece follows the bend, the grout stays even
+function lay(P,half,lenFn,out,spacing){const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  const at=v=>{let i=L.findIndex(l=>l>=v);if(i<1)i=Math.max(1,L.length-1);const a=P[i-1],b=P[i],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,f=(v-L[i-1])/(L[i]-L[i-1]||1);
+    return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,nx:-(b[1]-a[1])/m,ny:(b[0]-a[0])/m}};
+  let s=R()*8;while(s<L.at(-1)-6){const len=lenFn();const e=Math.min(L.at(-1),s+len-GROUT);if(e-s<len*.45)break;
+    const A=at(s),B=at(e),M=at((s+e)/2),h=spacing?(spacing*Math.abs(M.ny)-GROUT)/2:half;
+    out.push([[A.x-A.nx*h,A.y-A.ny*h],[M.x-M.nx*h,M.y-M.ny*h],[B.x-B.nx*h,B.y-B.ny*h],[B.x+B.nx*h,B.y+B.ny*h],[M.x+M.nx*h,M.y+M.ny*h],[A.x+A.nx*h,A.y+A.ny*h]]);s+=len;}}
+function compose(Rad){const tiles=[];const h=(ROWW-GROUT)/2;
+  // the frame: two rows that follow the circle
+  const RW=ROWW*.72;const rim=[];for(let r=0;r<2;r++){const rr=Rad-RW*(r+.5),P=[];for(let i=0;i<=720;i++){const a=-Math.PI/2+i/720*Math.PI*2;P.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)]);}const t=[];lay(P,(RW-GROUT)/2,()=>RW*(1.05+R()*.25),t);rim.push(t);}
+  // the field: rows that sweep in waves, breathing wider and narrower
+  const inner=Rad-RW*2-GROUT*.5,field=[];const k=Math.PI*2/(inner*1.7),A=inner*.15;
+  const SP=ROWW*1.08;for(let c=-inner-ROWW*2;c<=inner+ROWW*2;c+=SP){const P=[];const amp=A,ph=0;
+    for(let x=-inner-40;x<=inner+40;x+=2){const y=c+amp*Math.sin(k*x+ph);P.push([cx+x,cy+y]);}
+    const t=[];lay(P,h,()=>ROWW*(1+R()*.5),t,SP);for(const q of t){const m=q.reduce((s,p)=>[s[0]+p[0]/6,s[1]+p[1]/6],[0,0]);if(Math.hypot(m[0]-cx,m[1]-cy)<inner+ROWW*.45)field.push(q);}}
+  return{rim,field,inner,count:rim[0].length+rim[1].length+field.length};}
+let lo=150,hi=600,best;for(let i=0;i<28;i++){const m=(lo+hi)/2;R2=R;const c=compose(m);if(c.count<N)lo=m;else{hi=m;best=c;}}
+const Rad=hi;const C=compose(Rad);
+// the order she made them: the frame first holds the oldest pieces, then the waves from the top down
+const order=[...C.rim[0],...C.rim[1],...C.field];
+const kinds=['ruby','sapphire','emerald','amethyst'];const seq=[];
+while(seq.length<order.length){const m=kinds[Math.floor(R()*4)],n=4+Math.floor(R()*8);for(let i=0;i<n;i++)seq.push(R()<.8?m:kinds[Math.floor(R()*4)]);}
+[60,140,205].forEach(s=>{for(let i=0;i<4;i++)seq[s+i]='gold';});
+const fc=el('clipPath',{id:'field'},defs);el('circle',{cx,cy,r:C.inner},fc);
+const g=el('g',{},art),gf=el('g',{'clip-path':'url(#field)'},art);let hover=null;const nRim=C.rim[0].length+C.rim[1].length;
+order.forEach((q,i)=>{const k=i===170?'sapphire':seq[i];glazed(q,tone(J[k],(R()-.5)*.1),i<nRim?g:gf);if(i===170)hover=q;});
+// possibilities in pencil: loose pieces orbiting the mosaic
+const pencil=['ruby','amethyst','sapphire','emerald','ruby','amethyst','sapphire','emerald','ruby','amethyst','emerald','sapphire'];
+pencil.forEach((k,i)=>{const a=-1.9+i*(Math.PI*2/12)+(R()-.5)*.35,d=Rad+60+R()*90;const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;if(y<40||y>960||x<30||x>900)return;
+  const tile=24;const t=el('g',{transform:`translate(${x} ${y}) rotate(${(R()-.5)*50})`,filter:'url(#loose)'},art);
+  glazed([[-tile/2,-tile/2],[0,-tile/2],[tile/2,-tile/2],[tile/2,tile/2],[0,tile/2],[-tile/2,tile/2]],J[k],t);
+  el('rect',{x:-tile/2+5,y:-tile/2+5,width:tile-10,height:tile-10,rx:2,fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-dasharray':'3 3','stroke-width':1.2},t);});
+// the piece under the pointer names itself
+el('path',{d:'M'+hover.map(p=>p.join(' ')).join('L')+'Z',fill:'none',stroke:'#7a3fb0','stroke-width':2.6,'stroke-linejoin':'round'},art);
+const hy=Math.min(...hover.map(p=>p[1]));
+const tip=document.createElement('div');tip.className='tip';tip.style.left=(420+cx+Rad+20)+'px';tip.style.top=(hy-48)+'px';tip.style.width='180px';
+tip.innerHTML='<div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s"><i></i>Decided</div><div class="o">Set in ink on November 30. Click to open its scene card.</div>';document.body.appendChild(tip);
+// the key
+const lg=document.getElementById('legend');
+const sw=(k,loose)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('width',24);s.setAttribute('height',24);
+  const t=el('g',{transform:loose?'translate(12 12) rotate(-16)':'translate(12 12)'},s);el('rect',{x:-10,y:-10,width:20,height:20,rx:3,fill:J[k]},t);
+  if(loose)el('rect',{x:-6,y:-6,width:12,height:12,rx:1.5,fill:'none',stroke:'#fff','stroke-opacity':.85,'stroke-dasharray':'2.5 2.5'},t);return s;};
+const row=(k,w,loose)=>{lg.appendChild(sw(k,loose));const d=document.createElement('div');d.className='w';d.textContent=w;lg.appendChild(d);};
+KINDS.forEach(([k,w])=>row(k,w));
+const gp=document.createElement('div');gp.className='gap';lg.appendChild(gp);
+row('sapphire','Set in Ink');row('sapphire','Still in Pencil, Resting Loose',true);
+</script></body></html>
