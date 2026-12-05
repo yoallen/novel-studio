@@ -58,7 +58,10 @@ h1{font:400 44px/1.05 var(--display);margin:0;color:var(--ink)}
 .f p{margin:0;font:19px/1.45 var(--book);color:var(--ink)}
 .f.pencil p{color:var(--pencil);border-bottom:1.5px dashed #b9b2c2;padding-bottom:2px;display:inline}
 .f.blank p{color:#8a8393;font:italic 17px var(--book)}
-.turn{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:6px;padding-top:16px;border-top:1px solid #ece7f1}
+.stake{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;margin-top:6px;padding-top:16px;border-top:1px solid #ece7f1}
+.stake .sh{font:italic 19px var(--book);color:var(--heading)}
+.stake .sv{font:19px var(--book);color:var(--ink)}
+.turn{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:-6px}
 .turn .end{font:19px var(--book)}
 .turn .end small{display:block;font:700 13px var(--ui);color:var(--ink-quiet)}
 .turn .plus{color:var(--action)} .turn .minus{color:var(--yours);text-align:right}
@@ -111,6 +114,7 @@ h1{font:400 44px/1.05 var(--display);margin:0;color:var(--ink)}
             <div class="f"><label>Whose Goal Drives It <span class="mark ink"><i></i>Decided</span></label><p>Marisol wants to know whose boat it is.</p></div>
             <div class="f pencil"><label>What Stands in the Way <span class="mark pen"><i></i>Thinking About It</span></label><p>Cyrus tows it away before she can look inside.</p></div>
             <div class="f blank"><label>How It Turns</label><p>Not written yet</p></div>
+            <div class="stake"><span class="sh">What&#8217;s at Stake</span><span class="sv">Marisol knowing the truth about the harbor</span></div>
             <div class="turn">
               <div class="end plus"><small>Opening Value</small>Curious, +</div>
               <svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M4 8 C 140 8, 260 26, 396 26" fill="none" stroke="#4a4352" stroke-width="2"/><circle cx="4" cy="8" r="4" fill="#1e6b4f"/><circle cx="396" cy="26" r="4" fill="#b3124e"/></svg>
