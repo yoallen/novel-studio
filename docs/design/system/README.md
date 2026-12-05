@@ -11,17 +11,18 @@ Mosaic & Ink is a writer's study for planning, writing and finishing a novel. Ma
 
 ## Color
 
-Each color has one job; use it for that job only.
+Mosaic & Ink is set in five jewels: `jewel-amethyst`, `jewel-emerald`, `jewel-ruby`, `jewel-sapphire` and `jewel-gold`. Each has one job; the role tokens below name them, so use the role.
 
-- Screens sit on `ground`. Separate areas by changing ground (`ground` to `ground-deep`), never by drawing a box around them.
+- Screens sit on `ground`, a soft pearl. Separate areas by changing ground (`ground` to `ground-deep`), never by drawing a box around them.
 - Anything read or typed on is a `sheet`, lifted with `shadow-lift` (cards, panels) or `shadow-held` (the page while writing, windows over everything). A lifted sheet needs no outline.
 - Text is `ink`. Labels and notes are `ink-quiet`. Nothing lighter carries words.
-- Headings, screen names and the current place are `heading`.
-- The window's cover is `cloth`, with names on it in `cloth-ink`.
-- One main action per screen: a filled `action` button with `on-action` text and `shadow-action`.
-- `yours` marks what belongs to the writer and the current choice: underlines, dashes, the selected tab's line. When a yours word must be read, use `yours-text`.
-- Status is `decided` (ink) or `pencil` (thinking), always with its shape and its word (see StatusMark).
-- The tessera colors (`tessera-garnet`, `tessera-lapis`, `tessera-malachite`, `tessera-gold`) are the mosaic: the cover, Book Design's inks, illustrations. Never status, never text.
+- Headings, screen names and the current place are `heading` (amethyst).
+- The window's cover is `cloth` (amethyst), with names on it in `cloth-ink`.
+- One main action per screen: a filled `action` button (emerald) with `on-action` text and `shadow-action`.
+- `yours` (ruby) marks what belongs to the writer and the current choice: underlines, dashes, the selected tab's line. When a yours word must be read, use `yours-text`.
+- Status is `decided` (sapphire, ink) or `pencil` (thinking), always with its shape and its word (see StatusMark).
+- `jewel-gold` is for celebration and ornament only: a finished draft, a chapter mark. Never text on ground.
+- All five jewels together make the mosaic: the cover, Book Design's inks, illustrations.
 
 ## Type
 
