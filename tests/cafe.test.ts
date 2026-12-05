@@ -33,10 +33,10 @@ describe('The Café', () => {
     const s = cafe.get();
     expect(s.on).toBe(false);
     expect(s.moods.map((m) => m.name)).toEqual(['Moody', 'Light', 'Tense', 'Tender', 'Joyful']);
-    const next = cafe.set({ on: true, moods: [...DEFAULT_MOODS, { name: 'Dread', feel: 'tense', folder: '', playlist: 'https://music.amazon.com/user-playlists/dread' }] });
+    const next = cafe.set({ on: true, moods: [...DEFAULT_MOODS, { name: 'Dread', feel: 'tense', folder: '', playlist: 'https://music.amazon.com/user-playlists/dread', genres: [] }] });
     expect(next.on).toBe(true);
-    expect(next.moods.at(-1)).toEqual({ name: 'Dread', feel: 'tense', folder: '', playlist: 'https://music.amazon.com/user-playlists/dread' });
-    expect(() => cafe.set({ moods: [{ name: 'Odd', feel: 'moody', folder: '', playlist: 'javascript:alert(1)' }] })).toThrow(/https/);
+    expect(next.moods.at(-1)).toEqual({ name: 'Dread', feel: 'tense', folder: '', playlist: 'https://music.amazon.com/user-playlists/dread', genres: [] });
+    expect(() => cafe.set({ moods: [{ name: 'Odd', feel: 'moody', folder: '', playlist: 'javascript:alert(1)', genres: [] }] })).toThrow(/https/);
     expect(() => cafe.set({ moods: [] })).toThrow(/at least one mood/);
   });
 
@@ -45,7 +45,7 @@ describe('The Café', () => {
     const dir = mkdtempSync(join(tmpdir(), 'cafe-'));
     writeFileSync(join(dir, 'b rain.mp3'), 'x'); writeFileSync(join(dir, 'a dusk.m4a'), 'x'); writeFileSync(join(dir, 'notes.txt'), 'x');
     mkdirSync(join(dir, 'more')); writeFileSync(join(dir, 'more', 'c.ogg'), 'x');
-    cafe.set({ moods: [{ name: 'Moody', feel: 'moody', folder: dir, playlist: '' }] });
+    cafe.set({ moods: [{ name: 'Moody', feel: 'moody', folder: dir, playlist: '', genres: [] }] });
     expect(cafe.tracks('Moody')).toEqual(['a dusk.m4a', 'b rain.mp3', join('more', 'c.ogg')]);
     expect(cafe.file('Moody', 0)).toEqual({ path: join(dir, 'a dusk.m4a'), type: 'audio/mp4' });
     expect(() => cafe.file('Moody', 9)).toThrow();
@@ -86,6 +86,24 @@ describe('The Café', () => {
     expect(sent).toContain('Modal Jazz, Romantic Piano');
     expect(sent).toContain('Instrumental recordings only');
     expect(sent).toContain('Blue in Green by Miles Davis');
+  });
+
+  it('gives each mood its own genres when she chooses them, and describes A Little of Everything as a mix', async () => {
+    const { pid, ai, cafe, calls } = setup([{ title: 'Gymnopédie No. 1', artist: 'Erik Satie', why: 'Calm.' }]);
+    ai.setKey('k'); ai.configure(pid, { enabled: true });
+    cafe.set({ genres: ['Modal Jazz'], moods: [
+      { name: 'Everything', feel: 'mix', folder: '', playlist: '', genres: [] },
+      { name: 'Rainy', feel: 'moody', folder: '', playlist: '', genres: ['Neo-Classical'] },
+    ] });
+    expect(cafe.get().moods.map((m) => m.genres)).toEqual([[], ['Neo-Classical']]);
+    await cafe.suggest(pid, 'Rainy');
+    const rainy = String(calls[0]!.messages[0]!.content);
+    expect(rainy).toContain('Neo-Classical');
+    expect(rainy).not.toContain('Modal Jazz');
+    await cafe.suggest(pid, 'Everything');
+    const mix = String(calls[1]!.messages[0]!.content);
+    expect(mix).toContain('a mix, no one feeling');
+    expect(mix).toContain('Modal Jazz');
   });
 
   it('finds a song in each music service, and the genre list is wide and deep', () => {

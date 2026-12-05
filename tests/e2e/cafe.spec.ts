@@ -22,16 +22,31 @@ test('The Café: moods for scenes, music that follows them, and songs suggested 
   await expect(page.getByLabel('Mood', { exact: true })).toHaveCount(6);
   const last = page.getByLabel('Mood', { exact: true }).last();
   await last.fill('Dread'); await last.blur();
+  await expect(page.getByLabel('Sounds Like').last()).toHaveValue('mix');
+  await expect(page.getByLabel('Sounds Like').last().locator('option:checked')).toHaveText('A Little of Everything');
   await page.getByLabel('Sounds Like').last().selectOption('tense');
   await page.getByRole('button', { name: 'Modal Jazz' }).click();
   await page.getByLabel('Add Your Own').fill('Sea Shanties'); await page.getByRole('button', { name: 'Add Your Own' }).click();
   await expect(page.getByRole('button', { name: 'Sea Shanties' })).toHaveAttribute('aria-pressed', 'true');
+  // Dread gets its own genres for song suggestions, from the music she loves.
+  await page.getByRole('button', { name: 'Choose Genres' }).last().click();
+  await page.locator('.mood-genres').getByRole('button', { name: 'Sea Shanties' }).click();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.locator('.mood-row').last()).toContainText('Sea Shanties');
   if (shot('cafe-settings')) await page.screenshot({ path: shot('cafe-settings') });
+  // With playlists, each row asks for its playlist instead of Sounds Like.
+  await page.getByLabel(/My Streaming Playlists/).check();
+  await expect(page.getByLabel('Playlist Link')).toHaveCount(6);
+  await expect(page.getByLabel('Sounds Like')).toHaveCount(0);
+  if (shot('cafe-settings-playlists')) { await page.getByLabel('Playlist Link').first().scrollIntoViewIfNeeded(); await page.screenshot({ path: shot('cafe-settings-playlists') }); }
+  await page.getByLabel(/Built In/).check();
   const s = await (await request.get('/api/cafe', { headers: H })).json();
   expect(s.on).toBe(true);
   expect(s.moods.map((m: any) => m.name)).toEqual(['Moody', 'Light', 'Tense', 'Tender', 'Joyful', 'Dread']);
   expect(s.moods.at(-1).feel).toBe('tense');
   expect(s.genres).toEqual(['Modal Jazz', 'Sea Shanties']);
+  expect(s.moods.at(-1).genres).toEqual(['Sea Shanties']);
+  expect(s.moods[0].genres).toEqual([]);
 
   // The Writing Room: the card at the foot of the Binder.
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();

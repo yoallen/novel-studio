@@ -6,13 +6,17 @@ import type { CafeMood, CafeSettings, Feel } from './cafePlayer';
 import { GENRE_FAMILIES, ALL_GENRES } from '../core/genres';
 import { HAS_AI } from '../edition';
 
-const FEEL_NAMES: Record<Feel, string> = { moody: 'Moody', light: 'Light', tense: 'Tense', tender: 'Tender', joyful: 'Joyful' };
+// What the built-in music can sound like. A Little of Everything drifts through the first five.
+const FEEL_NAMES: Record<Feel, string> = { mix: 'A Little of Everything', moody: 'Moody', light: 'Light', tense: 'Tense', tender: 'Tender', joyful: 'Joyful', mysterious: 'Mysterious', wistful: 'Wistful', hopeful: 'Hopeful', dreamy: 'Dreamy', somber: 'Somber' };
+// Five more feels are composed and waiting for Yolanda to hear them (2026-12-04); they join this list once she has.
+const SHOWN: Feel[] = ['mix', 'moody', 'light', 'tense', 'tender', 'joyful'];
 
 export function CafeSettingsPage() {
   const [s, setS] = useState<CafeSettings | null>(null);
   const [error, setError] = useState('');
   const [own, setOwn] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [choosing, setChoosing] = useState<number | null>(null);
   useEffect(() => { api.get('/api/cafe').then(setS).catch((e) => setError((e as Error).message)); }, []);
   async function save(patch: Partial<CafeSettings>) {
     setError('');
@@ -42,28 +46,54 @@ export function CafeSettingsPage() {
         ))}
       </fieldset>
 
-      <h3>Your Moods</h3>
-      <p className="muted small" style={{ maxWidth: '40rem' }}>Rename them, add your own, and give each one its music. <strong>Sounds Like</strong> chooses which built-in music a mood plays.</p>
+      <h3>Your Moods and Playlists</h3>
+      <p className="muted small" style={{ maxWidth: '40rem' }}>Name them anything: a feeling, a kind of music, or a mix.{s.source === 'builtin' ? <> <strong>Sounds Like</strong> chooses what the built-in music plays for each one.</> : s.source === 'streaming' ? ' Give each one its playlist.' : s.source === 'mine' ? ' Give each one a folder of songs.' : ''}{HAS_AI ? <> <strong>Genres for Song Suggestions</strong> shapes what the Sounding Board suggests for it.</> : ''}</p>
       <div className="cafe-moods">
-        {s.moods.map((m, i) => (
-          <div className="mood-row" key={i}>
-            <label>Mood<input type="text" value={m.name} maxLength={40} onChange={(e) => setMood(i, { name: e.target.value })} onBlur={() => keepMoods()} /></label>
-            <label>Sounds Like<select value={m.feel} onChange={(e) => { const moods = s.moods.map((x, j) => (j === i ? { ...x, feel: e.target.value as Feel } : x)); setS({ ...s, moods }); keepMoods(moods); }}>
-              {Object.entries(FEEL_NAMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select></label>
-            <label>Playlist Link<input type="url" value={m.playlist} placeholder="Paste a playlist link" onChange={(e) => setMood(i, { playlist: e.target.value.trim() })} onBlur={() => keepMoods()} /></label>
-            <div className="mood-more">
-              <span className="muted">My Music: {m.folder ? <code>{m.folder}</code> : 'no folder yet'}</span>
-              {desktop?.chooseFolder
-                ? <button className="btn link small" onClick={async () => { const dir = await desktop.chooseFolder(`Songs for ${m.name}`); if (dir) { const moods = s.moods.map((x, j) => (j === i ? { ...x, folder: dir } : x)); setS({ ...s, moods }); keepMoods(moods); } }}>Choose a Folder</button>
-                : <input type="text" aria-label={`Folder for ${m.name}`} placeholder="A folder path, such as D:\Music\Rainy" defaultValue={m.folder} onBlur={(e) => { const moods = s.moods.map((x, j) => (j === i ? { ...x, folder: e.target.value.trim() } : x)); keepMoods(moods); }} style={{ maxWidth: 320 }} />}
-              {s.moods.length > 1 && <button className="btn link small" onClick={() => keepMoods(s.moods.filter((_x, j) => j !== i))}>Remove This Mood</button>}
+        {s.moods.map((m, i) => {
+          const genres = m.genres ?? [];
+          const setGenres = (g: string[]) => { const moods = s.moods.map((x, j) => (j === i ? { ...x, genres: g } : x)); setS({ ...s, moods }); keepMoods(moods); };
+          return (
+            <div className={`mood-row source-${s.source}`} key={i}>
+              <label>Mood<input type="text" value={m.name} maxLength={40} onChange={(e) => setMood(i, { name: e.target.value })} onBlur={() => keepMoods()} /></label>
+              {s.source === 'builtin' && (
+                <label>Sounds Like<select value={m.feel} onChange={(e) => { const moods = s.moods.map((x, j) => (j === i ? { ...x, feel: e.target.value as Feel } : x)); setS({ ...s, moods }); keepMoods(moods); }}>
+                  {[...SHOWN, ...(SHOWN.includes(m.feel) ? [] : [m.feel])].map((k) => <option key={k} value={k}>{FEEL_NAMES[k]}</option>)}
+                </select></label>
+              )}
+              {s.source === 'streaming' && (
+                <label>Playlist Link<input type="url" value={m.playlist} placeholder="Paste a playlist link" onChange={(e) => setMood(i, { playlist: e.target.value.trim() })} onBlur={() => keepMoods()} /></label>
+              )}
+              {s.source === 'mine' && (
+                <div className="mood-folder"><span className="small">My Music</span>
+                  <div>{m.folder ? <code>{m.folder}</code> : <span className="muted">No folder yet</span>}{' '}
+                    {desktop?.chooseFolder
+                      ? <button className="btn link small" onClick={async () => { const dir = await desktop.chooseFolder(`Songs for ${m.name}`); if (dir) { const moods = s.moods.map((x, j) => (j === i ? { ...x, folder: dir } : x)); setS({ ...s, moods }); keepMoods(moods); } }}>Choose a Folder</button>
+                      : <input type="text" aria-label={`Folder for ${m.name}`} placeholder="A folder path, such as D:\Music\Rainy" defaultValue={m.folder} onBlur={(e) => { const moods = s.moods.map((x, j) => (j === i ? { ...x, folder: e.target.value.trim() } : x)); keepMoods(moods); }} style={{ maxWidth: 320 }} />}
+                  </div>
+                </div>
+              )}
+              <div className="mood-more">
+                {HAS_AI && <>
+                  <span className="small">Genres for Song Suggestions:</span>
+                  {genres.length ? <span className="chips">{genres.map((g) => <button key={g} type="button" className="chip" aria-pressed onClick={() => setGenres(genres.filter((x) => x !== g))} title="Remove from this mood">{g}</button>)}</span> : <span className="muted small">All the music you love</span>}
+                  <button className="btn link small" aria-expanded={choosing === i} onClick={() => setChoosing(choosing === i ? null : i)}>{choosing === i ? 'Done' : genres.length ? 'Change' : 'Choose Genres'}</button>
+                </>}
+                {s.moods.length > 1 && <button className="btn link small" onClick={() => keepMoods(s.moods.filter((_x, j) => j !== i))}>Remove This Mood</button>}
+              </div>
+              {HAS_AI && choosing === i && (
+                <div className="mood-genres">
+                  {s.genres.length
+                    ? <><p className="muted small">From the music you love. Choose the ones that fit {m.name}.</p>
+                      <div className="chips">{s.genres.map((g) => <button key={g} type="button" className="chip" aria-pressed={genres.includes(g)} onClick={() => setGenres(genres.includes(g) ? genres.filter((x) => x !== g) : [...genres, g])}>{g}</button>)}</div></>
+                    : <p className="muted small">Choose the music you love under <strong>Music You Love</strong> on this page, and pick from it here for each mood.</p>}
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-      <div className="row" style={{ marginBottom: '1.6rem' }}><button className="btn small" onClick={() => { let n = 1; while (s.moods.some((m) => m.name === `New Mood ${n}`)) n++; keepMoods([...s.moods, { name: `New Mood ${n}`, feel: 'moody', folder: '', playlist: '' }]); }}>Add a Mood</button></div>
-      <p className="muted small" style={{ maxWidth: '40rem', marginTop: '-0.8rem' }}>Playlist links can come from Amazon Music, Spotify, Apple Music or YouTube Music. When a scene's mood changes, The Café opens that mood's playlist in your music app.</p>
+      <div className="row" style={{ marginBottom: '1.6rem' }}><button className="btn small" onClick={() => { let n = 1; while (s.moods.some((m) => m.name === `New Mood ${n}`)) n++; keepMoods([...s.moods, { name: `New Mood ${n}`, feel: 'mix', folder: '', playlist: '', genres: [] }]); }}>Add a Mood</button></div>
+      {s.source === 'streaming' && <p className="muted small" style={{ maxWidth: '40rem', marginTop: '-0.8rem' }}>Playlist links can come from Amazon Music, Spotify, Apple Music or YouTube Music. When a scene's mood changes, The Café opens that mood's playlist in your music app.</p>}
 
       {HAS_AI && (
         <>

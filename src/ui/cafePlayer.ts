@@ -5,8 +5,8 @@
 // Moving to a scene with another mood fades one into the next; nothing ever starts or stops suddenly.
 import { api } from './api';
 
-export type Feel = 'moody' | 'light' | 'tense' | 'tender' | 'joyful';
-export interface CafeMood { name: string; feel: Feel; folder: string; playlist: string }
+export type Feel = 'mix' | 'moody' | 'light' | 'tense' | 'tender' | 'joyful' | 'mysterious' | 'wistful' | 'hopeful' | 'dreamy' | 'somber';
+export interface CafeMood { name: string; feel: Feel; folder: string; playlist: string; genres?: string[] }
 export interface CafeSettings { on: boolean; source: 'builtin' | 'mine' | 'streaming' | 'none'; volume: number; moods: CafeMood[]; genres: string[]; service: 'amazon' | 'spotify' | 'apple' | 'youtube'; words: boolean }
 export interface CafeState { mood: string | null; playing: boolean; what: string }
 
@@ -19,20 +19,32 @@ const N = (name: string) => { // 'D4' -> frequency
   return 440 * Math.pow(2, semis / 12);
 };
 interface Piece { bpm: number; chords: string[][]; melody: string[]; play: number; bright: number; pulse?: boolean; arp?: boolean }
-const PIECES: Record<Feel, Piece> = {
+const PIECES: Record<Exclude<Feel, 'mix'>, Piece> = {
   moody: { bpm: 54, chords: [['D3', 'A3', 'C4', 'F4'], ['Bb2', 'F3', 'A3', 'D4'], ['F3', 'C4', 'E4', 'A4'], ['C3', 'G3', 'Bb3', 'E4']], melody: ['D5', 'F5', 'G5', 'A5', 'C6', 'A4', 'C5', 'E5'], play: 0.32, bright: 1700 },
   light: { bpm: 72, chords: [['C3', 'G3', 'B3', 'E4'], ['A2', 'E3', 'G3', 'C4'], ['F2', 'C3', 'E3', 'A3'], ['G2', 'D3', 'E3', 'B3']], melody: ['E5', 'G5', 'A5', 'C6', 'D6', 'G4', 'C5', 'D5'], play: 0.5, bright: 2600, arp: true },
   tense: { bpm: 62, chords: [['A2', 'E3', 'B3', 'C4'], ['A2', 'E3', 'Bb3', 'D4'], ['A2', 'D3', 'G3', 'C4'], ['A2', 'E3', 'F3', 'B3']], melody: ['A4', 'Bb4', 'E5', 'F5', 'C5', 'B4'], play: 0.18, bright: 1200, pulse: true },
   tender: { bpm: 58, chords: [['F2', 'C3', 'E3', 'A3'], ['D3', 'A3', 'C4', 'E4'], ['Bb2', 'F3', 'A3', 'D4'], ['C3', 'G3', 'A3', 'E4']], melody: ['A4', 'C5', 'D5', 'F5', 'G5', 'A5', 'C6'], play: 0.38, bright: 2000 },
   joyful: { bpm: 84, chords: [['G2', 'D3', 'A3', 'B3'], ['E3', 'B3', 'D4', 'G4'], ['C3', 'G3', 'D4', 'E4'], ['D3', 'A3', 'C4', 'F#4']], melody: ['G5', 'A5', 'B5', 'D6', 'E6', 'B4', 'D5'], play: 0.62, bright: 3200, arp: true },
+  // Five more (2026-12-04), recorded for Yolanda to hear before they are offered.
+  mysterious: { bpm: 56, chords: [['E2', 'B2', 'F#3', 'G3'], ['C3', 'G3', 'B3', 'F#4'], ['A2', 'E3', 'G3', 'B3'], ['B2', 'F#3', 'A3', 'E4']], melody: ['B4', 'C5', 'E5', 'F#5', 'G5', 'D#5'], play: 0.24, bright: 1500 },
+  wistful: { bpm: 60, chords: [['A2', 'E3', 'G3', 'C4'], ['D3', 'A3', 'C4', 'E4'], ['F2', 'C3', 'E3', 'A3'], ['E2', 'B2', 'D3', 'G3']], melody: ['E5', 'G5', 'A5', 'B5', 'C6', 'D5', 'F#5'], play: 0.34, bright: 1900 },
+  hopeful: { bpm: 70, chords: [['F2', 'C3', 'E3', 'A3'], ['E2', 'C3', 'G3', 'C4'], ['D3', 'A3', 'C4', 'F4'], ['Bb2', 'F3', 'A3', 'E4']], melody: ['C5', 'E5', 'F5', 'G5', 'A5', 'C6', 'D6'], play: 0.45, bright: 2500, arp: true },
+  dreamy: { bpm: 50, chords: [['Eb3', 'Bb3', 'D4', 'F4'], ['Ab2', 'Eb3', 'G3', 'D4'], ['C3', 'G3', 'Bb3', 'D4'], ['Bb2', 'F3', 'Ab3', 'Eb4']], melody: ['G5', 'Bb5', 'C6', 'D6', 'F5', 'Eb5'], play: 0.27, bright: 2300, arp: true },
+  somber: { bpm: 50, chords: [['C3', 'G3', 'Eb4'], ['Ab2', 'Eb3', 'C4'], ['F2', 'C3', 'Ab3'], ['G2', 'D3', 'B3', 'F4']], melody: ['C5', 'D5', 'Eb5', 'G5', 'Ab4', 'B4'], play: 0.2, bright: 1100 },
 };
+/** A Little of Everything drifts through the first five, a few bars of each. */
+const MIX: Exclude<Feel, 'mix'>[] = ['tender', 'light', 'moody', 'joyful', 'tense'];
+const piecesFor = (feel: Feel): Piece[] => (feel === 'mix' ? MIX.map((f) => PIECES[f]) : [PIECES[feel] ?? PIECES.moody]);
 
 class Composer {
   private bus: GainNode;
   private timer: number | null = null;
   private beat = 0;
   private next = 0;
-  constructor(private ctx: AudioContext, private out: AudioNode, private reverb: AudioNode, private piece: Piece) {
+  private all: Piece[];
+  private piece: Piece;
+  constructor(private ctx: AudioContext, private out: AudioNode, private reverb: AudioNode, pieces: Piece[]) {
+    this.all = pieces; this.piece = pieces[0]!;
     this.bus = ctx.createGain(); this.bus.gain.value = 0;
     this.bus.connect(out); this.bus.connect(reverb);
   }
@@ -48,9 +60,11 @@ class Composer {
     window.setTimeout(() => { if (this.timer) clearInterval(this.timer); this.timer = null; try { this.bus.disconnect(); } catch { /* gone */ } }, (FADE + 0.5) * 1000);
   }
   private schedule() {
-    const spb = 60 / this.piece.bpm;
     while (this.next < this.ctx.currentTime + 0.6) {
+      // A mix moves to the next feel every sixteen bars.
+      if (this.all.length > 1 && this.beat > 0 && this.beat % 128 === 0) this.piece = this.all[(this.beat / 128) % this.all.length]!;
       const chord = this.piece.chords[Math.floor(this.beat / 8) % this.piece.chords.length]!;
+      const spb = 60 / this.piece.bpm;
       if (this.beat % 8 === 0) this.pad(chord, this.next, spb * 8);
       if (this.beat % 8 === 0) this.note(N(chord[0]!), this.next, 0.22, 4.5);
       if (this.piece.pulse && this.beat % 2 === 0) this.thump(this.next);
@@ -59,7 +73,7 @@ class Composer {
         const m = this.piece.melody; const f = N(m[Math.floor(Math.random() * m.length)]!);
         this.note(f, this.next + (Math.random() < 0.3 ? spb / 2 : 0), 0.11 + Math.random() * 0.05, 3.2);
       }
-      this.beat++; this.next += spb;
+      this.beat++; this.next += 60 / this.piece.bpm;
     }
   }
   /** A soft piano note: a quick touch and a long fall. */
@@ -197,7 +211,7 @@ class Player {
       this.emit({ mood: mood.name, playing: true, what: `${mood.name}, from your music` });
       return;
     }
-    const c = new Composer(ctx, this.master!, this.reverb!, PIECES[mood.feel] ?? PIECES.moody);
+    const c = new Composer(ctx, this.master!, this.reverb!, piecesFor(mood.feel));
     c.start(); this.now = c;
     this.emit({ mood: mood.name, playing: true, what: `${mood.name}, built in` });
   }

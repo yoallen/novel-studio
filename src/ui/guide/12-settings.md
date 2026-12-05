@@ -34,8 +34,8 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | **6 All My Novels** | **For All My Novels**: My Craft Shelf, My Methods, and the stages a book can be in |
 | **7 Appearance** | Light, dark, or matching Windows |
 | **8 Other Computers and Backups** | **Your Other Computers** (sharing) and **Backups** |
-| **9 The Café** | Music for the mood of each scene: where it comes from, your moods, and the music you love <!--ai-line-->
-| **8 The Café** | Music for the mood of each scene: where it comes from, and your moods <!--noai-line-->
+| **9 The Café** | Music for the mood of each scene: where it comes from, your moods and playlists, and the music you love <!--ai-line-->
+| **8 The Café** | Music for the mood of each scene: where it comes from, and your moods and playlists <!--noai-line-->
 
 **How to move around:**
 
@@ -700,15 +700,16 @@ Novel Setup saves each choice as you make it. Novel Setup itself is taught in [Y
 | **My Streaming Playlists** | A playlist for each mood. When a scene's mood changes, The Café opens that mood's playlist in your music app: Amazon Music, Spotify, Apple Music or YouTube Music. |
 | **No Music** | The moods stay with your scenes, quietly, until you want music again. |
 
-**Your Moods.** The Café starts with five: **Moody**, **Light**, **Tense**, **Tender** and **Joyful**. Each is a row with:
+**Your Moods and Playlists.** The Café starts with five: **Moody**, **Light**, **Tense**, **Tender** and **Joyful**. Name a mood anything you like: a feeling, a kind of music, or a mix of everything you love. Each mood is a row, and the row shows what fits the music you chose above:
 
 - **Mood**: its name. Rename it to anything; every scene with that mood keeps it under the new name.
-- **Sounds Like**: which of the five kinds of built-in music it plays.
-- **Playlist Link**: the playlist for this mood, pasted from your music service.
-- **My Music**: the folder of songs for this mood. Click **Choose a Folder**. Songs in folders inside it play too.
+- **Sounds Like** (with **Built In**): what the built-in music plays for this mood. **A Little of Everything** moves through all the moods in turn, for a mood that is no one feeling.
+- **Playlist Link** (with **My Streaming Playlists**): the playlist for this mood, pasted from your music service. A playlist of everything you love works as well as one for a single feeling.
+- **My Music** (with **My Music**): the folder of songs for this mood. Click **Choose a Folder**. Songs in folders inside it play too.
+- **Genres for Song Suggestions**: the kinds of music the Sounding Board suggests for this mood. Click **Choose Genres** and pick from the music you love; until you do, it suggests from all of it. <!--ai-line-->
 - **Remove This Mood**: takes the mood off the list.
 
-Click **Add a Mood** to make your own. A thriller writer might add *Dread* that sounds like Tense; a romance writer might add *Longing* that sounds like Tender.
+Click **Add a Mood** to make your own. A thriller writer might add *Dread* that sounds like Tense; a romance writer might add *Longing* that sounds like Tender; a writer who loves one big playlist might add *Everything* that sounds like A Little of Everything.
 <!--ai-->
 
 **Song Suggestions.** The Sounding Board suggests songs for a mood, shaped by the music you love. Choose **Your Music Service**, and every suggestion opens a search for that song there. Tick **Include Songs With Words** if you write well to songs with singing; otherwise suggestions are instrumental.
@@ -718,7 +719,7 @@ Click **Add a Mood** to make your own. A thriller writer might add *Dread* that 
 Song suggestions come from the Sounding Board, so it needs to be on (see [Settings: The Sounding Board](#settings-the-sounding-board)).
 <!--/ai-->
 
-**Example.** Marisol Vega's writer chooses **My Streaming Playlists**, pastes her rainy-day Amazon Music playlist into **Moody**, and adds a mood called *Storm* that sounds like Tense.
+**Example.** Marisol Vega's writer chooses **My Streaming Playlists**, pastes her rainy-day Amazon Music playlist into **Moody**, and adds a mood called *Everything* for the playlist she plays on any day at all.
 
 ## Drafts: Keeping a Whole Version of the Book
 

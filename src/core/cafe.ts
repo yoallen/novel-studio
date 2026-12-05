@@ -11,12 +11,12 @@ import type { Collaborator, AiTool } from './ai.js';
 import { ALL_GENRES } from './genres.js';
 
 /** The five sounds the built-in music can take. A writer's own mood borrows one of them. */
-export const FEELS = ['moody', 'light', 'tense', 'tender', 'joyful'] as const;
+export const FEELS = ['mix', 'moody', 'light', 'tense', 'tender', 'joyful', 'mysterious', 'wistful', 'hopeful', 'dreamy', 'somber'] as const;
 export type Feel = (typeof FEELS)[number];
 export const SERVICES = { amazon: 'Amazon Music', spotify: 'Spotify', apple: 'Apple Music', youtube: 'YouTube Music' } as const;
 export type Service = keyof typeof SERVICES;
 
-export interface CafeMood { name: string; feel: Feel; folder: string; playlist: string }
+export interface CafeMood { name: string; feel: Feel; folder: string; playlist: string; genres: string[] }
 export interface CafeSettings {
   on: boolean;
   source: 'builtin' | 'mine' | 'streaming' | 'none';
@@ -28,11 +28,11 @@ export interface CafeSettings {
 }
 
 export const DEFAULT_MOODS: CafeMood[] = [
-  { name: 'Moody', feel: 'moody', folder: '', playlist: '' },
-  { name: 'Light', feel: 'light', folder: '', playlist: '' },
-  { name: 'Tense', feel: 'tense', folder: '', playlist: '' },
-  { name: 'Tender', feel: 'tender', folder: '', playlist: '' },
-  { name: 'Joyful', feel: 'joyful', folder: '', playlist: '' },
+  { name: 'Moody', feel: 'moody', folder: '', playlist: '', genres: [] },
+  { name: 'Light', feel: 'light', folder: '', playlist: '', genres: [] },
+  { name: 'Tense', feel: 'tense', folder: '', playlist: '', genres: [] },
+  { name: 'Tender', feel: 'tender', folder: '', playlist: '', genres: [] },
+  { name: 'Joyful', feel: 'joyful', folder: '', playlist: '', genres: [] },
 ];
 export const DEFAULT_CAFE: CafeSettings = { on: false, source: 'builtin', volume: 0.35, moods: DEFAULT_MOODS, genres: [], service: 'amazon', words: false };
 
@@ -70,7 +70,7 @@ export class Cafe {
   get(): CafeSettings {
     const r = this.store.db.prepare("SELECT value_json FROM settings WHERE key='cafe'").get() as Row | undefined;
     const s = r ? (JSON.parse(r.value_json as string) as Partial<CafeSettings>) : {};
-    const moods = Array.isArray(s.moods) && s.moods.length ? s.moods.map((m) => ({ name: String(m.name ?? '').trim(), feel: (FEELS as readonly string[]).includes(m.feel) ? m.feel : 'moody', folder: String(m.folder ?? ''), playlist: String(m.playlist ?? '') })).filter((m) => m.name) : DEFAULT_MOODS;
+    const moods = Array.isArray(s.moods) && s.moods.length ? s.moods.map((m) => ({ name: String(m.name ?? '').trim(), feel: (FEELS as readonly string[]).includes(m.feel) ? m.feel : 'moody', folder: String(m.folder ?? ''), playlist: String(m.playlist ?? ''), genres: Array.isArray(m.genres) ? [...new Set(m.genres.map((g) => String(g).trim()).filter(Boolean))].slice(0, 40) : [] })).filter((m) => m.name) : DEFAULT_MOODS;
     return {
       on: !!s.on,
       source: (['builtin', 'mine', 'streaming', 'none'] as const).includes(s.source as never) ? s.source! : 'builtin',
@@ -87,7 +87,7 @@ export class Cafe {
     const next = { ...now, ...patch };
     if (patch.moods) {
       const names = new Set<string>();
-      next.moods = patch.moods.map((m) => ({ ...m, name: String(m.name).trim().slice(0, 40) })).filter((m) => m.name && !names.has(m.name.toLowerCase()) && names.add(m.name.toLowerCase()));
+      next.moods = patch.moods.map((m) => ({ ...m, name: String(m.name).trim().slice(0, 40), genres: Array.isArray(m.genres) ? m.genres : [] })).filter((m) => m.name && !names.has(m.name.toLowerCase()) && names.add(m.name.toLowerCase()));
       if (!next.moods.length) throw new ValidationError('The Café needs at least one mood.');
       for (const m of next.moods) if (m.playlist && !/^https:\/\//i.test(m.playlist)) throw new ValidationError(`The playlist for ${m.name} needs to be a link that starts with https://.`);
     }
@@ -145,9 +145,10 @@ export class Cafe {
   async suggest(projectId: string, name: string, exclude: string[] = []): Promise<SongSuggestion[]> {
     const s = this.get();
     const m = this.mood(name);
-    const genres = s.genres.length ? s.genres : ['Instrumental music of any kind'];
+    // Each mood can have its own genres; without them, all the music she loves.
+    const genres = m.genres.length ? m.genres : s.genres.length ? s.genres : ['Instrumental music of any kind'];
     const content = [
-      `The writer is working on a scene whose mood she calls "${m.name}" (it should feel ${m.feel}).`,
+      m.feel === 'mix' ? `The writer is working on a scene whose mood she calls "${m.name}": a mix, no one feeling.` : `The writer is working on a scene whose mood she calls "${m.name}" (it should feel ${m.feel}).`,
       `Music she loves: ${genres.join(', ')}.`,
       s.words ? 'Songs with words are welcome, along with instrumentals.' : 'Instrumental recordings only: no songs with sung words, because words compete with her own.',
       'Suggest 6 real, released recordings that fit this mood and her taste, good to write to: steady, not jarring. Mix well-known and lesser-known artists.',

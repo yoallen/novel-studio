@@ -97,7 +97,7 @@ p { margin: 0 0 0.75em; }
 .btn.danger { color: var(--danger); border-color: currentColor; }
 .btn.small { font-size: 0.875rem; padding: 0.2em 0.6em; }
 
-input[type='text'], input[type='number'], input[type='search'], select, textarea {
+input[type='text'], input[type='number'], input[type='search'], input[type='url'], select, textarea {
   background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0.45em 0.6em; width: 100%;
 }
 textarea { resize: vertical; min-height: 4.5em; line-height: 1.5; }
@@ -1150,3 +1150,14 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .version-preview { margin: 0.4rem 0 0; padding: 0.7rem 1rem; background: color-mix(in srgb, var(--struct) 8%, transparent); border-left: 3px solid var(--struct); max-width: 40rem; line-height: 1.7; }
 .version-line { margin: 1rem 0 0; max-width: 40rem; }
 .version-line p { margin: 0.35rem 0 0; }
+
+/* Your Moods and Playlists: each row shows only what its source needs. */
+.cafe-moods .mood-row.source-streaming { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); }
+.cafe-moods .mood-row.source-builtin { grid-template-columns: minmax(8rem, 13rem) minmax(10rem, 15rem) minmax(0, 1fr); }
+.cafe-moods .mood-row.source-mine { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); }
+.cafe-moods .mood-row.source-none { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); }
+.cafe-moods .mood-folder { display: grid; gap: 3px; font-size: 0.86rem; color: var(--muted); align-self: end; }
+.cafe-moods .mood-folder code { font-size: 0.8rem; }
+.cafe-moods .mood-more .chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+.cafe-moods .mood-genres { grid-column: 1 / -1; padding: 0.4rem 0 0.2rem; }
+.cafe-moods .mood-genres .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
