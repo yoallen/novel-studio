@@ -17,9 +17,9 @@ Once a novel is open, the **header** is the row of buttons across the top of the
 1. The pink **Return to Writing** ribbon, once you have been writing.
 2. **Library**, a small link. Click it to go to the Library from any screen.
 3. The **Novel Switch**: the title of the open novel, with a small arrow and the words *Novel Switch* beside it. Click the title and a menu lists all your novels (with each one's stage in gray, if it has one). Click another title to switch books without going through the Library. Each book opens where you left it.
-4. On the right: the **Saved** indicator (in the Writing Room only), the name of the view you are in, and the **Capture** button.
+4. On the right: the **Saved** indicator (in the Writing Room only), the name of the view you are in, and **Capture**, written in pen. Click it to catch a thought without leaving the page.
 
-Above the page, on the purple cover across the top of the window, runs the **Story Strip**, a thin map of your whole book, explained in [Narrative Zoom](#narrative-zoom). The list of views runs down the right edge of the window. The first one is **Where Was I?**, with the words *your novel's home page* in small type under its name.
+Above the page, on the purple cover across the top of the window, runs the **Story Strip**, a thin map of your whole book, explained in [Narrative Zoom](#narrative-zoom). The list of views runs down the right edge of the window, each one a name on the purple cover. The view you are in is set apart: the page reaches out to meet its name. The first one is **Where Was I?**, with the words *your novel's home page* in small type under its name.
 
 ### Help, From the Very First Screen
 

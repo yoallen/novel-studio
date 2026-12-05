@@ -108,7 +108,6 @@ label.field > span { display: block; font-size: 0.875rem; color: var(--muted); m
 .app {
   display: grid; grid-template-columns: minmax(0, 1fr) 176px; grid-template-rows: 48px minmax(0, 1fr); height: 100%;
   background-color: var(--cloth);
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px);
 }
 .colophon { grid-row: 1; grid-column: 2; align-self: center; padding-left: 18px; font-family: var(--book); font-style: italic; font-size: 0.875rem; color: var(--cloth-ink); opacity: .8; }
 .leaf {
@@ -134,18 +133,18 @@ label.field > span { display: block; font-size: 0.875rem; color: var(--muted); m
 .ribbon span { font-weight: 700; font-size: 0.875rem; color: var(--yours); white-space: nowrap; }
 
 /* thumb index on the fore-edge */
-.thumbs { grid-row: 2; grid-column: 2; display: flex; flex-direction: column; gap: 5px; padding: 26px 0 14px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.thumbs { grid-row: 2; grid-column: 2; display: flex; flex-direction: column; gap: 0; padding: 30px 0 14px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+/* The views are plain names on the cloth. Only the current one is set apart: the page reaches out to meet it. */
 .thumbs button {
-  display: block; width: 162px; text-align: left; border: 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: var(--cloth-deep); color: var(--cloth-ink); font-size: 0.9375rem; padding: 0.6rem 0.8rem 0.6rem 0.9rem;
-  border-radius: 0 16px 16px 0; box-shadow: inset 7px 0 7px -7px rgba(0,0,0,.5); transition: transform .12s, background-color .12s;
+  display: block; width: 100%; text-align: left; border: 0; border-radius: 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: none; color: var(--cloth-ink); font-family: var(--book); font-size: 0.98rem; padding: 0.42rem 0.8rem 0.42rem 1.4rem;
 }
-.thumbs button:hover { transform: translateX(3px); }
-.thumbs button[aria-current='page'] { background: var(--page); color: var(--struct); font-weight: 700; width: 176px; margin-left: -14px; padding-left: 1.75rem; box-shadow: none; transform: none; }
-.thumbs .and { font-family: var(--book); font-style: italic; font-size: 0.8125rem; color: var(--cloth-ink); opacity: .75; padding: 0.7rem 0 0.1rem 0.9rem; }
-.thumbs .minor { display: flex; flex-direction: column; gap: 4px; }
-.thumbs .minor button { font-size: 0.8125rem; padding: 0.38rem 0.8rem 0.38rem 0.9rem; background: color-mix(in srgb, var(--cloth-deep) 70%, transparent); }
-.thumbs .minor button[aria-current='page'] { background: var(--page); padding-left: 1.75rem; }
+.thumbs button:hover { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px; }
+.thumbs button[aria-current='page'] { background: var(--page); color: var(--struct); margin-left: -16px; width: calc(100% + 16px); padding-left: calc(1.4rem + 16px); text-decoration: none; }
+.thumbs .and { font-family: var(--pen); font-size: 1.25rem; color: var(--cloth-ink); opacity: .7; padding: 0.8rem 0 0.1rem 1.4rem; line-height: 1; }
+.thumbs .minor { display: flex; flex-direction: column; gap: 0; }
+.thumbs .minor button { font-family: var(--ui); font-size: 0.8125rem; padding: 0.3rem 0.8rem 0.3rem 1.4rem; opacity: .88; }
+.thumbs .minor button[aria-current='page'] { opacity: 1; padding-left: calc(1.4rem + 16px); }
 
 /* the book's shape */
 .strip { grid-row: 1; grid-column: 1; margin: 0 0 0 16px; padding: 0 1.25rem 0 1.5rem; display: flex; align-items: flex-end; }
@@ -162,8 +161,11 @@ label.field > span { display: block; font-size: 0.875rem; color: var(--muted); m
 
 @media (max-width: 1000px) {
   .app { grid-template-columns: minmax(0, 1fr) 118px; }
-  .thumbs button { width: 108px; font-size: 0.8125rem; }
-  .thumbs button[aria-current='page'] { width: 118px; }
+  .thumbs button { font-size: 0.8rem; padding-left: 0.9rem; padding-right: 0.3rem; white-space: normal; line-height: 1.25; text-overflow: clip; }
+  .thumbs button[aria-current='page'] { padding-left: calc(0.9rem + 16px); }
+  .thumbs .minor button { padding-left: 0.9rem; }
+  .thumbs .minor button[aria-current='page'] { padding-left: calc(0.9rem + 16px); }
+  .thumbs .and { padding-left: 0.9rem; }
 }
 
 .saved { font-size: 0.875rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
@@ -353,7 +355,7 @@ button.chip { cursor: pointer; background: none; font: inherit; font-size: 0.812
 .contents .scene-row:hover { background: var(--wash); }
 
 /* ---------- the Library: the cover opens to a title page, and the novels stand on a shelf ---------- */
-.library { background-color: var(--cloth); background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px); padding: 28px 16px; }
+.library { background-color: var(--cloth); padding: 28px 16px; }
 .library .titlepage { max-width: 960px; background: var(--page); border-radius: var(--r-md); padding: 3.5rem 4rem 4rem; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 30px 60px -40px rgba(0,0,0,.6); }
 .title-page { text-align: center; margin: 0 0 3rem; }
 .title-page h1 { font-size: 4.25rem; margin: 0 0 0.35rem; }
@@ -366,7 +368,7 @@ button.chip { cursor: pointer; background: none; font: inherit; font-size: 0.812
   position: relative; min-height: 250px; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1rem 0.9rem 1.35rem;
   border: 0; border-radius: 2px 6px 6px 2px; color: var(--cloth-ink);
   background-color: var(--cloth);
-  background-image: linear-gradient(90deg, rgba(0,0,0,.28) 0 7px, rgba(255,255,255,.08) 7px 9px, transparent 9px), repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.28) 0 7px, rgba(255,255,255,.08) 7px 9px, transparent 9px);
   box-shadow: 0 1px 0 rgba(0,0,0,.3), 6px 10px 18px -10px rgba(29,13,40,.7);
   transition: transform .15s ease;
 }
@@ -871,8 +873,8 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .help-sheet .help-close { position: absolute; }
 
 /* The current tab must be unmistakable in dark mode too. */
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .thumbs button[aria-current='page'] { background: var(--page); color: #f4ecfb; font-weight: 700; box-shadow: inset 4px 0 0 var(--magenta); } }
-:root[data-theme='dark'] .thumbs button[aria-current='page'] { background: var(--page); color: #f4ecfb; font-weight: 700; box-shadow: inset 4px 0 0 var(--magenta); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .thumbs button[aria-current='page'] { background: var(--page); color: #f4ecfb; box-shadow: inset 4px 0 0 var(--magenta); } }
+:root[data-theme='dark'] .thumbs button[aria-current='page'] { background: var(--page); color: #f4ecfb; box-shadow: inset 4px 0 0 var(--magenta); }
 
 /* Status and date share one line, so the margin is never taller than the fact beside it. */
 .fact-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; }
@@ -1161,3 +1163,7 @@ mark.search-mark { background: color-mix(in srgb, var(--orange) 28%, transparent
 .cafe-moods .mood-more .chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
 .cafe-moods .mood-genres { grid-column: 1 / -1; padding: 0.4rem 0 0.2rem; }
 .cafe-moods .mood-genres .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* Capture, written in pen at the top of the page (Yolanda approved the frame, 2026-12-05). */
+.capture-word { background: none; border: 0; padding: 0 0.2rem; font-family: var(--pen); font-size: 1.45rem; line-height: 1; color: var(--struct); cursor: pointer; }
+.capture-word:hover { color: var(--magenta); }

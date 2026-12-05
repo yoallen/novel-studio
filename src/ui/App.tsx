@@ -235,7 +235,7 @@ export function App() {
           {view === 'write' && saveText && <span className="saved" data-state={save.state} role="status" aria-live="polite"><span className="dot" />{saveText}</span>}
           <span className="where">{VIEW_NAMES[view]}</span>
           {captured && <span className="captured-note small" role="status">{captured}</span>}
-          <button className="btn small" onClick={() => setCapturing(true)} title="Capture a thought (Ctrl+Shift+N)">Capture</button>
+          <button className="capture-word" onClick={() => setCapturing(true)} title="Capture a thought (Ctrl+Shift+N)">Capture</button>
         </header>
         <SyncNotice projectId={projectId} onTook={() => window.location.reload()} />
         <main className="main">
