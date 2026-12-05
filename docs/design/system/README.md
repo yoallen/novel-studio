@@ -21,6 +21,11 @@ Every choice in this system, from the jewels to the movement to the words, comes
 
 **The promises.** The book is hers: it lives on her computer, leaves in standard files whenever she wants, and nothing in it marks her work as AI. The Sounding Board is built to coach, not to write her book; its line is `Use it responsibly.` Copy says what the program is built to do and makes no absolute claims.
 
+**What Mosaic & Ink believes.** Carry these into the brand book's every use and into marketing, rephrased to fit the occasion.
+
+- *She isn't following a map. She is making a book.* The brand in one line. Progress is what the writer is bringing to life, not where she is supposed to be in a story.
+- *Word counts stay available. They are useful, objective measurements. They are never the only measure of a writer's accomplishment.* A day spent finding a character's motive, joining two threads or rethinking an ending is real progress.
+
 **Still to choose.** The one-sentence brand promise and three or four personality words are the brand owner's to write; leave them open until she does.
 
 ## Voice
