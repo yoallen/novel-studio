@@ -194,7 +194,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       {MOSAIC && (
         <section className="section settings-section" id="set-tag" aria-label="I've Got It">
           <h2>I've Got It</h2>
-          <p>Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under <strong>I've Got It</strong>, so you always see what is waiting on you.{HAS_AI ? ' The Sounding Board can talk about tagged work with you, but never writes it.' : ''}</p>
+          <p>Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under <strong>I've Got It</strong>, so you always see what is waiting on you.{HAS_AI ? ' The Sounding Board can talk about tagged work with you, and leaves the writing to you.' : ''}</p>
           <p>A tag moves through three stages as you work:</p>
           <dl className="tag-stages">
             <dt>I've Got It</dt><dd>Waiting on you.</dd>
@@ -296,7 +296,7 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
       {SOUNDING_BOARD_SWITCH
         ? <><p style={{ marginTop: 0 }}><span className="saves-now board-state">On</span></p>{!st.keySet && <p>Add your Claude key, then choose the novels it works with.</p>}</>
         : <><h2>The Sounding Board <span className="saves-now">Takes effect right away</span></h2>
-          <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It never writes into your manuscript, and its suggestions wait for you. It uses your own Claude API key.</p></>}
+          <p className="small muted">A thinking partner that reads your decisions, guardrails and open questions before it answers. It is built to coach, not to write your book: its words stay in the conversation, and its suggestions wait for you. It uses your own Claude API key.</p></>}
       {error && <div className="notice error" role="alert">{error}</div>}
       <div className="row">
         {st.keySet ? <span className="small">Your key is set.</span> : <input type="password" autoComplete="off" placeholder="Claude API key" value={key} onChange={(e) => setKey(e.target.value)} aria-label="Claude API Key" style={{ maxWidth: 320 }} />}

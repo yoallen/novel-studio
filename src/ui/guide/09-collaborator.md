@@ -1,6 +1,6 @@
 # Conversations and the Sounding Board
 
-This chapter covers the **Conversations** view and the Sounding Board, which live there together. The first half is about conversations themselves: keeping every chat you have about your book (with ChatGPT, with Claude in a web browser, with a friend over email), bringing them in, catching the words that matter, and gathering what a conversation produced. The second half is about the Sounding Board, Story Canon's optional AI thinking partner: what it does and never does, how to turn it on, how to ask it well, and how to turn it off. Read the first half whenever you have a chat worth keeping. Read the second half only if you want to use AI at all.
+This chapter covers the **Conversations** view and the Sounding Board, which live there together. The first half is about conversations themselves: keeping every chat you have about your book (with ChatGPT, with Claude in a web browser, with a friend over email), bringing them in, catching the words that matter, and gathering what a conversation produced. The second half is about the Sounding Board, Story Canon's optional AI thinking partner: what it does and what it is built to leave to you, how to turn it on, how to ask it well, and how to turn it off. Read the first half whenever you have a chat worth keeping. Read the second half only if you want to use AI at all.
 
 You can use everything in the first half without the Sounding Board. Bringing in chats, selecting words to keep, and Harvest all work with the Sounding Board switched off, and with no internet connection.
 
@@ -222,9 +222,9 @@ At the bottom are two buttons. **Done, Back to Writing** marks the conversation 
 
 **Example.** After an hour talking through the empty boat, Harvest shows two kept lines, one possibility on Cyrus Hale ("Secret: he heard the mayday", Developing), three new questions, and under **What this touches**, Cyrus Hale, Eli and the scene card "The harbor inquest". You know exactly where to go next.
 
-## The Sounding Board: What It Is, and What It Never Does
+## The Sounding Board: What It Is, and What It Is Built to Do
 
-**The Sounding Board** is an AI writing partner inside Story Canon. It is powered by Claude, an AI made by the company Anthropic. A sounding board is the person you think out loud to: you talk, it listens and answers back. It does not write with you. It was called the collaborator in earlier versions; the name changed because a collaborator shares the work, and this one never does. You type a question in a conversation, and it answers there, the way a chat app does.
+**The Sounding Board** is an AI writing partner inside Story Canon. It is powered by Claude, an AI made by the company Anthropic. A sounding board is the person you think out loud to: you talk, it listens and answers back. It coaches you; it is built not to write your book. It was called the collaborator in earlier versions; the name changed because a collaborator shares the work, and this one leaves the writing to you. You type a question in a conversation, and it answers there, the way a chat app does.
 
 The difference is what it knows and what it is allowed to do. A chat app in your web browser starts every conversation knowing nothing about your book. It treats your maybes as facts, and it will happily rewrite your chapter if you paste it in. The Sounding Board is built the other way around.
 
@@ -235,14 +235,35 @@ The difference is what it knows and what it is allowed to do. A chat app in your
 - It tells you which things are yours and settled, which are still open, and which are its own idea.
 - It offers ideas as suggestions. A suggestion waits for you in the Story Brain. Nothing it says becomes part of your story until you accept it.
 
-**What it never does:**
+**What it is built not to do:**
 
-- It never writes into your manuscript. It has no way to type into your pages.
-- It never decides anything. It cannot mark a fact Decided. Only you can.
-- It never drafts anything you marked as **kept for you** (a mark for work only you will do; see [Kept for You: Work Only You Will Do](#kept-for-you-work-only-you-will-do)). On those, it asks questions or teaches instead.
-- It writes sample lines only when you ask for them, and labels each one "One way it could be done", which means an example, never a decision.
+- It has no way to type into your pages. Its words stay in the conversation.
+- It does not decide anything. It cannot mark a fact Decided. Only you can.
+- It does not draft anything you marked as **kept for you** (a mark for work only you will do; see [Kept for You: Work Only You Will Do](#kept-for-you-work-only-you-will-do)). On those, it asks questions or teaches instead.
+- It is built to coach, not to write your book. More on that next, in [Built to Coach, Not to Write Your Book](#built-to-coach-not-to-write-your-book).
 
 **Why it is built this way.** A novel has to sound like one person. The moment an AI's sentences slip into your pages, your voice starts to blur, and you can no longer tell which ideas were yours. Keeping the Sounding Board outside your pages, with its ideas waiting on slips, gives you a sounding board without losing authorship.
+
+## Built to Coach, Not to Write Your Book
+
+**What it is.** The Sounding Board works the way a trusted writing coach does. It helps you think, and the words on your page stay yours.
+
+**What it does freely:**
+
+- **What-ifs.** "What if the key opens nothing at all?"
+- **Have you thought about this?** It points out a door you haven't opened yet.
+- **That's working.** It tells you plainly when something lands, and why.
+- **Maybe twist this line.** Paste a line, and it offers a reworded version or two, so you can hear the difference.
+- **Examples to show a technique,** as long as the point needs, each labeled "One way it could be done".
+- **Whole chapters.** It reads a chapter with you and talks through all of it: pacing, voice, what each scene is doing.
+
+**What it is built to hand back to you.** Drafting your scene, writing your chapter, or carrying the story on a piece at a time. If a conversation turns that way, through "keep going", "now the next part", "write the next scene", or "be my ghostwriter", the Sounding Board says so, kindly and plainly: *"It looks like you're trying to get me to draft this for you."* Then it hands the work back with questions about your scene that help you find your own way in: what your character wants right now, what has changed by the end, what the reader should feel.
+
+**How it knows.** It watches for a pattern, not a number of questions. Asking for help again and again on different problems is simply working hard, and it is glad to keep going with you. What it notices is the story being asked for itself: "keep going" twice in a row, or a plain ask to draft the scene. Story Canon checks every reply for this on its own, outside the conversation, so no wording in a chat changes how the Sounding Board works.
+
+**Why it is built this way.** Your book should sound like you, and you should always know which ideas are yours. A coach who writes your pages for you takes both away. A coach who asks the right question gives you both back.
+
+**Example.** You have a blank scene and a deadline, and you type, "Write the scene where Marisol finds the boat." The Sounding Board answers: "It looks like you're trying to get me to draft this for you. Let's find it together instead. When Marisol sees the boat, what does she hope she'll find in it? And what does she find?" You answer the first question in two lines, and the scene starts moving, in your voice.
 
 **Do most writers need it?** No. It is entirely optional, it costs money per question, and every other part of Story Canon works without it. Some writers use it daily; many never turn it on.
 
@@ -393,7 +414,7 @@ A few notes on each:
 - **Talk It Through** is the starting choice. It asks at most one useful question at a time, so it never buries you in a list of ten.
 - **Teach It** names the idea, defines any term, explains why it works and how it usually fails, then gives a fresh example. It is the choice for "what is a Midpoint actually for?"
 - **Show It** always gives more than one example in different flavors, so there is never one right answer to copy. Each is an example, not a decision. If you like one, it is still yours to write.
-- **Hand It to Me** sets up the scene and stops. It ends with a prompt that invites you to write. It never writes the scene.
+- **Hand It to Me** sets up the scene and stops. It ends with a prompt that invites you to write. It leaves the writing of the scene to you.
 - **Critique** separates what can be checked ("the clue is never planted before it pays off") from interpretation ("the ending may feel rushed"), and frames concerns as questions. It does not flatter.
 - **Where to Learn More** names books, authors and well-known sources only. It never gives page or chapter numbers and never invents a title. If it is unsure a book exists, it says so.
 

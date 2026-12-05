@@ -286,7 +286,7 @@ You can rename these markers, or add your own, in **Settings**, under **Words fo
 
 Under the name, on the left, is **Tag**, with a dropdown that says **Not Tagged** until you choose something.
 
-**What it is.** A tag that says "I've Got It": this one is yours to handle yourself. Tagged work gathers in your Story Brain under **I've Got It**, so you always see what is waiting on you.--><!--ai--><!--mosaic  The Sounding Board can talk about tagged work with you, but never writes it.--><!--/ai--><!--mosaic 
+**What it is.** A tag that says "I've Got It": this one is yours to handle yourself. Tagged work gathers in your Story Brain under **I've Got It**, so you always see what is waiting on you.--><!--ai--><!--mosaic  The Sounding Board can talk about tagged work with you, and leaves the writing to you.--><!--/ai--><!--mosaic 
 
 **Why it matters.** Some parts of a book are the reason you are writing it: the scene you have pictured for years, the turn only you can stage. Tagging them keeps them in front of you, across the whole book, until they are done.
 

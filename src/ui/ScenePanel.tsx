@@ -59,7 +59,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
   const name = myName || ctx.settings.authorName || '';
   const owned = ownedWord(ctx.settings);
   const ownedHint = MOSAIC
-    ? (HAS_AI ? 'Yours to handle. The Sounding Board can talk about it with you, but never writes it.' : 'Yours to handle. It waits on your I\'ve got it list.')
+    ? (HAS_AI ? 'Yours to handle. The Sounding Board can talk about it with you, and leaves the writing to you.' : 'Yours to handle. It waits on your I\'ve got it list.')
     : HAS_AI ? 'Handed back to you: the Sounding Board offers nothing more here unless you ask.' : 'Handed back to you: yours to write or decide.';
   const hintOf = (m: string) => (m === owned ? ownedHint : RESERVED_HINTS[m] ?? '');
   const options = [owned, ...markers].filter((m, i, a) => m && a.indexOf(m) === i);
@@ -140,7 +140,7 @@ export function ScenePanel({ ctx, sceneId, tick, onChanged, onReloadPage }: { ct
           <option value="">{MOSAIC ? 'Not Tagged' : 'Not Marked'}</option>
           {options.map((m) => <option key={m} value={m} title={hintOf(m) || undefined}>{tagWord(m)}</option>)}
         </select>
-        <small id="reserved-hint" className="field-hint">{c.scene.reserved && hintOf(c.scene.reserved) ? hintOf(c.scene.reserved) : (MOSAIC ? 'Tag this scene I\'ve got it when it is yours to handle yourself.' : HAS_AI ? 'Mark what is yours alone. The Sounding Board may talk about it, but never writes or decides it for you.' : 'Mark the kind of work this scene is waiting on from you.')}</small>
+        <small id="reserved-hint" className="field-hint">{c.scene.reserved && hintOf(c.scene.reserved) ? hintOf(c.scene.reserved) : (MOSAIC ? 'Tag this scene I\'ve got it when it is yours to handle yourself.' : HAS_AI ? 'Mark what is yours alone. The Sounding Board may talk about it, and leaves the writing and the deciding to you.' : 'Mark the kind of work this scene is waiting on from you.')}</small>
       </label>
       <label className="check small confirm-check">
         <input type="checkbox" checked={!!c.scene.confirmed} onChange={(e) => void patchScene({ confirmed: e.target.checked }, 'confirmed')} aria-describedby="confirm-hint" />

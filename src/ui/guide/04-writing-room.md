@@ -348,7 +348,7 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 <!--canon-->
 ### Writing Room: Kept for You to Write or Decide
 
-**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The Sounding Board may talk about a marked scene, but it never writes or decides that part for you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for You** mark that records and beats have, with the same choices; every choice is explained in [Kept for You: Work Only You Will Do](#kept-for-you-work-only-you-will-do).
+**What it is.** This dropdown marks the scene as yours alone in some way, such as **Mine to write** or **Mine to choreograph**.<!--ai--> The Sounding Board may talk about a marked scene, and leaves the writing and the deciding to you.<!--/ai--><!--noai  It says what kind of work the scene is waiting on from you.--> It is the same **Kept for You** mark that records and beats have, with the same choices; every choice is explained in [Kept for You: Work Only You Will Do](#kept-for-you-work-only-you-will-do).
 
 **Do you need it?** <!--ai-->Only if you use the Sounding Board. Without it, the marker is simply a reminder to yourself above the title.<!--/ai--><!--noai Only if it helps you. The marker is a reminder to yourself above the title.-->
 
@@ -358,7 +358,7 @@ The **viewpoint character** is the character whose eyes and thoughts a scene is 
 <!--/canon-->
 <!--mosaic ### Writing Room: The Tag
 
-**What it is.** This dropdown, **Tag**, marks the scene **I've Got It**: yours to handle yourself.--><!--ai--><!--mosaic  The Sounding Board may talk about a tagged scene, but it never writes it.--><!--/ai--><!--mosaic  It is the same tag that records and beats have, with the same three stages, all explained in [I've Got It: Work You Will Handle Yourself](#ive-got-it-work-you-will-handle-yourself).
+**What it is.** This dropdown, **Tag**, marks the scene **I've Got It**: yours to handle yourself.--><!--ai--><!--mosaic  The Sounding Board may talk about a tagged scene, and leaves the writing to you.--><!--/ai--><!--mosaic  It is the same tag that records and beats have, with the same three stages, all explained in [I've Got It: Work You Will Handle Yourself](#ive-got-it-work-you-will-handle-yourself).
 
 **How to use it.** Open the dropdown and choose a stage; choose **Not Tagged** to clear it. The gray line under the dropdown explains the stage you picked, and the tag appears above the scene's title on the page.
 

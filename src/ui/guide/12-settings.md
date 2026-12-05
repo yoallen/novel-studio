@@ -336,7 +336,7 @@ Add your own, one per line, such as "Mine to research." Delete a line to remove 
 <!--/canon-->
 <!--mosaic ### Settings: I've Got It
 
-Page **3 Writing** has a section headed **I've Got It**. It explains the tag in one paragraph: "Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under I've Got It, so you always see what is waiting on you."--><!--ai--><!--mosaic  With the Sounding Board on, one more sentence follows: "The Sounding Board can talk about tagged work with you, but never writes it."--><!--/ai--><!--mosaic 
+Page **3 Writing** has a section headed **I've Got It**. It explains the tag in one paragraph: "Tag any scene or record as yours to handle yourself. Tagged work gathers in your Story Brain under I've Got It, so you always see what is waiting on you."--><!--ai--><!--mosaic  With the Sounding Board on, one more sentence follows: "The Sounding Board can talk about tagged work with you, and leaves the writing to you."--><!--/ai--><!--mosaic 
 
 Under it are the three stages, each with its line: **I've Got It** (waiting on you), **On Hold** (set aside for now) and **It's Handled** (done; it leaves the list, and the record remembers).
 
