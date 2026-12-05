@@ -39,6 +39,8 @@ const CHARACTER: FieldDef[] = [
   f('Role in the story', 'stakes', 'What They Stand to Lose', { prompt: 'If they fail, what is gone for good?' }),
   f('Role in the story', 'last_page', 'Last Page, in One Line', { prompt: 'If you wrote this character\'s last page in one line, who are they now?' }),
 
+  f('Ingermanson', 'storyline', 'Their Storyline in One Sentence', { prompt: 'Their whole journey through the book, in one sentence.' }),
+  f('Ingermanson', 'their_story', 'The Story as They Tell It', { prompt: 'A page in their own voice: the book as this character lived it.' }),
   f('Ingermanson', 'goal', 'Goal', { prompt: 'Concrete and reachable. What would winning look like?' }),
   f('Ingermanson', 'ambition', 'Ambition', { prompt: 'The abstract hunger underneath the goal. The gap between them is where the truest choices come from.' }),
   f('Ingermanson', 'values', 'Values', { multi: true, prompt: 'Finish "Nothing is more important than ___" as many ways as you can. The two or three that conflict are the engine.' }),
@@ -398,6 +400,8 @@ const STORYWORLD: FieldDef[] = [
   // The heart of the book first: the one sentence and the one paragraph.
   f('The core', 'logline', 'The One Sentence', { prompt: 'The whole book squeezed until only its central irony is left. About twenty-five words.' }),
   f('The core', 'paragraph', 'The One Paragraph', { prompt: 'Setup, three disasters, and the ending, one sentence each.' }),
+  f('The core', 'synopsis_page', 'The One-Page Synopsis', { prompt: 'Each sentence of the one paragraph grown into a paragraph of its own.' }),
+  f('The core', 'synopsis_long', 'The Longer Synopsis', { prompt: 'The one-page synopsis grown again: about four pages, the whole story told plainly.' }),
   f('The core', 'ending', 'How It Might End', { prompt: 'A guess is fine. Endings found early give the middle somewhere to go.' }),
   f('Moral premise', 'vice', 'The Vice', { prompt: '[Vice] leads to defeat…' }),
   f('Moral premise', 'virtue', 'The Virtue', { prompt: '…but [virtue] leads to success.' }),

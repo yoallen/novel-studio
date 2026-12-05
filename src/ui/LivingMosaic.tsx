@@ -121,7 +121,32 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
           </div>
           {m.grewToday && <p className="mosaic-grew"><b>Your Story Grew Today.</b> {m.grewToday.sentence}</p>}
         </section>
+        <Stakes ctx={ctx} />
       </div>
     </div>
+  );
+}
+
+/** The stakes, scene by scene: every scene card's What's at Stake in This Scene, in story order, read as one line.
+ *  Patterns show here that no single card can show: a run of the same stake, a stretch with none, stakes that grow. */
+function Stakes({ ctx }: { ctx: Ctx }) {
+  const [rows, setRows] = useState<{ id: string; title: string; beat: string | null; stake: string; start: string; end: string }[] | null>(null);
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/stakes`).then(setRows).catch(() => setRows([])); }, [ctx.projectId]);
+  if (!rows || rows.length === 0) return null;
+  const open = (id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
+  return (
+    <section className="stakes" aria-labelledby="stakes-h">
+      <h2 id="stakes-h">The Stakes, Scene by Scene</h2>
+      <p className="muted">Each scene card's <em>What's at Stake in This Scene</em>, in story order. Read them as one line to see whether the stakes grow, repeat or rest.</p>
+      <ol className="stakes-list">
+        {rows.map((r) => (
+          <li key={r.id}>
+            <button className="btn link" onClick={() => open(r.id)}>{r.title}</button>{r.beat && <span className="small muted"> {r.beat}</span>}
+            <div className={r.stake ? 'stake-text' : 'stake-text empty'}>{r.stake || 'No stake named yet'}</div>
+            {(r.start || r.end) && <div className="small muted">{r.start || '?'} to {r.end || '?'}</div>}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

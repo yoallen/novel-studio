@@ -1318,3 +1318,28 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .face-turn .plus { color: var(--jewel-emerald); font-weight: 700; }
 .face-turn .minus { color: var(--yours-text); font-weight: 700; }
 @media (max-width: 760px) { .face-grid { grid-template-columns: 1fr; } }
+/* ---------- Grow Your Story ---------- */
+.grow-view { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 3rem; max-width: 1180px; margin: 0 auto; padding: 3rem 2.5rem 4rem; }
+.grow-steps .lead { font-family: var(--book); font-style: italic; color: var(--muted); font-size: 1.125rem; }
+.grow-steps ol { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.2rem; }
+.grow-steps li button { display: flex; align-items: baseline; gap: 0.75rem; width: 100%; text-align: left; border: 0; background: none; padding: 0.45rem 0.6rem; border-radius: var(--r-sm); color: var(--muted); cursor: pointer; font-size: 1rem; }
+.grow-steps li button:hover { color: var(--ink); background: var(--wash); }
+.grow-steps li button[aria-current='step'] { color: var(--struct); font-weight: 700; background: var(--sheet); box-shadow: var(--lift); }
+.grow-steps .n { font-family: var(--display); font-size: 1.25rem; min-width: 1.5rem; color: var(--struct); }
+.grow-credit { margin-top: 1rem; }
+.grow-step h2 { font-family: var(--display); font-weight: 400; font-size: 2rem; }
+.grow-lands { font-size: 0.9375rem; color: var(--muted); margin-top: -0.3rem; }
+.grow-teach { background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.1rem 1.4rem; margin: 1rem 0 1.75rem; max-width: 70ch; }
+.grow-teach p:last-child { margin-bottom: 0; }
+.grow-box textarea { font-family: var(--book); font-size: 1.0625rem; line-height: 1.6; }
+.grow-decided { font-style: normal; color: var(--st-decided); margin-left: 0.4rem; }
+.grow-pencil { font-style: italic; font-weight: 400; color: var(--pencil); margin-left: 0.4rem; }
+.grow-who { margin-bottom: 1rem; max-width: 60ch; }
+.grow-chars { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.grow-nav { margin-top: 2rem; gap: 0.75rem; }
+@media (max-width: 900px) { .grow-view { grid-template-columns: 1fr; padding: 2rem 1rem; } }
+.stakes { grid-column: 2; margin-top: 3rem; }
+.stakes-list { padding-left: 1.4rem; display: grid; gap: 0.9rem; max-width: 66ch; }
+.stakes-list .stake-text { font-family: var(--book); font-size: 1.125rem; margin-top: 0.15rem; }
+.stakes-list .stake-text.empty { font-family: var(--ui); font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 900px) { .stakes { grid-column: 1; } }

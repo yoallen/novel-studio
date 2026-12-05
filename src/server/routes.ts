@@ -1,3 +1,4 @@
+import { Grow } from '../core/grow.js';
 import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
 import { mosaicOf } from '../core/mosaic.js';
@@ -404,6 +405,24 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const pid = params(req, P).id; brain.project(pid);
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
     return svc.progress.progress(pid, { tz });
+  });
+  // The stakes, scene by scene, in story order: read as one line in The Living Mosaic.
+  app.get('/api/projects/:id/stakes', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const val = (eid: string, f: string) => { const v = brain.field(eid, f); const x = v.current ?? v.latest; return typeof x?.value === 'string' ? x.value : ''; };
+    const ordered = structure.plannedOrder(pid);
+    const seen = new Set(ordered.map((c) => c.id));
+    const rest = brain.elements(pid, { kind: 'scene_plan' }).filter((c) => !seen.has(c.id as string)).map((c) => ({ id: c.id as string, title: c.title as string, beat: null }));
+    return [...ordered.map((c) => ({ id: c.id, title: c.title, beat: c.beat ?? null })), ...rest].map((c) => ({ ...c, stake: val(c.id, 'stake'), start: val(c.id, 'value_start'), end: val(c.id, 'value_end') }));
+  });
+  // Grow Your Story: the Snowflake Method's steps, landing where each belongs.
+  const grow = new Grow(brain, continuity, svc.setup);
+  app.get('/api/projects/:id/grow', async (req) => { const pid = params(req, P).id; brain.project(pid); return grow.state(pid); });
+  app.post('/api/projects/:id/grow', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ world: z.enum(['logline', 'paragraph', 'synopsis_page', 'synopsis_long']).optional(), elementId: id.optional(), field: z.string().max(40).optional(), text: z.string().max(200_000) }));
+    grow.write(pid, { world: b.world, elementId: b.elementId, field: b.field }, b.text);
+    return grow.state(pid);
   });
   // Scene Ideas: before they are plans, each with its purpose.
   const ideas = new SceneIdeas(store, brain);
