@@ -4,9 +4,11 @@
 
 Standing rule (hers): check the build against Story Canon's aesthetic requirements first, fix what falls short, and say what was checked. She should never have to ask.
 
-The aesthetic: a writer's study. Cream paper, purple cloth, Caslon (body and display), Just Another Hand for the pen, ink and pencil and her pink for status. Breathing room. No boardroom charts. Nothing crowds anything else. No em dashes, no AI-speak in any text. Visual changes get a mockup and her approval before they are built.
+The aesthetic: a writer's study. Cream paper, purple cloth, Caslon (body and display), Just Another Hand for the coach's pen only (hers, 2026-12-05: the pen is the coach's writing, used when the coach is showing her something; never a label, heading or button), ink and pencil and her pink for status. Breathing room. No boardroom charts. Nothing crowds anything else. No em dashes, no AI-speak in any text. Visual changes get a mockup and her approval before they are built.
 
 Names and labels (hers): anything with an official name in Story Canon, a name the guide uses for it, shows that name on screen, labeled where it is. The guide and the screen always use the same words.
+
+The design system is docs/design/style-guide.html (draft, for her approval): once approved, screens use only its colors, sizes, spacing, lift and controls, and nothing on its Never list. Her bar: as good as Ollie Pro or a premium Elementor theme, never the generic AI default.
 
 Check by looking at real screenshots (SHOT_DIR with the e2e specs), including hard cases, not only by tests.
 

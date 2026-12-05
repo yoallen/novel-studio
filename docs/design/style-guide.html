@@ -112,7 +112,9 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
 .room { display: grid; grid-template-columns: 15rem 1fr 19rem; gap: var(--s5); align-items: start; background: var(--cloth); padding: var(--s5); border-radius: var(--r-sheet); }
 .room .col { background: var(--ground); border-radius: var(--r-sheet); padding: var(--s5); min-height: 520px; }
 .room .page { background: var(--sheet); border-radius: var(--r-sheet); box-shadow: var(--lift-high); padding: var(--s7) var(--s7); min-height: 520px; }
-.room .pen { font-family: var(--f-pen); font-size: 1.9rem; color: var(--cloth); line-height: 1; margin: 0 0 var(--s4); }
+.room .head { font-family: var(--f-book); font-weight: 700; font-size: 1.25rem; color: var(--cloth); line-height: 1.2; margin: 0 0 var(--s4); }
+.room .coach { font-family: var(--f-pen); font-size: 1.75rem; line-height: 1.1; color: #7B1F5E; margin: var(--s6) 0 0; padding-left: var(--s4); border-left: 3px solid var(--yours); }
+.room .coach small { display: block; font-family: var(--f-ui); font-size: var(--t-small); font-weight: 700; color: var(--ink-2); margin-bottom: var(--s1); }
 .bind a { display: flex; justify-content: space-between; padding: var(--s2) var(--s3); border-radius: var(--r-control); color: var(--ink); text-decoration: none; }
 .bind a.ch { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; padding-left: 0; }
 .bind a.on { background: var(--sheet); box-shadow: var(--lift); color: var(--cloth); font-weight: 700; }
@@ -133,7 +135,7 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
 <div class="wrap">
   <header class="top">
     <div><h1>Mosaic &amp; Ink</h1><p>The style guide. Every screen is built from this page.</p></div>
-    <div class="meta">Draft 1 for review<br>December 5, 2026</div>
+    <div class="meta">Draft 2 for review<br>December 5, 2026</div>
   </header>
 
   <section>
@@ -160,7 +162,7 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
       <div class="trow"><div class="what"><b>Body</b>Atkinson, 17</div><div>Everything you read in the program: settings, the guide, the Scene Plan. Large enough to read without leaning in.</div></div>
       <div class="trow"><div class="what"><b>Small</b>Atkinson, bold, 14</div><div style="font-size:var(--t-small);font-weight:700">Labels above fields. Nothing in the program is smaller than this.</div></div>
       <div class="trow"><div class="what"><b>Your Pages</b>Literata, 19</div><div style="font-family:var(--f-prose);font-size:var(--t-prose);line-height:1.75">The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her.</div></div>
-      <div class="trow"><div class="what"><b>The Pen</b>Just Another Hand</div><div style="font-family:var(--f-pen);font-size:2.2rem;color:var(--cloth);line-height:1">For the coach, the margins, and Capture</div></div>
+      <div class="trow"><div class="what"><b>The Coach's Pen</b>Just Another Hand</div><div><div style="font-family:var(--f-pen);font-size:2.2rem;color:#7B1F5E;line-height:1">What if she doesn't climb the stairs?</div><div style="font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s2)">Only the coach writes in pen, and only when it is showing you something. Never a label, a heading or a button.</div></div></div>
     </div>
   </section>
 
@@ -212,7 +214,7 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
     <p class="lead">The Writing Room built only from the pieces above.</p>
     <div class="room">
       <div class="col bind">
-        <p class="pen">Binder</p>
+        <p class="head">Binder</p>
         <a class="ch" href="#">Chapter Two <span>1,840</span></a>
         <a href="#">Before the Storm <span>620</span></a>
         <a class="on" href="#">The Lamp Room <span>812</span></a>
@@ -223,9 +225,10 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
         <h4>The Lamp Room</h4>
         <p>The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her, one for each thing she could not fix, and stopped at nine.</p>
         <p>Below, the sea went on with its argument against the rocks. She set the bucket where the worst of it fell and listened to the first drop strike the tin.</p>
+        <div class="coach"><small>The Coach</small>What if the tenth drip is the one she can't count?</div>
       </div>
       <div class="col plan">
-        <p class="pen">Scene Plan</p>
+        <p class="head">Scene Plan</p>
         <div class="tabs" style="gap:var(--s5)"><span class="on">The Plan</span><span>About It</span><span>Notes</span></div>
         <div class="card"><small>Beat</small><div>Opening Image</div></div>
         <div class="card"><small>What This Scene Must Do</small><div>Marisol learns the lamp can fail.</div></div>
@@ -249,6 +252,8 @@ h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 
         <li>Color as the only signal</li>
         <li>Rounded pill shapes for lists or tabs</li>
         <li>Faded, washed-out tints for whole areas</li>
+        <li>A generic default where a choice was never made</li>
+        <li>The pen on a label, heading or button</li>
         <li>A new color, size or shadow not on this page</li>
       </ul>
     </div>
