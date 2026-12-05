@@ -238,6 +238,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Mockup shown 2026-12-05: a Book Design page with four Looks (Lamp Room, Kitchen Table, Gilt Edge, Clear Water), Trim Size, Type, a Pages list (Chapter Openings, Scene Breaks, Running Heads, Page Numbers, Front and Back Matter), and a two-page spread of the real book; Make the Print PDF and Make the E-book. Waiting on her.
 
 ## Mosaic & Ink in jewel tones (Yolanda, 2026-12-03, by voice; idea)
+- DECIDED 2026-12-05, 7:49 a.m. and 7:53 a.m.: the five jewels replace the For the Joy of It palette in both editions; the orange goes (it read as Halloween on the buttons). Emerald is the main action, ruby replaces magenta, sapphire is Decided, gold is for celebration only, pearl replaces cream. Brand marks by size: the Muses mosaic for large places (welcome screen, Library, About, installer, web, print), the lyre with roses for the app icon at 48px and up and the window's cover, the M&I monogram for 16px and 32px icons. Never on a writer's exported files. To build after she approves the design system.
 
 - She thinks she'll move Mosaic & Ink's colors toward the deep jewel tones of the Muses mosaic (purple, gold, crimson; maybe sapphire and emerald accents). Would set it apart from Story Canon's look. Try a few palettes side by side in the real window, mockup and her approval first.
 

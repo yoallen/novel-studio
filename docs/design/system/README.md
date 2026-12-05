@@ -61,6 +61,16 @@ The program is calm but alive. Movement always answers the writer or shows what 
 - The pen on a label, heading or button.
 - A generic default where a choice was never made: a color, size, shadow or corner not in this system.
 
+## The Brand Marks
+
+Three marks, each for its own size. They are being drawn by the brand's designer; until they arrive, the name is set in `display` type.
+
+- **The Muses mosaic**, the full illustration: large places only. The welcome screen the first time the program opens, the Library above the shelf of books, the About window, the installer's welcome page, the website and anything printed.
+- **The lyre with roses**: medium sizes. The program's icon on the desktop, taskbar and Start menu at 48px and up, the installer, and the top of the window's cover in place of the name.
+- **The M&I monogram**, both letters: the smallest places, where detail would blur. The 16px and 32px icons, the window's corner, the browser tab of anything on the web.
+
+Never on the writer's own files: exported manuscripts, Planning Binders and books carry the writer's name and nothing of ours.
+
 ## Iconography
 
-No icon set is chosen yet. Until one is, actions are words. The brand mark (a lyre with roses, set in a jewel-tone mosaic, with an M&I monogram) is being drawn by the brand's designer; until it arrives, the name is set in `display` type.
+No icon set is chosen yet. Until one is, actions are words.
