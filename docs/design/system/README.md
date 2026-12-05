@@ -92,7 +92,7 @@ The program is calm but alive. Movement always answers the writer or shows what 
 
 ## The Brand Marks
 
-Three marks, each for its own size. They are being drawn by the brand's designer; until they arrive, the name is set in `display` type.
+Three marks, each for its own size. Yolanda, the brand's designer, is drawing them; until they arrive, the name is set in `display` type.
 
 - **The Muses mosaic**, the full illustration: large places only. The welcome screen the first time the program opens, the Library above the shelf of books, the About window, the installer's welcome page, the website and anything printed.
 - **The lyre with roses**: medium sizes. The program's icon on the desktop, taskbar and Start menu at 48px and up, the installer, and the top of the window's cover in place of the name.
