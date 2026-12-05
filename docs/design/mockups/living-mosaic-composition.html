@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic Mockup</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{--ground:#f6f4f0;--sheet:#fff;--ink:#1a1a1a;--ink-quiet:#4a4352;--heading:#522875;--yours:#b3124e;--decided:#1f4e9c;
+--display:'Libre Caslon Display',Georgia,serif;--book:'Libre Caslon Text',Georgia,serif;--ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+--lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22)}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--ui);width:1440px;height:1000px;overflow:hidden;position:relative}
+canvas{position:absolute;left:0;top:0}
+header{position:absolute;left:96px;top:72px;width:1240px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.tally{margin:28px 0 0;font:400 20px/1.6 var(--book);color:var(--ink)}
+.more{display:inline-block;margin-top:14px;font:17px/1.4 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--yours);text-underline-offset:5px;text-decoration-thickness:2px}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:240px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+.cap{position:absolute;text-align:center;width:420px}
+.cap b{display:block;font:400 21px/1.3 var(--book);color:var(--ink)}
+.cap span{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.sheet-h{position:absolute;left:96px;font:700 26px/1.2 var(--book);color:var(--heading)}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search),MODE=Q.get('mode')||'page';
+const W=1440,H=MODE==='sheet'?1500:1000,dpr=window.devicePixelRatio||1,cv=document.getElementById('c');
+document.body.style.height=H+'px';
+cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+const x=cv.getContext('2d');x.scale(dpr,dpr);
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let R=seed('x');
+const J={ruby:'#b3124e',sapphire:'#1f4e9c',emerald:'#1e6b4f',amethyst:'#522875',gold:'#b8862b'};
+const rgb=h=>{const a=parseInt(h.slice(1),16);return[a>>16,a>>8&255,a&255]};
+const css=(c,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')},${a})`;
+const shade=(c,t)=>c.map(v=>t>0?v+(255-v)*t:v*(1+t));
+function polyPath(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);x.closePath();}
+function grow(p,d){const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);return p.map(q=>{const dx=q[0]-c[0],dy=q[1]-c[1],m=Math.hypot(dx,dy)||1;return[q[0]+dx/m*d,q[1]+dy/m*d]})}
+function glass(p,hex,opt={}){
+  const base=shade(rgb(hex),(R()-.5)*.14+(opt.lift||0));
+  const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);
+  const span=Math.max(...p.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));
+  const ang=-2.4+(R()-.5)*1.6,gx=Math.cos(ang)*span,gy=Math.sin(ang)*span;
+  x.save();polyPath(p);x.clip();
+  const g=x.createLinearGradient(c[0]+gx,c[1]+gy,c[0]-gx,c[1]-gy);
+  g.addColorStop(0,css(shade(base,opt.gold?.42:.2)));g.addColorStop(.45,css(base));g.addColorStop(1,css(shade(base,-.32)));
+  x.fillStyle=g;x.fillRect(c[0]-span-2,c[1]-span-2,span*2+4,span*2+4);
+  const nm=span>8?4:1;for(let i=0;i<nm;i++){const r=span*(.25+R()*.45);const m=x.createRadialGradient(c[0]+(R()-.5)*span*1.4,c[1]+(R()-.5)*span*1.4,0,c[0],c[1],r);
+    m.addColorStop(0,css(shade(base,(R()-.45)*.3),.5));m.addColorStop(1,css(base,0));x.fillStyle=m;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);}
+  const gl=x.createRadialGradient(c[0]+gx*.55,c[1]+gy*.55,0,c[0]+gx*.55,c[1]+gy*.55,span*(opt.gold?.9:.6));
+  gl.addColorStop(0,`rgba(255,255,255,${opt.gold?.55:.3})`);gl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(c[0]-span,c[1]-span,span*2,span*2);
+  x.restore();polyPath(p);x.strokeStyle=css(shade(base,-.45),.55);x.lineWidth=.6;x.stroke();}
+function cut(q,j){let p=q.map(v=>[v[0]+(R()-.5)*j,v[1]+(R()-.5)*j]);
+  if(R()<.25){const i=Math.floor(R()*4),a=p[i],n=p[(i+1)%4],pr=p[(i+3)%4],t=.22+R()*.18;p.splice(i,1,[a[0]+(pr[0]-a[0])*t,a[1]+(pr[1]-a[1])*t],[a[0]+(n[0]-a[0])*t,a[1]+(n[1]-a[1])*t]);}return p;}
+const kinds=['ruby','sapphire','emerald','amethyst'];
+
+// One book's composition. Everything that shapes it comes from the book itself:
+// how many pieces, what kinds she made and in what order, where chapters finished.
+function compose({N,book,profile,cx,cy,maxA,pencil=0,lifted=0,hoverAt=-1}){
+  R=seed(book);
+  const TAU=Math.PI*2;
+  // its silhouette: a soft, resolved stone shape, unique to the book, larger as it grows
+  // its silhouette: a soft, resolved stone shape, unique to the book; it is sized to hold exactly what she has made
+  const asp=.6+R()*.12,p1=R()*TAU,p2=R()*TAU,e1=.05+R()*.05,e2=.03+R()*.04,tilt=(R()-.5)*.35;
+  const al=(R()-.5)*1.1+(R()<.5?0:Math.PI/2*.6),ca=Math.cos(al),sa=Math.sin(al);
+  const f1=1.1+R()*.8,f2=.45+R()*.3,g1=.1+R()*.09,g2=.04+R()*.05,q1=R()*TAU,q2=R()*TAU;
+  const rad=th=>1+e1*Math.sin(2*th+p1)+e2*Math.sin(3*th+p2);
+  let a,b,t,edge,inside;
+  function layout(A,T){const B=A*asp;const RL=seed(book+'L');
+    const ins=(px,py)=>{const dx=px-cx,dy=py-cy;const ex=dx*Math.cos(-tilt)-dy*Math.sin(-tilt),ey=dx*Math.sin(-tilt)+dy*Math.cos(-tilt);const th=Math.atan2(ey/B,ex/A);return Math.hypot(ex/A,ey/B)/rad(th);};
+    const k1=TAU/(A*f1),k2=TAU/(A*f2),A1=B*g1,A2=B*g2;
+    const w=(u,c)=>(A1*Math.sin(k1*u+q1)+A2*Math.sin(k2*u+q2+c*.01))*(1+.25*Math.sin(c/(B*.7)));
+    const dw=(u,c)=>(A1*k1*Math.cos(k1*u+q1)+A2*k2*Math.cos(k2*u+q2+c*.01))*(1+.25*Math.sin(c/(B*.7)));
+    const toXY=(u,v)=>[cx+u*ca-v*sa,cy+u*sa+v*ca];const span=Math.hypot(A,B)*1.25;const rows=[];
+    for(let c=-span;c<=span;c+=T){const row=[];let u=-span+RL()*T;
+      while(u<span){const len=T*(.75+RL()*.6),u1=u+len*.88;
+        const P=uu=>{const v=c-w(uu,c),d=dw(uu,c),m=Math.hypot(1,d);return{p:[uu,v],n:[d/m,1/m]}};
+        const PA=P(u),PB=P(u1),h=T*.43;
+        const q=[[PA.p[0]-PA.n[0]*h,PA.p[1]-PA.n[1]*h],[PA.p[0]+PA.n[0]*h,PA.p[1]+PA.n[1]*h],[PB.p[0]+PB.n[0]*h,PB.p[1]+PB.n[1]*h],[PB.p[0]-PB.n[0]*h,PB.p[1]-PB.n[1]*h]].map(([uu,vv])=>toXY(uu,vv));
+        const ctr=q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);const e=ins(ctr[0],ctr[1]);
+        if(e<1)row.push(Object.assign(q,{e}));u+=len;}
+      if(row.length)rows.push(row);}
+    return{rows,count:rows.reduce((s,r)=>s+r.length,0),B,ins};}
+  // the stone fills its place from the first week; what grows is its intricacy, and gently its size
+  let L;a=maxA*Math.min(1,.62+.38*Math.sqrt(N/1000));const tmax=Math.min(26,maxA*.13);
+  {let lo=2.5,hi=60;for(let k=0;k<24;k++){const m=(lo+hi)/2;layout(a,m).count>=N?lo=m:hi=m;}t=lo;}
+  if(t>tmax){t=tmax;let lo=maxA*.08,hi=a;for(let k=0;k<22;k++){const m=(lo+hi)/2;layout(m,t).count>=N?hi=m:lo=m;}a=hi;}
+  L=layout(a,t);b=L.B;
+  // a few more pieces than she has: let go of the outermost, so the edge stays whole
+  let extra=L.count-N;if(extra>0){const all=L.rows.flat().sort((p,q)=>q.e-p.e).slice(0,extra);const drop=new Set(all);L.rows=L.rows.map(r=>r.filter(q=>!drop.has(q))).filter(r=>r.length);}
+  const rows=L.rows;
+  edge=[];for(let i=0;i<360;i++){const th=i/360*TAU,r=rad(th);const ex=Math.cos(th)*a*r,ey=Math.sin(th)*b*r;edge.push([cx+ex*Math.cos(tilt)-ey*Math.sin(tilt),cy+ex*Math.sin(tilt)+ey*Math.cos(tilt)]);}
+  // the order she made things: oldest at one side of the current, newest at the other
+  const tiles=rows.flat();const cells=tiles.slice(0,Math.min(N,tiles.length));
+  // her working sessions, each leaning toward what she was making that day; a finished chapter leaves a gold seam
+  const wts=profile;const pickK=()=>{let r=R()*wts.reduce((s,v)=>s+v,0);for(let i=0;i<4;i++){if((r-=wts[i])<0)return kinds[i];}return kinds[3]};
+  const seq=[];let rowStarts=new Set();let acc=0;for(const r of rows){rowStarts.add(acc);acc+=r.length;}
+  const chapterEvery=Math.max(3,Math.round(rows.length/(2+R()*3)));let ri=0;
+  while(seq.length<cells.length){const main=pickK(),n=Math.max(2,Math.round((3+R()*9)*(t/16)**-0.6));for(let i=0;i<n&&seq.length<cells.length;i++)seq.push(R()<.74?main:pickK());}
+  // gold: one stretch along a row where a chapter was finished
+  let idx=0;rows.forEach((r,i)=>{if(i>0&&i%chapterEvery===0&&R()<.85){const s0=Math.floor(R()*r.length*.5),len=Math.min(r.length-s0,Math.round(r.length*(.14+R()*.2)));for(let j=s0;j<s0+len&&idx+j<seq.length;j++)seq[idx+j]='gold';}idx+=r.length;});
+  // clip to the stone so its edge is clean and finished at every size
+  x.save();polyPath(edge);x.clip();
+  const lift=new Set();for(let i=0;i<lifted;i++)lift.add(Math.floor(cells.length*(.15+R()*.7)));
+  let hover=null;
+  cells.forEach((q,i)=>{const p=cut(q,Math.min(2.4,t*.14));
+    if(lift.has(i)){polyPath(grow(p,1.4));x.fillStyle='#d9d1c5';x.fill();polyPath(p);x.fillStyle='rgba(70,55,85,.12)';x.fill();return;}
+    polyPath(grow(p,1.3));x.fillStyle='#d3cabd';x.fill();const kk=i===hoverAt?'sapphire':seq[i];glass(p,J[kk],{gold:kk==='gold'});if(i===hoverAt)hover=p;});
+  x.restore();
+  // pencil: a reconsidered piece lifts in place, above its own spot; new ideas rest at the newest edge
+  const lp=[...lift].map(i=>cells[i]);
+  const newest=cells.slice(-Math.max(6,Math.round(cells.length*.04)),-2);
+  const loose=[];lp.forEach(q=>loose.push({q,dx:5,dy:-9}));
+  for(let i=0;i<pencil;i++){const q=newest[Math.floor(R()*newest.length)];const ctr=q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);
+    loose.push({q,dx:(R()-.5)*t,dy:-t*.5});}
+  for(const L of loose){const ctr=L.q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);const r=(R()-.5)*.7,s=t*.52;
+    const p=[[-s,-s],[s,-s*.9],[s*.95,s],[-s*.9,s*.95]].map(([u,v])=>[ctr[0]+L.dx+u*Math.cos(r)-v*Math.sin(r),ctr[1]+L.dy+u*Math.sin(r)+v*Math.cos(r)]);
+    const k=kinds[Math.floor(R()*4)];x.save();x.shadowColor='rgba(30,16,44,.34)';x.shadowBlur=t*.6;x.shadowOffsetY=t*.35;polyPath(p);x.fillStyle=J[k];x.fill();x.restore();
+    glass(p,J[k],{lift:.08});if(t>9){polyPath(grow(p,-t*.2));x.setLineDash([2.5,3]);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=1;x.stroke();x.setLineDash([]);}}
+  return{hover,count:cells.length,t};
+}
+
+const PROFILES={war:[3,4,2,3],quiet:[5,3,1,2],world:[1,3,5,3],puzzle:[1,5,1,4]};
+if(MODE==='page'){
+  document.body.insertAdjacentHTML('afterbegin',`<header><h1>Your Story Taking Shape</h1><p class="lead">I Declare War</p><p class="tally">41,280 words written, 262 pieces set in ink, and 12 possibilities still in pencil.</p><a class="more">What the Colors Mean</a></header>`);
+  const r=compose({N:262,book:'I Declare War',profile:PROFILES.war,cx:740,cy:610,maxA:430,pencil:9,lifted:3,hoverAt:150});
+  if(r.hover){polyPath(grow(r.hover,2.5));x.strokeStyle='#7a3fb0';x.lineWidth=2.5;x.stroke();
+    const mx=Math.max(...r.hover.map(p=>p[0])),my=Math.min(...r.hover.map(p=>p[1]));
+    document.body.insertAdjacentHTML('beforeend',`<div class="tip" style="left:${mx+18}px;top:${my-40}px"><div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s" style="color:#1f4e9c"><i style="background:#1f4e9c"></i>Decided</div><div class="o">Set in ink on November 30. Click to open its scene card.</div></div>`);}
+}else{
+  const cells=[[30,'First Week'],[262,'Now'],[1000,'Its Third Draft'],[5000,'An Epic, Years In']];
+  document.body.insertAdjacentHTML('beforeend',`<div class="sheet-h" style="top:56px">One Book as It Grows</div><div class="sheet-h" style="top:780px">Three Books, 262 Pieces Each</div>`);
+  cells.forEach(([n,label],i)=>{const cxx=210+i*340,cyy=420;compose({N:n,book:'I Declare War',profile:PROFILES.war,cx:cxx,cy:cyy,maxA:150,pencil:n<100?3:5,lifted:n<100?0:1});
+    document.body.insertAdjacentHTML('beforeend',`<div class="cap" style="left:${cxx-210}px;top:620px"><b>${label}</b><span>${n.toLocaleString('en-US')} pieces</span></div>`);});
+  [['I Declare War','war','Characters and Scenes, Evenly'],['The Keeper of Gull Point','quiet','Mostly Characters'],['The Salt Kingdoms','world','Mostly Places']].forEach(([bk,pr,label],i)=>{const cxx=260+i*460,cyy=1110;
+    compose({N:262,book:bk,profile:PROFILES[pr],cx:cxx,cy:cyy,maxA:200,pencil:4,lifted:1});
+    document.body.insertAdjacentHTML('beforeend',`<div class="cap" style="left:${cxx-210}px;top:1350px"><b>${bk}</b><span>${label}</span></div>`);});
+}
+</script>
+</body></html>
