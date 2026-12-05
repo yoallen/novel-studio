@@ -247,6 +247,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Signature moments only Mosaic & Ink has, such as the mosaic filling in tile by tile as she writes. Purposeful motion, never decoration.
 - Start with a mockup of one screen reworked (Settings or the Writing Room) to compare side by side; ask her for two or three apps whose look she loves as a target. Goes with the jewel-tone palette idea above. Her approval before building.
 - Sites she named 2026-12-04, 11:14 p.m., as not looking AI-built: helpingwritersbecomeauthors.com (K.M. Weiland), berryreader.com (Berry, a calm e-reader app), etoile.com (vanity cases). Read as text only so far; look at them with her before drawing lessons.
+- Her word for it is sleek (2026-12-04, 11:18 p.m., Etoile screenshots): "It's not about the photos." What makes it: no cards; no outlines, rounded corners or shadows on items; sections run edge to edge, one after another; a great deal of empty space; type carries the hierarchy (one striking display face, one plain face, few sizes); text sits right on the page or image with no box behind it; actions are underlined words, not pill buttons; controls are small and square; near one color, with color coming from the content. Opposite of the flat card look in what Claude builds, including the bordered tiles and boxed groups in the 2026-12-05 mockups.
 
 ## Already approved, not yet built
 
