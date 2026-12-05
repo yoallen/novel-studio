@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 232" width="1088" height="928">
+<title>Mosaic &amp; Ink jewel tiles</title>
+  <rect x="80" y="0" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="160" y="0" width="72" height="32" rx="6" fill="#522875"/>
+  <rect x="40" y="40" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="80" y="40" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="120" y="40" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="160" y="40" width="72" height="32" rx="6" fill="#b8862b"/>
+  <rect x="240" y="40" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="0" y="80" width="32" height="32" rx="6" fill="#1e6b4f"/>
+  <rect x="40" y="80" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="80" y="80" width="72" height="32" rx="6" fill="#1f4e9c"/>
+  <rect x="160" y="80" width="32" height="32" rx="6" fill="#1f4e9c"/>
+  <rect x="200" y="80" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="240" y="80" width="32" height="32" rx="6" fill="#b8862b"/>
+  <rect x="0" y="120" width="32" height="32" rx="6" fill="#b8862b"/>
+  <rect x="40" y="120" width="32" height="32" rx="6" fill="#b8862b"/>
+  <rect x="80" y="120" width="32" height="32" rx="6" fill="#1f4e9c"/>
+  <rect x="120" y="120" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="160" y="120" width="32" height="32" rx="6" fill="#1e6b4f"/>
+  <rect x="200" y="120" width="72" height="32" rx="6" fill="#b3124e"/>
+  <rect x="40" y="160" width="32" height="32" rx="6" fill="#1f4e9c"/>
+  <rect x="80" y="160" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="120" y="160" width="32" height="32" rx="6" fill="#1e6b4f"/>
+  <rect x="160" y="160" width="32" height="32" rx="6" fill="#b8862b"/>
+  <rect x="200" y="160" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="240" y="160" width="32" height="32" rx="6" fill="#b3124e"/>
+  <rect x="40" y="200" width="32" height="32" rx="6" fill="#522875"/>
+  <rect x="80" y="200" width="32" height="32" rx="6" fill="#1e6b4f"/>
+  <rect x="120" y="200" width="72" height="32" rx="6" fill="#1e6b4f"/>
+  <rect x="200" y="200" width="32" height="32" rx="6" fill="#1f4e9c"/>
+  <rect x="240" y="200" width="32" height="32" rx="6" fill="#1f4e9c"/>
+</svg>
