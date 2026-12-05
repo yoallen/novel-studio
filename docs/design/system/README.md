@@ -25,6 +25,7 @@ Every choice in this system, from the jewels to the movement to the words, comes
 
 - *She isn't following a map. She is making a book.* The brand in one line. Progress is what the writer is bringing to life, not where she is supposed to be in a story.
 - *Word counts stay available. They are useful, objective measurements. They are never the only measure of a writer's accomplishment.* A day spent finding a character's motive, joining two threads or rethinking an ending is real progress.
+- *Everything in Mosaic & Ink has a point and a purpose, even when the purpose is to be freeform thought.* Nothing sits around willy-nilly: every record knows what it is for and where it is headed, and the writer can always see it.
 
 **Still to choose.** The one-sentence brand promise and three or four personality words are the brand owner's to write; leave them open until she does.
 

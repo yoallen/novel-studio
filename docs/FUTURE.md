@@ -280,6 +280,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Proposed ladder, pencil to ink: a Scene Idea (a spark: a line or a paragraph, no fields, no placement, as many as she likes) becomes a Scene Card when she is ready to plan it (one click; the card keeps the idea's words and remembers it grew from it), and the card becomes a Scene when she writes the page. An idea can also join an existing card, or stay an idea forever.
 - Each idea can carry loose ties (characters, a storyline, a set piece) but needs none. Each is a tile in The Living Mosaic. Snowflake's scene list can land here or as cards, her choice.
 - Different from Captured Thoughts (any thought, sorted later) and from Set Pieces (the few big sequences readers retell). Open: its name, where it lives (the Story Brain, Narrative Zoom, or both), and whether a set piece can begin as a scene idea. Mockup and her approval first.
+- Her rules (2026-12-05, 9:11 a.m.): every scene idea carries its plan, so nothing is lost or forgotten. Either it is on its way to a card and a scene, or she purposefully marks it as something else, such as Brainstorming or Undecided (names to settle). A scene card has no purpose without a scene or a scene idea to tie it to: no willy-nilly cards. A new card starts from an idea; existing cards without one get an idea made from their own words. Principle, now in the brand book: everything in Mosaic & Ink has a point and a purpose, even when the purpose is to be freeform thought.
 
 ## Already approved, not yet built
 
