@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scene Card Mockup</title>
+<!--FONTS-->
+<style>
+:root{
+  --ground:#f6f4f0; --ground-deep:#ebe7e1; --sheet:#fff; --ink:#1a1a1a; --ink-quiet:#4a4352; --edge:#cfc5db;
+  --cloth:#522875; --cloth-ink:#f1e8f8; --heading:#522875; --action:#1e6b4f; --yours:#b3124e;
+  --decided:#1f4e9c; --pencil:#5f5868; --gold:#b8862b;
+  --display:'Libre Caslon Display',Georgia,serif; --book:'Libre Caslon Text',Georgia,serif; --ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+  --lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22);
+  --held:0 2px 4px rgba(30,16,44,.08),0 24px 48px -20px rgba(30,16,44,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--cloth);font:17px/1.55 var(--ui);color:var(--ink)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:46px minmax(0,1fr);height:100vh}
+/* Story Strip: the mosaic's colors */
+.strip{grid-column:1;display:flex;align-items:center;gap:3px;padding:0 24px 0 22px}
+.strip i{display:block;height:8px;border-radius:2px}
+.colophon{grid-column:2;align-self:center;padding-left:22px;font:italic 15px var(--book);color:var(--cloth-ink);opacity:.85}
+.leaf{grid-column:1;grid-row:2;background:var(--ground);margin:0 0 14px 16px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.top{display:flex;align-items:center;gap:22px;padding:0 28px 0 22px;height:54px;border-bottom:1px solid var(--edge)}
+.ribbon{background:var(--yours);color:#fff;font:700 14px var(--ui);padding:16px 12px 22px;align-self:flex-start;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.top a{color:var(--ink);font-size:15px;text-underline-offset:4px;text-decoration-color:var(--edge)}
+.book{font:italic 21px var(--book);color:var(--heading)}
+.book small{font:13px var(--ui);color:var(--ink-quiet);font-style:normal;margin-left:8px}
+.top .right{margin-left:auto;display:flex;gap:22px;align-items:baseline}
+.where{font:italic 17px var(--book);color:var(--heading)}
+.capture{font:600 15px var(--ui);color:var(--heading);text-decoration:underline;text-decoration-color:var(--yours);text-decoration-thickness:2px;text-underline-offset:5px}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:0}
+/* Story Brain index */
+.index{background:var(--ground-deep);padding:26px 18px 20px 22px;overflow:hidden}
+.index h3{font:700 19px var(--book);color:var(--heading);margin:0 0 14px}
+.index a{display:flex;justify-content:space-between;padding:7px 10px;margin:0 -10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px}
+.index a span{color:var(--ink-quiet);font-size:15px}
+.index a.on{background:var(--sheet);box-shadow:var(--lift);color:var(--heading);font-weight:700}
+.index .more{display:inline-block;margin-top:14px;font-size:15px;color:var(--heading);text-underline-offset:4px;text-decoration-color:var(--yours)}
+.main{padding:30px 56px 24px 48px;overflow:hidden}
+.kind{font:700 14px var(--ui);color:var(--ink-quiet);margin:0 0 4px}
+.titlerow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+h1{font:400 44px/1.05 var(--display);margin:0;color:var(--ink)}
+.about{font-size:15px;color:var(--heading);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px;white-space:nowrap}
+.ties{display:flex;flex-wrap:wrap;gap:6px 28px;margin:12px 0 22px;font-size:15px;color:var(--ink-quiet)}
+.ties b{color:var(--ink);font-weight:400}
+.ties a{color:var(--heading);text-underline-offset:4px;text-decoration-color:var(--yours)}
+.mark{display:inline-flex;align-items:center;gap:7px;font:700 14px var(--ui)}
+.mark i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.pen{color:var(--pencil)} .pen i{border:2px dashed var(--pencil)}
+.ink{color:var(--decided)} .ink i{background:var(--decided)}
+/* the card face: an index card */
+.card{background:var(--sheet);border-radius:8px;box-shadow:var(--held);padding:22px 32px 26px;position:relative}
+.card:before{content:'';position:absolute;left:32px;right:32px;top:62px;height:2px;background:var(--yours);opacity:.75}
+.card .face-h{display:flex;justify-content:space-between;align-items:baseline;height:40px}
+.card .face-h span{font:italic 19px var(--book);color:var(--heading)}
+.card .face-h em{font:13px var(--ui);color:var(--ink-quiet);font-style:normal}
+.face{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:22px}
+.f label{display:flex;justify-content:space-between;align-items:center;font:700 14px var(--ui);color:var(--ink-quiet);margin-bottom:4px}
+.f p{margin:0;font:19px/1.45 var(--book);color:var(--ink)}
+.f.pencil p{color:var(--pencil);border-bottom:1.5px dashed #b9b2c2;padding-bottom:2px;display:inline}
+.f.blank p{color:#8a8393;font:italic 17px var(--book)}
+.turn{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:6px;padding-top:16px;border-top:1px solid #ece7f1}
+.turn .end{font:19px var(--book)}
+.turn .end small{display:block;font:700 13px var(--ui);color:var(--ink-quiet)}
+.turn .plus{color:var(--action)} .turn .minus{color:var(--yours);text-align:right}
+.turn svg{width:100%;height:34px}
+/* pages behind the face */
+.tabs{display:flex;gap:26px;margin:30px 0 0;border-bottom:1.5px solid var(--edge)}
+.tabs span{white-space:nowrap;padding-bottom:10px;font:700 16px var(--ui);color:var(--ink-quiet);margin-bottom:-1.5px}
+.tabs span.on{color:var(--heading);border-bottom:3px solid var(--yours)}
+.page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;padding:22px 2px 0}
+.page .f p{font-size:17px}
+.page .hint{font:14px/1.4 var(--ui);color:var(--ink-quiet);margin-top:4px}
+</style></head>
+<body><div class="app">
+  <div class="strip" aria-label="Story Strip">
+    <i style="width:24px;background:#d4a031"></i><i style="width:24px;background:#23805d"></i><i style="width:30px;background:#d6185f;opacity:.45"></i><i style="width:30px;background:#23805d"></i><i style="width:14px;background:#9b6fd0"></i><i style="width:14px;background:#9b6fd0"></i><i style="width:40px;background:#9b6fd0"></i><i style="width:24px;background:#23805d"></i><i style="width:30px;background:#d6185f"></i><i style="width:30px;background:#9b6fd0;opacity:.45"></i><i style="width:14px;background:#d6185f"></i><i style="width:24px;background:#2f64c4"></i><i style="width:14px;background:#d4a031;opacity:.45"></i><i style="width:18px;background:#23805d;opacity:.45"></i><i style="width:10px;background:#23805d"></i><i style="width:24px;background:#d4a031"></i><i style="width:10px;background:#2f64c4"></i><i style="width:14px;background:#d4a031"></i><i style="width:10px;background:#d4a031"></i><i style="width:24px;background:#9b6fd0"></i><i style="width:24px;background:#9b6fd0"></i><i style="width:40px;background:#9b6fd0;opacity:.45"></i><i style="width:10px;background:#23805d"></i><i style="width:40px;background:#23805d"></i><i style="width:30px;background:#d6185f"></i><i style="width:18px;background:#2f64c4;opacity:.45"></i><i style="width:18px;background:#9b6fd0"></i><i style="width:10px;background:#d6185f;opacity:.45"></i><i style="width:10px;background:#9b6fd0;opacity:.45"></i><i style="width:24px;background:#d6185f"></i><i style="width:14px;background:#23805d"></i><i style="width:40px;background:#d6185f"></i><i style="width:24px;background:#9b6fd0"></i><i style="width:14px;background:#9b6fd0"></i><i style="width:30px;background:#2f64c4"></i><i style="width:10px;background:#d6185f;opacity:.45"></i><i style="width:30px;background:#d4a031;opacity:.45"></i><i style="width:14px;background:#d6185f"></i><i style="width:10px;background:#d4a031"></i><i style="width:18px;background:#23805d;opacity:.45"></i><i style="width:10px;background:#d6185f"></i><i style="width:14px;background:#9b6fd0"></i><i style="width:18px;background:#d4a031"></i><i style="width:30px;background:#23805d"></i><i style="width:14px;background:#23805d;opacity:.45"></i><i style="width:14px;background:#2f64c4"></i><i style="width:30px;background:#d6185f"></i><i style="width:14px;background:#d4a031;opacity:.45"></i><i style="width:24px;background:#23805d"></i>
+  </div>
+  <div class="colophon">Mosaic &amp; Ink</div>
+  <div class="leaf">
+    <div class="top">
+      <span class="ribbon">Return to Writing</span>
+      <a href="#">Library</a>
+      <span class="book">The Keeper of Gull Point<small>Novel Switch</small></span>
+      <span class="right"><span class="where">Story Brain</span><span class="capture">Capture</span></span>
+    </div>
+    <div class="body">
+      <nav class="index">
+        <h3>Story Brain</h3>
+        <a href="#">Characters <span>3</span></a>
+        <a href="#">Scene Ideas <span>9</span></a>
+        <a href="#" class="on">Scene Cards <span>2</span></a>
+        <a href="#">Set Pieces <span>4</span></a>
+        <a href="#">Places <span>2</span></a>
+        <a href="#">Choices Ahead <span>6</span></a>
+        <a href="#">Notes <span>1</span></a>
+        <a href="#">Story World <span>1</span></a>
+        <a class="more" href="#">Show Every Kind</a>
+      </nav>
+      <main class="main">
+        <p class="kind">Scene Card</p>
+        <div class="titlerow"><h1>The Empty Boat</h1><a class="about" href="#">About Scene Cards</a></div>
+        <div class="ties">
+          <span class="mark pen"><i></i>Thinking About It</span>
+          <span>Grew from the idea <a href="#">A boat no one claims</a></span>
+          <span>Becomes <b>Chapter 3</b>, not written yet</span>
+        </div>
+        <section class="card" aria-label="The card">
+          <div class="face-h"><span>The scene at a glance</span><em>Click any line to change it</em></div>
+          <div class="face">
+            <div class="f"><label>The Scene's Job <span class="mark ink"><i></i>Decided</span></label><p>Show that someone else is watching the harbor.</p></div>
+            <div class="f"><label>Whose Goal Drives It <span class="mark ink"><i></i>Decided</span></label><p>Marisol wants to know whose boat it is.</p></div>
+            <div class="f pencil"><label>What Stands in the Way <span class="mark pen"><i></i>Thinking About It</span></label><p>Cyrus tows it away before she can look inside.</p></div>
+            <div class="f blank"><label>How It Turns</label><p>Not written yet</p></div>
+            <div class="turn">
+              <div class="end plus"><small>It opens</small>Curious, +</div>
+              <svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M4 8 C 140 8, 260 26, 396 26" fill="none" stroke="#4a4352" stroke-width="2"/><circle cx="4" cy="8" r="4" fill="#1e6b4f"/><circle cx="396" cy="26" r="4" fill="#b3124e"/></svg>
+              <div class="end minus"><small>It closes</small>Shut out, −</div>
+            </div>
+          </div>
+        </section>
+        <div class="tabs"><span>The Scene</span><span class="on">When It Happens</span><span>Mood and Feeling</span><span>The Reader</span><span>Scene and Sequel</span><span>Notes and Connections</span></div>
+        <div class="page">
+          <div class="f"><label>Day and Time</label><p>The morning after the storm, 6:40 a.m.</p><div class="hint">When the reader should feel it happen.</div></div>
+          <div class="f"><label>Where</label><p>The north jetty, low tide</p><div class="hint">A place from your Story Brain, or your own words.</div></div>
+          <div class="f pencil"><label>On the Board</label><p>Might go at the Catalyst</p><div class="hint">Placed in Narrative Zoom, with your chosen method.</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <nav class="views" style="grid-column:2;grid-row:2;padding-top:30px">
+<style>.views span{display:block;color:var(--cloth-ink);font:16px var(--book);padding:7px 14px 7px 22px}.views .on{background:var(--ground);color:var(--heading);margin-left:-16px;padding-left:38px}.views .sub{font:13px var(--ui);padding:5px 14px 5px 22px;opacity:.9}.views .lab{font:italic 14px var(--book);opacity:.7;padding-top:14px}</style>
+<span class="lab">Views</span><span>Where Was I?</span><span>The Writing Room</span><span class="on">Story Brain</span><span>Narrative Zoom</span><span>The Living Mosaic</span><span>Conversations</span>
+<span class="lab">and</span><span class="sub">Search</span><span class="sub">Story Trail</span><span class="sub">Import and Export</span><span class="sub">Settings</span><span class="sub">Help</span></nav>
+</div></body></html>
