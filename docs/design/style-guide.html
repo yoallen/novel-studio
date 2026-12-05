@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaic &amp; Ink Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Just+Another+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: every screen uses these and only these. ---------- */
+:root {
+  /* Color, each with one job */
+  --ground: #F4EFE7;        /* the desk the sheets sit on */
+  --sheet: #FFFFFF;         /* anything you read or type on, lifted off the ground */
+  --ink: #1A1A1A;           /* all text you read */
+  --ink-2: #4A4352;         /* the one quieter text: labels and notes. Never lighter. */
+  --rule: #D8CFE2;          /* field edges and the few rules that separate */
+  --cloth: #522875;         /* the cover; headings and the current place */
+  --cloth-deep: #3D1D58;
+  --action: #FF6B35;        /* the one main action on a screen */
+  --yours: #FF1493;         /* what belongs to the writer alone; the current choice */
+  --decided: #1D3F8F;       /* ink: decided */
+  --pencil: #6C6474;        /* pencil: still thinking */
+  --focus: #7A3FB0;
+
+  /* Type: four sizes, clear jumps */
+  --f-display: 'Libre Caslon Display', Georgia, serif;
+  --f-book: 'Libre Caslon Text', Georgia, serif;
+  --f-prose: 'Literata', Georgia, serif;
+  --f-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --f-pen: 'Just Another Hand', cursive;
+  --t-display: 2.75rem;     /* 44px: a screen's name */
+  --t-title: 1.625rem;      /* 26px: a section */
+  --t-body: 1.0625rem;      /* 17px: everything you read in the program */
+  --t-small: 0.875rem;      /* 14px: labels and notes; nothing smaller */
+  --t-prose: 1.1875rem;     /* 19px: your manuscript */
+
+  /* Space: one scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* Lift and corners */
+  --lift: 0 1px 2px rgba(30, 16, 44, .06), 0 10px 28px -12px rgba(30, 16, 44, .22);
+  --lift-high: 0 2px 4px rgba(30, 16, 44, .08), 0 24px 48px -20px rgba(30, 16, 44, .35);
+  --r-sheet: 8px;
+  --r-control: 6px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--f-ui); font-size: var(--t-body); line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--s8) var(--s6) var(--s8); }
+
+header.top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--s5); margin-bottom: var(--s8); }
+header.top h1 { font-family: var(--f-display); font-weight: 400; font-size: 4rem; line-height: 1; margin: 0; color: var(--ink); }
+header.top p { margin: var(--s3) 0 0; font-family: var(--f-book); font-style: italic; color: var(--cloth); font-size: 1.25rem; }
+header.top .meta { font-size: var(--t-small); color: var(--ink-2); text-align: right; }
+
+section { margin-bottom: var(--s8); }
+h2 { font-family: var(--f-display); font-weight: 400; font-size: var(--t-display); line-height: 1.05; margin: 0 0 var(--s2); }
+.lead { color: var(--ink-2); max-width: 44rem; margin: 0 0 var(--s6); }
+h3 { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; margin: 0 0 var(--s3); color: var(--ink); }
+
+.sheet { background: var(--sheet); border-radius: var(--r-sheet); box-shadow: var(--lift); padding: var(--s6); }
+
+/* Color */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
+.sw { background: var(--sheet); border-radius: var(--r-sheet); box-shadow: var(--lift); overflow: hidden; }
+.sw .chip { height: 96px; }
+.sw .lab { padding: var(--s4) var(--s4) var(--s4); }
+.sw b { display: block; font-family: var(--f-book); font-size: 1.125rem; }
+.sw span { display: block; font-size: var(--t-small); color: var(--ink-2); }
+.sw code { font-size: var(--t-small); color: var(--ink); }
+
+/* Type */
+.typeset { display: grid; gap: var(--s5); }
+.trow { display: grid; grid-template-columns: 12rem 1fr; align-items: baseline; gap: var(--s5); padding-bottom: var(--s5); border-bottom: 1px solid var(--rule); }
+.trow:last-child { border-bottom: 0; padding-bottom: 0; }
+.trow .what { font-size: var(--t-small); color: var(--ink-2); }
+.trow .what b { display: block; color: var(--ink); font-size: var(--t-body); }
+
+/* Space and lift */
+.scale { display: flex; align-items: flex-end; gap: var(--s5); }
+.scale div { background: var(--cloth); border-radius: 2px; }
+.scale small { display: block; font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s2); text-align: center; }
+.lifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin-top: var(--s6); }
+.lifts > div { background: var(--sheet); border-radius: var(--r-sheet); padding: var(--s5); min-height: 120px; }
+.lifts p { margin: var(--s2) 0 0; font-size: var(--t-small); color: var(--ink-2); }
+
+/* Controls */
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+.btns { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
+.btn { font: 700 var(--t-body)/1 var(--f-ui); padding: 14px 22px; border-radius: var(--r-control); border: 0; cursor: pointer; }
+.btn-main { background: var(--action); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 6px 14px -8px rgba(255,107,53,.8); }
+.btn-second { background: var(--cloth); color: #fff; }
+.btn-quiet { background: transparent; color: var(--cloth); padding: 14px 6px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(82,40,117,.35); }
+.field { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
+.field label { font-weight: 700; font-size: var(--t-small); color: var(--ink); }
+.field input, .field textarea { font: var(--t-body) var(--f-ui); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule); border-radius: var(--r-control); padding: 12px 14px; }
+.field textarea { min-height: 84px; resize: vertical; }
+.field input.focused { border-color: var(--focus); box-shadow: 0 0 0 4px rgba(122,63,176,.16); outline: 0; }
+.field .note { font-size: var(--t-small); color: var(--ink-2); }
+.tabs { display: flex; gap: var(--s6); border-bottom: 1.5px solid var(--rule); margin-bottom: var(--s5); }
+.tabs span { padding: 0 0 var(--s3); font-weight: 700; color: var(--ink-2); margin-bottom: -1.5px; }
+.tabs span.on { color: var(--cloth); border-bottom: 3px solid var(--yours); }
+.status { display: flex; flex-wrap: wrap; gap: var(--s5); }
+.mark { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 700; font-size: var(--t-small); }
+.mark i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.mark.pencil { color: var(--pencil); } .mark.pencil i { border: 2px dashed var(--pencil); }
+.mark.decided { color: var(--decided); } .mark.decided i { background: var(--decided); }
+.mark.yours { color: #C8106F; } .mark.yours i { background: var(--yours); border-radius: 2px; transform: rotate(45deg); width: 11px; height: 11px; }
+
+/* In context */
+.room { display: grid; grid-template-columns: 15rem 1fr 19rem; gap: var(--s5); align-items: start; background: var(--cloth); padding: var(--s5); border-radius: var(--r-sheet); }
+.room .col { background: var(--ground); border-radius: var(--r-sheet); padding: var(--s5); min-height: 520px; }
+.room .page { background: var(--sheet); border-radius: var(--r-sheet); box-shadow: var(--lift-high); padding: var(--s7) var(--s7); min-height: 520px; }
+.room .pen { font-family: var(--f-pen); font-size: 1.9rem; color: var(--cloth); line-height: 1; margin: 0 0 var(--s4); }
+.bind a { display: flex; justify-content: space-between; padding: var(--s2) var(--s3); border-radius: var(--r-control); color: var(--ink); text-decoration: none; }
+.bind a.ch { font-family: var(--f-book); font-weight: 700; font-size: 1.125rem; padding-left: 0; }
+.bind a.on { background: var(--sheet); box-shadow: var(--lift); color: var(--cloth); font-weight: 700; }
+.bind a span { color: var(--ink-2); font-size: var(--t-small); font-weight: 400; }
+.room .page h4 { font-family: var(--f-display); font-weight: 400; font-size: 2.1rem; color: var(--cloth); margin: 0 0 var(--s5); }
+.room .page p { font-family: var(--f-prose); font-size: var(--t-prose); line-height: 1.75; margin: 0 0 var(--s4); }
+.plan .card { background: var(--sheet); border-radius: var(--r-sheet); box-shadow: var(--lift); padding: var(--s4); margin-bottom: var(--s4); }
+.plan .card small { display: block; font-weight: 700; font-size: var(--t-small); color: var(--ink-2); margin-bottom: var(--s1); }
+.plan .card div { font-family: var(--f-book); font-size: 1.0625rem; }
+
+/* Never */
+.never { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s7); padding: 0; margin: 0; list-style: none; }
+.never li { padding-left: var(--s5); position: relative; }
+.never li::before { content: ''; position: absolute; left: 0; top: .7em; width: 12px; height: 3px; background: var(--yours); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Mosaic &amp; Ink</h1><p>The style guide. Every screen is built from this page.</p></div>
+    <div class="meta">Draft 1 for review<br>December 5, 2026</div>
+  </header>
+
+  <section>
+    <h2>Color</h2>
+    <p class="lead">Eight colors, each with one job, plus deep blue and pencil gray for status. Text is near-black on white. There is one quieter shade for labels, and nothing lighter.</p>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--ground)"></div><div class="lab"><b>Ground</b><span>The desk the sheets sit on</span><code>#F4EFE7</code></div></div>
+      <div class="sw"><div class="chip" style="background:#fff; box-shadow: inset 0 -1px 0 var(--rule)"></div><div class="lab"><b>Sheet</b><span>Anything you read or type on</span><code>#FFFFFF</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="lab"><b>Ink</b><span>All text you read</span><code>#1A1A1A</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink-2)"></div><div class="lab"><b>Quiet Ink</b><span>Labels and notes only</span><code>#4A4352</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--cloth)"></div><div class="lab"><b>Cloth</b><span>The cover, headings, where you are</span><code>#522875</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--action)"></div><div class="lab"><b>Action</b><span>The one main action on a screen</span><code>#FF6B35</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--yours)"></div><div class="lab"><b>Yours</b><span>What belongs to you; your choice</span><code>#FF1493</code></div></div>
+      <div class="sw"><div class="chip" style="background:var(--rule)"></div><div class="lab"><b>Edge</b><span>Field edges and the few rules</span><code>#D8CFE2</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <p class="lead">Four sizes for the program and one for your pages. The jumps are wide on purpose, so you always know what matters most.</p>
+    <div class="sheet typeset">
+      <div class="trow"><div class="what"><b>Display</b>Caslon Display, 44</div><div style="font-family:var(--f-display);font-size:var(--t-display);line-height:1.05">Where Was I?</div></div>
+      <div class="trow"><div class="what"><b>Title</b>Caslon, bold, 26</div><div style="font-family:var(--f-book);font-weight:700;font-size:var(--t-title)">Questions Still Open</div></div>
+      <div class="trow"><div class="what"><b>Body</b>Atkinson, 17</div><div>Everything you read in the program: settings, the guide, the Scene Plan. Large enough to read without leaning in.</div></div>
+      <div class="trow"><div class="what"><b>Small</b>Atkinson, bold, 14</div><div style="font-size:var(--t-small);font-weight:700">Labels above fields. Nothing in the program is smaller than this.</div></div>
+      <div class="trow"><div class="what"><b>Your Pages</b>Literata, 19</div><div style="font-family:var(--f-prose);font-size:var(--t-prose);line-height:1.75">The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her.</div></div>
+      <div class="trow"><div class="what"><b>The Pen</b>Just Another Hand</div><div style="font-family:var(--f-pen);font-size:2.2rem;color:var(--cloth);line-height:1">For the coach, the margins, and Capture</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Space and Lift</h2>
+    <p class="lead">One spacing scale. Sheets sit up off the ground with a real shadow, so nothing needs an outline to look separate.</p>
+    <div class="sheet">
+      <div class="scale">
+        <div><div style="width:4px;height:4px"></div><small>4</small></div>
+        <div><div style="width:8px;height:8px"></div><small>8</small></div>
+        <div><div style="width:12px;height:12px"></div><small>12</small></div>
+        <div><div style="width:16px;height:16px"></div><small>16</small></div>
+        <div><div style="width:24px;height:24px"></div><small>24</small></div>
+        <div><div style="width:32px;height:32px"></div><small>32</small></div>
+        <div><div style="width:48px;height:48px"></div><small>48</small></div>
+        <div><div style="width:64px;height:64px"></div><small>64</small></div>
+      </div>
+    </div>
+    <div class="lifts">
+      <div style="box-shadow:none; background: transparent; border: 1.5px dashed var(--rule)"><h3>On the Ground</h3><p>Lists and text that belong to the page around them.</p></div>
+      <div style="box-shadow:var(--lift)"><h3>Lifted</h3><p>Cards, panels, the selected scene. Corners of 8.</p></div>
+      <div style="box-shadow:var(--lift-high)"><h3>Held Up</h3><p>Your page while you write, and windows that open over everything.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <p class="lead">Solid, readable and sure of themselves. One main action per screen, in Action orange.</p>
+    <div class="controls">
+      <div class="sheet">
+        <h3>Buttons</h3>
+        <div class="btns"><button class="btn btn-main">Return to Writing</button><button class="btn btn-second">Save Settings</button><button class="btn btn-quiet">Show Every Family</button></div>
+        <h3 style="margin-top:var(--s6)">Tabs</h3>
+        <div class="tabs"><span class="on">The Plan</span><span>About It</span><span>Notes</span></div>
+        <h3>Status</h3>
+        <div class="status"><span class="mark pencil"><i></i>Thinking About It</span><span class="mark decided"><i></i>Decided</span><span class="mark yours"><i></i>Yours Alone</span></div>
+        <p style="font-size:var(--t-small);color:var(--ink-2);margin:var(--s4) 0 0">Every status has a shape and a word, never color alone.</p>
+      </div>
+      <div class="sheet">
+        <h3>Fields</h3>
+        <div class="field"><label>What This Scene Must Do</label><textarea>Marisol learns the lamp can fail.</textarea><span class="note">If you cut it, what would the story lose?</span></div>
+        <div class="field"><label>Scene Title</label><input class="focused" value="The Lamp Room"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Put Together</h2>
+    <p class="lead">The Writing Room built only from the pieces above.</p>
+    <div class="room">
+      <div class="col bind">
+        <p class="pen">Binder</p>
+        <a class="ch" href="#">Chapter Two <span>1,840</span></a>
+        <a href="#">Before the Storm <span>620</span></a>
+        <a class="on" href="#">The Lamp Room <span>812</span></a>
+        <a href="#">Teo at Seven <span>408</span></a>
+        <a class="ch" href="#" style="margin-top:var(--s4)">Chapter Three <span>0</span></a>
+      </div>
+      <div class="page">
+        <h4>The Lamp Room</h4>
+        <p>The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her, one for each thing she could not fix, and stopped at nine.</p>
+        <p>Below, the sea went on with its argument against the rocks. She set the bucket where the worst of it fell and listened to the first drop strike the tin.</p>
+      </div>
+      <div class="col plan">
+        <p class="pen">Scene Plan</p>
+        <div class="tabs" style="gap:var(--s5)"><span class="on">The Plan</span><span>About It</span><span>Notes</span></div>
+        <div class="card"><small>Beat</small><div>Opening Image</div></div>
+        <div class="card"><small>What This Scene Must Do</small><div>Marisol learns the lamp can fail.</div></div>
+        <div class="card"><small>Central Conflict</small><div>The storm against an old lamp, and her pride.</div></div>
+        <span class="mark pencil"><i></i>Thinking About It</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Never</h2>
+    <p class="lead">What the program never does, from what you have named this week.</p>
+    <div class="sheet">
+      <ul class="never">
+        <li>Thin outlines drawn around things to separate them</li>
+        <li>Boxes inside boxes inside boxes</li>
+        <li>Grain, noise or fake paper texture</li>
+        <li>Gray text lighter than Quiet Ink</li>
+        <li>Text smaller than 14</li>
+        <li>More than one main action on a screen</li>
+        <li>Color as the only signal</li>
+        <li>Rounded pill shapes for lists or tabs</li>
+        <li>Faded, washed-out tints for whole areas</li>
+        <li>A new color, size or shadow not on this page</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>
