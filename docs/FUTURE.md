@@ -52,6 +52,7 @@ Ideas Yolanda has approved for later. Nothing here is in the program yet. Newest
 - From her Oct 18 idea: lined like a notebook (lines optional); one pad per book, maybe one general pad too; later, highlight a line to make it a task (with a due date), send it to the Story Brain as a question or idea, or give it a label (a beat such as "Theme Stated", or a free one such as "good callback to the garden").
 - Proposed: it opens beside the page, like Remind me, and stays available in Focus (it is inside Story Canon). Dated entries, so it doubles as a writing journal. Part of the no-AI edition's answer to being stuck: thinking on paper.
 - For DOSS: before drafting starts Dec 14 if possible. Mockup and her approval first; name to choose ("Scratch pad" or "Notebook").
+- Mockup shown 2026-12-05: Scratch Pad beside the page, lined with a pink margin, dated entries in pen, New Entry, Lines Off, Close; select words for Add to Story Brain as a Question or an Idea, Make It a Task, With a Date, or Give It a Label. Waiting on her (and the name).
 
 ## Later: series, companion novels and starter kits
 
@@ -191,7 +192,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - With the Sounding Board on, it could also read the pages for holes the records can't see (motive, cause and effect). Offered, never decided.
 - Belongs beside the self-editing pass (above) as the revision side of the program. Name, switch and design to settle with her. Mockup and her approval first.
 
-## The Café: Your Moods and Playlists (approved by Yolanda 2026-12-03; on hold at her request)
+## The Café: Your Moods and Playlists (approved by Yolanda 2026-12-03; BUILT 2026-12-05, 0.1.70)
 
 - Mockups approved (moods-1-playlists, moods-2-builtin). Held: she wants to play with the program first and may add more.
 - The section becomes **Your Moods and Playlists**: a mood can be a feeling, a kind of music (Jazz) or a mix (General).
@@ -199,6 +200,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Each row shows only its own source: the playlist link (streaming), the folder (My Music).
 - **Genres for Song Suggestions** on each mood (Sounding Board on): chips chosen from Music You Love; none means **All the music you love**.
 - Built-in music cannot play a genre; for genres, her own playlists and folders.
+- Built 2026-12-05 with A Little of Everything shown; the five new feels are written and recorded for her (scratchpad listen2) but stay off the Sounds Like list until she has listened and approves.
 
 ## Plot Holes mockups (shown 2026-12-03; three questions open)
 
@@ -231,6 +233,7 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Seen in Novelium (docs/competitors). A designed book interior for print and e-book, beyond today's manuscript exports: trim sizes (5 x 8, 6 x 9 and more) with fitting margins; a body face and a display face chosen as a pairing; chapter openings (title placement, ornaments, drop caps); scene breaks (blank line, asterism, ornament); running heads and page numbers; front and back matter (title page, copyright, dedication, also by, acknowledgments, about the author); fine typesetting (no stranded lines, even justified spacing).
 - Themes bundle these into one look the writer starts from and changes only what she wants; a live preview shows real pages at the real trim size as she chooses.
 - Fits her as a designer: themes in Mosaic & Ink's own taste, a preview that looks like a printed book. Mockup and her approval first.
+- Mockup shown 2026-12-05: a Book Design page with four Looks (Lamp Room, Kitchen Table, Gilt Edge, Clear Water), Trim Size, Type, a Pages list (Chapter Openings, Scene Breaks, Running Heads, Page Numbers, Front and Back Matter), and a two-page spread of the real book; Make the Print PDF and Make the E-book. Waiting on her.
 
 ## Mosaic & Ink in jewel tones (Yolanda, 2026-12-03, by voice; idea)
 
