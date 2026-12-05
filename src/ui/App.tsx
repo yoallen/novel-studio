@@ -1,3 +1,4 @@
+import { CheckIn } from './CheckIn';
 import { LivingMosaic } from './LivingMosaic';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
@@ -280,6 +281,7 @@ export function App() {
       )}
       {choosingSprint && <SprintChooser onStart={(m, f) => void startSprint(m, f)} onClose={() => setChoosingSprint(false)} />}
       {stuck && <Stuck ctx={ctx} fromSceneId={stuck.sceneId} onClose={() => setStuck(false)} onShowBeat={(id) => { setStuck(false); setZoomReq({ node: { level: 'beat', id }, nonce: Date.now() }); go('zoom'); }} />}
+      <CheckIn ctx={ctx} />
       {capturing && <CaptureDialog ctx={ctx} sceneId={view === 'write' ? sceneId : null} onClose={() => setCapturing(false)} />}
     </div>
   );

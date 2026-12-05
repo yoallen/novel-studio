@@ -445,4 +445,21 @@ CREATE TABLE draft_scenes (
     name: "The Café: a scene's mood",
     sql: `ALTER TABLE scenes ADD COLUMN cafe_mood TEXT;`,
   },
+  {
+    version: 9,
+    name: 'the Scratch Pad: dated pages to think on, never manuscript words',
+    sql: `
+CREATE TABLE pad_entries (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  body TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'note',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT,
+  version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX pad_entries_project ON pad_entries(project_id, created_at);
+`,
+  },
 ];

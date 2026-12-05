@@ -1270,3 +1270,17 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .turn-teach { margin: 1rem 0 0; padding: 1rem 1.25rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); max-width: 62ch; }
 .turn-teach-q { font-family: var(--pen); font-size: 1.6rem; line-height: 1.15; color: var(--coach-ink); margin: 0 0 0.5rem; }
 .turn-teach .small { margin: 0; }
+
+/* ---------- The Scratch Pad: a lined page with a ruby margin, beside the manuscript ---------- */
+.pad-head { display: flex; align-items: baseline; justify-content: space-between; }
+.pad-actions { gap: 1rem; margin: 0.5rem 0 1rem; }
+.pad-entry { background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 0.9rem 1rem 0.75rem 1.6rem; margin: 0 0 1rem; position: relative; }
+.pad-entry.lined::before { content: ''; position: absolute; left: 1rem; top: 0; bottom: 0; width: 1.5px; background: var(--yours); opacity: .55; }
+.pad-date { font-family: var(--book); font-style: italic; font-size: 0.9375rem; color: var(--struct); margin: 0 0 0.35rem; }
+.pad-entry textarea { border: 0; background: transparent; padding: 0; min-height: 0; resize: none; font-family: var(--book); font-size: 1.0625rem; line-height: 1.75rem; box-shadow: none; }
+.pad-entry.lined textarea { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.75rem - 1px), var(--line) calc(1.75rem - 1px), var(--line) 1.75rem); background-attachment: local; }
+.pad-entry textarea:focus-visible { outline: none; box-shadow: none; }
+.dialog { background: var(--sheet); box-shadow: var(--held); padding: 1.75rem 2rem; }
+.checkin-feels { gap: 0.5rem; margin: 0.75rem 0 1.25rem; }
+.checkin-feels .btn[aria-pressed='true'] { border-color: var(--yours); color: var(--yours-text); box-shadow: inset 0 -2px 0 var(--yours); font-weight: 700; }
+.checkin-reply { font-family: var(--pen); font-size: 1.75rem; line-height: 1.2; color: var(--coach-ink); margin: 0 0 0.75rem; }

@@ -1,3 +1,4 @@
+import { ScratchPad } from './ScratchPad';
 import { ReadBack } from './ReadBack';
 import { askAbout } from './askAbout';
 import { HAS_AI } from '../edition';
@@ -20,8 +21,8 @@ import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
 export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   const [outline, setOutline] = useState<any>(null);
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
-  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs'>('plan');
-  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
+  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad'>('plan');
+  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
   const [panel, setPanel] = useState<boolean>(() => { try { return localStorage.getItem('ns-panel') !== '0'; } catch { return true; } });
   const [focus, setFocus] = useState(false);
   const [error, setError] = useState('');
@@ -282,6 +283,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
+          {!quiet && <button className="btn link small" aria-pressed={panel && side === 'pad'} title="A page to think on, outside your manuscript" onClick={() => toggleSide('pad')}>Scratch Pad</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm Stuck</button>}
           {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask About This Scene</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>}
@@ -312,6 +314,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       {!quiet && found && sceneId && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
+      {!found && panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}

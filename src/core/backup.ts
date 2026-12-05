@@ -43,6 +43,7 @@ export const ARCHIVE_TABLES: { table: string; scope: string }[] = [
   { table: 'imports', scope: 'project_id = :p' },
   { table: 'drafts', scope: 'project_id = :p' },
   { table: 'draft_scenes', scope: 'draft_id IN (SELECT id FROM drafts WHERE project_id = :p)' },
+  { table: 'pad_entries', scope: 'project_id = :p' },
 ];
 
 /** Columns holding ids of other rows, remapped when importing as a copy. */

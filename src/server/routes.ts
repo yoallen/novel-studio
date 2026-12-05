@@ -1,3 +1,4 @@
+import { Pad } from '../core/pad.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
@@ -31,6 +32,7 @@ function body<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { r
 function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { return s.parse(req.query ?? {}); }
 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
+  const pad = new Pad(svc.store);
   const { brain, ms, store, desk, convs, structure, ripple, zoom, continuity } = svc;
 
   // Routes that exist only while the Sounding Board is on. When it is off they answer as if absent.
@@ -402,6 +404,15 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
     return svc.progress.progress(pid, { tz });
   });
+  // The Scratch Pad: dated pages to think on beside the manuscript.
+  app.get('/api/projects/:id/pad', async (req) => { const pid = params(req, P).id; brain.project(pid); return pad.list(pid); });
+  app.post('/api/projects/:id/pad', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ body: z.string().max(200_000).optional(), kind: z.enum(['note', 'checkin']).optional() }));
+    return pad.add(pid, b.body ?? '', b.kind ?? 'note');
+  });
+  app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
+  app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
   app.get('/api/projects/:id/mosaic', async (req) => {
     const pid = params(req, P).id; brain.project(pid);
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;

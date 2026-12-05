@@ -69,6 +69,9 @@ async function steadyPort(): Promise<number> {
 }
 
 let win: BrowserWindow | null = null;
+let closeListening = false, letClose = false;
+ipcMain.on('close-listening', () => { closeListening = true; });
+ipcMain.on('close-now', () => { letClose = true; win?.close(); });
 let service: Awaited<ReturnType<typeof buildApp>>['app'] | null = null;
 
 async function start() {
@@ -101,6 +104,14 @@ async function start() {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(origin)) { e.preventDefault(); if (/^https?:/.test(url)) void shell.openExternal(url); } });
   win.once('ready-to-show', () => win?.show());
+  // How Did Today Feel?: when the window is listening, closing asks it first. It answers by closing,
+  // and if it does not answer within a minute and a half, the window closes anyway.
+  win.on('close', (e) => {
+    if (letClose || !closeListening || !win) return;
+    e.preventDefault();
+    win.webContents.send('close-asked');
+    setTimeout(() => { letClose = true; win?.close(); }, 90_000);
+  });
   await win.loadURL(`${origin}/#t=${token}`);
 }
 
