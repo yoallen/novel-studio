@@ -226,6 +226,12 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - **The Pitch Kit:** from the Story Brain, help her shape a logline, a synopsis and a blurb (agents, back cover). She writes them; the program keeps them in step as the book changes (it points out what has changed since she wrote them). Within the Sounding Board rule: it coaches, it doesn't write them.
 - **Series Memory:** the series and shared universes idea already listed under "Later" (her catalog has many worlds); the next book starts knowing the last.
 
+## Book Design (Yolanda, 2026-12-04: wanted, added to the plan)
+
+- Seen in Novelium (docs/competitors). A designed book interior for print and e-book, beyond today's manuscript exports: trim sizes (5 x 8, 6 x 9 and more) with fitting margins; a body face and a display face chosen as a pairing; chapter openings (title placement, ornaments, drop caps); scene breaks (blank line, asterism, ornament); running heads and page numbers; front and back matter (title page, copyright, dedication, also by, acknowledgments, about the author); fine typesetting (no stranded lines, even justified spacing).
+- Themes bundle these into one look the writer starts from and changes only what she wants; a live preview shows real pages at the real trim size as she chooses.
+- Fits her as a designer: themes in Mosaic & Ink's own taste, a preview that looks like a printed book. Mockup and her approval first.
+
 ## Mosaic & Ink in jewel tones (Yolanda, 2026-12-03, by voice; idea)
 
 - She thinks she'll move Mosaic & Ink's colors toward the deep jewel tones of the Muses mosaic (purple, gold, crimson; maybe sapphire and emerald accents). Would set it apart from Story Canon's look. Try a few palettes side by side in the real window, mockup and her approval first.
