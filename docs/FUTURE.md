@@ -300,3 +300,9 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 ## 2026-12-02: the name is Mosaic & Ink
 
 Yolanda named the program and the company Mosaic & Ink, with the line ". . . until the book is finished." It replaces Writeous (installers 0.1.56 and 0.1.57). A mosaic is many small pieces that become one picture when you step back, the way notes and scraps become one story; the word comes from the Greek for "of the Muses." Ink is the writing that stays. The rename keeps the old installer id, so it replaces an installed Writeous, and a Writeous library, backups and exports move to the new folders the first time it opens. Next: Mosaic & Ink becomes the whole program, with the Sounding Board built in and delivered switched off, so the writer opts in (mockup first).
+
+## The Living Mosaic's look: explored, not settled (Yolanda, 2026-12-05, 10:17 a.m. to 11:29 a.m.)
+
+- Kept: the jewel tiles in their exact colors, color by kind, pieces clustered by working session, gold for finished chapters, pencil pieces resting loose and a reconsidered piece lifting from its own place, no empty slots, the wording "12 possibilities still in pencil," and a feature icon separate from the artwork.
+- Not working yet: the ring with a legend (read as a chart), the white heart, the ink drop and curl (read as an eye; felt half-made), the flowing stone (read as scattered legos), the grid circle (read as a chart). Mockups are in docs/design/mockups/living-mosaic*.html.
+- Next: start from mosaics she finds beautiful, or a designer's drawing, rather than another coded variation.
