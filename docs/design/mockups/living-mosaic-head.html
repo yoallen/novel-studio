@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{--ground:#f6f4f0;--sheet:#fff;--ink:#1a1a1a;--ink-quiet:#4a4352;--heading:#522876;--decided:#1E4F9C;
+--display:'Libre Caslon Display',Georgia,serif;--book:'Libre Caslon Text',Georgia,serif;--ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+--lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22)}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--ui);width:1440px;height:1000px;overflow:hidden;position:relative}
+aside{position:absolute;left:96px;top:88px;width:320px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.legend{margin-top:40px;display:grid;grid-template-columns:24px 1fr;gap:12px 14px;align-items:center}
+.legend .w{font:17px/1.3 var(--ui)}
+.legend .gap{grid-column:1/-1;height:8px}
+svg.art{position:absolute;left:400px;top:0}
+.under{position:absolute;left:560px;top:800px;width:700px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr)}
+.nums .h{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.nums b{display:block;font:400 34px/1.15 var(--display);margin:6px 0 2px}
+.nums span{font:15px/1.4 var(--ui);color:var(--ink-quiet)}
+.grew{margin-top:16px;font:17px/1.55 var(--ui)}
+.grew b{font:700 19px/1.3 var(--book);color:var(--heading);display:block;margin-bottom:2px}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:200px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);color:var(--decided);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%;background:var(--decided)}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+</style></head><body>
+<aside>
+  <h1>Your Story Taking Shape</h1>
+  <p class="lead">I Declare War</p>
+  <div class="legend" id="legend"></div>
+</aside>
+<svg class="art" id="art" width="1040" height="780" viewBox="0 0 1040 780"></svg>
+<div class="under">
+  <div class="nums">
+    <div><div class="h">Manuscript</div><b>41,280</b><span>Words Written</span></div>
+    <div><div class="h">Decisions</div><b>262</b><span>In Ink</span></div>
+    <div><div class="h">Possibilities</div><b>12</b><span>In Pencil</span></div>
+  </div>
+  <p class="grew"><b>Your Story Grew Today.</b>You deepened a character's motivation, connected two story threads and developed a scene.</p>
+</div>
+<script>
+const J={ruby:'#B3134F',sapphire:'#1E4F9C',emerald:'#1F6A4E',amethyst:'#522876',gold:'#B7862C'};
+const KINDS=[['ruby','Characters'],['sapphire','Scenes'],['emerald','Places'],['amethyst','Ideas'],['gold','Finished Chapters']];
+const NS='http://www.w3.org/2000/svg';
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const R=seed('I Declare War');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const tone=(hex,t)=>{const a=parseInt(hex.slice(1),16),c=[a>>16,a>>8&255,a&255].map(v=>Math.round(t>0?v+(255-v)*t:v*(1+t)));return'#'+c.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+const art=document.getElementById('art');const defs=el('defs',{},art);
+{const f=el('filter',{id:'loose',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feDropShadow',{dx:0,dy:4,stdDeviation:3.5,'flood-color':'#1e102c','flood-opacity':.3},f);
+ const f2=el('filter',{id:'book',x:'-10%',y:'-10%',width:'120%',height:'130%'},defs);el('feDropShadow',{dx:0,dy:14,stdDeviation:16,'flood-color':'#1e102c','flood-opacity':.22},f2);}
+
+// a person in profile, looking forward: the Story Brain fills from the mind outward
+const OX=190,OY=40,SC=1.18;
+const HEAD="M150 600 C150 540 140 500 120 470 C60 400 40 320 48 240 C60 120 150 40 260 34 C350 30 410 80 425 160 C430 190 428 210 432 228 C440 255 458 280 470 300 C474 308 468 314 456 316 C446 318 442 322 444 330 C446 338 452 342 450 350 C448 356 440 358 442 364 C444 370 452 374 448 384 C446 400 444 414 432 428 C416 444 390 448 366 446 C350 446 338 456 336 476 L334 600 Z";
+const gH=el('g',{transform:`translate(${OX} ${OY}) scale(${SC})`},art);
+const fade=el('linearGradient',{id:'neckfade',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:'.8','stop-color':'#fff','stop-opacity':1},fade);el('stop',{offset:'1','stop-color':'#fff','stop-opacity':0},fade);
+const mk=el('mask',{id:'neck'},defs);el('rect',{x:0,y:0,width:520,height:620,fill:'url(#neckfade)'},mk);
+const body=el('g',{mask:'url(#neck)'},gH);
+el('path',{d:HEAD,fill:'#fffdf8',stroke:'#d4cadf','stroke-width':1.4/SC},body);
+const hc=el('clipPath',{id:'head'},defs);el('path',{d:HEAD},hc);
+// which cells are inside the head
+const probe=document.createElementNS(NS,'svg');probe.style.position='absolute';probe.style.left='-9999px';document.body.appendChild(probe);
+const pp=el('path',{d:HEAD},probe);
+const tile=15.5,pitch=19,N=262,PEN=12;const cells=[];
+for(let y=20;y<600;y+=pitch)for(let x=30;x<480;x+=pitch){const c={x:x+tile/2,y:y+tile/2};const pt=probe.createSVGPoint();pt.x=c.x;pt.y=c.y;
+  if(pp.isPointInFill(pt)){const d=Math.hypot((c.x-230)*1.05,(c.y-190)*1.2);c.o=d+R()*34;cells.push(c);}}
+cells.sort((p,q)=>p.o-q.o);
+const kinds=['ruby','sapphire','emerald','amethyst'];const seq=[];
+while(seq.length<N){const m=kinds[Math.floor(R()*4)],n=3+Math.floor(R()*7);for(let i=0;i<n;i++)seq.push(R()<.76?m:kinds[Math.floor(R()*4)]);}
+[52,139,211].forEach(s=>{for(let i=0;i<3;i++)seq[s+i]='gold';});
+const g=el('g',{'clip-path':'url(#head)'},body);let hover=null;
+cells.forEach((c,i)=>{const rot=(R()-.5)*6;const tr=`rotate(${rot} ${c.x} ${c.y})`;
+  if(i<N){const k=i===N-50?'sapphire':seq[i];el('rect',{x:c.x-tile/2,y:c.y-tile/2,width:tile,height:tile,rx:3.5,fill:tone(J[k],(R()-.5)*.14),transform:tr},g);if(i===N-50)hover=c;}
+  else el('rect',{x:c.x-tile/2+.6,y:c.y-tile/2+.6,width:tile-1.2,height:tile-1.2,rx:3.5,fill:'none',stroke:'#d9d1e2','stroke-width':1.1,'stroke-dasharray':i<N+40?'':'3.5 3',transform:tr},g);});
+// possibilities in pencil: loose pieces resting at the growing edge of the mosaic
+const fr=cells.slice(N,N+30);const PR=seed('pen');
+for(let i=0;i<PEN;i++){const c=fr[Math.floor(PR()*fr.length)];const x=OX+c.x*SC+(PR()-.5)*16,y=OY+c.y*SC+(PR()-.5)*16;const k=kinds[i%4];
+  const t=el('g',{transform:`translate(${x} ${y}) rotate(${(PR()-.5)*60})`,filter:'url(#loose)'},art);const T=tile*SC;
+  el('rect',{x:-T/2,y:-T/2,width:T,height:T,rx:4,fill:J[k]},t);
+  el("rect",{x:-T/2+4,y:-T/2+4,width:T-8,height:T-8,rx:2,fill:'none',stroke:'#fff','stroke-opacity':.85,'stroke-dasharray':'3 3','stroke-width':1.2},t);}
+el('rect',{x:hover.x-tile/2-3.5,y:hover.y-tile/2-3.5,width:tile+7,height:tile+7,rx:6,fill:'none',stroke:'#7a3fb0','stroke-width':2.4/SC},gH);
+const tip=document.createElement('div');tip.className='tip';tip.style.left=(400+OX+485*SC+8)+'px';tip.style.top=(OY+hover.y*SC-40)+'px';
+tip.innerHTML='<div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s"><i></i>Decided</div><div class="o">Set in ink on November 30. Click to open its scene card.</div>';document.body.appendChild(tip);
+// the key
+const lg=document.getElementById('legend');
+const sw=(k,loose,empty)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('width',24);s.setAttribute('height',24);
+  const t=el('g',{transform:loose?'translate(12 12) rotate(-16)':'translate(12 12)'},s);
+  if(empty)el('rect',{x:-10,y:-10,width:20,height:20,rx:3,fill:'none',stroke:'#c9bfd6','stroke-width':1.2,'stroke-dasharray':'3.5 3'},t);else el('rect',{x:-10,y:-10,width:20,height:20,rx:3,fill:J[k]},t);
+  if(loose)el('rect',{x:-6,y:-6,width:12,height:12,rx:1.5,fill:'none',stroke:'#fff','stroke-opacity':.85,'stroke-dasharray':'2.5 2.5'},t);return s;};
+const row=(k,w,loose,empty)=>{lg.appendChild(sw(k,loose,empty));const d=document.createElement('div');d.className='w';d.textContent=w;lg.appendChild(d);};
+KINDS.forEach(([k,w])=>row(k,w));const gp=document.createElement('div');gp.className='gap';lg.appendChild(gp);
+row('sapphire','Set in Ink');row('sapphire','Still in Pencil, Resting Loose',true);row('','Room to Grow',false,true);
+</script></body></html>
