@@ -1,3 +1,4 @@
+import { LivingMosaic } from './LivingMosaic';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
 import { api, ApiError } from './api';
@@ -22,9 +23,9 @@ import { Help } from './Help';
 import { SprintChooser, SprintClock, SprintEnd, SprintState, enterFull, leaveFull } from './Sprint';
 import { flushEditor, currentEditor } from './flush';
 
-export type View = 'home' | 'write' | 'brain' | 'zoom' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help';
+export type View = 'home' | 'write' | 'brain' | 'zoom' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help';
 const VIEW_NAMES: Record<View, string> = {
-  home: 'Where Was I?', write: 'The Writing Room', brain: 'Story Brain', zoom: 'Narrative Zoom', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help',
+  home: 'Where Was I?', write: 'The Writing Room', brain: 'Story Brain', zoom: 'Narrative Zoom', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help',
 };
 
 export interface Ctx {
@@ -215,7 +216,7 @@ export function App() {
     showBeat: (id: string) => { setZoomReq({ node: { level: 'beat', id }, nonce: Date.now() }); go('zoom'); } };
   const saveText = save.state === 'saving' ? 'Saving…' : save.state === 'saved' ? 'Saved' : save.state === 'unsaved' ? 'Not saved yet' : save.state === 'error' ? (save.message ?? 'Not saved') : '';
 
-  const PRIMARY: View[] = HAS_CONVERSATIONS ? ['home', 'write', 'brain', 'zoom', 'conversations'] : ['home', 'write', 'brain', 'zoom'];
+  const PRIMARY: View[] = HAS_CONVERSATIONS ? ['home', 'write', 'brain', 'zoom', 'mosaic', 'conversations'] : ['home', 'write', 'brain', 'zoom', 'mosaic'];
   const SECONDARY: View[] = ['search', 'history', 'files', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write' };
@@ -243,6 +244,7 @@ export function App() {
           {view === 'write' && <Desk ctx={ctx} sceneId={sceneId} />}
           {view === 'brain' && <StoryBrain ctx={ctx} />}
           {view === 'zoom' && <NarrativeZoom ctx={ctx} request={zoomReq} />}
+          {view === 'mosaic' && <LivingMosaic ctx={ctx} />}
           {view === 'conversations' && ConversationsView && <Suspense fallback={null}><ConversationsView ctx={ctx} /></Suspense>}
           {view === 'search' && <SearchView ctx={ctx} />}
           {view === 'trail' && <TrailView ctx={ctx} />}

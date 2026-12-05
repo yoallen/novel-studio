@@ -1228,3 +1228,41 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .st[data-s='proposed'] { border: 0; border-radius: var(--r-sm); box-shadow: var(--lift); }
 .shelf .book { border: 0; border-radius: var(--r-md); box-shadow: var(--lift); }
 .coach-note[data-own] { border-left: 0; }
+
+/* ---------- The Living Mosaic ---------- */
+.mosaic-view { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto auto; gap: 0 3rem; max-width: 1180px; margin: 0 auto; padding: 3rem 3rem 4rem; }
+.mosaic-side { grid-row: 1 / span 2; }
+.mosaic-side h1 { margin-bottom: 0.3em; }
+.mosaic-side .lead { font-family: var(--book); font-style: italic; font-size: 1.25rem; color: var(--muted); margin: 0; }
+.mosaic-legend { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.75rem; }
+.mosaic-legend li { display: flex; align-items: center; gap: 0.85rem; }
+.mosaic-legend li.gap { height: 0.4rem; }
+.mosaic-legend i { width: 22px; height: 22px; border-radius: 4px; flex: none; }
+.mosaic-legend i.loose { transform: rotate(-16deg); box-shadow: inset 0 0 0 4px currentColor, var(--lift); color: transparent; outline: 1px dashed rgba(255,255,255,.85); outline-offset: -8px; }
+.mosaic-legend i.room { border: 1.2px dashed var(--edge); background: none; }
+.mosaic-art { position: relative; margin: 0; }
+.mosaic-art svg { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto; }
+.mosaic-head { fill: var(--sheet); stroke: var(--edge); stroke-width: 1.2; }
+.mosaic-art .room { fill: none; stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3.5 3; }
+.mosaic-art .room.near { stroke-dasharray: none; }
+.mosaic-art .piece { cursor: pointer; transition: filter .16s var(--ease-page); }
+.mosaic-art .piece:hover { filter: brightness(1.15); }
+.mosaic-tip { position: fixed; z-index: 30; display: grid; gap: 0.15rem; min-width: 200px; max-width: 260px; padding: 0.9rem 1.1rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); pointer-events: none; }
+.mosaic-tip .k { font-weight: 700; font-size: 0.875rem; color: var(--muted); }
+.mosaic-tip .t { font-family: var(--book); font-size: 1.25rem; line-height: 1.25; }
+.mosaic-tip .s { display: flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 0.875rem; margin-top: 0.3rem; }
+.mosaic-tip .s i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.mosaic-tip .s.ink { color: var(--st-decided); }
+.mosaic-tip .s.pencil { color: var(--pencil); }
+.mosaic-tip .s.pencil i { background: none; border: 1.5px dashed currentColor; }
+.mosaic-tip .o { font-size: 0.9375rem; color: var(--muted); margin-top: 0.25rem; }
+.mosaic-under { grid-column: 2; margin-top: 2rem; }
+.mosaic-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.mosaic-nums > div { display: flex; flex-direction: column; }
+.mosaic-nums .h { font-weight: 700; font-size: 0.875rem; color: var(--muted); }
+.mosaic-nums b { font-family: var(--display); font-weight: 400; font-size: 2.25rem; line-height: 1.15; margin: 0.3rem 0 0.1rem; }
+.mosaic-nums span:last-child { color: var(--muted); }
+.mosaic-grew { margin: 1.5rem 0 0; font-size: 1.0625rem; }
+.mosaic-grew b { display: block; font-family: var(--book); font-size: 1.25rem; color: var(--struct); margin-bottom: 0.2rem; }
+.mosaic-line { margin: 0; font-size: 1.0625rem; }
+@media (max-width: 900px) { .mosaic-view { grid-template-columns: 1fr; padding: 2rem 1rem; } .mosaic-side { grid-row: auto; } .mosaic-under { grid-column: 1; } }

@@ -18,13 +18,20 @@ test('contact sheet', async ({ page }) => {
   await page.keyboard.press('Enter');
   await page.keyboard.type('Below her, the harbor kept its secrets. The empty boat had come in on the tide, and no one in Gull Point would say whose it was.');
   await waitSaved(page);
+  const H = { 'x-studio-token': 'e2etoken0123456789', 'content-type': 'application/json' };
+  const pid = (await (await page.request.get('/api/projects', { headers: H })).json())[0].id;
+  const kinds = [['character', 'Marisol'], ['character', 'Ezra Vane'], ['location', 'The Harbor'], ['location', 'The Lamp Room'], ['theme', 'What the Tide Keeps'], ['storyline', 'Who Owns the Boat']];
+  for (const [kind, title] of kinds) {
+    const el = await (await page.request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind, title } })).json();
+    for (let i = 0; i < 6; i++) await page.request.post(`/api/elements/${el.id}/statements`, { headers: H, data: { field: `note_${i}`, value: `Piece ${i} of ${title}`, status: i < 4 ? 'established' : 'developing' } });
+  }
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     const s = scheme === 'dark' ? '-night' : '';
     await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
     await expect(editor(page)).toBeVisible();
     await shot(page, `01-writing-room${s}`);
-    for (const [name, file] of [['Where was I', '02-where-was-i'], ['Story Brain', '03-story-brain'], ['Narrative Zoom', '04-narrative-zoom'], ['Settings', '05-settings'], ['Help', '06-help']] as const) {
+    for (const [name, file] of [['Where was I', '02-where-was-i'], ['Story Brain', '03-story-brain'], ['Narrative Zoom', '04-narrative-zoom'], ['The Living Mosaic', '08-living-mosaic'], ['Settings', '05-settings'], ['Help', '06-help']] as const) {
       const b = nav(page).getByRole('button', { name: new RegExp(`^${name}`, 'i') });
       if (await b.count()) { await b.first().click(); await shot(page, `${file}${s}`); }
     }

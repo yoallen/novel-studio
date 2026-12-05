@@ -1,3 +1,4 @@
+import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
 
@@ -400,6 +401,11 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const pid = params(req, P).id; brain.project(pid);
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
     return svc.progress.progress(pid, { tz });
+  });
+  app.get('/api/projects/:id/mosaic', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
+    return mosaicOf(svc.store, svc.ms, pid, { tz });
   });
   app.get('/api/projects/:id/shelves', async (req) => {
     const pid = params(req, P).id; brain.project(pid);

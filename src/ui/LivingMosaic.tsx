@@ -1,0 +1,127 @@
+import { useEffect, useMemo, useState } from 'react';
+import { api } from './api';
+import type { Ctx } from './App';
+
+// The Living Mosaic: a mind filling with her story. Every decision set in ink takes its place in the head,
+// from the crown outward, in the order she made it; decisions still in pencil rest loose at the growing edge;
+// the rest of the head is room to grow. Pointing at a piece names it, and clicking opens it.
+
+type PieceKind = 'character' | 'scene' | 'place' | 'idea' | 'chapter';
+interface Piece { id: string; kind: PieceKind; title: string; elementId: string | null; sceneId: string | null; at: string; ink: boolean }
+interface Mosaic { pieces: Piece[]; ink: number; pencil: number; words: number; grewToday: { count: number; sentence: string } | null }
+
+const JEWEL: Record<PieceKind, string> = { character: 'var(--jewel-ruby)', scene: 'var(--jewel-sapphire)', place: 'var(--jewel-emerald)', idea: 'var(--jewel-amethyst)', chapter: 'var(--jewel-gold)' };
+const KIND_NAME: Record<PieceKind, string> = { character: 'Character', scene: 'Scene', place: 'Place', idea: 'Idea', chapter: 'Finished Chapter' };
+const LEGEND: [PieceKind, string][] = [['character', 'Characters'], ['scene', 'Scenes'], ['place', 'Places'], ['idea', 'Ideas'], ['chapter', 'Finished Chapters']];
+// A person in profile, looking forward, in a 500 by 600 box.
+const HEAD = 'M150 600 C150 540 140 500 120 470 C60 400 40 320 48 240 C60 120 150 40 260 34 C350 30 410 80 425 160 C430 190 428 210 432 228 C440 255 458 280 470 300 C474 308 468 314 456 316 C446 318 442 322 444 330 C446 338 452 342 450 350 C448 356 440 358 442 364 C444 370 452 374 448 384 C446 400 444 414 432 428 C416 444 390 448 366 446 C350 446 338 456 336 476 L334 600 Z';
+const n = (x: number) => x.toLocaleString();
+const longDay = (at: string) => new Date(at).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+
+function rng(seed: number) { let h = seed >>> 0 || 1; return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
+
+/** The places a piece can sit inside the head, crown first. The pieces grow smaller as the book grows, so there is always room. */
+function cellsFor(count: number) {
+  const ctx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+  const path = typeof Path2D !== 'undefined' ? new Path2D(HEAD) : null;
+  const inside = (x: number, y: number) => (ctx && path ? ctx.isPointInPath(path, x, y) : true);
+  const R = rng(7919);
+  for (let pitch = 21; pitch >= 7; pitch -= 1) {
+    const cells: { x: number; y: number; o: number; r: number }[] = [];
+    for (let y = 20 + pitch / 2; y < 600; y += pitch) for (let x = 30 + pitch / 2; x < 480; x += pitch) {
+      if (inside(x, y)) cells.push({ x, y, o: Math.hypot((x - 240) * 1.05, (y - 150) * 1.25) + R() * pitch * 1.6, r: (R() - 0.5) * 6 });
+    }
+    if (cells.length >= Math.max(40, Math.ceil(count * 1.6))) { cells.sort((a, b) => a.o - b.o); return { cells, tile: pitch * 0.82 }; }
+  }
+  return { cells: [], tile: 6 };
+}
+
+export function LivingMosaic({ ctx }: { ctx: Ctx }) {
+  const [m, setM] = useState<Mosaic | null>(null);
+  const [error, setError] = useState('');
+  const [over, setOver] = useState<{ p: Piece; x: number; y: number } | null>(null);
+  useEffect(() => {
+    const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
+    api.get(`/api/projects/${ctx.projectId}/mosaic${tz ? `?tz=${encodeURIComponent(tz)}` : ''}`).then(setM).catch((e) => setError(e.message));
+  }, [ctx.projectId]);
+  const ink = useMemo(() => (m?.pieces ?? []).filter((p) => p.ink), [m]);
+  const pencil = useMemo(() => (m?.pieces ?? []).filter((p) => !p.ink), [m]);
+  const { cells, tile } = useMemo(() => cellsFor(ink.length), [ink.length]);
+
+  function open(p: Piece) {
+    if (p.elementId) { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id: p.elementId })); } catch { /* ignore */ } ctx.go('brain'); }
+    else if (p.sceneId) ctx.openScene(p.sceneId);
+  }
+  if (error) return <div className="content"><p className="muted">{error}</p></div>;
+  if (!m) return <div className="content muted">Gathering your pieces…</div>;
+
+  const R = rng(4242);
+  const edge = cells.slice(ink.length, ink.length + 30);
+  return (
+    <div className="scroll">
+      <div className="mosaic-view">
+        <aside className="mosaic-side">
+          <h1>Your Story Taking Shape</h1>
+          <p className="lead">{ctx.project.title}</p>
+          <ul className="mosaic-legend" aria-label="What the Colors Mean">
+            {LEGEND.map(([k, w]) => <li key={k}><i style={{ background: JEWEL[k] }} />{w}</li>)}
+            <li className="gap" aria-hidden="true" />
+            <li><i style={{ background: 'var(--jewel-sapphire)' }} />Set in Ink</li>
+            <li><i className="loose" style={{ background: 'var(--jewel-sapphire)' }} />Still in Pencil, Resting Loose</li>
+            <li><i className="room" />Room to Grow</li>
+          </ul>
+        </aside>
+        <figure className="mosaic-art" aria-label={`Your Living Mosaic: ${n(m.ink)} pieces in ink and ${n(m.pencil)} in pencil`}>
+          <svg viewBox="0 0 500 610" role="img" aria-hidden="true">
+            <defs>
+              <clipPath id="mosaic-head"><path d={HEAD} /></clipPath>
+              <linearGradient id="mosaic-neck" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+              <mask id="mosaic-fade"><rect x="0" y="0" width="500" height="610" fill="url(#mosaic-neck)" /></mask>
+              <filter id="mosaic-loose" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#1e102c" floodOpacity=".3" /></filter>
+            </defs>
+            <g mask="url(#mosaic-fade)">
+              <path d={HEAD} className="mosaic-head" />
+              <g clipPath="url(#mosaic-head)">
+                {cells.map((c, i) => {
+                  const p = ink[i];
+                  const t = `rotate(${c.r} ${c.x} ${c.y})`;
+                  return p
+                    ? <rect key={i} className="piece" x={c.x - tile / 2} y={c.y - tile / 2} width={tile} height={tile} rx={tile * 0.18} fill={JEWEL[p.kind]} transform={t}
+                        onMouseEnter={(e) => setOver({ p, x: e.clientX, y: e.clientY })} onMouseLeave={() => setOver(null)} onClick={() => open(p)} />
+                    : <rect key={i} className={i < ink.length + 24 ? 'room near' : 'room'} x={c.x - tile / 2 + 0.6} y={c.y - tile / 2 + 0.6} width={tile - 1.2} height={tile - 1.2} rx={tile * 0.18} transform={t} />;
+                })}
+              </g>
+            </g>
+            {pencil.slice(0, 40).map((p, i) => {
+              const c = edge[Math.floor(R() * Math.max(1, edge.length))] ?? cells[0] ?? { x: 250, y: 250 };
+              const x = c.x + (R() - 0.5) * tile, y = c.y + (R() - 0.5) * tile, s = tile * 1.05;
+              return (
+                <g key={p.id} className="piece loose" transform={`translate(${x} ${y}) rotate(${(R() - 0.5) * 60})`} filter="url(#mosaic-loose)"
+                  onMouseEnter={(e) => setOver({ p, x: e.clientX, y: e.clientY })} onMouseLeave={() => setOver(null)} onClick={() => open(p)}>
+                  <rect x={-s / 2} y={-s / 2} width={s} height={s} rx={s * 0.18} fill={JEWEL[p.kind]} />
+                  <rect x={-s / 2 + s * 0.2} y={-s / 2 + s * 0.2} width={s * 0.6} height={s * 0.6} rx={s * 0.08} fill="none" stroke="#fff" strokeOpacity=".85" strokeDasharray="2.5 2.5" />
+                </g>
+              );
+            })}
+          </svg>
+          {over && (
+            <div className="mosaic-tip" role="status" style={{ left: over.x + 16, top: over.y - 20 }}>
+              <span className="k">{KIND_NAME[over.p.kind]}</span>
+              <span className="t">{over.p.title}</span>
+              <span className={over.p.ink ? 's ink' : 's pencil'}><i />{over.p.ink ? 'Decided' : 'Still in Pencil'}</span>
+              <span className="o">{over.p.ink ? 'Set in ink' : 'Written'} on {longDay(over.p.at)}. Click to open it.</span>
+            </div>
+          )}
+        </figure>
+        <section className="mosaic-under" aria-label="Your Story in Numbers">
+          <div className="mosaic-nums">
+            <div><span className="h">Manuscript</span><b>{n(m.words)}</b><span>Words Written</span></div>
+            <div><span className="h">Decisions</span><b>{n(m.ink)}</b><span>In Ink</span></div>
+            <div><span className="h">Possibilities</span><b>{n(m.pencil)}</b><span>In Pencil</span></div>
+          </div>
+          {m.grewToday && <p className="mosaic-grew"><b>Your Story Grew Today.</b> {m.grewToday.sentence}</p>}
+        </section>
+      </div>
+    </div>
+  );
+}
