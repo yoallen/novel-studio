@@ -23,8 +23,8 @@ The page has two parts. The top part is always in view. Under it, the rest of th
 | Section | What it is | When you see it |
 | --- | --- | --- |
 | The page's top | *Where Was I?*, *This is (your title)'s home page.* and a short paragraph | Always |
-| **Your Book Map** | The whole book drawn as one pen line, with your beats along it and the beats you are writing now | Always (the beats appear once the novel has a beat sheet) |
-| **Next** and **Write** | The one next step, in large type, and the orange button that takes you there | Always |
+| **Your mosaic grew today** | One line that leads to The Living Mosaic, counting what you added today | Always |
+| **Next** and **Write** | The one next step, in large type, and the green button that takes you there | Always |
 | *Unsaved typing was kept* | Typing from a window that closed unexpectedly, waiting for you | Only after the program closed unexpectedly |
 
 **Page 1, Today:** what you need to start writing now.
@@ -83,49 +83,15 @@ At the very top, the heading **Where Was I?**, then the line *This is (your titl
 
 That last sentence is the whole idea. If you get lost anywhere in the program, click **Where Was I?** in Views on the right.
 
-## Where Was I? Your Book Map
+## Where Was I? A Line to The Living Mosaic
 
-**What it is.** Under the opening paragraph, with room above and below, is **Your Book Map**: the whole book drawn as a single hand-inked line, from its first word on the left to **THE END** on the right. The heading above it names it, *Your Book Map*, then how many words the book holds, with your target length if you set one, such as *Your Book Map, 49,600 of 80,000 words*. The line isn't flat. It rises and falls the way a story's tension does: quiet through the set-up, wobbling as the struggle builds, dropping at the dark moment, climbing to the climax, and settling at the end. The beats of your beat sheet are written along it, in the same handwriting the coach uses.
+**What it is.** Under the opening paragraph is one line that leads to **The Living Mosaic**, the view where you watch your story take shape. On a day you have added to your story, it counts what you added: *Your mosaic grew by 12 pieces today.* Click **See Your Story Taking Shape** to open it. The view itself is explained in [The Living Mosaic](#the-living-mosaic).
 
-**Where You Are comes from you, not from your word count.** Words can't tell Story Canon where you are in a story. You might write the Finale first, or have 40,000 words that are all set-up. So the map shows three things, and none of them is worked out from a count:
-
-- **Written (ink).** A beat turns to ink once a scene planned on it has words in it. A beat you skipped stays in pencil, however many words the book has.
-- **Writing now (pink).** The beats you are working in. On its own, Story Canon follows the scene you last wrote in: the beat its card sits on is your pink beat. When you say where you are writing, your choice wins. You can be writing in more than one beat at once, and each gets its own pink stretch and dot.
-- **Still ahead (pencil).** Everything else.
-
-The word count appears only in the heading. Setting or changing your target length never moves anything on the map.
-
-**How to say where you are writing:**
-
-1. Under the map, the line *Writing now:* names your pink beats. If Story Canon chose them from your last scene, it says so: *(from the scene you last wrote in)*. Click **Change** (or **Choose**, if nothing is pink yet).
-2. A row of your beats opens. Click each beat you are working in; a check mark shows it is chosen. Click it again to take it off.
-3. Click **Done**.
-4. To go back to letting Story Canon follow your scenes, open the row again and click **Let Story Canon follow my scenes**, or take every check mark off.
-
-**A Writing Push never appears on the map.** A push measures words toward its own goal, not a place in the story, so it has its own line further down the page (see [Goals: Push Progress](#goals-push-progress)).
-
-| What you see | What it means |
-| --- | --- |
-| A faint dotted line | Pencil: the whole book, before any of it is written |
-| A solid purple stretch | Ink: a beat with written scenes in it |
-| A pink stretch with a pink dot, *writing here* | A beat you are writing in now. Another one further along says *and here*; two side by side share one |
-| A beat's name in pink | A beat you are writing in now |
-| A beat's name, larger and in purple | A beat written in |
-| A beat's name, smaller and gray | A beat still ahead |
-| A fine line from a name to the line | The name is set a little above or below to make room; the line points to its beat |
-| **THE END** | The end of the book, written just past the end of the line |
-
-**Nothing on the map crowds anything else.** The map runs the full width of the page, and every word on it keeps clear of the line and of every other word. Each name sits right beside its own beat. Where beats are close together, a name may sit a little higher or lower than the line, with a fine pen line running up or down to its beat so you can see which beat it names; it is never set far off the map. When there isn't room for every beat, the map writes the beats you are writing in first, then their *writing here* words, then the turning points every beat sheet shares (the moment the story starts moving, the move into Act Two, the Midpoint, the lowest point, the move into Act Three, the climax), then as many others as fit. A beat left off the line is still in the row under **Change**. Without a beat sheet, the line is drawn with no beat names on it.
-
-**Why it helps.** It answers the question underneath every writing session: *where am I in this book, and what's next?* Because it follows what you actually wrote and what you say you are writing, it stays true when you write out of order.
-
-**The common mistake** is reading the rise and fall as a judgement of your story. The shape is a common dramatic shape, the same for every novel, not a picture of your plot. A second mistake is expecting a beat to turn to ink because the word count passed it. Only written scenes ink a beat in.
-
-**Example.** Your novel holds 49,600 words. You have written scenes for **Opening Image** through **Fun and Games**, so those beats are in ink. Last night you wrote in a **Bad Guys Close In** scene, so that beat is pink and the line under the map reads *Writing now: Bad Guys Close In (from the scene you last wrote in)*. You have also been drafting the Finale on the side, so you click **Change**, check **Finale** as well, and click **Done**. Now two pink stretches show, *writing here* and *and here*, and everything between them waits in pencil.
+**Why it is only one line.** Where Was I? is for picking up where you left off. The mosaic is worth its own room, so this page simply points the way.
 
 ### Where Was I? Finishing a Draft
 
-**What it is.** Only you know when you have written the end. Story Canon can't tell from a word count: a book meant to be 80,000 words might end at 74,000 or run to 92,000. So under your Book Map, from the day you make the book, is a small link, **I Finished This Draft**. It is always there, and Story Canon never guesses when you are close: you might set 80,000 words and find the story is complete at 60,000. Click it only when it's true.
+**What it is.** Only you know when you have written the end. Story Canon can't tell from a word count: a book meant to be 80,000 words might end at 74,000 or run to 92,000. So beside the line to The Living Mosaic, from the day you make the book, is a small link, **I Finished This Draft**. It is always there, and Story Canon never guesses when you are close: you might set 80,000 words and find the story is complete at 60,000. Click it only when it's true.
 
 **How to use it.**
 
@@ -138,7 +104,7 @@ The word count appears only in the heading. Setting or changing your target leng
 
 ## Next and Write: The One Step That Stands Out
 
-**What it is.** Under the small word **Next** is a single sentence in large type, such as *Keep writing "The empty boat"*. Below it is the orange **Write** button. Beside the button, in small gray type, there is sometimes a detail line: the scene's status and word count (for example *Drafting, 640 words*), or where a planned scene sits in your plan (for example *Your next planned scene, at Catalyst*).
+**What it is.** Under the small word **Next** is a single sentence in large type, such as *Keep writing "The empty boat"*. Below it is the green **Write** button. Beside the button, in small gray type, there is sometimes a detail line: the scene's status and word count (for example *Drafting, 640 words*), or where a planned scene sits in your plan (for example *Your next planned scene, at Catalyst*).
 
 A **planned scene** here is a scene card (a plan for a scene) that has no written page yet, or whose page is still empty.
 
@@ -223,7 +189,7 @@ The section has a heading (the month's name, or your writing push's name, such a
 
 Until you set a goal, it shows your figures for this month, with a line inviting you to set a daily goal or a writing push, and a **Settings** link. Once you set one, it measures each day against that goal and tells you what each remaining day needs.
 
-**Push Progress**, named above it in slanted purple type, is one hand-drawn pen line from the first word of your push to its goal. Only the push's words move you along it; it never names a beat, because a push is a promise about words, not a place in the story (that is what your Book Map, at the top of the page, is for). In short:
+**Push Progress**, named above it in slanted purple type, is one hand-drawn pen line from the first word of your push to its goal. Only the push's words move you along it; it never names a beat, because a push is a promise about words, not a place in the story (that is what The Living Mosaic is for). In short:
 
 | What you see | What it means |
 | --- | --- |
@@ -360,7 +326,7 @@ Each name shows how many times it appears, with **Add as a character**, **A plac
 
 ## Where Was I? The Shelf
 
-**What it is.** Page **4 The Shelf** holds two drawings, in the same fine pen as your Book Map.
+**What it is.** Page **4 The Shelf** holds two fine pen drawings.
 
 **The Manuscript so far.** Every word in your book, drawn as a manuscript lying on the desk: a title page under a binder clip, laid out the way manuscripts are sent to agents, with your name at the top left, the word count at the top right, and the title and *by* line in the middle. The name is your pen name if you set one (Settings, page **1 This Novel**), and otherwise your own. More page edges peek out underneath as the book grows. Beside it are the number of pages (your words over the words per page you set in Settings, 250 unless you change it), and, if you set a target length, about how many pages the finished book will be.
 
@@ -393,7 +359,7 @@ When the shelf fills, a new one starts below it. Point at any book or chair to s
 
 **What counts as words written.** Only words you write in Story Canon count toward a push. A manuscript you bring in from elsewhere, or text you paste into a scene (a chapter from an old file, say), is kept in the book and counts in your book's total, but it is not counted as words written in a push. Moving a passage with cut and paste counts as nothing either way.
 
-**Why it helps.** Your Book Map shows where you are. The shelf shows how you got there: a run of thick books, a slim week, a chair where you rested on purpose, and over the months a bookcase of your own effort, one book for every push.
+**Why it helps.** The shelf shows how you got here: a run of thick books, a slim week, a chair where you rested on purpose, and over the months a bookcase of your own effort, one book for every push.
 
 **The common mistake** is reading a slim or pencil book as a failure. A slim book is a day, or a push, you showed up for. The only day with nothing on the shelf is a day with no words, and even that is just a space.
 
@@ -406,7 +372,7 @@ Here is a routine that takes about two minutes. Do it in this order.
 1. **Open the book.** Where Was I? is the first page you see, on **1 Today** (or the page you last looked at, if the program has stayed open).
 2. **Read Next.** If it is the right step, keep it in mind. If it isn't, you can still choose any scene in the Writing Room.
 3. **Read Where You Stopped.** Let the last lines bring the scene back.
-4. **Glance at your progress.** Read the sentence about today and, during a writing push, **To Finish on Time**. That is today's number. A glance at your Book Map, at the top, tells you which beats are written and which you are writing now.
+4. **Glance at your progress.** Read the sentence about today and, during a writing push, **To Finish on Time**. That is today's number. The line at the top leads to The Living Mosaic, where you can see everything you have made.
 5. **Turn to 2 Still Open and scan Latest Decisions and Questions Still Open.** Look only for anything that touches today's scene. If one question blocks you, answer it now; leave the rest.
 6. **Check Detours Still Open**, on the same page. If yesterday ended in a detour, the **Return to Writing** ribbon takes you back to exactly where you were.
 7. **Click Write**, which stays at the top whatever page you are on.
@@ -429,7 +395,33 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 | Detours Still Open keeps listing a detour you came back from | You came back with Views on the right or a scene link, not with **Return to Writing**. Click the ribbon, or press **Ctrl+Shift+W**, once |
 | The page can't be typed on after you open a scene from the *Unsaved typing was kept* notice | The scene is waiting for you to choose **Use the Kept Typing** or **Keep the Saved Version** |
 | The *Set up this novel* note won't go away | You have not changed anything in Novel Setup yet. One tick there is enough |
-| Your Book Map shows no pink dot | You haven't written in a scene on a beat yet, and haven't chosen one. Click **Choose** under the map, or write in a scene planned on a beat |
 | Push Progress doesn't show | There is no writing push with a word goal. See [Goals, Sprints and November](#goals-sprints-and-november) |
 | Your questions and decisions seem to be gone | They are on page **2 Still Open**. Click its tab, or **All Pages** to see everything at once |
 | Where Was I? opens on page 2 or 3 instead of Today | Story Canon remembers the page you were on while the program is open. Click **1 Today**. After you close and reopen the program, it starts on Today again |
+
+
+## The Living Mosaic
+
+**What it is.** **The Living Mosaic** is the view named *The Living Mosaic* in Views, and its heading says *Your Story Taking Shape*. It shows a head in profile, and the mind inside it filling with small tiles. Each tile is one piece of your story: a decision you made about a character, a place, a scene or an idea, and each scene you have written words in. The tiles fill in from the crown, in the order you made them, so your earliest pieces sit at the center of the mind and your newest sit at its growing edge.
+
+**What the colors mean.** The key beside the mosaic names every color:
+
+| Color | What the tile is |
+| --- | --- |
+| Ruby | A piece about a character |
+| Sapphire | A piece of a scene, or a scene with words on the page |
+| Emerald | A piece about a place |
+| Amethyst | An idea: a theme, a storyline, a motif, a clue, anything else you think up |
+| Gold | A finished chapter, once every scene in it is drafted |
+
+**Ink and pencil.** A decision you have set in ink takes its place in the mosaic. A decision still in pencil rests loose on top, tilted, with a dashed line inside it, at the edge where you are working. The outlined squares that fill the rest of the head are **Room to Grow**: space for what you have not made yet. Ink them in, and they take their place.
+
+**Point at a tile** to see its name, its kind, whether it is decided, and the day you made it. Click it to open it: a record opens in the Story Brain, and a scene opens in the Writing Room.
+
+**Under the mosaic** are three numbers: **Manuscript** (words written), **Decisions** (in ink) and **Possibilities** (in pencil). On a day you add to your story, **Your Story Grew Today** names what you added, such as *You added 2 pieces about your characters and 1 piece about a place.*
+
+**Why it helps.** Progress in a novel is more than words. A day spent finding a character's motive, or joining two threads, is real work, and here you can see it. The mosaic shows what you are bringing to life, not where you are supposed to be. As your book grows, the tiles grow smaller so the mind always has room.
+
+**The common mistake** is reading the empty squares as work you owe. They are room, not a quota. A book can be finished with half the head filled, and a big book simply makes its tiles smaller.
+
+**Example.** You spend an evening on Marisol: what she wants, what she fears, why she climbs to the lamp room. You set three of those in ink and leave one in pencil. Tomorrow, Where Was I? says *Your mosaic grew by 4 pieces today*, and in The Living Mosaic three ruby tiles sit at the edge of the mind, with one loose ruby tile resting beside them, waiting for you to decide.

@@ -64,7 +64,7 @@ The first screen you see is different from the rest: it is the **Library**, your
 
 **Views** is the column of names down the right edge of the window, like the cut-out tabs on the side of a dictionary. Its name, *Views*, sits at the top in slanted type. Each name in it opens one **view**: one of the program's main screens. The view you are on turns cream and bold, so you always know where you are.
 
-The first five names are large. These are the main rooms, where you will spend most of your time. Under the slanted word *and* are five smaller names, for things you need now and then.
+The first names are large. These are the main rooms, where you will spend most of your time. Below a small space are five smaller names, for things you need now and then.
 
 ### The Five Main Views
 
@@ -74,6 +74,7 @@ The first five names are large. These are the main rooms, where you will spend m
 | **The Writing Room** | Where you write the book. Your chapters and scenes are in the **Binder** on the left, the page you are writing is in the middle, and the plan for that scene sits on the right. Clicking this name always lands you on a page you can write on: the scene you had open; or, if none is open, the scene Where Was I? suggests next; or a new page for the next scene you planned but haven't written; or the scene you worked on most recently; or, in an empty book, a first empty scene. |
 | **Story Brain** | Everything you know about your story, with each person, place, clue or question on its own page. This is where you keep track of what is decided and what is still open. |
 | **Narrative Zoom** | The shape of your plot, from the whole book down to one scene, like zooming a map. It also holds the checks that catch problems, such as a character who knows something before they could have learned it. |
+| **The Living Mosaic** | Your story taking shape: every decision you make, as a jewel-colored tile filling a mind, in the order you made it. |
 | **Conversations** | Your talks with the Sounding Board (the optional AI writing partner built into Story Canon), and any chats you bring in from ChatGPT or Claude. <!--ai-line--> |
 
 <!--canon-->**Still Open, the page, and Still Open, the status.** The next chapter teaches six words for how sure you are about something, and one of them is also *Still Open*. The page **Still Open** on Where Was I? is a place: it gathers what you are carrying in your head, such as your open questions and your latest decisions. The status **Still Open** is a label on one thing you wrote, saying "this matters, and I haven't answered it yet".<!--/canon--><!--mosaic **Loose Ends, the page, and I'm Not Sure, the status.** The page **Loose Ends** on Where Was I? is a place: it gathers what you are carrying in your head, such as your open questions and your latest decisions. The status **I'm Not Sure** is a label on one thing you wrote, saying "this matters, and I haven't answered it yet." The next chapter teaches it with the other words for how sure you are.-->
@@ -158,6 +159,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [Goals, Sprints and November](#goals-sprints-and-november) | Word goals, timed writing, and writing a novel in a month. |
 | [The Story Brain](#the-story-brain) | Everything you know about your story, including characters and how they change. |
 | [Narrative Zoom](#narrative-zoom) | The shape of your plot, from the whole book down to one scene. |
+| [The Living Mosaic](#the-living-mosaic) | Your story taking shape, piece by piece. |
 | [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
 | [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding Things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |

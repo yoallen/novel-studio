@@ -346,7 +346,7 @@ Under that line is a row of six small samples. This is the **Legend**, named at 
 | **Developing (pencil)**, beside a short dashed line | The words in pencil gray, with a dashed underline. |
 | **Still Open (a blank line)**, beside a short solid line | A blank line to write on, with a gray prompt in slanted type (*Still Open: nothing written yet* when nothing is written). |
 | **Example, never canon**, in sepia slanted type | The words in sepia (a warm brown), slanted, after a small boxed label that reads "Example". |
-| **Suggestion (a slip, tucked in)**, beside a tiny slip | The words on a white slip of paper, tucked in at a slight angle, in a handwriting typeface, as if someone else wrote them. |
+| **Suggestion (a slip, tucked in)**, beside a tiny slip | The words on a white slip of paper, tucked in at a slight angle, in slanted type, as if someone else wrote them. |
 | **Set Aside (faded, kept below)**, faded, with a line through it | Not on the field itself. A set-aside fact moves into the field's earlier versions, folded away below the field, in small faded type with a line through it. |
 
 "Kept below" is the reminder: a set-aside fact is never deleted, only folded away under its field. When you show the earlier versions, a set-aside fact has a line through it, just like its sample. An earlier decision that a newer one replaced sits in the same list, faded but with no line through it, marked *replaced*.
@@ -635,15 +635,15 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 | **Developing** | Pencil gray, dashed underline | The default when you save; **Not Decided After All**; **Bring Back**; accepting a suggestion as Developing | **Decide This**, **Set Aside** |
 | **Still Open** | A blank line with a gray prompt | You choose it when you save | **Write It** (if empty) or **Decide This** (if it holds words), **Set Aside** |
 | **Example** | Sepia, slanted, boxed "Example" label | You choose it when you save | **Set Aside** |
-| **Suggestion** | A white slip, tucked in, in handwriting | Only someone else makes one: the Sounding Board, or a document or chat you brought in | **Decide This**, **Set Aside**, or the accept buttons on Suggestions Waiting <!--ai-line--> |
-| **Suggestion** | A white slip, tucked in, in handwriting | Only someone else makes one: a document you brought in | **Decide This**, **Set Aside**, or the accept buttons on Suggestions Waiting <!--noai-line--> |
+| **Suggestion** | A white slip, tucked in, in slanted type | Only someone else makes one: the Sounding Board, or a document or chat you brought in | **Decide This**, **Set Aside**, or the accept buttons on Suggestions Waiting <!--ai-line--> |
+| **Suggestion** | A white slip, tucked in, in slanted type | Only someone else makes one: a document you brought in | **Decide This**, **Set Aside**, or the accept buttons on Suggestions Waiting <!--noai-line--> |
 | **Set Aside** | Faded, line through it, in the earlier versions | **Set Aside**, or **No, Set It Aside** on a planning slip | **Bring Back** |
 
 ### Decided on a Record
 
 **What It Means here.** You have made up your mind. This is canon: part of your story, what <!--ai-->the Sounding Board and <!--/ai-->the checks treat as true.
 
-**How it looks.** Ink blue words with a small blue square in front, like something written in pen. The margin says **DECIDED**, in blue, with its own small square.
+**How it looks.** Ink blue words with a small blue square in front, like something written in pen. The margin says **Decided**, in blue, with its own small square.
 
 **How it behaves.** A one-answer field has one decision at a time; deciding a new one retires the old one into the field's earlier versions, marked *replaced*. A list field can hold many decided entries at once. Decided facts are listed first under the field.
 
@@ -699,7 +699,7 @@ Every fact has a **status**: a word that says how settled it is. There are six, 
 
 **What It Means here.** An idea someone else offered, waiting for you. It is never part of your story until you take it.
 
-**How it looks.** A white slip of paper with a purple left edge, tilted very slightly, in a handwriting typeface, as if someone else had written it and tucked it between the pages. The margin says **SUGGESTION** and names who suggested it, such as *Suggested by <!--ai-->ChatGPT<!--/ai--><!--noai Plot notes, March-->*.
+**How it looks.** A white slip of paper lifted off the page, tilted very slightly, in slanted type, as if someone else had written it and tucked it between the pages. The margin says **SUGGESTION** and names who suggested it, such as *Suggested by <!--ai-->ChatGPT<!--/ai--><!--noai Plot notes, March-->*.
 
 **How it behaves.** Suggestions reach a record in two ways, and the buttons differ:
 
@@ -1401,7 +1401,7 @@ On each person's page, the relationships they are in are listed in Connections u
 
 | Page, in order | What it holds |
 | --- | --- |
-| **The Scene** | **The Scene**: what this scene must do, the viewpoint character's objective, the conflict, the intended outcome, and the **Value at the Start** and **Value at the End** (what is at stake for the viewpoint character, and whether it stands well (+) or badly (-); every scene has to turn). **The Turn** *(McKee)*, with McKee (Story) on: what turns the scene, whether that is an action or a revelation, what the character expected, and what happened instead (the gap). **Around it**: how we got here, what must follow, when, where, and whether it is a disaster, discovery or win. |
+| **The Scene** | **The Scene**: what this scene must do, the viewpoint character's objective, the conflict, the intended outcome, and the **Opening Value** and **Ending Value** (what is at stake for the viewpoint character, and whether it stands well (+) or badly (-); every scene has to turn). **The Turn** *(McKee)*, with McKee (Story) on: what turns the scene, whether that is an action or a revelation, what the character expected, and what happened instead (the gap). **Around it**: how we got here, what must follow, when, where, and whether it is a disaster, discovery or win. |
 | **When It Happens** | **Story time**: *Day in the story* (a number on your story clock), *Date*, *Year* (which gives everyone's age here), *Time of day*, *Time since the previous scene*. **Timeline Strand** (*Which timeline*), with a dual timeline or frame story. |
 | **Who Tells It** | Appears only when **A Narrator Who Is Not Who They Seem** or **Unreliable Narrator** is ticked in Novel Setup, on its page **How the Story Is Told**. **Who Tells It**: who seems to be telling it, who really is, and where the reader finds out. **Narrator and Truth**: what the narrator believes here, and what is actually true. |
 | **Mood and Feeling** | **Atmosphere**: season, weather, physical and emotional atmosphere, sensory details, and what the setting does to the plot. **Emotion on the Page** *(Ackerman and Puglisi)*, with the thesauri on: the viewpoint character's main emotion, what the body shows, what they feel inside, what their thoughts do, and what they try to hide. **Heat**, with a sensual, steamy or explicit heat level: what is on the page, and what the intimacy changes between them. |

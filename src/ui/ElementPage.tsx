@@ -1,3 +1,4 @@
+import { sceneTurn } from '../core/turn';
 import { tagWord } from '../core/labels';
 import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
@@ -110,6 +111,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
             showHistory={!!showHistory[f.def.field]} toggleHistory={() => setShowHistory({ ...showHistory, [f.def.field]: !showHistory[f.def.field] })}
             add={add} act={act} onOrigin={(sid: string) => void api.get(`/api/origin?statement=${sid}`).then((o) => setOrigin({ ...o, factDate: madeAtOf(sid) }))} />
         ))}
+        {el.kind === 'scene_plan' && fields.some((f: any) => f.def.field === 'value_end') && <TurnTeach value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return typeof x?.value === 'string' ? x.value : ''; }} />}
       </section>
     );
   };
@@ -745,5 +747,18 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
         <button className="btn" onClick={onClose}>Close</button>
       </div>
     </div>
+  );
+}
+
+/** A teaching moment, offered on the scene card and never while she drafts: when the Opening Value and the
+ *  Ending Value stand the same, the stake has not moved yet. A question, not a verdict. */
+function TurnTeach({ value }: { value: (field: string) => string }) {
+  const start = value('value_start'), end = value('value_end'), stake = value('stake');
+  if (sceneTurn(start, end) !== 'same') return null;
+  return (
+    <aside className="turn-teach" aria-label="A Thought About This Scene's Turn">
+      <p className="turn-teach-q">What if {stake ? <>{stake.replace(/[.!?]+$/, '').replace(/^./, (c) => c.toLowerCase())}</> : 'the stake'} stood somewhere new by the end?</p>
+      <p className="small">This scene opens at <strong>{start}</strong> and ends at <strong>{end}</strong>. Robert McKee teaches that a scene turns when the value at stake changes charge: a + that ends -, or a - that ends +. A scene that ends where it began can still be doing real work, such as a breath before a storm. If you want it to turn, ask what your viewpoint character loses or gains here.</p>
+    </aside>
   );
 }

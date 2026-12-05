@@ -25,7 +25,7 @@ Two more safety nets live elsewhere. A **kept draft** is a saved copy of the who
 
 **Do you need it?** Yes. Every writer uses Search, usually several times a day once the book is under way.
 
-**Where it is.** **Search** is one of the views in Views on the right edge of the window, below the word *and*. You can also press **Ctrl+K** from anywhere in the novel. (During a sprint, Ctrl+K does nothing, because a sprint keeps you on the page. A **sprint** is a set stretch of time with nothing but writing; see [Goals, Sprints and November](#goals-sprints-and-november).)
+**Where it is.** **Search** is one of the views in Views on the right edge of the window, in the smaller names below the main rooms. You can also press **Ctrl+K** from anywhere in the novel. (During a sprint, Ctrl+K does nothing, because a sprint keeps you on the page. A **sprint** is a set stretch of time with nothing but writing; see [Goals, Sprints and November](#goals-sprints-and-november).)
 
 ### Search, Step by Step
 
@@ -154,7 +154,7 @@ Thoughts you save with **Capture** (taught in [Writing Room: Capture While Writi
 
 **Do you need it?** Most writers open it rarely, and are very glad it is there when they do. You never have to do anything to keep it: Story Canon records every change by itself.
 
-**Where it is.** **Story Trail** is in the list of views on the right edge, below the word *and*. Under its heading is the line "How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after." On a brand-new novel it says "Nothing has changed yet."
+**Where it is.** **Story Trail** is in the list of views on the right edge, in the smaller names below the main rooms. Under its heading is the line "How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after." On a brand-new novel it says "Nothing has changed yet."
 
 ### Reading a Story Trail Entry
 

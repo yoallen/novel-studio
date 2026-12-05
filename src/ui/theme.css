@@ -1266,3 +1266,7 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .mosaic-grew b { display: block; font-family: var(--book); font-size: 1.25rem; color: var(--struct); margin-bottom: 0.2rem; }
 .mosaic-line { margin: 0; font-size: 1.0625rem; }
 @media (max-width: 900px) { .mosaic-view { grid-template-columns: 1fr; padding: 2rem 1rem; } .mosaic-side { grid-row: auto; } .mosaic-under { grid-column: 1; } }
+/* The turn's teaching moment: the coach showing her something, offered on the scene card. */
+.turn-teach { margin: 1rem 0 0; padding: 1rem 1.25rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); max-width: 62ch; }
+.turn-teach-q { font-family: var(--pen); font-size: 1.6rem; line-height: 1.15; color: var(--coach-ink); margin: 0 0 0.5rem; }
+.turn-teach .small { margin: 0; }

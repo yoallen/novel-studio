@@ -599,14 +599,18 @@ At the top of **The Scene**, a fold-out called **About scene cards: what they ar
 
 **The common mistake.** Filling every page on every card. Most scenes need **The Scene** and little else. Reach for the other pages only where timing, atmosphere, a secret or a viewpoint trick actually matters.
 
-#### Value at the Start and Value at the End: The Turn
+#### Opening Value and Ending Value: The Turn
+
+**What's at Stake in This Scene.** Above the two values on a scene card is the field **What's at Stake in This Scene**: what this one scene puts at risk for the viewpoint character, such as *Marisol knowing the truth about the harbor*. It is named for the scene so it never blurs with the stakes of the whole story. A value is never decoration: it rides on that stake. Name the stake first and the two values come easily, because they are simply where the stake stands as the scene opens and where it stands as it ends.
+
+**When the values stand the same.** If the Opening Value and the Ending Value carry the same charge (both + or both -), or say the same words, the scene card offers a short teaching moment under them, as a question in the coach's hand: *What if the stake stood somewhere new by the end?* It is a rule any card can check, so it is there whether or not anything else is switched on, and it appears only on the scene card, never while you are writing on the page. It is a question, not a verdict: a scene that ends where it began can still be doing real work.
 
 A **value** is something your viewpoint character cares about that can flip to its opposite: trust and betrayal, safety and danger, hope and despair, love and loneliness. Robert McKee, a teacher of story, says a scene works when it **turns** a value: it starts on one side and ends on the other.
 
 The marks **+** and **-** mean the value is standing well (+) or badly (-). Write the value and its charge, such as "Safety +".
 
-1. On the card's page **The Scene**, under **Value at the Start**, click **Add** and write the value and its charge: "Trust in Cyrus +".
-2. Under **Value at the End**, click **Add** and write where it ends: "Trust in Cyrus -".
+1. On the card's page **The Scene**, under **Opening Value**, click **Add** and write the value and its charge: "Trust in Cyrus +".
+2. Under **Ending Value**, click **Add** and write where it ends: "Trust in Cyrus -".
 
 Once both are filled, the Board shows them on the card ("Trust in Cyrus + → Trust in Cyrus -"), and the Pacing check shows the turn. If a written scene starts and ends on the same value, Pacing asks whether you meant it: "Every scene has to turn. Intended?"
 

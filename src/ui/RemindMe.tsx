@@ -270,8 +270,9 @@ const SCENE_TEACH: [string, string, string][] = [
   ['objective', "The Viewpoint Character's Objective", 'What they want in this scene, here and now. A scene where nobody wants anything drifts.'],
   ['conflict', 'The Conflict', 'Who or what is in the way, what each side wants, and who wins. Without opposition, nothing is earned.'],
   ['outcome', 'Intended Outcome or Change', 'How things stand differently when it ends. Something has to be different, or the scene only marks time.'],
-  ['value_start', 'Value at the Start', 'What is at stake as the scene opens, and whether it stands well (+) or badly (-).'],
-  ['value_end', 'Value at the End', 'Every scene turns: a + that ends -, or a - that ends +. A value that ends where it began is a scene where nothing happened.'],
+  ['stake', "What's at Stake in This Scene", 'What this scene puts at risk. The values ride on it.'],
+  ['value_start', 'Opening Value', 'Where the stake stands as the scene opens, and whether it stands well (+) or badly (-).'],
+  ['value_end', 'Ending Value', 'Every scene turns: a + that ends -, or a - that ends +. When the value ends where it began, something more can happen here.'],
   ['turning_point', 'What Turns It', 'The action someone takes, or the revelation someone learns, at the moment the value changes.'],
 ];
 

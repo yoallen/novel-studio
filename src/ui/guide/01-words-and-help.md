@@ -33,7 +33,7 @@ The chapter [Your First Hour: The Library and a New Novel](#your-first-hour-the-
 
 ### View
 
-A **view** is one of the main screens of a novel, picked from the list of names down the right edge of the window: **Where Was I?**, **The Writing Room**, **Story Brain**, **Narrative Zoom**, <!--ai-->**Conversations**, <!--/ai-->then **Search**, **Story Trail**, **Import and Export**, **Settings** and **Help**. The view you are on is lit cream and bold in that list. [Welcome to Story Canon](#welcome-to-story-canon) says what each one is for.
+A **view** is one of the main screens of a novel, picked from the list of names down the right edge of the window: **Where Was I?**, **The Writing Room**, **Story Brain**, **Narrative Zoom**, **The Living Mosaic**, <!--ai-->**Conversations**, <!--/ai-->then **Search**, **Story Trail**, **Import and Export**, **Settings** and **Help**. The view you are on is set apart in that list: the page reaches out to meet its name. [Welcome to Story Canon](#welcome-to-story-canon) says what each one is for.
 
 - **Why it matters:** this guide often says "in the Story Brain view" or "open the Writing Room". That always means: click that name in Views on the right.
 - **Example:** to look up Port Ellery, you open the **Story Brain** view. To write about it, you open **The Writing Room** view.
@@ -93,7 +93,7 @@ A **status** is how sure you are about a fact. There are six, and Story Canon al
 | **Developing** | You are still working on it. | Pencil gray words, with a dashed underline |
 | **Still Open** | A question that matters, which you have not answered yet. | A blank line with a gray prompt in slanted type |
 | **Example** | An illustration of what an answer could look like. Never part of your story. | Sepia (warm brown) slanted words, after a small boxed label reading "Example" |
-| **Suggestion** | Someone else's idea, waiting for your choice. | A white slip of paper tucked in at a slight angle, in a handwriting typeface |
+| **Suggestion** | Someone else's idea, waiting for your choice. | A white slip of paper tucked in at a slight angle, in slanted type |
 | **Set Aside** | Something you have let go of, but kept. | Folded away under its field; when shown, faded, with a line through it |
 
 When you write a fact yourself, you choose Decided, Developing, Still Open or Example. New facts start as Developing. Suggestions only arrive from somewhere else, and Set aside is what you do to a fact you no longer want. How each status behaves, and the buttons for each, are in [The Story Brain](#the-story-brain).
@@ -125,7 +125,7 @@ Some screens, and planning you bring in, mention an outside AI by name, such as 
 
 ### Suggestion and Slip
 
-A **suggestion** is an idea about your story that came from someone other than you: <!--ai-->the Sounding Board, or an outside chat (with ChatGPT or Claude, say) that you brought in with your planning<!--/ai--><!--noai a friend's note or a planning document you brought in, where it was marked as a suggestion-->. On a record, a suggestion is drawn as a **slip**: a small sheet of paper tucked in between the pages at a slight angle, in a handwriting typeface, rather than written on the page itself.
+A **suggestion** is an idea about your story that came from someone other than you: <!--ai-->the Sounding Board, or an outside chat (with ChatGPT or Claude, say) that you brought in with your planning<!--/ai--><!--noai a friend's note or a planning document you brought in, where it was marked as a suggestion-->. On a record, a suggestion is drawn as a **slip**: a small sheet of paper tucked in between the pages at a slight angle, in slanted type, rather than written on the page itself.
 
 - **Why it matters:** you see the idea right where it applies, but it never counts as yours, and never becomes canon, until you choose it.
 - **What you can do:** take it in, keep it waiting, or let it go. The buttons are taught in [The Story Brain](#the-story-brain).

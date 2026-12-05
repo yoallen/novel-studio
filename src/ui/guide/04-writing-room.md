@@ -290,8 +290,9 @@ Then, under the heading **The Turn, and Around It**:
 
 | Field | What to put |
 | --- | --- |
-| **Value at the Start** | What matters to the character here, and whether it is going well (+) or badly (-). For example: Trust, + |
-| **Value at the End** | The same value as the scene ends. A change from + to - (or back) is the scene turning |
+| **What's at Stake in This Scene** | What this scene puts at risk for the viewpoint character. The two values below ride on it. For example: Marisol knowing the truth about the harbor |
+| **Opening Value** | What matters to the character here, and whether it is going well (+) or badly (-). For example: Trust, + |
+| **Ending Value** | The same value as the scene ends. A change from + to - (or back) is the scene turning |
 | **How We Got Here** | The causes: what earlier events lead to this scene, not only the scene before it |
 | **What Must Follow** | The consequences: what has to happen later because of this scene |
 | **When (Story Time)** | When It Happens, in your own words: the morning after the funeral, day 3 of the feud |
@@ -300,7 +301,7 @@ Then, under the heading **The Turn, and Around It**:
 
 **How it saves.** Type in a field and click away. What you type is saved as Developing, in pencil gray, and the label shows *(developing)* until you decide it on the card in Narrative Zoom, when it turns to Decided ink blue. Each field is taught in full, with the common mistake and examples, in [Narrative Zoom](#narrative-zoom) and in [Every Kind and Every Field](#every-kind-and-every-field).
 
-**Example.** For *The empty boat*: **What This Scene Must Do**, *Put the mystery in Marisol's hands, so she can't ignore it.* **Central Conflict**, *Marisol wants to report the boat and forget it; Cyrus wants her to say nothing. Cyrus wins, for now.* **Value at the Start**, *Safety, +*. **Value at the End**, *Safety, -*.
+**Example.** For *The empty boat*: **What This Scene Must Do**, *Put the mystery in Marisol's hands, so she can't ignore it.* **Central Conflict**, *Marisol wants to report the boat and forget it; Cyrus wants her to say nothing. Cyrus wins, for now.* **What's at Stake in This Scene**, *Marisol knowing the truth about the harbor.* **Opening Value**, *Curious, +*. **Ending Value**, *Shut out, -*.
 
 ### Writing Room: Scene Plan Page 2, About It
 

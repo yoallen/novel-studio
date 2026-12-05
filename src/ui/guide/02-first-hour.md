@@ -17,7 +17,7 @@ Once a novel is open, the **header** is the row of buttons across the top of the
 1. The pink **Return to Writing** ribbon, once you have been writing.
 2. **Library**, a small link. Click it to go to the Library from any screen.
 3. The **Novel Switch**: the title of the open novel, with a small arrow and the words *Novel Switch* beside it. Click the title and a menu lists all your novels (with each one's stage in gray, if it has one). Click another title to switch books without going through the Library. Each book opens where you left it.
-4. On the right: the **Saved** indicator (in the Writing Room only), the name of the view you are in, and **Capture**, written in pen. Click it to catch a thought without leaving the page.
+4. On the right: the **Saved** indicator (in the Writing Room only), the name of the view you are in, and the **Capture** button. Click it to catch a thought without leaving the page.
 
 Above the page, on the purple cover across the top of the window, runs the **Story Strip**, a thin map of your whole book, explained in [Narrative Zoom](#narrative-zoom). The list of views runs down the right edge of the window, each one a name on the purple cover. The view you are in is set apart: the page reaches out to meet its name. The first one is **Where Was I?**, with the words *your novel's home page* in small type under its name.
 
@@ -500,6 +500,6 @@ She clicks **Plant It**. The Story Brain opens with one character, *Marisol Vega
 
 When the first hour is over, your novel has a home. **Where Was I?** is the novel's home page: the first view in Views on the right, with *your novel's home page* under its name. Every time you come back to this book, Story Canon opens it there (unless you just started it with **Start Writing**, **Set It Up First** or **Start From a Manuscript or Story Bible**, which open the Writing Room, Novel Setup or Import and Export the first time).
 
-Its top says so: *This is (your title)'s home page.* Below that it shows the one next thing to do, with an orange **Write** button, and then, on four numbered pages (**Today**, **Still Open**, **This Week** and **The Shelf**), everything else you would otherwise have to remember. Whenever you lose your place, click **Where Was I?**.
+Its top says so: *This is (your title)'s home page.* Below that it shows the one next thing to do, with an green **Write** button, and then, on four numbered pages (**Today**, **Still Open**, **This Week** and **The Shelf**), everything else you would otherwise have to remember. Whenever you lose your place, click **Where Was I?**.
 
 The whole page is taught, section by section, in the next chapter: [Where Was I? Your Novel's Home Page](#where-was-i-your-novels-home-page).

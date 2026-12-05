@@ -6,7 +6,7 @@ Read this chapter when you want to change how Story Canon behaves, when you buy 
 
 ## Settings: Finding Your Way Around the Page
 
-**Where:** click **Settings** in the list of views on the right. It sits in the lower group of the list, below the small word *and*, between **Import and Export** and **Help**.
+**Where:** click **Settings** in the list of views on the right. It sits in the lower group of the list, between **Import and Export** and **Help**.
 
 The page is headed **Settings for This Novel**. That heading matters: most of what you change here belongs only to the novel you have open. If you write two novels, each keeps its own title, goal and status steps. A few pages belong to you across every novel (**About You** and **All My Novels**), and some settings belong to this computer (**Appearance** and **Your Other Computers**).
 

@@ -11,7 +11,7 @@ Two words first. To **import** is to bring a file from somewhere else into Story
 
 ## The Import and Export View
 
-**Where it is:** **Import and Export** is one of the views in Views on the right edge of the window, below the word *and*.
+**Where it is:** **Import and Export** is one of the views in Views on the right edge of the window, in the smaller names below the main rooms.
 
 Across the top are three smaller tabs. The one you are on is darker; the others look like links.
 

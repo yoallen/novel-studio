@@ -8,7 +8,7 @@ All of it is optional. With no goal at all, Story Canon still shows how many wor
 
 Your progress appears in three places:
 
-- **Where Was I?**, your novel's home page, on its page **1 Today**: the **drafting progress panel**, with your push drawn as one pen line and a few figures under it. Above everything on that page is **your Book Map**, which shows where you are in the story itself. This is the main one, and most of this chapter is about it.
+- **Where Was I?**, your novel's home page, on its page **1 Today**: the **drafting progress panel**, with your push drawn as one pen line and a few figures under it. What you have built in the story itself is shown in **The Living Mosaic**. This is the main one, and most of this chapter is about it.
 - **The Writing Room**, in the small line under the page: *Today's goal: 1,743 words.*, under the line that counts the scene, chapter and novel. Today's goal appears there only once you have a goal.
 - **The Binder** in the Writing Room, at the top: the whole book's word count, and "of" your target length if you set one.
 
@@ -60,13 +60,13 @@ Where Was I? now measures every day this month against 500. The top line says *T
 
 The panel on Where Was I? starts with a heading in slanted purple type: the month's name, or your push's name (or *Your writing push* if you left the name empty). Under it is a sentence about today. During a push it names today's share of the push, such as *Today's share of Fall Draft is 1,743 words. You've written 600.*; on an ordinary day with an everyday goal it reads *Today, 74 words of your 500.* During a push with a word goal comes **Push Progress**, and under it a few figures in plain numbers.
 
-The panel is about your writing days and your push. Where you are in the story itself is a different measure, **your Book Map**, at the top of Where Was I? (see [Where Was I? Your Book Map](#where-was-i-your-book-map)). The two are kept apart on purpose.
+The panel is about your writing days and your push. What you have built in the story itself is a different measure, **The Living Mosaic** (see [The Living Mosaic](#the-living-mosaic)). The two are kept apart on purpose.
 
 ### Goals: Push Progress
 
 **What it is.** **Push Progress** is named just above it in slanted purple type, *Push Progress*. It is one hand-drawn pen line from the first word of your push on the left to its goal on the right, marked *goal, 50,000 words*. Words, and only words, move you along it: the words you have written in the push over the push's goal.
 
-**Why it is separate from your book.** A push is a promise about words, not a place in the story. A 30-word push and a 50,000-word push are both pushes, a push can start in the middle of a book, and reaching its goal doesn't mean you reached the end of the story. So Push Progress never names a beat. Where you are in the story is shown on your Book Map, at the top of the page.
+**Why it is separate from your book.** A push is a promise about words, not a place in the story. A 30-word push and a 50,000-word push are both pushes, a push can start in the middle of a book, and reaching its goal doesn't mean you reached the end of the story. So Push Progress never names a beat. What you have built in the story is shown in The Living Mosaic.
 
 **What you see on it.**
 
@@ -85,7 +85,7 @@ The panel is about your writing days and your push. Where you are in the story i
 
 **Why it matters.** A column chart answers "how many words did I write on the 9th?" Push Progress answers the question you carry around during a push: *how far into this push am I?* Seeing the halfway mark just ahead of your dot is a reason to sit down tonight.
 
-**The common mistake** is reading Push Progress as your place in the story. Halfway through a push is not the Midpoint of your book. For the story, look at your Book Map.
+**The common mistake** is reading Push Progress as your place in the story. Halfway through a push is not the Midpoint of your book. For the story, look at The Living Mosaic.
 
 **Example.** On day 12 of a 50,000-word push called *Fall Draft* you have written 19,600 words in the push. The purple line runs from the left edge past *a quarter* and stops at your pink dot 39% of the way along, with *halfway* waiting in pencil ahead. Behind the dot are nine small ticks for the days you wrote and a little wingback chair where you took your rest day on the 7th. The 4th has no tick: you didn't write, and the line simply goes on. (Fall Draft and its 50,000 words are only an example: a push can have any name, any length and any dates.)
 
@@ -107,7 +107,7 @@ A screen reader reads every day of the push this way, in order, whether or not t
 | **To Finish on Time** | About how many words a day you need from here, and how many days are left, today included | During a push with a word goal |
 | **Against the Plan** | How far ahead or behind you are, counted to the end of yesterday | During a push, when you are 50 or more words ahead or behind |
 | **Days in a Row** | How many days in a row you have written | Except before a push begins |
-| **The Whole Book** | Every word in the manuscript, and "of" your target length if you set one | When there is no push. During a push, your book's total is shown with your Book Map, at the top of the page |
+| **The Whole Book** | Every word in the manuscript, and "of" your target length if you set one | When there is no push. During a push, your book's total is shown in The Living Mosaic, under **Manuscript** |
 
 Each is explained in full below. Under the figures, during a push, are **Set a Lighter Day** and the link to close the door.
 
@@ -193,7 +193,7 @@ An ended push goes to your Finished shelf as it stands, marked plainly, for exam
 **What it shows.**
 
 - **The day,** with your push's own name: *November, day 9 of 30*, or before the push, *November starts in 5 days*.
-- **A note for the day,** on a slip of paper in plum: its heading in the coach's handwriting, the same pen that writes the beats on your Book Map, and its sentences in Caslon italic. A heading and a few sentences, chosen for where you are in the push or for what just happened. Where a note teaches a craft idea, a line under it credits the teacher it comes from, such as *From Stephen King, On Writing.* The notes are written in Story Canon's own words; nothing is quoted.
+- **A note for the day,** on a slip of paper in plum: its heading in the coach's handwriting, and its sentences in Caslon italic. A heading and a few sentences, chosen for where you are in the push or for what just happened. Where a note teaches a craft idea, a line under it credits the teacher it comes from, such as *From Stephen King, On Writing.* The notes are written in Story Canon's own words; nothing is quoted.
 - **A line about a writer, about writing, or just for fun.** *About a writer* tells how a real novelist worked or kept going. *About writing* is a true, encouraging fact about how books get made. *Just for fun* is a light, true fact for days your brain needs a rest, mostly about words and books. Every one comes from a checked source.
 - **Where You Are in the book.** The beat your next unwritten scene sits at, with one line from your beat sheet about what that beat asks.
 - **A milestone** when you cross one: the first tenth of your goal, a quarter, halfway, three quarters, ninety percent, and the goal itself. Milestones are shares of the push, not of the book, so none of them names a beat: a push may be a whole short novel or one stretch of a long one. A milestone is written at the top of the coach's note, in the same pen. A milestone stays on the page the day after, so you don't miss it.

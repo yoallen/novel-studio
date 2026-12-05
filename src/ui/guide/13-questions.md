@@ -84,7 +84,7 @@ The color of the words shows each fact's status, like ink on a page:
 | **Developing** | Pencil gray, with a dashed underline. |
 | **Still Open** | A blank line with a gray prompt, waiting for you. |
 | **Example** | Sepia italic, with a small boxed label reading "Example." Never a decision. |
-| **Suggestion** | On a white slip, tucked in at a slight angle, in a handwriting typeface. Someone else's idea, waiting for you. |
+| **Suggestion** | On a white slip, tucked in at a slight angle, in slanted type. Someone else's idea, waiting for you. |
 | **Set Aside** | Folded away under the field, out of sight. Click **Show earlier and set-aside versions** to see it, faded, with a line through it. Retired, but kept. |
 
 The Legend under a record's name shows a small sample of all six, so you can glance at it whenever you forget which look is which. The last sample, *Set aside (faded, kept below)*, has a line through it, and "kept below" reminds you that set-aside facts are folded away under their field. See [Reading a record: the status legend](#reading-a-record-the-legend).
