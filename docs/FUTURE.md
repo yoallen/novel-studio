@@ -282,6 +282,12 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Different from Captured Thoughts (any thought, sorted later) and from Set Pieces (the few big sequences readers retell). Open: its name, where it lives (the Story Brain, Narrative Zoom, or both), and whether a set piece can begin as a scene idea. Mockup and her approval first.
 - Her rules (2026-12-05, 9:11 a.m.): every scene idea carries its plan, so nothing is lost or forgotten. Either it is on its way to a card and a scene, or she purposefully marks it as something else, such as Brainstorming or Undecided (names to settle). A scene card has no purpose without a scene or a scene idea to tie it to: no willy-nilly cards. A new card starts from an idea; existing cards without one get an idea made from their own words. Principle, now in the brand book: everything in Mosaic & Ink has a point and a purpose, even when the purpose is to be freeform thought.
 
+## Records rebuilt: the scene card first, then every Story Brain record (Yolanda, 2026-12-05, 9:20 a.m.; to mock up)
+
+- Her point, from a scene card in I Declare War: every tab moves to the new design system, and the scene card itself may change shape: no more endless scroll to find something further down. Scene idea purposes (Becoming a Scene, Brainstorming, Undecided, Set Aside) stand until a better name comes to her.
+- What the screenshot shows against the design system: outlined pill tabs; a legend row of five styles above everything; the teaching block open at the top, pushing the work below the fold; one long page of stacked fields; the left list showing every kind, mostly zeros.
+- Proposed: a card face at the top, the scene at a glance like a real index card (its job, whose goal, what stands in the way, how it turns, the value from plus to minus), with its idea and its page linked; the pages behind it hold the detail, each short enough to see whole; word tabs; status shown on the fields themselves with the legend in the guide and a hover; teaching kept in the program but folded after the first visit; the left list leads with what the book has. Same pattern for every record kind. Mockup and her approval first.
+
 ## Already approved, not yet built
 
 - Color presets ("bindings") a writer can choose.
