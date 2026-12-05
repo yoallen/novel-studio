@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Living Mosaic Mockup</title>
+<link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/atkinson-hyperlegible/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/700.css"><link rel="stylesheet" href="file:///home/claude/novel-studio/node_modules/@fontsource/libre-caslon-text/400-italic.css">
+<style>
+:root{
+  --ground:#f6f4f0; --ground-deep:#ebe7e1; --sheet:#fff; --ink:#1a1a1a; --ink-quiet:#4a4352;
+  --heading:#522875; --decided:#1f4e9c; --pencil:#5f5868; --focus:#7a3fb0;
+  --display:'Libre Caslon Display',Georgia,serif; --book:'Libre Caslon Text',Georgia,serif; --ui:'Atkinson Hyperlegible',system-ui,sans-serif;
+  --lift:0 1px 2px rgba(30,16,44,.06),0 10px 28px -12px rgba(30,16,44,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);font:17px/1.55 var(--ui);color:var(--ink);width:1440px;height:1000px;overflow:hidden;position:relative}
+header{position:absolute;left:96px;top:64px;width:400px}
+h1{font:400 44px/1.05 var(--display);letter-spacing:-.01em;color:var(--heading);margin:0}
+.lead{font:italic 20px/1.45 var(--book);color:var(--ink-quiet);margin:12px 0 0}
+.nums{display:flex;gap:32px;margin-top:32px}
+.nums div{display:flex;flex-direction:column}
+.nums b{font:400 30px/1.1 var(--display);color:var(--ink)}
+.nums span{font:700 14px/1.4 var(--ui);color:var(--ink-quiet);margin-top:4px}
+.legend{margin-top:48px;display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}
+.legend svg{display:block}
+.legend .w{font:17px/1.3 var(--ui)}
+.legend .gap{grid-column:1/-1;height:8px}
+.note{margin-top:40px;font:17px/1.55 var(--ui);color:var(--ink-quiet);max-width:360px}
+#art{position:absolute;inset:0}
+.tip{position:absolute;background:var(--sheet);border-radius:8px;box-shadow:var(--lift);padding:16px 20px;width:250px}
+.tip .k{font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.tip .t{font:400 21px/1.3 var(--book);color:var(--ink);margin-top:2px}
+.tip .s{display:flex;align-items:center;gap:6px;font:700 14px/1.4 var(--ui);color:var(--decided);margin-top:10px}
+.tip .s i{width:10px;height:10px;border-radius:50%;background:var(--decided)}
+.tip .o{font:15px/1.4 var(--ui);color:var(--ink-quiet);margin-top:8px}
+.when{position:absolute;font:700 14px/1.4 var(--ui);color:var(--ink-quiet)}
+.when.now{color:var(--heading)}
+.river header{width:1250px}
+.river .legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px}
+.river .legend .gap{display:none}
+.river .legend .w{margin-left:-16px}
+.river .note{margin-top:24px;max-width:640px}
+</style></head><body>
+<svg id="art" width="1440" height="1000"></svg>
+<header>
+  <h1>Your Story Taking Shape</h1>
+  <p class="lead">I Declare War</p>
+  <div class="nums"><div><b>41,280</b><span>Words Written</span></div><div><b id="nInk"></b><span>Pieces in Ink</span></div><div><b id="nPen"></b><span>In Pencil</span></div></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" id="note"></p>
+</header>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'emblema';
+const NS='http://www.w3.org/2000/svg', art=document.getElementById('art');
+const J={ruby:'#b3124e',sapphire:'#1f4e9c',emerald:'#1e6b4f',amethyst:'#522875',gold:'#b8862b'};
+const KINDS=[['ruby','Characters'],['sapphire','Scenes'],['emerald','Places'],['amethyst','Ideas'],['gold','Finished Chapters']];
+function seed(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const R=seed('I Declare War'+V);
+function mix(hex,t,to){const a=parseInt(hex.slice(1),16),c=[a>>16,a>>8&255,a&255],d=to==='w'?255:0;return'#'+c.map(v=>Math.round(v+(d-v)*t).toString(16).padStart(2,'0')).join('')}
+function el(n,a,p=art){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const defs=el('defs',{});
+for(const k in J){const g=el('linearGradient',{id:'g'+k,x1:0,y1:0,x2:1,y2:1},defs);
+  el('stop',{offset:'0','stop-color':mix(J[k],.2,'w')},g);el('stop',{offset:'.5','stop-color':J[k]},g);el('stop',{offset:'1','stop-color':mix(J[k],.22,'b')},g);}
+const f1=el('filter',{id:'set',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);el('feDropShadow',{dx:0,dy:1,stdDeviation:.8,'flood-color':'#1e102c','flood-opacity':.28},f1);
+const f2=el('filter',{id:'loose',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feDropShadow',{dx:0,dy:5,stdDeviation:4,'flood-color':'#1e102c','flood-opacity':.28},f2);
+function pick(){const r=R();return r<.22?'ruby':r<.55?'sapphire':r<.7?'emerald':r<.93?'amethyst':'gold'}
+function poly(pts){return pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}
+function jit(p,a){return[p[0]+(R()-.5)*a,p[1]+(R()-.5)*a]}
+function tile(pts,kind,g=art){ // set in ink: glazed
+  const grp=el('g',{filter:'url(#set)'},g);
+  el('polygon',{points:poly(pts),fill:'url(#g'+kind+')',stroke:mix(J[kind],.3,'b'),'stroke-width':.6,'stroke-linejoin':'round'},grp);
+  const v=(R()-.5)*.16; el('polygon',{points:poly(pts),fill:v>0?'#fff':'#000',opacity:Math.abs(v)},grp);
+  const c=pts.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);
+  const ins=pts.map(p=>[c[0]+(p[0]-c[0])*.8,c[1]+(p[1]-c[1])*.8]);
+  const top=ins.map((p,i)=>i).sort((a,b)=>(ins[a][0]+ins[a][1])-(ins[b][0]+ins[b][1]))[0];
+  el('polyline',{points:poly([ins[(top+3)%4],ins[top],ins[(top+1)%4]]),fill:'none',stroke:'#fff','stroke-opacity':.3,'stroke-width':1.1,'stroke-linecap':'round'},grp);
+  return grp;}
+function loose(x,y,s,rot,kind){ // in pencil: unset, matte, resting on top
+  const grp=el('g',{transform:`translate(${x},${y}) rotate(${rot})`,filter:'url(#loose)'});
+  el('rect',{x:-s/2,y:-s/2,width:s,height:s,rx:3,fill:J[kind]},grp);
+  el('rect',{x:-s/2+3.5,y:-s/2+3.5,width:s-7,height:s-7,rx:1.5,fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':1,'stroke-dasharray':'3 3'},grp);}
+let ink=0,pen=0,hover=null;
+
+if(V==='emblema'){
+  const cx=930,cy=500;
+  // the emblema: the book at the heart, ringed in gold
+  const ringR=78,nG=26;
+  for(let i=0;i<nG;i++){const a0=i/nG*Math.PI*2,a1=(i+.82)/nG*Math.PI*2,r0=ringR,r1=ringR+16;
+    tile([[cx+r0*Math.cos(a0),cy+r0*Math.sin(a0)],[cx+r1*Math.cos(a0),cy+r1*Math.sin(a0)],[cx+r1*Math.cos(a1),cy+r1*Math.sin(a1)],[cx+r0*Math.cos(a1),cy+r0*Math.sin(a1)]],'gold');}
+  el('circle',{cx,cy,r:ringR-5,fill:'#fff',filter:'url(#set)'});
+  const t1=el('text',{x:cx,y:cy-4,'text-anchor':'middle','font-family':'Libre Caslon Display','font-size':25,fill:'#522875'});t1.textContent='I Declare';
+  const t2=el('text',{x:cx,y:cy+24,'text-anchor':'middle','font-family':'Libre Caslon Display','font-size':25,fill:'#522875'});t2.textContent='War';
+  const step=25,total=262;let n=0,ring=0,last=null;
+  outer: for(ring=0;;ring++){const r=ringR+30+ring*step;const cnt=Math.floor(2*Math.PI*r/24);const off=R()*.5;
+    for(let i=0;i<cnt;i++){ if(n>=total)break outer;
+      const a0=(i+off)/cnt*Math.PI*2-Math.PI/2,a1=(i+off+.84)/cnt*Math.PI*2-Math.PI/2,r0=r-10.5,r1=r+10.5;
+      const pts=[[r0,a0],[r1,a0],[r1,a1],[r0,a1]].map(([rr,aa])=>jit([cx+rr*Math.cos(aa),cy+rr*Math.sin(aa)],2.2));
+      const k=(ring===2&&i===14)?'sapphire':pick(); const g=tile(pts,k); n++; ink++;
+      if(ring===2&&i===14){hover=pts;} last=[r,a1];}
+  }
+  // loose pencil pieces resting just past the growing edge
+  const [lr,la]=last;
+  for(let i=0;i<14;i++){const a=la+.08+i*.1+(R()-.5)*.06,r=lr+18+R()*40+(i%3)*10;pen++;
+    loose(cx+r*Math.cos(a),cy+r*Math.sin(a),19,R()*50-25,pick());}
+  document.getElementById('note').textContent='Your book sits at the heart. Each piece you set in ink joins the rings around it; pieces still in pencil rest loose at the edge until you decide.';
+}else{
+  // the river: one current, laid in the order the pieces were made
+  document.body.classList.add('river');const x0=96,x1=1380,base=770,A=46,len=x1-x0;const ph=R()*Math.PI*2;
+  const yAt=x=>base+A*Math.sin((x-x0)/len*Math.PI*2.1+ph)+(x-x0)*-.04;
+  const S=[];let acc=0,px=x0,py=yAt(x0);for(let x=x0;x<=x1;x+=1){const y=yAt(x);acc+=Math.hypot(x-px,y-py);S.push([x,y,acc]);px=x;py=y;}
+  const at=s=>{let i=S.findIndex(p=>p[2]>=s);if(i<0)i=S.length-1;const p=S[i],q=S[Math.min(i+1,S.length-1)],dx=q[0]-p[0]||1,dy=q[1]-p[1],m=Math.hypot(dx,dy);return{x:p[0],y:p[1],tx:dx/m,ty:dy/m}};
+  const rows=7,rw=23,cw=24,head=S.at(-1)[2]*.74;let last=null;
+  for(let s=0;s<head;s+=cw){
+    const thin=Math.min(1,.45+s/260); // the current starts narrow, like a stream
+    const nr=Math.max(2,Math.round(rows*thin));
+    for(let r=0;r<nr;r++){ if(s+cw>head-40&&R()<.45) continue;
+      const o=(r-(nr-1)/2)*rw; const a=at(s),b=at(s+cw*.86);
+      const pts=[[a.x-a.ty*(o-rw*.42),a.y+a.tx*(o-rw*.42)],[a.x-a.ty*(o+rw*.42),a.y+a.tx*(o+rw*.42)],[b.x-b.ty*(o+rw*.42),b.y+b.tx*(o+rw*.42)],[b.x-b.ty*(o-rw*.42),b.y+b.tx*(o-rw*.42)]].map(p=>jit(p,2));
+      const isH=Math.abs(s-610)<cw/2&&r===2; tile(pts,isH?'sapphire':pick()); ink++; if(isH)hover=pts;}
+    last=s;}
+  const h=at(last);
+  for(let i=0;i<14;i++){const d=30+i*13+R()*14,o=(R()-.5)*120;pen++;
+    loose(h.x+h.tx*d-h.ty*o,h.y+h.ty*d+h.tx*o,19,R()*50-25,pick());}
+  const marks=[['September',.08],['October',.3],['November',.55],['Today',.985]];
+  for(const [w,f] of marks){const p=at(last*f);const d=document.createElement('div');d.className='when'+(w==='Today'?' now':'');d.textContent=w;d.style.left=(p.x-30)+'px';d.style.top=(p.y+108)+'px';document.body.appendChild(d);}
+  document.getElementById('note').textContent='Your pieces flow in the order you made them, so the current is also your story\'s history. Pieces still in pencil drift loose ahead of it until you decide.';
+}
+document.getElementById('nInk').textContent=ink; document.getElementById('nPen').textContent=pen;
+// legend
+const lg=document.getElementById('legend');
+function sw(kind,isLoose){const s=document.createElementNS(NS,'svg');s.setAttribute('width',26);s.setAttribute('height',26);s.appendChild(defs.cloneNode(true));
+  const save=art; if(isLoose){const g=el('g',{transform:'translate(13,13) rotate(-14)'},s);el('rect',{x:-9,y:-9,width:18,height:18,rx:3,fill:J[kind]},g);el('rect',{x:-5.5,y:-5.5,width:11,height:11,rx:1.5,fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-dasharray':'3 3'},g);}
+  else tile([[3,3],[23,3],[23,23],[3,23]],kind,s); return s;}
+for(const [k,w] of KINDS){lg.appendChild(sw(k));const d=document.createElement('div');d.className='w';d.textContent=w;lg.appendChild(d);}
+lg.appendChild(Object.assign(document.createElement('div'),{className:'gap'}));
+lg.appendChild(sw('sapphire'));lg.appendChild(Object.assign(document.createElement('div'),{className:'w',textContent:'Set in Ink'}));
+lg.appendChild(sw('sapphire',true));lg.appendChild(Object.assign(document.createElement('div'),{className:'w',textContent:'Still in Pencil, Resting Loose'}));
+// the piece under the pointer names itself
+if(hover){el('polygon',{points:poly(hover),fill:'none',stroke:'#7a3fb0','stroke-width':2.5,'stroke-linejoin':'round'});
+  const mx=Math.max(...hover.map(p=>p[0])),my=Math.min(...hover.map(p=>p[1]));
+  const t=document.createElement('div');t.className='tip';t.style.left=(mx+14)+'px';t.style.top=(my-150)+'px';
+  t.innerHTML='<div class="k">Scene</div><div class="t">The Empty Boat</div><div class="s"><i></i>Decided</div><div class="o">Click to Open Its Scene Card</div>';document.body.appendChild(t);}
+</script>
+</body></html>
