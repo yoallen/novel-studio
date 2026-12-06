@@ -42,6 +42,25 @@ export function researchRoom(getWin: () => BrowserWindow | null, ownOrigin: () =
     wc.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) void wc.loadURL(url); return { action: 'deny' }; });
     wc.on('will-navigate', (e, url) => { if (!/^https?:/i.test(url)) e.preventDefault(); });
     wc.on('did-start-navigation', (_e, _u, _inPlace, isMain) => { if (isMain) blocked = 0; });
+    // A right-click on a picture offers it to the room, for the Mood Board. The picture is fetched through the room's
+    // own walled-off session (never her program's), and only pictures, at most 8 MB.
+    wc.on('context-menu', (_e, p) => {
+      if (p.mediaType !== 'image' || !/^(https?:|data:image\/)/i.test(p.srcURL)) return;
+      void (async () => {
+        try {
+          let data = p.srcURL;
+          if (/^https?:/i.test(p.srcURL)) {
+            const r = await ses.fetch(p.srcURL);
+            const type = r.headers.get('content-type') ?? '';
+            if (!r.ok || !type.startsWith('image/')) return;
+            const buf = Buffer.from(await r.arrayBuffer());
+            if (buf.length > 8_000_000) return;
+            data = `data:${type.split(';')[0]};base64,${buf.toString('base64')}`;
+          } else if (data.length > 11_000_000) return;
+          getWin()?.webContents.send('research-picture', { data, src: /^https?:/i.test(p.srcURL) ? p.srcURL : '', title: wc.getTitle(), url: wc.getURL(), alt: String(p.altText ?? '').slice(0, 200) });
+        } catch { /* a picture that will not come is simply not offered */ }
+      })();
+    });
     for (const ev of ['did-navigate', 'did-navigate-in-page', 'page-title-updated', 'did-stop-loading', 'did-start-loading'] as const) wc.on(ev as never, send);
     w.contentView.addChildView(view);
     view.setBounds({ x: 0, y: 0, width: 0, height: 0 });

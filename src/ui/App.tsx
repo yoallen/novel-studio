@@ -186,8 +186,9 @@ export function App() {
   useEffect(() => {
     const f = (e: Event) => { setHelpAt(String((e as CustomEvent).detail ?? '') || null); setHelpNonce((n) => n + 1); setView('help'); };
     const k = (e: KeyboardEvent) => { if (e.key === 'F1' && !sprintRef.current) { e.preventDefault(); setHelpAt(null); setView('help'); } };
-    window.addEventListener('ns-help', f); window.addEventListener('keydown', k);
-    return () => { window.removeEventListener('ns-help', f); window.removeEventListener('keydown', k); };
+    const h = () => setView('howto');
+    window.addEventListener('ns-help', f); window.addEventListener('keydown', k); window.addEventListener('ns-howto', h);
+    return () => { window.removeEventListener('ns-help', f); window.removeEventListener('keydown', k); window.removeEventListener('ns-howto', h); };
   }, []);
 
   // Keyboard: Ctrl+Shift+N capture, Ctrl+K search, Ctrl+Shift+W return to writing.
@@ -273,7 +274,7 @@ export function App() {
           {view === 'setup' && <NovelSetup ctx={ctx} />}
           {view === 'drafts' && <DraftsView ctx={ctx} />}
           {view === 'methods' && <MethodsView ctx={ctx} />}
-          {view === 'help' && <Help key={helpNonce} anchor={helpAt} />}
+          {view === 'help' && <Help key={helpNonce} anchor={helpAt} jobs />}
           {view === 'howto' && <HowToView ctx={ctx} />}
           {view === 'research' && <ResearchRoom ctx={ctx} />}
           {view !== 'howto' && <ShowMe key={view} />}

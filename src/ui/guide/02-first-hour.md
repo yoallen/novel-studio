@@ -154,6 +154,18 @@ The **Removed Novels** list appears at the bottom of the Library only when you h
 Now and then a card may appear above your shelf, headed with a book's title and *is ready*. It offers a novel already *Built from your planning documents and conversations.* Click **Bring in (the title)** to add it to your shelf, or **Not Now** to hide the card. If you already brought that novel in on your other computer, don't bring it in again here: turn on sharing (next section) so both computers hold the same book. Most writers never see this card.
 
 <!--/ai-->
+### The Practice Book: A Book to Try Things In
+
+**What it is.** **The Practice Book** is a section of the Library, below **Start a Novel**. It makes *The Keeper of Gull Point (Practice Book)*, the example novel this guide teaches with, as a real book on your shelf: Marisol Vega, keeper of Gull Point Light; her brother Eli's boat come home twelve years after he drowned; Ana Ruiz and Cyrus Hale; three storylines; Save the Cat with six scene cards on the board; and two short chapters already written.
+
+**How to use it.** Click **Make the Practice Book**. It opens, and from then on the button reads **Open the Practice Book**. Try anything: drag a scene in the Binder, put a fact in ink and take it back to pencil, open the Braid, design the book. **Start It Over** asks first, then moves that copy to **Removed Novels** and makes a fresh one.
+
+**Why it helps.** Most writers learn a program by doing, and nobody wants to practice on the book they care about. Every example in this guide happens in this book, so you can follow along on the real screens.
+
+**The common mistake** is writing your own novel inside the practice book. It is for trying things; start your own with **Start a Novel**.
+
+**Example.** Before you plan your own book, you open the practice book, open *The Empty Boat* scene card, and see how **What's at Stake in This Scene**, **Opening Value** and **Ending Value** read when they are filled in.
+
 ### On Your Other Computers, and Turning On Sharing From the Library
 
 If you write on two computers (say, a laptop at home and another at work), Story Canon can keep your novels in step through a folder both computers can see, such as OneDrive. Most writers with one computer can skip this section.

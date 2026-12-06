@@ -18,6 +18,7 @@ import { join, isAbsolute } from 'node:path';
 import { AppError } from '../core/store.js';
 import * as methodsLib from '../core/methods.js';
 import { saveTheCatAsBeats } from '../core/structure.js';
+import { makePractice } from '../core/practice.js';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { Services } from './app.js';
@@ -503,6 +504,11 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ body: z.string().max(200_000).optional(), kind: z.enum(['note', 'checkin']).optional() }));
     return pad.add(pid, b.body ?? '', b.kind ?? 'note');
   });
+  // My Pad for Every Book: the writer's own pad, kept for the whole library.
+  app.get('/api/pad/library', async () => pad.libraryList());
+  app.post('/api/pad/library', async (req) => pad.libraryAdd(body(req, z.object({ body: z.string().max(200_000).optional() })).body ?? ''));
+  app.patch('/api/pad/library/:lid', async (req) => pad.libraryWrite(String((req.params as Record<string, string>).lid), body(req, z.object({ body: z.string().max(200_000) })).body));
+  app.delete('/api/pad/library/:lid', async (req) => { pad.libraryRemove(String((req.params as Record<string, string>).lid)); return { ok: true }; });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
   // ----- the Research Room -----
@@ -1002,6 +1008,16 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.post('/api/archive/import', async (req) => {
     const b = body(req, z.object({ archive: z.unknown(), asCopy: z.boolean().optional() }));
     return importArchive(store, b.archive, { asCopy: b.asCopy });
+  });
+  // ----- the Practice Book: The Keeper of Gull Point, to try anything in -----
+  const practiceId = () => (brain.listProjects().find((p) => (p as any).profile?.practice === true)?.id as string | undefined) ?? null;
+  app.get('/api/practice', async () => ({ projectId: practiceId() }));
+  app.post('/api/practice', async (req) => {
+    const b = body(req, z.object({ fresh: z.boolean().optional() }));
+    const have = practiceId();
+    if (have && !b.fresh) return { projectId: have };
+    if (have) brain.removeProject(have);
+    return makePractice(brain, ms, structure);
   });
   // ----- starting novels that ship with the program (her own planning, already built) -----
   const seedFiles = () => {

@@ -1923,6 +1923,8 @@ A picture tied to a record shows on that record's page, near the top, under **Fr
 
 Pictures are made smaller before they are kept (no wider or taller than 1,600 pixels), and they are kept inside the novel, so they travel with it, its backups and its archive. A see-through picture is set on paper.
 
+A picture brought from the Research Room (right-click it there) keeps the page it came from: **From** and the site's name sit under its caption and open that page in your own browser.
+
 **Why it matters.** A face you can see is easier to write than one you have to hold in your head. The board keeps the look of the book in one place, and on each record where it belongs.
 
 **The common mistake** is collecting for hours instead of writing. Pin what you need for the next few chapters.

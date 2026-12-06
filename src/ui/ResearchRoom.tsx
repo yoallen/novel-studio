@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx, View } from './App';
 import { told } from './brainAdd';
+import { shrinkData } from './MoodBoard';
 
 // The Research Room: a full-width room with a walled-off browser, the writer's own search engine, ads and
 // trackers blocked, clips that keep their attribution, and Trusted Sources. Nothing she signs into is kept.
 
-interface Bridge { open: (u: string, allowed: string[]) => Promise<void>; bounds: (r: DOMRect | null) => Promise<void>; go: (h: string) => Promise<void>; allow: (l: string[]) => Promise<void>; selection: () => Promise<{ text: string; title: string; url: string } | null>; external: (u: string) => Promise<void>; close: () => Promise<void>; onState: (fn: (s: State) => void) => void }
+interface Bridge { open: (u: string, allowed: string[]) => Promise<void>; bounds: (r: DOMRect | null) => Promise<void>; go: (h: string) => Promise<void>; allow: (l: string[]) => Promise<void>; selection: () => Promise<{ text: string; title: string; url: string } | null>; external: (u: string) => Promise<void>; close: () => Promise<void>; onState: (fn: (s: State) => void) => void; onPicture?: (fn: (p: Picture) => void) => void }
+interface Picture { data: string; src: string; title: string; url: string; alt: string }
 interface State { url: string; title: string; canBack: boolean; canForward: boolean; loading: boolean; blocked: number }
 interface Engine { key: string; name: string; url: string; note: string }
 interface Prefs { engine: string | null; ownEngine: string; allowed: string[]; engines: Engine[] }
@@ -29,6 +31,8 @@ export function ResearchRoom({ ctx }: { ctx: Ctx }) {
   const [clip, setClip] = useState<{ text: string; title: string; url: string } | null>(null);
   const [tie, setTie] = useState(''); const [note, setNote] = useState('');
   const [why, setWhy] = useState('');
+  const [pic, setPic] = useState<Picture | null>(null);
+  const [picTie, setPicTie] = useState(''); const [picName, setPicName] = useState('');
   const [err, setErr] = useState('');
   const pane = useRef<HTMLDivElement>(null);
   const from = (() => { try { return (sessionStorage.getItem(ORIGIN) as View) || 'write'; } catch { return 'write' as View; } })();
@@ -42,6 +46,7 @@ export function ResearchRoom({ ctx }: { ctx: Ctx }) {
   useEffect(() => {
     if (!b) return;
     b.onState(setSt);
+    b.onPicture?.((p) => { setPic(p); setPicName(p.alt || p.title || ''); setPicTie(''); });
     const place = () => { const r = pane.current?.getBoundingClientRect(); if (r) void b.bounds(r); };
     const ro = new ResizeObserver(place); if (pane.current) ro.observe(pane.current);
     window.addEventListener('resize', place);
@@ -67,6 +72,14 @@ export function ResearchRoom({ ctx }: { ctx: Ctx }) {
     const r = await api.post(`/api/projects/${ctx.projectId}/clips`, { ...clip, note, tieTo: tie || null });
     told(tie ? `Clipped "${r.title}", tied to ${records.find((x) => x.id === tie)?.title}.` : `Clipped "${r.title}" to Research, in the Story Brain.`);
     setClip(null); setNote(''); setTie('');
+  });
+  const keepPicture = () => act(async () => {
+    if (!pic) return;
+    const data = await shrinkData(pic.data);
+    const from = pic.title || hostOf(pic.url);
+    await api.post(`/api/projects/${ctx.projectId}/mood`, { kind: 'picture', title: (picName.trim() || from).slice(0, 200), url: pic.url, data, elementId: picTie || null });
+    told(picTie ? `Added the picture to the Mood Board, tied to ${records.find((x) => x.id === picTie)?.title}.` : 'Added the picture to the Mood Board, in the Story Brain.');
+    setPic(null);
   });
   const pinned = sources.all.filter((s) => sources.pinned.includes(s.id));
   const others = sources.all.filter((s) => !sources.pinned.includes(s.id));
@@ -122,6 +135,21 @@ export function ResearchRoom({ ctx }: { ctx: Ctx }) {
                     <select value={tie} onChange={(e) => setTie(e.target.value)}><option value="">Research, in the Story Brain</option>{records.map((r) => <option key={r.id} value={r.id}>Research, tied to {r.title}</option>)}</select></label>
                   <label className="field"><span>Why I Kept It (Optional)</span><input type="text" value={note} onChange={(e) => setNote(e.target.value)} /></label>
                   <div className="row"><button className="btn write" onClick={() => void keepClip()}>Keep the Clip</button><button className="btn link small" onClick={() => setClip(null)}>Cancel</button></div>
+                </div>
+              )}
+            </section>
+          )}
+          {b && st && (
+            <section aria-label="Picture">
+              <h2>Picture</h2>
+              {!pic ? <p className="small muted">Right-click a picture on the page to bring it here for the Mood Board. It keeps the page it came from.</p> : (
+                <div className="research-clip">
+                  <img className="research-pic" src={pic.data} alt={picName || 'The picture you chose'} />
+                  <p className="small muted">From {pic.title || hostOf(pic.url)}, {hostOf(pic.url)}.</p>
+                  <label className="field"><span>Call It</span><input type="text" value={picName} onChange={(e) => setPicName(e.target.value)} /></label>
+                  <label className="field"><span>Show It With</span>
+                    <select value={picTie} onChange={(e) => setPicTie(e.target.value)}><option value="">The Mood Board only</option>{records.map((r) => <option key={r.id} value={r.id}>The Mood Board and {r.title}</option>)}</select></label>
+                  <div className="row"><button className="btn write" onClick={() => void keepPicture()}>Add to the Mood Board</button><button className="btn link small" onClick={() => setPic(null)}>Cancel</button></div>
                 </div>
               )}
             </section>

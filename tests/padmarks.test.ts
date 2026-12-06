@@ -26,3 +26,21 @@ describe('Scratch Pad tasks and labels', () => {
     expect(pad.marks(pid)).toHaveLength(2);
   });
 });
+
+describe('My Pad for Every Book', () => {
+  it('keeps entries for the writer, shared by every novel, and never in any one book', () => {
+    env = freshStore();
+    const a = env.brain.createProject('The Keeper of Gull Point').id as string;
+    env.brain.createProject('The Harbor Master').id as string;
+    const pad = new Pad(env.store);
+    const e = pad.libraryAdd('A second Gull Point book: Ana, ten years on?');
+    pad.libraryAdd('Write before the day job, not after.');
+    expect(pad.libraryList()).toHaveLength(2);
+    expect(pad.list(a)).toEqual([]);
+    pad.libraryWrite(e.id, 'A second Gull Point book: Ana, ten years on, keeping the light herself?');
+    expect(pad.libraryList().find((x) => x.id === e.id)?.body).toMatch(/keeping the light herself/);
+    pad.libraryRemove(e.id);
+    expect(pad.libraryList().map((x) => x.body)).toEqual(['Write before the day job, not after.']);
+    expect(() => pad.libraryWrite(e.id, 'x')).toThrow();
+  });
+});

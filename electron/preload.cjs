@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld('storyCanon', {
     selection: () => ipcRenderer.invoke('research-selection'),
     external: (url) => ipcRenderer.invoke('research-external', String(url)),
     close: () => ipcRenderer.invoke('research-close'),
+    onPicture: (fn) => { ipcRenderer.removeAllListeners('research-picture'); ipcRenderer.on('research-picture', (_e, p) => { try { fn(p); } catch { /* fine */ } }); },
     onState: (fn) => { ipcRenderer.removeAllListeners('research-state'); ipcRenderer.on('research-state', (_e, s) => { try { fn(s); } catch { /* fine */ } }); },
   },
   // Spelling: the computer's own spelling check, asked about one word at a time. Nothing leaves the computer.

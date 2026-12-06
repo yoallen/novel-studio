@@ -267,6 +267,8 @@ You can read the guide before you have a novel at all.
 
 **What it is.** **About Story Canon**, the link at the top of the Help screen above **Search the Guide**, opens a small window with the program's name, its line, and three facts: the **Version** (such as 0.1.80), when this copy was **Built** (a date and a time), and the **Edition**: <!--canon-->Story Canon always has the Sounding Board on.<!--/canon--><!--mosaic what is switched on in this copy, and where to change it (Settings, page 4).--> **What's New** folds out a short list of what changed recently, in plain words; click **Hide What's New** to fold it away. **Open the Guide** takes you to the start of this guide. **Close**, or Esc, closes the window.
 
+Under the line sits **Your Book Is Yours**, the program's promise in four lines: your book lives on your computer; it leaves in standard files whenever you want; it is never locked behind a subscription, so your books still open if you stop paying for anything; and your words are never used to train anything.<!--ai--> When you switch the Sounding Board on, only what you choose to share goes to Anthropic, under the terms for your own key (see the Sounding Board's chapter).<!--/ai-->
+
 The version also shows at the foot of the Library, under everything else, as the program's name and number. Click it to open the same window.
 
 **Why it matters.** When something looks different from what you expect, the version and the build tell you which copy you are running, and What's New tells you what changed. If you ever report a problem, the version is the first thing to give.
@@ -284,6 +286,22 @@ Click a job, and the **How To** view opens, apart from the room so the room stay
 **Why it matters.** Most writers start without reading the guide. When you know what you want to do but not where it is, the list says it in your words, and Show Me points at it on your own book.
 
 **Example.** You want a new chapter. In the Binder you open **Common Things You Can Do Here**, click **Start a New Chapter**, read the ways to do it, and click **Show Me in the Room**. The pen points at **New Chapter**.
+
+### A Welcome in Each Room
+
+**What it is.** The first time you open the Writing Room, Where Was I?, the Story Brain or Narrative Zoom, a small note rises at the lower right: **Welcome to** (the room), one sentence on what the room is for, and **Three things to try first**, each a job from Common Things You Can Do Here. Click a job to read how in the How To view, or **Got It** to put the note away. It never takes the keyboard and never comes back on its own. In Focus or a sprint it waits.
+
+**Show Me the Welcome Again**, at the foot of **Common Things You Can Do Here** in any room, brings that room's welcome back.
+
+### Looking for This?
+
+**What it is.** A quiet offer of help when you seem to be hunting. If you change rooms four times in a minute without settling, a note asks **Looking for This?** and lists the jobs people most often look for in the room you landed in, with **Search the Guide**. **Not Today** stops it for the rest of the session; **Close** puts it away this once.
+
+**In Help, plain words work.** Type a question the way you would say it, such as *how do I get back a scene I deleted*. When the guide does not say it word for word, Help finds the sections that hold most of your words, and words that mean the same thing in this program (*deleted* finds *Bring Back* and *Restore*; *synonym* finds the thesaurus). Above the results, **Looking for This?** lists the jobs that match; click one to open it in How To. It is a plain word search that knows the program's own words.
+
+**Why it matters.** People do not stop to read a guide when they are stuck; they hunt. Help that meets you mid-hunt, in your own words, gets you back to writing.
+
+**Example.** You want the scene you deleted yesterday. You press **F1**, type *get back a scene I deleted*, and **Looking for This?** offers **Bring Back Something I Deleted**. One click shows the three steps.
 
 ### Teaching Beside Your Work
 

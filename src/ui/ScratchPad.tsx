@@ -22,18 +22,23 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [marks, setMarks] = useState<PadMark[]>([]);
   const [tab, setTab] = useState<'pad' | 'tasks' | 'labels'>('pad');
+  // This book's pad, or My Pad for Every Book: the writer's own pad, for thinking that belongs to no one novel.
+  const [which, setWhich] = useState<'book' | 'mine'>(() => { try { return localStorage.getItem('pad-which') === 'mine' ? 'mine' : 'book'; } catch { return 'book'; } });
+  const base = which === 'mine' ? '/api/pad/library' : `/api/projects/${ctx.projectId}/pad`;
+  const one = (id: string) => (which === 'mine' ? `/api/pad/library/${id}` : `/api/pad/${id}`);
   const [lines, setLines] = useState(() => { try { return localStorage.getItem('pad-lines') !== 'off'; } catch { return true; } });
   const [pick, setPick] = useState<Pick | null>(null);
   const [adding, setAdding] = useState<{ text: string; at: { left: number; top: number } } | null>(null);
   const [error, setError] = useState('');
   const timers = useRef<Record<string, number>>({});
-  const load = () => api.get(`/api/projects/${ctx.projectId}/pad`).then(setEntries).catch((e) => setError(e.message));
+  const load = () => api.get(base).then(setEntries).catch((e) => setError(e.message));
   const loadMarks = () => api.get(`/api/projects/${ctx.projectId}/pad/marks`).then(setMarks).catch(() => {});
-  useEffect(() => { void load(); void loadMarks(); }, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setEntries(null); void load(); void loadMarks(); }, [ctx.projectId, which]); // eslint-disable-line react-hooks/exhaustive-deps
+  const choose = (w: 'book' | 'mine') => { setWhich(w); setTab('pad'); try { localStorage.setItem('pad-which', w); } catch { /* fine */ } };
   useEffect(() => () => { for (const t of Object.values(timers.current)) window.clearTimeout(t); }, []);
 
   async function newEntry() {
-    const e = await api.post(`/api/projects/${ctx.projectId}/pad`, {});
+    const e = await api.post(base, {});
     setEntries((xs) => [e as Entry, ...(xs ?? [])]);
     setTab('pad');
     window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(`[data-pad="${(e as Entry).id}"]`)?.focus(), 30);
@@ -41,10 +46,10 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
   function write(id: string, body: string) {
     setEntries((xs) => (xs ?? []).map((x) => (x.id === id ? { ...x, body } : x)));
     window.clearTimeout(timers.current[id]);
-    timers.current[id] = window.setTimeout(() => { api.patch(`/api/pad/${id}`, { body }).catch((e) => setError(e.message)); }, 600);
+    timers.current[id] = window.setTimeout(() => { api.patch(one(id), { body }).catch((e) => setError(e.message)); }, 600);
   }
   async function remove(id: string) {
-    await api.del(`/api/pad/${id}`);
+    await api.del(one(id));
     setEntries((xs) => (xs ?? []).filter((x) => x.id !== id));
   }
   function toggleLines() { const v = !lines; setLines(v); try { localStorage.setItem('pad-lines', v ? 'on' : 'off'); } catch { /* ignore */ } }
@@ -52,7 +57,9 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
     const t = e.currentTarget; const text = t.value.slice(t.selectionStart, t.selectionEnd).trim();
     if (!text) return;
     const r = t.getBoundingClientRect();
-    setPick({ text, entryId, at: { left: Math.max(8, Math.min(r.left + 24, window.innerWidth - 340)), top: r.top + 40 } });
+    const at = { left: Math.max(8, Math.min(r.left + 24, window.innerWidth - 340)), top: r.top + 40 };
+    // On My Pad for Every Book, words go straight to this book's Story Brain; tasks and labels belong to a book's pad.
+    if (which === 'mine') setAdding({ text, at }); else setPick({ text, entryId, at });
   }
   const act = async (f: () => Promise<unknown>) => { setError(''); try { await f(); await loadMarks(); } catch (e) { setError((e as Error).message); } };
   const tick = (m: PadMark, done: boolean) => act(() => api.patch(`/api/pad/marks/${m.id}`, { done }));
@@ -67,23 +74,29 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
         <h2>Scratch Pad</h2>
         <button className="btn link small" onClick={onClose}>Close</button>
       </div>
-      <nav className="pad-tabs small" aria-label="Scratch Pad">
+      <nav className="pad-which small" aria-label="Which Pad">
+        <button className="btn link small" aria-pressed={which === 'book'} onClick={() => choose('book')}>This Book's Pad</button>
+        <button className="btn link small" aria-pressed={which === 'mine'} onClick={() => choose('mine')}>My Pad for Every Book</button>
+      </nav>
+      {which === 'book' && <nav className="pad-tabs small" aria-label="Scratch Pad">
         <button className="btn link small" aria-current={tab === 'pad' ? 'page' : undefined} onClick={() => setTab('pad')}>The Pad</button>
         <button className="btn link small" aria-current={tab === 'tasks' ? 'page' : undefined} onClick={() => setTab('tasks')}>My Tasks ({open.length})</button>
         <button className="btn link small" aria-current={tab === 'labels' ? 'page' : undefined} onClick={() => setTab('labels')}>Labels ({labels.length})</button>
-      </nav>
+      </nav>}
       {error && <div className="notice error small" role="alert">{error}</div>}
       {tab === 'tasks' && <MyTasks marks={marks} entries={entries ?? []} onTick={tick} onDue={setDue} onRemove={takeOff} />}
       {tab === 'labels' && <Labels groups={labels} entries={entries ?? []} onRemove={takeOff} />}
       {tab === 'pad' && (<>
-        <p className="small muted">A page to think on. It stays outside your manuscript, and nothing here counts as story words. Select words, then right-click, to make them a task, give them a label, or add them to the Story Brain.</p>
+        {which === 'book'
+          ? <p className="small muted">A page to think on. It stays outside your manuscript, and nothing here counts as story words. Select words, then right-click, to make them a task, give them a label, or add them to the Story Brain.</p>
+          : <p className="small muted">Your own pad, the same in every book: for thinking that belongs to no one novel, such as your writing life, a series, or an idea for a book not started yet. Select words, then right-click, to add them to this book's Story Brain.</p>}
         <div className="row pad-actions">
           <button className="btn small" onClick={(e) => { e.currentTarget.blur(); void newEntry(); }}>New Entry</button>
           <button className="btn link small" aria-pressed={!lines} onClick={toggleLines}>{lines ? 'Lines Off' : 'Lines On'}</button>
         </div>
         {entries && entries.length === 0 && <p className="small muted">Click <strong>New Entry</strong> to start a page dated today.</p>}
         {entries?.map((e) => {
-          const here = marks.filter((m) => m.entry_id === e.id);
+          const here = which === 'book' ? marks.filter((m) => m.entry_id === e.id) : [];
           return (
             <section key={e.id} className={lines ? 'pad-entry lined' : 'pad-entry'} aria-label={`Entry from ${when(e.created_at)}`}>
               <div className="pad-date">{e.kind === 'checkin' ? 'How Did Today Feel?, ' : ''}{when(e.created_at)}</div>

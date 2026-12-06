@@ -6,6 +6,7 @@ import { Store, ValidationError } from './store.js';
 
 
 export type PadKind = 'note' | 'checkin';
+interface LibEntry { id: string; body: string; kind: 'note'; created_at: string; updated_at: string; version: number }
 export interface PadMark { id: string; entry_id: string | null; kind: 'task' | 'label'; text: string; label: string; due: string | null; done_at: string | null; created_at: string }
 
 export class Pad {
@@ -70,6 +71,29 @@ export class Pad {
   dueBy(projectId: string, day: string) {
     return this.marks(projectId).filter((m) => m.kind === 'task' && !m.done_at && m.due && m.due <= day);
   }
+
+  // ----- My Pad for Every Book: one pad that belongs to the writer, not to any one novel -----
+  private lib(): LibEntry[] {
+    const r = this.store.db.prepare("SELECT value_json FROM settings WHERE key='library_pad'").get() as { value_json: string } | undefined;
+    try { const v = r ? JSON.parse(r.value_json) : []; return Array.isArray(v) ? v : []; } catch { return []; }
+  }
+  private saveLib(list: LibEntry[]) {
+    this.store.db.prepare("INSERT INTO settings(key,value_json) VALUES ('library_pad',?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json").run(JSON.stringify(list));
+  }
+  libraryList() { return [...this.lib()].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0)); }
+  libraryAdd(body = '') {
+    if (body.length > 200_000) throw new ValidationError('That entry is too long for one page of the pad.');
+    const now = new Date().toISOString();
+    const e: LibEntry = { id: `lp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, body, kind: 'note', created_at: now, updated_at: now, version: 1 };
+    const list = this.lib(); list.push(e); this.saveLib(list); return e;
+  }
+  libraryWrite(id: string, body: string) {
+    if (body.length > 200_000) throw new ValidationError('That entry is too long for one page of the pad.');
+    const list = this.lib(); const e = list.find((x) => x.id === id);
+    if (!e) throw new ValidationError('That entry is gone from your pad.');
+    e.body = body; e.updated_at = new Date().toISOString(); e.version++; this.saveLib(list); return e;
+  }
+  libraryRemove(id: string) { this.saveLib(this.lib().filter((x) => x.id !== id)); }
 
   remove(id: string) {
     const cur = this.store.get('pad_entries', id);

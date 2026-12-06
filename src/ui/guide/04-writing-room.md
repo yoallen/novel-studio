@@ -155,6 +155,7 @@ These are your tools, for every book on this computer.
 2. Type a search, or a page's address, in the box at the top and click **Go**. **Back**, **Forward** and **Reload** work as in any browser.
 3. **This Page**, on the right, shows the page you are on. Ads and trackers are blocked, and it says how many on this page. If a site will not work without them, click **Allow This Site**; **Block Ads on This Site Again** undoes it. **Open in My Browser** opens the page in your own web browser for deeper digging.
 4. To keep something, select the words on the page and click **Clip the Words I Selected**. The clip shows the words and where they came from. Under **Where Should It Go?**, choose a record to tie it to, such as a character or a place, or leave it on **Research, in the Story Brain**. Add **Why I Kept It** if you like, then **Keep the Clip**.
+5. To keep a picture, right-click it on the page. It comes into **Picture**, on the right, with the page it came from. **Call It** names it, **Show It With** ties it to a record so it also shows on that record's page, and **Add to the Mood Board** keeps it (see [The Mood Board: Pictures and Links](#the-mood-board-pictures-and-links)). The picture keeps the page's title and address, so you can always find it again.
 
 Every clip keeps its attribution: the page's title, its address, the date you clipped it and, if the site is one of your Trusted Sources, its name. A clip is a Research record in the Story Brain, so you can always answer "where did I read that?"
 
@@ -964,6 +965,10 @@ If the same scene is open in two Story Canon windows and you type in both, the s
 5. **Lines Off** hides the ruled lines if you prefer a plain page; **Lines On** brings them back.
 
 **My Tasks and Labels.** Across the top of the pad are **The Pad**, **My Tasks** and **Labels**, each with a count. **My Tasks** lists every open task, the soonest due first, with the day of the entry it came from. Tick a task's box when it is done; change its **Due** date in place; **Remove** takes it off. A task past its date says *Was due* in pink. **Done** folds out the tasks you have finished. **Labels** shows each label once, with how many notes carry it; click one to gather every note with that label, which is how you collect all your thinking about one beat. Tasks due today, or past due, also show on Where Was I?, under **Tasks Due Today**, where you can tick them done.
+
+**This Book's Pad and My Pad for Every Book.** At the top of the pad are two pads. **This Book's Pad** belongs to the novel you have open. **My Pad for Every Book** is yours, the same in every novel: for thinking that belongs to no one book, such as your writing life, what a series is becoming, or a book you have not started yet. The pad opens on whichever you used last. On My Pad for Every Book, select words and right-click to add them to the open book's Story Brain; tasks and labels belong to a book's own pad.
+
+**Why two pads.** Some thinking is about this book; some is about you as a writer. Keeping a series thought in only one book's pad means you will not see it when you open the next book.
 
 **Why a task, and why a label.** Drafting throws off small jobs (check whether the compass comes back, decide who cut the ledger page) that you should not stop writing to do. A task with a date gets the job out of your head and puts it where you will see it on the right day. A label does the same for thinking: ten scattered notes about the Finale, labeled *Finale*, become one list when you sit down to write it.
 

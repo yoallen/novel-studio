@@ -11,6 +11,11 @@ interface Item { id: string; kind: 'picture' | 'link'; title: string; url: strin
 async function shrink(file: File): Promise<string> {
   // Read as a data: address, the only kind of picture address this window allows.
   const url = await new Promise<string>((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => bad(new Error('That file could not be read.')); r.readAsDataURL(file); });
+  return shrinkData(url);
+}
+
+/** The same, from a picture already read as a data: address (a picture brought from the Research Room). */
+export async function shrinkData(url: string): Promise<string> {
   {
     const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('That file is not a picture this program can open.')); i.src = url; });
     const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -59,6 +64,7 @@ export function MoodBoard({ ctx, onOpen }: { ctx: Ctx; onOpen: (id: string) => v
                   {records.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
                 </select>
               </label>
+              {it.kind === 'picture' && it.url && <span className="small muted mood-from">From <a href={it.url} target="_blank" rel="noreferrer">{(() => { try { return new URL(it.url).hostname.replace(/^www\./, ''); } catch { return it.url; } })()}</a></span>}
               <span className="row small">
                 {it.element_id && <button className="btn link small" onClick={() => onOpen(it.element_id!)}>Open {name(it.element_id)}</button>}
                 <button className="btn link small" onClick={() => void act(() => api.del(`/api/mood/${it.id}`))}>Take Off the Board</button>

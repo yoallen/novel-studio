@@ -301,6 +301,7 @@ Under the key is a tick box that reads **Use the Sounding Board with** and your 
 - **What it means:** ticking it is your permission for this one novel. It is the switch that lets anything about this book leave your computer.
 - **When it sends:** only when you click **Ask**. Story Canon never sends anything in the background.
 - **Each novel is separate.** Turning it on for *The Keeper of Gull Point* does not turn it on for your other books.
+- **Training:** the program itself never uses your words to train anything. What you send when you click **Ask** goes to Anthropic under the terms for your own key; Anthropic's commercial terms for API keys say it does not train its models on what you send unless you agree to it. Terms change, so read Anthropic's current ones on its website before you rely on them.
 
 The box below it, **Also Share the Prose of a Scene When I Ask About That Scene**, is off at first, and can only be ticked once the first box is. **Prose** means your actual written sentences, as opposed to your notes and plans.
 

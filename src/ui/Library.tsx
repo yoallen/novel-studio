@@ -161,6 +161,8 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
         </div>
       </form>
 
+      <Practice onOpen={onOpen} reload={load} />
+
       <div className="section">
         <h2>Bring In an Archive</h2>
         <p className="muted small">Opens a {BRAND.name} archive file. You will see exactly what it contains before anything is added, and nothing already in your library is overwritten.</p>
@@ -201,5 +203,25 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
         </div>
       )}
     </div></div>
+  );
+}
+
+/** The Practice Book: the guide's example novel, The Keeper of Gull Point, as a real book to try anything in. */
+function Practice({ onOpen, reload }: { onOpen: (id: string) => void; reload: () => unknown }) {
+  const [have, setHave] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sure, setSure] = useState(false);
+  useEffect(() => { api.get('/api/practice').then((r: { projectId: string | null }) => setHave(r.projectId)).catch(() => {}); }, []);
+  const go = async (fresh: boolean) => { setBusy(true); try { const r = await api.post('/api/practice', { fresh }); await reload(); onOpen(r.projectId); } finally { setBusy(false); setSure(false); } };
+  return (
+    <section className="section practice" aria-label="The Practice Book">
+      <h2>The Practice Book</h2>
+      <p className="muted small">The Keeper of Gull Point, the guide's example novel, as a real book: a keeper, her drowned brother's boat come home, three storylines and a few pages already written. Try anything in it (move scenes, put things in ink and pencil, see the Braid, design the book) without touching your own novels.</p>
+      <div className="row">
+        <button className="btn" disabled={busy} onClick={() => void go(false)}>{have ? 'Open the Practice Book' : 'Make the Practice Book'}</button>
+        {have && !sure && <button className="btn link" disabled={busy} onClick={() => setSure(true)}>Start It Over</button>}
+        {have && sure && <><span className="small">Move this copy to Removed Novels and start a fresh one?</span><button className="btn link" disabled={busy} onClick={() => void go(true)}>Yes, Start Over</button><button className="btn link" onClick={() => setSure(false)}>Keep It</button></>}
+      </div>
+    </section>
   );
 }

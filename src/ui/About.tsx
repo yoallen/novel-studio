@@ -25,6 +25,8 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Remind Me in every room, with Who Goes by What Name? and When Is This?, and Common Things You Can Do Here.',
       'Spelling suggestions on the page, the Style Sheet, the Mood Board, Companion Novels and Genre Starter Kits.',
       'Parts print on their own page in every export, and come in from an imported manuscript.',
+      'Right-click a picture in the Research Room to keep it on the Mood Board, with the page it came from.',
+      'Your Book Is Yours, said plainly in About.',
     ],
   },
 ];
@@ -52,7 +54,16 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         <div className="about-band"><p>{BRAND.name}</p></div>
         <div className="about-body">
           {BRAND.motto && <p className="about-motto">{BRAND.motto}</p>}
-          <p>A writer's study for planning, writing and finishing a novel, for plotters, pantsers and every writer in between. Your books live on your computer and leave in standard files whenever you want.</p>
+          <p>A writer's study for planning, writing and finishing a novel, for plotters, pantsers and every writer in between.</p>
+          <section className="about-promise" aria-label="Your Book Is Yours">
+            <h2>Your Book Is Yours</h2>
+            <ul>
+              <li>It lives on your computer, not on someone else's server.</li>
+              <li>It leaves in standard files (Word, PDF, EPUB, plain text) whenever you want, and nothing is held back.</li>
+              <li>It is never locked behind a subscription. If you stop paying for anything, your books still open.</li>
+              <li>Your words are never used to train anything.</li>
+            </ul>
+          </section>
           <dl className="about-facts">
             <dt>Version</dt><dd>{__APP_VERSION__}</dd>
             {built && <><dt>Built</dt><dd>{built}</dd></>}
