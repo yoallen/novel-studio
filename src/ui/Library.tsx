@@ -11,6 +11,8 @@ import { Help } from './Help';
 // All novels. A new novel starts from a title and, if she likes, one sentence. No questionnaire (S1-171).
 export function Library({ onOpen }: { onOpen: (id: string) => void }) {
   const [projects, setProjects] = useState<any[] | null>(null);
+  // The shelf says Novels while every project on it is a novel, and Projects once it holds anything else.
+  const allNovels = (projects ?? []).every((p) => !p.kind || p.kind === 'novel');
   const [title, setTitle] = useState('');
   const [kind, setKind] = useState<ProjectKind>('novel');
   const [sentence, setSentence] = useState('');
@@ -50,7 +52,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
   const loadRemoved = () => api.get('/api/library/removed').then(setRemoved).catch(() => setRemoved([]));
   useEffect(() => { void load(); void loadRemoved(); }, []);
   async function removeBook(p: any) {
-    if (!window.confirm(`Take "${p.title}" off your shelf? Nothing in it is deleted. It waits under Removed novels at the bottom of this page, and you can put it back any time.`)) return;
+    if (!window.confirm(`Take "${p.title}" off your shelf? Nothing in it is deleted. It waits under Removed ${allNovels ? 'novels' : 'projects'} at the bottom of this page, and you can put it back any time.`)) return;
     try { await api.del(`/api/projects/${p.id}`); await load(); await loadRemoved(); } catch (e) { setError((e as Error).message); }
   }
   async function restoreBook(id: string) {
@@ -63,7 +65,9 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
     setFormError('');
     try {
       // The one sentence becomes the novel's one sentence (Novel setup), not a loose thought.
-      const p = await api.post('/api/projects', { title: title.trim(), profile: { kind, ...(sentence.trim() ? { premise_sentence: sentence.trim() } : {}) }, ...(kind === 'publication' ? { frameworks: [], spine: null } : {}) });
+      const p = await api.post('/api/projects', { title: title.trim(), profile: { kind, ...(sentence.trim() && kind !== 'publication' ? { premise_sentence: sentence.trim() } : {}) }, ...(kind === 'publication' ? { frameworks: [], spine: null } : {}) });
+      // A publication's one sentence is its promise, on the masthead.
+      if (kind === 'publication' && sentence.trim()) await api.put(`/api/projects/${p.id}/press/masthead`, { value: { promise: sentence.trim() } });
       if (thenView !== 'files') {
         const ch = await api.post(`/api/projects/${p.id}/chapters`, {});
         const sc = await api.post(`/api/chapters/${ch.id}/scenes`, {});
@@ -121,20 +125,21 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
       {laterSeeds.length > 0 && (
         <p className="small muted">You said "Not now" to {laterSeeds.map((x, i) => <span key={x.file}>{i ? ', ' : ''}<button className="btn link small" onClick={() => void api.post('/api/seeds/undismiss', { file: x.file }).then(loadSeeds)}>{x.title}</button></span>)}. Click a title to offer it again.</p>
       )}
-      <h2>Your Novels</h2>
+      <h2>{allNovels ? 'Your Novels' : 'Your Projects'}</h2>
       {error && <div className="notice error" role="alert">{error}</div>}
       {projects && projects.length > 0 && (
-        <ul className="shelf" aria-label="Your Novels">
+        <ul className="shelf" aria-label={allNovels ? 'Your Novels' : 'Your Projects'}>
           {projects.map((p) => (
             <li key={p.id} className="book">
               <button className="book-title" onClick={() => onOpen(p.id)}>{p.title}</button>
               <div className="row small" style={{ gap: '0.4rem 0.75rem' }}>
-                <select aria-label={`Stage of ${p.title}`} value={p.stage ?? ''} onChange={(e) => void setStage(p.id, e.target.value)} style={{ width: 'auto' }}>
+                {p.kind && p.kind !== 'novel' && <span className="chip book-kind">{p.kind === 'publication' ? 'Publication' : 'Nonfiction Book'}</span>}
+                {p.kind !== 'publication' && <select aria-label={`Stage of ${p.title}`} value={p.stage ?? ''} onChange={(e) => void setStage(p.id, e.target.value)} style={{ width: 'auto' }}>
                   <option value="" disabled>Choose a Stage</option>
                   {[...new Set([...(p.stage ? [p.stage] : []), ...stages])].map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-                {p.draft.name !== p.stage && <span className="muted">{p.draft.name}</span>}
-                <span className="muted">{Number(p.words).toLocaleString()} words{p.targetWords ? ` of ${Number(p.targetWords).toLocaleString()}` : ''}</span>
+                </select>}
+                {p.kind !== 'publication' && p.draft.name !== p.stage && <span className="muted">{p.draft.name}</span>}
+                <span className="muted">{Number(p.words).toLocaleString()} words{p.targetWords && p.kind !== 'publication' ? ` of ${Number(p.targetWords).toLocaleString()}` : ''}</span>
                 {p.genres.length > 0 && <span className="faint">{p.genres.join(', ')}</span>}
               </div>
               <p className="small" style={{ margin: '0.35rem 0 0' }}><span className="faint">Next:</span> {p.next}</p>
@@ -162,7 +167,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
           ))}
         </fieldset>
         <label className="field"><span>Working Title</span><input type="text" value={title} onChange={(e) => { setTitle(e.target.value); setFormError(''); }} /></label>
-        <label className="field"><span>{kind === 'publication' ? 'What It Is About, in One Sentence (Optional)' : 'One Sentence About It, If You Have One (Optional)'}</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">It becomes the {KIND_WORDS[kind].project}'s one sentence. You can change it any time in its setup.</small></label>
+        <label className="field"><span>{kind === 'publication' ? 'What It Is About, in One Sentence (Optional)' : 'One Sentence About It, If You Have One (Optional)'}</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">{kind === 'publication' ? 'It becomes the publication\'s promise, in Publication Setup. You can change it any time.' : `It becomes the ${KIND_WORDS[kind].project}'s one sentence. You can change it any time in its setup.`}</small></label>
         <div className="row">
           <button className="btn write" type="submit">Start Writing</button>
           <button className="btn" type="button" onClick={(e) => void create(e, 'setup')}>Set It Up First</button>
@@ -179,8 +184,8 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
       </div>
 
       {removed.length > 0 && (
-        <section className="section" aria-label="Removed Novels">
-          <h2>Removed Novels</h2>
+        <section className="section" aria-label={allNovels ? 'Removed Novels' : 'Removed Projects'}>
+          <h2>{allNovels ? 'Removed Novels' : 'Removed Projects'}</h2>
           <p className="muted small">Taken off the shelf, with everything in them kept. Put one back and it returns exactly as it was.</p>
           <ul className="removed-books">
             {removed.map((r) => (

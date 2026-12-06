@@ -85,6 +85,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
   // Worldbuilding kinds appear only when worldbuilding is on for this book (or it already has some).
   // A publication keeps people, places, events, research and themes in front; plot kinds wait under Show Every Kind.
   const pub = V().kind === 'publication';
+  // A publication's characters are the real people it writes about.
+  const kl = (key: string) => (pub && key === 'character' ? { label: 'Person', plural: 'People' } : kindLabel(key));
   const main = pub ? ['character', 'location', 'event', 'research', 'theme'] : MAIN;
   const usual = (k: any) => main.includes(k.key) || (!pub && world && WORLD_KINDS.includes(k.key)) || k.custom || count(k.key) > 0;
   const visibleKinds = kinds.filter((k) => !hidden.has(k.key) && usual(k));
@@ -176,25 +178,25 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         </>)}
         {sel.kind === 'kind' && (
           <>
-            <h1>{kindLabel(sel.key)?.plural ?? sel.key}</h1>
+            <h1>{kl(sel.key)?.plural ?? sel.key}</h1>
             {KIND_NOTE[sel.key] && <p className="kind-note">{KIND_NOTE[sel.key]}{sel.key === 'scene_plan' && <> <button className="btn link small" onClick={() => ctx.go('zoom')}>Open Narrative Zoom</button></>}</p>}
             {sel.key === 'beat' && (() => {
               const all = els.filter((e) => e.kind === 'beat');
               const subs = all.filter((e) => all.some((p) => p.id === e.parent_id));
               return subs.length > 0 ? <p className="kind-note">{all.length - subs.length} beats, plus {subs.length} smaller step{subs.length === 1 ? '' : 's'} inside them (the steps of {[...new Set(subs.map((x) => els.find((p) => p.id === x.parent_id)?.title))].join(' and ')}). The count beside Beats includes both; the Board shows the {all.length - subs.length} beats.</p> : null;
             })()}
-            <KindTeach kind={sel.key} label={kindLabel(sel.key)?.plural ?? sel.key} helpAnchor={slug(`${kindLabel(sel.key)?.plural ?? sel.key}: every field`)} />
+            {!(pub && sel.key === 'character') && <KindTeach kind={sel.key} label={kl(sel.key)?.plural ?? sel.key} helpAnchor={slug(`${kl(sel.key)?.plural ?? sel.key}: every field`)} />}
             {sel.key === 'character' && els.filter((e) => e.kind === 'character').length > 1 && <AskThemAll ctx={ctx} people={els.filter((e) => e.kind === 'character')} />}
             {sel.key === 'scene_idea' ? <SceneIdeas ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} /> : <KindList els={els.filter((e) => e.kind === sel.key)} all={els} summaries={summaries} onOpen={(id) => setSel({ kind: 'element', id })} />}
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && sel.key !== 'scene_idea' && (
             <form className="row" onSubmit={addElement} style={{ marginTop: '1.5rem' }}>
-              <input type="text" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="A name is enough to start" aria-label={`New ${kindLabel(sel.key)?.label ?? 'item'}`} style={{ maxWidth: 360 }} />
-              <button className="btn" type="submit">Add {kindLabel(sel.key)?.label ?? 'Item'}</button>
+              <input type="text" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="A name is enough to start" aria-label={`New ${kl(sel.key)?.label ?? 'item'}`} style={{ maxWidth: 360 }} />
+              <button className="btn" type="submit">Add {kl(sel.key)?.label ?? 'Item'}</button>
             </form>)}
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && sel.key !== 'scene_idea' && (
               <div className="bring-row">
-                <button className="btn small" disabled={others.length === 0} aria-describedby={others.length === 0 ? 'bring-none' : undefined} onClick={() => setBringing(true)}>Bring From Another Novel</button>
-                {others.length === 0 && <span id="bring-none" className="small muted"> There is no other novel on your shelf to bring from yet.</span>}
+                <button className="btn small" disabled={others.length === 0} aria-describedby={others.length === 0 ? 'bring-none' : undefined} onClick={() => setBringing(true)}>{V().kind === 'novel' ? 'Bring From Another Novel' : 'Bring From Another Project'}</button>
+                {others.length === 0 && <span id="bring-none" className="small muted"> There is no other {V().kind === 'novel' ? 'novel' : 'project'} on your shelf to bring from yet.</span>}
               </div>
             )}
             {brought && brought.kind === sel.key && (

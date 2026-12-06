@@ -3,7 +3,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { Pages } from './Pages';
 import { V } from './vocab';
-import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, type Teaching } from './pressTeach';
+import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, type Teaching } from './pressTeach';
 
 // Nonfiction and publications: the article card beside a piece, the chapter card beside a nonfiction chapter,
 // the Editorial Calendar, The Back of the Book, and the book proposal. Everything saves when you click away.
@@ -217,7 +217,7 @@ export function CalendarView({ ctx }: { ctx: Ctx }) {
   };
   useEffect(load, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
   const putList = async (key: string, value: unknown) => { try { return await api.put(`/api/projects/${ctx.projectId}/press/${key}`, { value }); } catch (e) { setError((e as Error).message); return null; } };
-  const newIssue = async () => { try { await api.post(`/api/projects/${ctx.projectId}/chapters`, {}); load(); } catch (e) { setError((e as Error).message); } };
+  const newIssue = async () => { try { await api.post(`/api/projects/${ctx.projectId}/new-issue`, {}); load(); } catch (e) { setError((e as Error).message); } };
   if (!cal) return <div className="scroll"><div className="content"><p className="muted">Opening the calendar.</p></div></div>;
   return (
     <div className="scroll"><div className="content press-calendar">
@@ -241,7 +241,7 @@ export function CalendarView({ ctx }: { ctx: Ctx }) {
                   </li>
                 ))}
               </ul>
-              <p className="small faint">{i.words.toLocaleString()} words in this issue.</p>
+              <p className="small faint">{i.words.toLocaleString()}{cal.issueWords ? ` of a usual ${cal.issueWords.toLocaleString()}` : ''} words in this issue.</p>
             </div>
           </li>
         ))}
@@ -250,7 +250,7 @@ export function CalendarView({ ctx }: { ctx: Ctx }) {
 
       <section className="section" aria-label="Departments">
         <h2>Departments</h2>
-        <p className="small muted">The recurring sections your publication carries, such as a column every issue runs. Choose one on each piece's article card.</p>
+        <p className="small muted">The recurring sections your publication carries, such as a column every issue runs. Choose one on each piece's Article Card.</p>
         <DeptEditor value={cal.departments} onSave={async (v) => { const r = await putList('departments', v); if (r) setCal({ ...cal, departments: r }); }} />
       </section>
 
@@ -418,5 +418,69 @@ export function ProposalSection({ ctx }: { ctx: Ctx }) {
         <select value={p.sampleChapterId} onChange={(e) => void save({ sampleChapterId: e.target.value })}><option value="">Not chosen</option>{chapters.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select></label></div>
       <p className="small muted">To send it: Import and Export, then Export, choose The Book Proposal under what to include. It comes out with the sample chapter in full.</p>
     </section>
+  );
+}
+
+// ---------------------------------------------------------------- the media kit, for a publication
+
+/** The Media Kit: what a publication says about itself to new readers, sponsors and partners. It takes the place of
+ *  The Pitch Kit for a publication, because a publication pitches readers and sponsors, not agents. */
+export function MediaKit({ ctx }: { ctx: Ctx }) {
+  const [k, setK] = useState<any>(null);
+  const [m, setM] = useState<any>(null);
+  const [error, setError] = useState('');
+  const url = `/api/projects/${ctx.projectId}/press/mediaKit`;
+  useEffect(() => {
+    api.get(url).then(setK).catch((e) => setError(e.message));
+    api.get(`/api/projects/${ctx.projectId}/press/masthead`).then(setM).catch(() => {});
+  }, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const save = async (patch: any) => { try { setK(await api.put(url, { value: { ...k, ...patch } })); } catch (e) { setError((e as Error).message); } };
+  const F = MEDIA_FIELDS;
+  const email = (m?.delivery ?? []).includes('email');
+  return (
+    <div className="scroll"><div className="content pitch-kit media-kit">
+      <h1>The Media Kit</h1>
+      <p className="lead muted desk-lead">What your publication says about itself: to a new reader deciding whether to sign up, and to a sponsor or partner deciding whether to work with you. You write it here once and keep it current; copy any part of it wherever you need it.</p>
+      {error && <div className="notice error" role="alert">{error}</div>}
+      {m && (m.tagline || m.promise || m.audience) && (
+        <section className="section media-from" aria-label="From Publication Setup">
+          <h2>From Publication Setup</h2>
+          <dl className="book-desk-plan">
+            {m.tagline && <><dt>Tagline</dt><dd>{m.tagline}</dd></>}
+            {m.audience && <><dt>Who It Is For</dt><dd>{m.audience}</dd></>}
+            {m.promise && <><dt>The Promise</dt><dd>{m.promise}</dd></>}
+          </dl>
+          <p className="small muted">Your media kit grows from these. Change them in <button className="btn link small" onClick={() => ctx.go('setup')}>Publication Setup</button>.</p>
+        </section>
+      )}
+      {!k ? <p className="muted">Gathering…</p> : (<>
+        <section className="section" aria-label="For Readers">
+          <h2>For Readers</h2>
+          <Field label={F.pitch!.label} value={k.pitch} area t={F.pitch} onSave={(v) => void save({ pitch: v })} />
+          <Field label={F.about!.label} value={k.about} area t={F.about} onSave={(v) => void save({ about: v })} />
+          <Field label={F.welcome!.label} value={k.welcome} area t={F.welcome} placeholder={email ? 'The email a new subscriber gets first' : 'What a new reader gets first'} onSave={(v) => void save({ welcome: v })} />
+        </section>
+        <section className="section" aria-label="For Sponsors and Partners">
+          <h2>For Sponsors and Partners</h2>
+          <Field label={F.readers!.label} value={k.readers} area t={F.readers} onSave={(v) => void save({ readers: v })} />
+          <div className="field press-field">
+            <span className="press-label">{F.numbers!.label}</span>
+            <div className="row media-numbers">
+              <Field label="Readers" value={k.count} placeholder="Subscribers or copies" onSave={(v) => void save({ count: v })} />
+              {email && <Field label="Open Rate" value={k.openRate} placeholder="For example, 58%" onSave={(v) => void save({ openRate: v })} />}
+              <Field label="Counted On" type="date" value={k.countedOn} onSave={(v) => void save({ countedOn: v })} />
+            </div>
+            <TeachFold t={F.numbers!} />
+          </div>
+          <h3>{F.rates!.label}</h3>
+          <TeachFold t={F.rates!} />
+          <Rows label={F.rates!.label} rows={k.rates} addLabel="Add a Rate" empty="No rates yet. Even one clear price makes saying yes easier."
+            blank={() => ({ id: uid(), what: '', price: '', notes: '' })} onSave={(rows) => void save({ rates: rows })}
+            cols={[{ key: 'what', label: 'What They Get' }, { key: 'price', label: 'Price' }, { key: 'notes', label: 'Notes', kind: 'area' }]} />
+          <Field label={F.partners!.label} value={k.partners} area t={F.partners} onSave={(v) => void save({ partners: v })} />
+          <Field label={F.contact!.label} value={k.contact} t={F.contact} onSave={(v) => void save({ contact: v })} />
+        </section>
+      </>)}
+    </div></div>
   );
 }

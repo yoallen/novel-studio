@@ -1,5 +1,6 @@
 import { ResearchRoom } from './ResearchRoom';
-import { BackOfBookView, CalendarView } from './Press';
+import { PublicationSetup } from './PublicationSetup';
+import { BackOfBookView, CalendarView, MediaKit } from './Press';
 import { setKindFrom, V } from './vocab';
 import { HowToView, ShowMe } from './HowTo';
 import { teachBook } from './spelling';
@@ -36,7 +37,7 @@ import { flushEditor, currentEditor } from './flush';
 
 export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'design' | 'pitch' | 'authorship' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help' | 'howto' | 'research' | 'calendar' | 'backmatter';
 /** A view's name, with the project's own word where the name holds one (Novel Setup, Book Setup, Publication Setup). */
-export const viewName = (v: View) => (v === 'setup' ? `${V().Project} Setup` : VIEW_NAMES[v]);
+export const viewName = (v: View) => (v === 'setup' ? `${V().Project} Setup` : v === 'pitch' && V().kind === 'publication' ? 'The Media Kit' : VIEW_NAMES[v]);
 const VIEW_NAMES: Record<View, string> = {
   home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', design: 'Book Design', pitch: 'The Pitch Kit', authorship: 'The Authorship Record', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help', howto: 'How To', research: 'The Research Room', calendar: 'Editorial Calendar', backmatter: 'The Back of the Book',
 };
@@ -237,7 +238,7 @@ export function App() {
   const pub = V().kind === 'publication';
   const nf = V().kind === 'nonfiction';
   const PRIMARY: View[] = ['home', 'write', ...desk, ...(pub ? ['calendar' as View] : []), 'brain', ...(pub ? [] : ['zoom' as View]), 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
-  const SECONDARY: View[] = [...(pub ? [] : ['grow' as View]), ...(nf ? ['backmatter' as View] : []), 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
+  const SECONDARY: View[] = [...(pub ? [] : ['grow' as View]), ...(nf ? ['backmatter' as View] : []), 'research', 'search', 'history', 'files', ...(pub ? [] : ['design' as View]), 'pitch', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { howto: 'help', setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write', authorship: 'files' };
   const tab = (v: View) => <button key={v} aria-current={view === v || PARENT[view] === v ? 'page' : undefined} onClick={() => (v === 'write' ? void goWrite() : go(v))}>{viewName(v)}{v === 'home' && <span className="home-tag" aria-hidden="true">your {V().project}'s home page</span>}</button>;
@@ -274,10 +275,10 @@ export function App() {
           {view === 'trash' && <TrashView ctx={ctx} />}
           {view === 'files' && <FilesView ctx={ctx} />}
           {view === 'design' && <BookDesign ctx={ctx} />}
-          {view === 'pitch' && <PitchKit ctx={ctx} />}
+          {view === 'pitch' && (V().kind === 'publication' ? <MediaKit ctx={ctx} /> : <PitchKit ctx={ctx} />)}
           {view === 'authorship' && <AuthorshipView ctx={ctx} />}
           {view === 'settings' && <SettingsView ctx={ctx} />}
-          {view === 'setup' && <NovelSetup ctx={ctx} />}
+          {view === 'setup' && (V().kind === 'publication' ? <PublicationSetup ctx={ctx} /> : <NovelSetup ctx={ctx} />)}
           {view === 'drafts' && <DraftsView ctx={ctx} />}
           {view === 'methods' && <MethodsView ctx={ctx} />}
           {view === 'help' && <Help key={helpNonce} anchor={helpAt} jobs />}

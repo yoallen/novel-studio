@@ -1,6 +1,7 @@
 // Many books at once, each at its own stage (R-B-088): the stage of a whole book, completed drafts kept whole
 // so any scene can be compared across drafts, and one view across every book on her shelf.
 
+import { kindOf } from '../kinds.js';
 import { Store, Row, ValidationError, NotFoundError, ConflictError, nowIso, newId } from './store.js';
 import { Brain } from './brain.js';
 import { Manuscript } from './manuscript.js';
@@ -150,7 +151,7 @@ export class Books {
       draft: { name: draft.name as string, number: draft.number as number }, words, targetWords: st.targetWords,
       lastWorked: last.t ?? (p.updated_at as string), next: next.text, nextSceneId: next.sceneId ?? null,
       genres: (setup.genres ?? []).filter((g) => g.role === 'primary').map((g) => g.name),
-      openQuestions, wordsThisWeek: week.netWords,
+      openQuestions, wordsThisWeek: week.netWords, kind: kindOf(p.profile as Record<string, unknown>),
     };
   }
 

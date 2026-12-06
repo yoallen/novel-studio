@@ -11,6 +11,11 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
     title: 'December 2026',
     items: [
+      'Publication Setup: a kit for a newsletter, magazine, newspaper or blog, with how often it comes out, how it reaches readers, its promise, its masthead and its usual lengths.',
+      'Book Setup for a nonfiction book: a kit for memoir, narrative nonfiction, how-to, devotional, biography or essays, and who the book is for, what they take away, why you, and what it leaves out.',
+      'Where Was I? for a publication: The Next Issue, with its lineup, its status and date, and what it needs before it goes out. For a nonfiction book: The Book at a Glance.',
+      'The Media Kit, for a publication: your pitch, About page, welcome note, readers, numbers and rates. And Fact-Check in the Editor\'s Desk, across every issue not yet sent.',
+      'Every screen in a publication or a nonfiction book now uses its own words: issues and pieces, chapters and sections, and Remind Me questions of its own.',
       'Read It Back has a second way to read, As a Book: your chapter as two pages side by side, turned like a book, with the same page numbers as the Writing Room.',
       'Start a New Page Here: a page break inside a chapter, with Ctrl+Enter or a right-click. Every export keeps it.',
       'Drag a scene in the Binder to move it, within a chapter or into another.',

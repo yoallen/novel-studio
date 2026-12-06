@@ -67,7 +67,7 @@ function ImportPanel({ ctx, onOpenDocument }: { ctx: Ctx; onOpenDocument: (sourc
   return (
     <>
       <h1>Bring Something In</h1>
-      <p className="muted">Nothing goes into your novel until you have looked it over. Your words come in exactly as written, and every planning passage keeps a link back to the page it came from.</p>
+      <p className="muted">Nothing goes into your {V().project} until you have looked it over. Your words come in exactly as written, and every planning passage keeps a link back to the page it came from.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       <section className="section">
         <div role="radiogroup" aria-label="What Is It" className="cols" style={{ gap: '0.75rem 1.5rem' }}>
@@ -146,7 +146,7 @@ function ImportReview({ ctx, id, onBack }: { ctx: Ctx; id: string; onBack: () =>
       {r.kind === 'sheet' && <SheetReview plan={r.plan} edit={edit} />}
       {r.kind === 'roundtrip' && <RoundtripReview ctx={ctx} r={r} edit={edit} />}
       <div className="row" style={{ position: 'sticky', bottom: 0, background: 'var(--page)', padding: '0.75rem 0', borderTop: '1px solid var(--line)', marginTop: '1rem' }}>
-        <button className="btn write" onClick={() => void apply()} disabled={r.status !== 'pending'}>{r.kind === 'manuscript' ? 'Add These Chapters to My Novel' : r.kind === 'sheet' ? (r.plan.asMethod ? 'Make It My Beat Sheet' : 'Use This Sheet') : r.kind === 'roundtrip' ? 'Make My Decisions' : 'Add the Checked Passages'}</button>
+        <button className="btn write" onClick={() => void apply()} disabled={r.status !== 'pending'}>{r.kind === 'manuscript' ? `Add These ${V().Chapters} to My ${V().Project}` : r.kind === 'sheet' ? (r.plan.asMethod ? 'Make It My Beat Sheet' : 'Use This Sheet') : r.kind === 'roundtrip' ? 'Make My Decisions' : 'Add the Checked Passages'}</button>
         <span className="small muted">One step. You can undo it from the Story Trail.</span>
         <span className="grow" />
         <button className="btn link small" onClick={() => void discard()}>Don't Import This</button>
@@ -200,7 +200,7 @@ function ManuscriptReview({ ctx, plan, edit }: { ctx: Ctx; plan: any; edit: (e: 
   return (
     <>
       <p className="muted">Here is how the file reads: {plan.chapters.length} chapter{plan.chapters.length === 1 ? '' : 's'}, {plan.totalWords.toLocaleString()} words. Rename, join or leave out anything before it goes in. The words themselves are never changed.</p>
-      {have && <p className="notice small" role="note">{have.length === 0 ? 'These become the first chapters of your novel.' : `They go in after your last chapter${last ? ` ("${last.title}")` : ''}, so the first one becomes chapter ${have.length + 1}. Your ${have.length === 1 ? 'chapter stays' : `${have.length} chapters stay`} just as ${have.length === 1 ? 'it is' : 'they are'}. You can move chapters later in the Writing Room.`}</p>}
+      {have && <p className="notice small" role="note">{have.length === 0 ? `These become the first ${V().chapters} of your ${V().project}.` : `They go in after your last chapter${last ? ` ("${last.title}")` : ''}, so the first one becomes chapter ${have.length + 1}. Your ${have.length === 1 ? 'chapter stays' : `${have.length} chapters stay`} just as ${have.length === 1 ? 'it is' : 'they are'}. You can move chapters later in the Writing Room.`}</p>}
       {plan.findings.map((f: string) => <div key={f} className="notice small">{f}</div>)}
       <ol style={{ listStyle: 'none', padding: 0 }}>
         {plan.chapters.map((c: any, ci: number) => (
@@ -453,6 +453,15 @@ function VersionLine({ name, makeNew, setMakeNew }: { name: any; makeNew: boolea
 function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [presets, setPresets] = useState<any[]>([]);
   const [outline, setOutline] = useState<any[]>([]);
+  // A publication opens on the format it is delivered in: email for a newsletter, Markdown for the web.
+  const prefFormat = useRef<string | null>(null);
+  useEffect(() => {
+    if (V().kind !== 'publication') return;
+    api.get(`/api/projects/${ctx.projectId}/press/masthead`).then((m: any) => {
+      const f = m.delivery.includes('email') ? 'email' : m.delivery.length === 1 && m.delivery[0] === 'web' ? 'md' : null;
+      if (f) { prefFormat.current = f; setReq((r: any) => ({ ...r, format: f })); }
+    }).catch(() => {});
+  }, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [req, setReq] = useState<any>({ format: 'docx', manuscript: true, chapterIds: null, sections: [], includePrivate: false, includeExamples: true, chapterHeading: 'number_title', options: { sceneBreak: '* * *', titlePage: true, manuscriptFormat: false, sceneTitles: V().kind === 'publication', chapterOnNewPage: true } });
   const [preset, setPreset] = useState('working');
   // Once she changes anything, the preset arriving late never overwrites her choice.
@@ -474,7 +483,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
   useEffect(loadSheetName, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // The preset shown as chosen is applied at the start, so its choices match what is ticked.
-    api.get(`/api/projects/${ctx.projectId}/export/presets`).then((ps: any[]) => { setPresets(ps); const w = ps.find((p) => p.key === 'working'); if (w && !touched.current) setReq((r: any) => ({ ...r, chapterIds: null, includePrivate: false, includeExamples: true, ...w.request, options: { ...r.options, ...(w.request.options ?? {}) } })); }).catch(() => {});
+    api.get(`/api/projects/${ctx.projectId}/export/presets`).then((ps: any[]) => { setPresets(ps); const w = ps.find((p) => p.key === 'working'); if (w && !touched.current) setReq((r: any) => { const pub = V().kind === 'publication'; const next = { ...r, chapterIds: null, includePrivate: false, includeExamples: true, ...w.request, options: { ...r.options, ...(w.request.options ?? {}), ...(pub ? { sceneTitles: true } : {}) } }; return pub && prefFormat.current ? { ...next, format: prefFormat.current } : next; }); }).catch(() => {});
     api.get(`/api/projects/${ctx.projectId}/outline`).then((o) => setOutline(o.chapters ?? [])).catch(() => {});
     api.get(`/api/projects/${ctx.projectId}/landmarks`).then((l) => { setProfiles(l.profiles ?? []); if (l.profiles?.[0]) setProfile(l.profiles[0].key); }).catch(() => {});
     api.get(`/api/projects/${ctx.projectId}/drafts`).then((d: any[]) => setKept(d.filter((x) => x.completed_at))).catch(() => {});
@@ -512,11 +521,11 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <h1>Send Something Out</h1>
-      <p className="muted">Exporting never changes your novel. Each file is read back after it is made and checked against your chapters, word for word.</p>
-      <p className="muted small">For the book itself, designed to print or to sell as an e-book, use <button className="btn link small" onClick={() => ctx.go('design')}>Book Design</button>.</p>
+      <p className="muted">Exporting never changes your {V().project}. Each file is read back after it is made and checked against your {V().chapters}, word for word.</p>
+      {V().kind !== 'publication' && <p className="muted small">For the book itself, designed to print or to sell as an e-book, use <button className="btn link small" onClick={() => ctx.go('design')}>Book Design</button>.</p>}
       {error && <div className="notice error" role="alert">{error}</div>}
       <Pages storeKey={`export:${ctx.projectId}`} label="Send Something Out" pages={[
-        { title: 'Your Book and Records', filled: true, content: (<>
+        { title: V().kind === 'publication' ? 'Your Issues and Records' : 'Your Book and Records', filled: true, content: (<>
       <section className="section">
         <h2>Start From</h2>
         <div className="cols" style={{ gap: '0.5rem 1.5rem' }} role="radiogroup" aria-label="Export Presets">
@@ -531,11 +540,11 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
       <div className="cols export-cols">
         <section>
           <h2>What Goes In</h2>
-          <label className="row"><input type="checkbox" checked={req.manuscript} onChange={(e) => set({ manuscript: e.target.checked })} />The Manuscript</label>
+          <label className="row"><input type="checkbox" checked={req.manuscript} onChange={(e) => set({ manuscript: e.target.checked })} />{V().kind === 'publication' ? 'The Issues' : 'The Manuscript'}</label>
           {req.manuscript && kept.length > 0 && (
             <label className="row small" style={{ paddingLeft: '1.6rem' }}>Which Draft
               <select aria-label="Which Draft" value={req.draftId ?? ''} onChange={(e) => set({ draftId: e.target.value || null, chapterIds: null })} style={{ width: 'auto' }}>
-                <option value="">The Book as It Is Now</option>
+                <option value="">The {V().kind === 'publication' ? 'Issues' : 'Book'} as It Is Now</option>
                 {kept.map((d) => <option key={d.id} value={d.id}>{d.name}, as kept</option>)}
               </select>
             </label>
@@ -543,12 +552,12 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           {req.manuscript && !req.draftId && outline.length > 0 && (
             <div style={{ paddingLeft: '1.6rem', maxHeight: 220, overflow: 'auto' }}>
               <div role="radiogroup" aria-label="Which Chapters" className="row small">
-                <label className="row"><input type="radio" name="which-chapters" checked={!req.chapterIds} onChange={() => set({ chapterIds: null })} />Every Chapter</label>
-                <label className="row"><input type="radio" name="which-chapters" checked={!!req.chapterIds} onChange={() => set({ chapterIds: outline.map((c) => c.id) })} />Only the Chapters I Pick</label>
+                <label className="row"><input type="radio" name="which-chapters" checked={!req.chapterIds} onChange={() => set({ chapterIds: null })} />Every {V().Chapter}</label>
+                <label className="row"><input type="radio" name="which-chapters" checked={!!req.chapterIds} onChange={() => set({ chapterIds: outline.map((c) => c.id) })} />Only the {V().Chapters} I Pick</label>
               </div>
               {req.chapterIds && (
                 <fieldset className="chapter-pick" aria-label="Chapters to Include">
-                  <legend className="small muted">Untick any chapter to leave it out.</legend>
+                  <legend className="small muted">Untick any {V().chapter} to leave it out.</legend>
                   {outline.map((c) => (
                     <label key={c.id} className="row small"><input type="checkbox" checked={chosen.has(c.id)} onChange={(e) => { const s = new Set(chosen); if (e.target.checked) s.add(c.id); else s.delete(c.id); set({ chapterIds: outline.map((x) => x.id).filter((x) => s.has(x)) }); }} />{c.number}. {c.title}</label>
                   ))}
@@ -574,15 +583,15 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
               <option value="number_title">Number and Title: {V().Chapter} {sampleN}: {sampleT}</option><option value="number">Number Only: {V().Chapter} {sampleN}</option><option value="title">Title Only: {sampleT}</option>
             </select><small id="heading-hint" className="muted">How each {V().chapter} starts in the file. One with no title of its own just says {V().Chapter} {sampleN}.</small></label>
           )}
-          {req.manuscript && <label className="field"><span>Between Scenes</span><input type="text" value={req.options.sceneBreak} maxLength={20} onChange={(e) => setOpt({ sceneBreak: e.target.value || '* * *' })} style={{ maxWidth: 120 }} /></label>}
+          {req.manuscript && <label className="field"><span>Between {V().Scenes}</span><input type="text" value={req.options.sceneBreak} maxLength={20} onChange={(e) => setOpt({ sceneBreak: e.target.value || '* * *' })} style={{ maxWidth: 120 }} /></label>}
           {!isText && <label className="row small"><input type="checkbox" checked={req.options.titlePage} onChange={(e) => setOpt({ titlePage: e.target.checked })} />Title Page</label>}
-          {['docx', 'rtf', 'odt', 'pdf'].includes(req.format) && <label className="row small"><input type="checkbox" checked={req.options.manuscriptFormat} onChange={(e) => setOpt({ manuscriptFormat: e.target.checked })} />Manuscript format (double-spaced, 12 point, name and title in the header)</label>}
+          {V().kind !== 'publication' && ['docx', 'rtf', 'odt', 'pdf'].includes(req.format) && <label className="row small"><input type="checkbox" checked={req.options.manuscriptFormat} onChange={(e) => setOpt({ manuscriptFormat: e.target.checked })} />Manuscript format (double-spaced, 12 point, name and title in the header)</label>}
           {req.manuscript && <label className="row small"><input type="checkbox" checked={req.options.sceneTitles} onChange={(e) => setOpt({ sceneTitles: e.target.checked })} />Show {V().Scene} Titles</label>}
         </section>
       </div>
       {preview && (
         <section className="section" aria-label="Before You Export">
-          <p className="small">{preview.chapters.length ? `${preview.chapters.length} chapter${preview.chapters.length === 1 ? '' : 's'}` : ''}{preview.chapters.length && preview.sections.length ? ' and ' : ''}{preview.sections.length ? preview.sections.join(', ') : ''}, as {preview.label}.</p>
+          <p className="small">{preview.chapters.length ? `${preview.chapters.length} ${preview.chapters.length === 1 ? V().chapter : V().chapters}` : ''}{preview.chapters.length && preview.sections.length ? ' and ' : ''}{preview.sections.length ? preview.sections.join(', ') : ''}, as {preview.label}.</p>
           {preview.losses.map((l: string) => <div key={l} className="notice small">{l}</div>)}
         </section>
       )}
@@ -600,9 +609,9 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
         </div>
       )}
         </>) },
-        { title: 'Your Plotting Sheet', filled: true, content: (<>
+        { title: 'Your Plotting Sheet', filled: true, hidden: V().kind === 'publication', content: (<>
       <section className="section">
-        <p className="small muted">A beat sheet spreadsheet, filled in with this novel's length, both page densities, and what is planned at each beat.</p>
+        <p className="small muted">A beat sheet spreadsheet, filled in with this {V().project}'s length, both page densities, and what is planned at each beat.</p>
         <div className="row">
           <select value={profile} onChange={(e) => setProfile(e.target.value)} aria-label="Placement" style={{ width: 'auto' }}>{profiles.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
           <button className="btn" onClick={() => void sheet()}>Export the Sheet (.xlsx)</button>

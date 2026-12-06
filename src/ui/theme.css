@@ -2003,3 +2003,24 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .proposal-chapters { padding-left: 1.2rem; }
 .proposal-chapters li { margin-bottom: 0.6rem; }
 @media (max-width: 900px) { .cal-issue { grid-template-columns: 1fr; } }
+/* Where Was I? for a publication and a nonfiction book: the next issue, and the book at a glance, on a sheet. */
+.issue-desk, .book-desk { background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.25rem 1.5rem 1.4rem; margin: 0 0 2rem; }
+.issue-desk h3, .book-desk h3 { margin: 0 0 0.6rem; }
+.issue-desk-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin: 0 0 0.75rem; }
+.issue-desk-name { font-family: var(--book); font-size: 1.375rem; color: var(--ink); }
+.issue-desk-when { font-family: var(--book); font-style: italic; color: var(--struct); }
+.issue-desk-sub { font-family: var(--book); font-weight: 700; font-size: 1rem; color: var(--ink); margin: 1.1rem 0 0.35rem; }
+.issue-desk-needs, .issue-desk-after { margin: 0.2rem 0 0.9rem; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
+.issue-desk-email { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 1rem; margin: 0 0 0.5rem; }
+.issue-desk-email dt, .book-desk-plan dt { color: var(--muted); }
+.issue-desk-email dd, .book-desk-plan dd { margin: 0; }
+.book-desk-plan { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.25rem; margin: 0 0 0.75rem; max-width: 65ch; }
+.book-desk-plan dd { font-family: var(--book); }
+.book-desk-chapters { margin: 0.3rem 0 1rem; padding-left: 1.3rem; display: grid; gap: 0.6rem; }
+.book-desk-chapters .btn.link { padding: 0; }
+.book-desk-chapters div { font-family: var(--book); margin-top: 0.1rem; }
+.media-kit .media-numbers { gap: 0.5rem 1.25rem; align-items: flex-end; }
+.media-kit .media-numbers .field { flex: 1 1 10rem; margin: 0; }
+.press-label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.book-kind { font-size: 0.75rem; }
+@media (max-width: 640px) { .issue-desk-email, .book-desk-plan { grid-template-columns: 1fr; } }

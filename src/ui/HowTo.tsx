@@ -2,7 +2,7 @@ import { V } from './vocab';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Ctx, View } from './App';
-import { LESSONS, ROOM_NAMES, lessonsFor, type Room, type Lesson } from './lessons';
+import { LESSONS, ROOM_NAMES, lessonsFor, inWords, type Room, type Lesson } from './lessons';
 
 // Common Things You Can Do Here: one quiet line in each room that folds open into jobs in a writer's words.
 // A job opens the How To view, apart from the room so the room stays uncluttered. Show Me in the Room goes back,
@@ -40,6 +40,16 @@ const WELCOME: Record<Room, { title: string; line: string; first: string[] }> = 
   brain: { title: 'Welcome to the Story Brain', line: 'Everything your story knows: its people, places, things and storylines, and every decision, in ink when it is decided and in pencil while you think.', first: ['add-character', 'nickname', 'picture'] },
   zoom: { title: 'Welcome to Narrative Zoom', line: 'Your plan, from the whole book down to a single beat. Choose a method, more than one, or none, and the board fills in from your choice.', first: ['braid'] },
 };
+/** The welcome in the words of the project: a publication's Where Was I? is about its next issue. */
+function welcomeFor(room: Room) {
+  const k = V().kind;
+  if (room === 'home' && k === 'publication') return { title: WELCOME.home.title, line: 'Where each writing day starts: the one piece that comes next, what the next issue still needs before it goes out, and what is running late.', first: ['pick-up', 'next-issue', 'calendar'] };
+  if (room === 'home' && k === 'nonfiction') return { title: WELCOME.home.title, line: 'Where each writing day starts: the one step that comes next, what each chapter promises the reader, and what the back of the book still needs.', first: ['pick-up', 'mosaic-book', 'proposal'] };
+  if (room === 'write' && k !== 'novel') return { ...WELCOME.write, line: `Your pages, a ${V().scene} at a time. The Binder on the left holds your ${V().chapters} and ${V().scenes}; the tools above the page open beside it, and the page always stays in front.`, first: k === 'publication' ? ['new-chapter', 'article-card', 'fact-check'] : ['new-chapter', 'chapter-card', 'hear-it'] };
+  if (room === 'brain' && k === 'publication') return { title: 'Welcome to the Story Brain', line: 'Everything your publication keeps: the people, places and events you write about, your research, and every decision, in ink when it is decided and in pencil while you think.', first: ['add-person', 'style-rule', 'picture'] };
+  if (room === 'brain' && k === 'nonfiction') return { ...WELCOME.brain, line: 'Everything your book knows: its people, places, events and research, and every decision, in ink when the record shows it and in pencil while you are still finding out.' };
+  return WELCOME[room];
+}
 const seenKey = (room: Room) => `ns-welcome-${room}`;
 function forget(room: Room) { try { localStorage.removeItem(seenKey(room)); } catch { /* fine */ } }
 const inFocus = () => !!document.querySelector('[data-focus]');
@@ -63,8 +73,9 @@ function Welcome({ ctx, room, open }: { ctx: Ctx; room: Room; open: (l: Lesson) 
     } catch { /* fine */ }
   }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!show) return null;
-  const w = WELCOME[room];
-  const jobs = (show === 'welcome' ? w.first : lessonsFor(room, V().kind).map((l) => l.key)).map((k) => LESSONS.find((l) => l.key === k)).filter((l): l is Lesson => !!l).slice(0, 3);
+  const w = welcomeFor(room);
+  const fits = lessonsFor(room, V().kind);
+  const jobs = (show === 'welcome' ? w.first.map((k) => fits.find((l) => l.key === k)).filter((l): l is Lesson => !!l) : fits).slice(0, 3);
   const close = () => setShow(null);
   return createPortal(
     <aside className="welcome-note" aria-label={show === 'welcome' ? w.title : 'Looking for This?'}>
@@ -84,7 +95,7 @@ function Welcome({ ctx, room, open }: { ctx: Ctx; room: Room; open: (l: Lesson) 
 
 export function HowToView({ ctx }: { ctx: Ctx }) {
   const [key, setKey] = useState(() => { try { return sessionStorage.getItem(KEY) ?? LESSONS[0]!.key; } catch { return LESSONS[0]!.key; } });
-  const l = LESSONS.find((x) => x.key === key) ?? LESSONS[0]!;
+  const l = inWords(LESSONS.find((x) => x.key === key) ?? LESSONS[0]!, V().kind);
   const pick = (k: string) => { setKey(k); try { sessionStorage.setItem(KEY, k); } catch { /* fine */ } };
   const back = () => ctx.go(l.room as View);
   const showMe = () => { try { sessionStorage.setItem(SHOW, l.showMe ?? ''); } catch { /* fine */ } ctx.go(l.room as View); };
@@ -93,7 +104,7 @@ export function HowToView({ ctx }: { ctx: Ctx }) {
       <button className="btn link small" onClick={back}>Back to {ROOM_NAMES[l.room]}</button>
       <div className="howto-grid">
         <nav className="howto-list" aria-label="Common Things You Can Do">
-          {(Object.keys(ROOM_NAMES) as Room[]).map((r) => (
+          {(Object.keys(ROOM_NAMES) as Room[]).filter((r) => lessonsFor(r, V().kind).length > 0 && !(r === 'zoom' && V().kind === 'publication')).map((r) => (
             <div key={r}>
               <p className="howto-room">{ROOM_NAMES[r]}</p>
               <ul>{lessonsFor(r, V().kind).map((x) => <li key={x.key}><button className="btn link small" aria-current={x.key === l.key ? 'page' : undefined} onClick={() => pick(x.key)}>{x.job}</button></li>)}</ul>

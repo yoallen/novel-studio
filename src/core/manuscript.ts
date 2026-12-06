@@ -85,7 +85,7 @@ export class Manuscript {
     const p = this.store.get('projects', projectId);
     if (!p || p.deleted_at) throw new NotFoundError('novel');
     const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM chapters WHERE project_id=? AND deleted_at IS NULL').get(projectId) as { n: number }).n;
-    const t = (title ?? '').trim() || `${this.words(projectId).Chapter} ${count + 1}`;
+    const t = (title ?? '').trim() || this.defaultChapterName(projectId, count + 1);
     const position = this.chapterPositionAfter(projectId, after);
     const reason = after && !(title ?? '').trim() ? `New chapter after ${this.projectOf('chapters', after).title as string}` : `Add ${t}`;
     return this.store.batch({ projectId, actor, reason }, (w) => {
@@ -138,7 +138,7 @@ export class Manuscript {
     const hasBefore = bText.trim().length > 0, hasAfter = aText.trim().length > 0;
     return this.store.batch({ projectId, actor, reason: `Split ${c.title as string} at "${s.title as string}"` }, (w) => {
       const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM chapters WHERE project_id=? AND deleted_at IS NULL').get(projectId) as { n: number }).n;
-      const nc = w.insert('chapters', { project_id: projectId, title: `${this.words(projectId).Chapter} ${count + 1}`, position: this.chapterPositionAfter(projectId, c.id as string) });
+      const nc = w.insert('chapters', { project_id: projectId, title: this.defaultChapterName(projectId, count + 1), position: this.chapterPositionAfter(projectId, c.id as string) });
       const moving: string[] = [];
       let open: string;
       if (!hasBefore) {
@@ -227,6 +227,19 @@ export class Manuscript {
     const existing = (this.store.db.prepare('SELECT id FROM chapters WHERE project_id=? AND deleted_at IS NULL').all(projectId) as Row[]).map((r) => r.id as string);
     if (existing.length !== orderedIds.length || !existing.every((id) => orderedIds.includes(id))) throw new ValidationError('The new order must include every chapter exactly once.');
     this.store.batch({ projectId, actor, reason: 'Reorder chapters' }, (w) => orderedIds.forEach((id, i) => w.update('chapters', id, { position: i + 1 })));
+  }
+
+  /** A new chapter's name: Chapter 3, Issue 3, or for a publication that numbers by volume, Vol. 2, No. 3. */
+  private defaultChapterName(projectId: string, n: number) {
+    const w = this.words(projectId);
+    if (w.kind === 'publication') {
+      try {
+        const r = this.store.db.prepare("SELECT data_json FROM press WHERE project_id=? AND unit_id IS NULL AND list_key='masthead' AND deleted_at IS NULL").get(projectId) as { data_json: string } | undefined;
+        const m = r ? JSON.parse(r.data_json) as { naming?: string; volume?: number } : null;
+        if (m?.naming === 'volume') return `Vol. ${m.volume ?? 1}, No. ${n}`;
+      } catch { /* the usual name */ }
+    }
+    return `${w.Chapter} ${n}`;
   }
 
   /** The words for this project's units: chapter and scene, chapter and section, or issue and piece. */

@@ -6,6 +6,7 @@ import type { Ctx } from './App';
 import { doorClosed } from '../core/goals';
 import { Recap } from './Ink';
 import { PushLine } from './PushTrack';
+import { V } from './vocab';
 
 // Drafting progress on Where was I?: the shape of the book, drawn in one pen line. Ink for what she
 // has written, pencil for what is ahead, a tick where each day ended, a wingback chair for a rest day
@@ -75,7 +76,9 @@ export function DraftingProgress({ ctx }: { ctx: Ctx }) {
           <div><dt>Against the Plan</dt><dd>{r.behind > 0 ? <>{n(r.behind)} behind<span className="muted">, spread over the days ahead</span></> : <>{n(-r.behind)} ahead</>}</dd></div>
         ) : null}
         {r.status !== 'ahead' && <div><dt>Days in a Row</dt><dd>{r.streak === 0 ? <span className="muted">Starts with your next words</span> : n(r.streak)}</dd></div>}
-        {!r.push && <div><dt>The Whole Book</dt><dd>{n(r.bookWords)}{r.targetWords ? <span className="muted"> of {n(r.targetWords)}</span> : null} words</dd></div>}
+        {!r.push && (V().kind === 'publication'
+          ? <div><dt>Every Issue So Far</dt><dd>{n(r.bookWords)} words</dd></div>
+          : <div><dt>The Whole Book</dt><dd>{n(r.bookWords)}{r.targetWords ? <span className="muted"> of {n(r.targetWords)}</span> : null} words</dd></div>)}
       </dl>
 
       {r.push?.words && r.status !== 'ended' && !r.paused ? <SetDays ctx={ctx} r={r} onChanged={() => void load()} /> : null}
@@ -147,7 +150,8 @@ export function BookMap({ ctx }: { ctx: Ctx }) {
     void loadDrafts();
     api.get(`/api/projects/${ctx.projectId}/mosaic${tz ? `?tz=${encodeURIComponent(tz)}` : ''}`).then((m: any) => setGrew(m.grewToday ?? null)).catch(() => setGrew(null));
   }, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
-  const title = ctx.project?.title || 'your novel';
+  const title = ctx.project?.title || `your ${V().project}`;
+  const pub = V().kind === 'publication';
   const current = drafts.find((d) => !d.completed_at);
   const finished = drafts.filter((d) => d.completed_at).sort((a, b) => String(b.completed_at).localeCompare(String(a.completed_at)))[0];
   const daysSince = finished ? (Date.now() - Date.parse(finished.completed_at)) / 86_400_000 : Infinity;
@@ -168,17 +172,17 @@ export function BookMap({ ctx }: { ctx: Ctx }) {
       <div className="map-foot">
         {grew !== undefined && (
           <p className="mosaic-line">
-            {grew ? <>Your mosaic grew by {n(grew.count)} piece{grew.count === 1 ? '' : 's'} today. </> : <>Every decision you make takes its place in your mosaic. </>}
-            <button className="btn link" onClick={() => ctx.go('mosaic')}>See Your Story Taking Shape</button>
+            {grew ? <>Your mosaic grew by {n(grew.count)} piece{grew.count === 1 ? '' : 's'} today. </> : pub ? <>Every piece you write and every issue you send takes its place in your mosaic. </> : <>Every decision you make takes its place in your mosaic. </>}
+            <button className="btn link" onClick={() => ctx.go('mosaic')}>{V().kind === 'novel' ? 'See Your Story Taking Shape' : `See Your ${V().Project} Taking Shape`}</button>
           </p>
         )}
-        {current && !confirming && !(finished && daysSince < 7) && (
-          <button className="btn link small" title="Only when it's true: you have written the last scene, and this draft of the novel is complete." onClick={() => setConfirming(true)}>I Finished This Draft</button>
+        {!pub && current && !confirming && !(finished && daysSince < 7) && (
+          <button className="btn link small" title={`Only when it's true: you have written the last ${V().scene}, and this draft of the ${V().project} is complete.`} onClick={() => setConfirming(true)}>I Finished This Draft</button>
         )}
       </div>
       {confirming && current && (
         <div className="finish-confirm" role="group" aria-label="Finish This Draft">
-          <p className="small" style={{ margin: '0 0 0.5rem' }}>Mark the {String(current.name).toLowerCase()} of <em>{title}</em> finished? Click yes only if it's true: you have written the last scene, and this draft of the novel is now complete. Every page is kept exactly as it stands, the next draft begins, and nothing in your manuscript changes. If you change your mind, you can reopen it from <button className="btn link small" onClick={() => ctx.go('drafts')}>Drafts</button>.</p>
+          <p className="small" style={{ margin: '0 0 0.5rem' }}>Mark the {String(current.name).toLowerCase()} of <em>{title}</em> finished? Click yes only if it's true: you have written the last {V().scene}, and this draft of the {V().project} is now complete. Every page is kept exactly as it stands, the next draft begins, and nothing in your manuscript changes. If you change your mind, you can reopen it from <button className="btn link small" onClick={() => ctx.go('drafts')}>Drafts</button>.</p>
           <div className="row small">
             <button className="btn small write" onClick={() => void finish()}>Yes, I'm Finished With This Draft</button>
             <button className="btn link small" onClick={() => setConfirming(false)}>Not Yet</button>

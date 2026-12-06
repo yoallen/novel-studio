@@ -2,6 +2,8 @@
 
 **Where Was I?** is the home page of every novel. This chapter takes the page from top to bottom, then page by page through its four numbered pages, in the order the sections appear on screen, and ends with a two-minute routine for starting a writing day and a table of things that look wrong but aren't. Read it after your first hour, then come back to the routine whenever a writing day is hard to start.
 
+A publication's home page and a nonfiction book's are built the same way and differ where their work differs: a publication's is about its next issue, and a nonfiction book's adds what each chapter promises the reader. Both are taught in [Where Was I? for a Publication](#where-was-i-for-a-publication) and [Where Was I? for a Nonfiction Book](#where-was-i-for-a-nonfiction-book).
+
 ## Where Was I? What the Page Is For
 
 **What it is.** Where Was I? is the first view in Views on the right, with *your novel's home page* in small type under its name. Story Canon opens a novel on this page every time you come back to it. Its job is to answer one question before you have finished your coffee: *what do I do next?*
@@ -261,7 +263,7 @@ The list shows the first eight notes. If there are more, a link **Show all** (wi
 2. Type the answer. Typing replaces the selected note, brackets and all.
 3. The note leaves the list as soon as its brackets leave the page.
 
-When the list is empty, it says *Nothing waiting.* and reminds you how to leave a note: type it inside double brackets, or press **Ctrl+Shift+L** while you write. Notes are never counted as story words. The full teaching is in [The Writing Room](#the-writing-room).
+When the list is empty, it says *Nothing waiting.* and reminds you how to leave a note: type it inside double brackets, or press **Ctrl+Shift+L** while you write. Notes are never counted in your word count. The full teaching is in [The Writing Room](#the-writing-room).
 
 **Example.** The storm scene is moving fast, and the writer can't remember how many steps the lighthouse has. She types `[[how many steps?]]` and keeps going. A week later, on a slow morning, Left for Later shows that note with *Chapter 4, The storm* and the words just before it. She clicks it, types *one hundred and twelve*, and the note is gone from the list.
 

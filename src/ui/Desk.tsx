@@ -115,7 +115,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     const was = sceneInfo(prev), now = sceneInfo(sceneId);
     // The scene she left is saved as the page closes; give that a moment before reading it.
     const t = window.setTimeout(() => {
-      if (when === 'scene') api.get(`/api/projects/${ctx.projectId}/found?scene=${prev}`).then((r: FoundReport) => show(r, `Found in ${was?.title ?? 'the scene you left'}, as you finished it.`, { scene: prev })).catch(() => {});
+      if (when === 'scene') api.get(`/api/projects/${ctx.projectId}/found?scene=${prev}`).then((r: FoundReport) => show(r, `Found in ${was?.title ?? `the ${V().scene} you left`}, as you finished it.`, { scene: prev })).catch(() => {});
       else if (was && now && was.chapterId !== now.chapterId) api.get(`/api/projects/${ctx.projectId}/found?chapter=${was.chapterId}`).then((r: FoundReport) => show({ names: r.names, scene: null }, `Found in Chapter ${was.chapterNo}, as you finished it.`, { chapter: was.chapterId })).catch(() => {});
     }, 1200);
     return () => window.clearTimeout(t);
@@ -140,7 +140,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     const title = outline?.chapters?.flatMap((c: any) => c.scenes).find((x: any) => x.id === sceneId)?.title ?? '';
     // The conversation is about this scene: its card is chosen in "Focus on", so the Sounding Board reads its plan too.
     const card = await api.post(`/api/scenes/${sceneId}/card`, {}).catch(() => null);
-    await askAbout(ctx, { title: `About the scene ${title}`.trim(), sceneId, elementId: card?.id ?? null });
+    await askAbout(ctx, { title: `About the ${V().scene} ${title}`.trim(), sceneId, elementId: card?.id ?? null });
   }
 
   const ladder: any[] = ctx.settings.sceneLadder;

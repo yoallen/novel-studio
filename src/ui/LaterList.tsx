@@ -24,7 +24,7 @@ export function LaterList({ ctx, sceneId, limit }: { ctx: Ctx; sceneId?: string;
     <section className={sceneId ? 'section' : undefined} aria-label="Left for Later" style={sceneId ? undefined : { marginBottom: '2rem' }}>
       <h3>Left for Later{mine.length ? ` (${mine.length})` : ''}</h3>
       {!mine.length ? (
-        <p className="small muted">Nothing waiting. While you write, type a note inside double brackets, [[like this]], or press Ctrl+Shift+L, and keep going. It lands here, and it is not counted as story words.</p>
+        <p className="small muted">Nothing waiting. While you write, type a note inside double brackets, [[like this]], or press Ctrl+Shift+L, and keep going. It lands here, and it is not counted in your word count.</p>
       ) : (
         <>
           <ul className="later-list">

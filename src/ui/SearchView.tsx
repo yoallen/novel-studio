@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { HAS_CONVERSATIONS } from '../edition';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
@@ -52,8 +53,8 @@ export function SearchView({ ctx }: { ctx: Ctx }) {
   return (
     <div className="scroll"><div className="content">
       <h1>Search</h1>
-      <input ref={ref} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A name, a phrase, a line you remember" aria-label="Search This Novel" />
-      <p className="small faint" style={{ marginTop: '0.4rem' }}>{HAS_CONVERSATIONS ? 'Searches everything inside this novel: your pages, records, the conversations and documents you brought in. Chats that live only in Claude or ChatGPT are not here until you bring them in from Conversations.' : 'Searches everything inside this novel: your pages, records, and the documents you brought in.'}</p>
+      <input ref={ref} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A name, a phrase, a line you remember" aria-label={`Search This ${V().Project}`} />
+      <p className="small faint" style={{ marginTop: '0.4rem' }}>{HAS_CONVERSATIONS ? `Searches everything inside this ${V().project}: your pages, records, the conversations and documents you brought in. Chats that live only in Claude or ChatGPT are not here until you bring them in from Conversations.` : `Searches everything inside this ${V().project}: your pages, records, and the documents you brought in.`}</p>
       <p className="small" style={{ marginTop: '0.4rem' }}><button className="btn link small" aria-expanded={replacing} onClick={() => setReplacing(!replacing)}>{replacing ? 'Close Replace' : 'Replace in Your Pages'}</button></p>
       {replacing && <ReplacePanel ctx={ctx} startWith={q} />}
       {error && <div className="notice error">{error}</div>}

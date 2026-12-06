@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useCallback, useEffect, useState } from 'react';
 import { dateAndTime } from './clock';
 import { api, ApiError } from './api';
@@ -56,7 +57,7 @@ export function HistoryView({ ctx }: { ctx: Ctx }) {
   return (
     <div className="scroll"><div className="content">
       <div className="row"><h1 className="grow">Story Trail</h1><button className="btn link small" onClick={() => ctx.go('authorship')}>The Authorship Record</button><button className="btn link small" onClick={() => ctx.go('trash')}>Deleted Things</button></div>
-      <p className="muted">How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after.</p>
+      <p className="muted">How your {V().kind === 'novel' ? 'story' : V().project} evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after.</p>
       {error && <div className="notice error">{error}</div>}
       {blocked && <div className="notice" role="alert">{blocked.message}<div className="row" style={{ marginTop: '0.5rem' }}><button className="btn small" onClick={() => void undo(blocked.id, true)}>Undo Anyway</button><button className="btn small" onClick={() => setBlocked(null)}>Leave It</button></div></div>}
       {hist && hist.length === 0 && <p className="empty-note">Nothing has changed yet. From your first change on, every idea, decision and revision appears here in order, and any one of them can be undone.</p>}

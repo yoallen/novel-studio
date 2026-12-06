@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { HAS_AI } from '../edition';
 import { forEdition } from '../editionText';
-import { LESSONS, ROOM_NAMES } from './lessons';
+import { LESSONS, ROOM_NAMES, inWords } from './lessons';
 import { openLesson } from './HowTo';
 
 // Help: the whole User's Guide, inside the program. Every "Learn more" in Story Canon opens the
@@ -53,7 +53,7 @@ const has = (text: string, w: string) => text.includes(w) || (SAME[w] ?? []).som
 /** The jobs that match a plain-words question, best first. */
 export function jobsFor(q: string) {
   const ws = plainWords(q); if (!ws.length) return [];
-  return LESSONS.filter((l) => !l.kinds || l.kinds.includes(V().kind)).map((l) => { const t = `${l.job} ${l.why} ${l.steps.join(' ')}`.toLowerCase(); return { l, n: ws.filter((w) => has(t, w)).length + ws.filter((w) => has(l.job.toLowerCase(), w)).length }; })
+  return LESSONS.filter((l) => !l.kinds || l.kinds.includes(V().kind)).map((x) => inWords(x, V().kind)).map((l) => { const t = `${l.job} ${l.why} ${l.steps.join(' ')}`.toLowerCase(); return { l, n: ws.filter((w) => has(t, w)).length + ws.filter((w) => has(l.job.toLowerCase(), w)).length }; })
     .filter((x) => x.n >= Math.max(1, Math.ceil(ws.length / 2))).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => x.l);
 }
 

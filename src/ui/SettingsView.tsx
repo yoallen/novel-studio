@@ -88,39 +88,39 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ['set-desk', "The Editor's Desk"], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups'], ['set-cafe', 'The Café']];
+  const SECTIONS: [string, string][] = [['set-novel', `This ${V().Project}`], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', `${V().Scene} Status Steps`], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ['set-desk', "The Editor's Desk"], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', V().kind === 'novel' ? 'For All My Novels' : 'For All My Projects'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups'], ['set-cafe', 'The Café']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
-    scenes: 'A number of scenes each week. It is kept as your goal; Where was I? counts words for now.',
+    scenes: `A number of ${V().scenes} each week. It is kept as your goal; Where was I? counts words for now.`,
     time: 'Minutes of writing each day. It is kept as your goal; Where was I? counts words for now.',
     milestones: 'No daily number. Write the milestones you are working toward, such as Act One drafted by March. They are yours to tick off.',
   };
 
   return (
     <div className="scroll"><div className="content">
-      <h1>Settings for This Novel</h1>
+      <h1>Settings for This {V().Project}</h1>
       <div className="notice" style={{ borderLeftColor: 'var(--struct)' }}>
-        <strong>{V().Project} Setup</strong>: genres, story types, how the story is told, and your storytelling toolkit. <button className="btn link small" onClick={() => ctx.go('setup')}>Open {V().Project} Setup</button>
+        <strong>{V().Project} Setup</strong>: {V().kind === 'publication' ? 'what kind of publication it is, how often it comes out, who it is for, its masthead and its departments.' : V().kind === 'nonfiction' ? 'what kind of book it is, who it is for and what they take away, how it is told, and your toolkit.' : 'genres, story types, how the story is told, and your storytelling toolkit.'} <button className="btn link small" onClick={() => ctx.go('setup')}>Open {V().Project} Setup</button>
       </div>
       <p className="small muted settings-model">Changes on this page are kept when you press <strong>Save Settings</strong> at the bottom of the window. A few things take effect the moment you change them; those sections say so.</p>
       {msg && <div className="notice" role="status">{msg}</div>}
       {error && <div className="notice error" role="alert">{error}</div>}
 
       <Pages storeKey={`settings:${ctx.projectId}`} label="Settings" pages={[
-        { title: 'This Novel', content: (<>
-      <section className="cols settings-section" id="set-novel" aria-label="This Novel">
+        { title: `This ${V().Project}`, content: (<>
+      <section className="cols settings-section" id="set-novel" aria-label={`This ${V().Project}`}>
         <label className="field"><span>Title</span><input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
         <label className="field"><span>Your Name</span><input type="text" value={s.authorName} onChange={(e) => setS({ ...s, authorName: e.target.value })} /><small className="muted">{!HAS_AI ? `${BRAND.name} calls you by the first word of your name.` : (about?.name ?? '').trim() ? `${BRAND.name} calls you ${callName}, the name in About You (page 5).` : `${BRAND.name} calls you by your first name here, unless you give it another in About You (page 5).`}</small></label>
-        <label className="field"><span>Author Name on This Book (Your Pen Name, If It Has One)</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
-        <label className="field"><span>Target Length in Words (Optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>
+        <label className="field"><span>{V().kind === 'publication' ? 'Byline on This Publication (Your Pen Name, If It Has One)' : 'Author Name on This Book (Your Pen Name, If It Has One)'}</span><input type="text" value={s.byline ?? ''} placeholder={s.authorName || 'Your name'} onChange={(e) => setS({ ...s, byline: e.target.value })} /><small className="muted">Printed on the title page when you export. Leave it empty to use your name.</small></label>
+        {V().kind !== 'publication' && <label className="field"><span>Target Length in Words (Optional)</span><input type="number" value={s.targetWords ?? ''} onChange={(e) => setS({ ...s, targetWords: e.target.value ? Number(e.target.value) : null })} /></label>}
         <label className="field"><span>Words Per Page for Page Estimates</span><input type="text" value={(s.wordsPerPage as number[]).join(', ')} onChange={(e) => setS({ ...s, wordsPerPage: e.target.value.split(',').map((x) => Number(x.trim())).filter((n) => n > 0) })} /></label>
       </section>
 
       <section className="section settings-section">
         <h2>Your Next Writing Action</h2>
         <p className="muted small">Leave empty and the program suggests one from where you left off.</p>
-        <input type="text" value={s.nextWritingAction} onChange={(e) => setS({ ...s, nextWritingAction: e.target.value })} placeholder="For example: Draft the opening scene" />
+        <input type="text" value={s.nextWritingAction} onChange={(e) => setS({ ...s, nextWritingAction: e.target.value })} placeholder={V().kind === 'publication' ? 'For example: Draft the lead piece for the next issue' : V().kind === 'nonfiction' ? 'For example: Draft the opening section of Chapter 1' : 'For example: Draft the opening scene'} />
       </section>
 
       <VersionSettingsSection value={s.versions} onChange={(versions) => setS({ ...s, versions })} title={title} />
@@ -141,7 +141,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
             </select></label></>}
           <label className="field"><span>Everyday Goal</span>
             <select value={s.goal.type} onChange={(e) => setS({ ...s, goal: { ...s.goal, type: e.target.value } })}>
-              <option value="none">No Goals</option><option value="words">Words Per Day</option><option value="scenes">Scenes Per Week</option><option value="time">Minutes Per Day</option><option value="milestones">Milestones</option>
+              <option value="none">No Goals</option><option value="words">Words Per Day</option><option value="scenes">{V().Scenes} Per Week</option><option value="time">Minutes Per Day</option><option value="milestones">Milestones</option>
             </select><small className="muted">{GOAL_HELP[s.goal.type] ?? ''}</small></label>
           {s.goal.type !== 'none' && s.goal.type !== 'milestones' && <label className="field"><span>Goal Amount</span><input type="number" value={s.goal.target ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, target: e.target.value ? Number(e.target.value) : null } })} /></label>}
           {s.goal.type === 'milestones' && <label className="field"><span>My Milestones</span><textarea rows={3} value={s.goal.note ?? ''} onChange={(e) => setS({ ...s, goal: { ...s.goal, note: e.target.value } })} placeholder="One per line" /></label>}
@@ -167,8 +167,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         </>) },
         { title: 'Writing', content: (<>
       <section className="section settings-section" id="set-steps">
-        <h2>Scene Status Steps</h2>
-        <p className="muted small">Rename, add, reorder or remove steps. Tick "Counts as drafted" for steps where the scene has prose. In the binder, a scene before the first drafted step shows an empty circle, the first drafted step (Drafting) a half-filled one, and every step after it a full circle.</p>
+        <h2>{V().Scene} Status Steps</h2>
+        <p className="muted small">Rename, add, reorder or remove steps. Tick "Counts as drafted" for steps where the {V().scene} has prose. In the binder, a {V().scene} before the first drafted step shows an empty circle, the first drafted step (Drafting) a half-filled one, and every step after it a full circle.</p>
         <ul className="list">
           {ladder.map((st, i) => (
             <li key={st.key + i} className="row">
@@ -187,7 +187,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         <h2>New on Your Pages</h2>
         <p>When do you want to see what {BRAND.name} found on your pages?</p>
         <div className="found-when" role="radiogroup" aria-label="When to Show What Was Found">
-          {([['scene', 'At the End of Each Scene'], ['chapter', 'At the End of Each Chapter'], ['session', 'At the end of each writing session'], ['look', 'Only when I look, on Where was I?']] as const).map(([k, l]) => (
+          {([['scene', `At the End of Each ${V().Scene}`], ['chapter', `At the End of Each ${V().Chapter}`], ['session', 'At the end of each writing session'], ['look', 'Only when I look, on Where was I?']] as const).map(([k, l]) => (
             <label key={k} className="row"><input type="radio" name="found-when" checked={(s.foundWhen ?? 'session') === k} onChange={() => setS({ ...s, foundWhen: k })} />{l}</label>
           ))}
         </div>
@@ -231,10 +231,10 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         <label className="check desk-switch"><input type="checkbox" checked={!!s.editorsDesk?.open} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, open: e.target.checked } })} /> <strong>Open The Editor's Desk</strong></label>
         {s.editorsDesk?.open && (
           <div className="desk-choices">
-            <label className="check"><input type="checkbox" checked={s.editorsDesk.plotHoles !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, plotHoles: e.target.checked } })} /> <span><strong>Plot Holes</strong>: <span className="muted">every place your story may not add up yet</span></span></label>
+            {V().kind !== 'publication' && <label className="check"><input type="checkbox" checked={s.editorsDesk.plotHoles !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, plotHoles: e.target.checked } })} /> <span><strong>Plot Holes</strong>: <span className="muted">every place your story may not add up yet</span></span></label>}
             <label className="check"><input type="checkbox" checked={s.editorsDesk.selfEdit !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, selfEdit: e.target.checked } })} /> <span><strong>Self-Editing</strong>: <span className="muted">your own words counted: adverbs, watch words, weak verbs, repeats, long sentences</span></span></label>
-            <label className="check"><input type="checkbox" checked={s.editorsDesk.betaReaders !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, betaReaders: e.target.checked } })} /> <span><strong>Beta Readers</strong>: <span className="muted">your readers' comments, each on the scene it is about</span></span></label>
-            <label className="check"><input type="checkbox" checked={s.editorsDesk.onHome !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, onHome: e.target.checked } })} /> <span><strong>Show Plot Holes on Where Was I?</strong>: <span className="muted">a count, with a link to the Desk</span></span></label>
+            <label className="check"><input type="checkbox" checked={s.editorsDesk.betaReaders !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, betaReaders: e.target.checked } })} /> <span><strong>Beta Readers</strong>: <span className="muted">your readers' comments, each on the {V().scene} it is about</span></span></label>
+            {V().kind !== 'publication' && <label className="check"><input type="checkbox" checked={s.editorsDesk.onHome !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, onHome: e.target.checked } })} /> <span><strong>Show Plot Holes on Where Was I?</strong>: <span className="muted">a count, with a link to the Desk</span></span></label>}
           </div>
         )}
       </section>
@@ -247,7 +247,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       <div id="set-about" className="settings-section">{about && <AboutYou value={about} onChange={setAbout} />}</div>
 
         </>) }] : SOUNDING_BOARD_SWITCH ? [{ title: 'The Sounding Board', content: <SoundingBoardOff /> }] : []),
-        { title: 'All My Novels', content: (<>
+        { title: V().kind === 'novel' ? 'All My Novels' : 'All My Projects', content: (<>
       <AuthorLevel ctx={ctx} books={books} setBooks={setBooks} stages={stages} setStages={setStages} />
 
         </>) },
@@ -280,9 +280,9 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
 
       <section className="section settings-section" id="set-backups">
         <h2>Backups <span className="saves-now">Takes effect right away</span></h2>
-        <p className="muted small">Backups are also made automatically while you work. An archive is one file with this whole novel and its history, which you can keep anywhere and bring back in from the Library.</p>
+        <p className="muted small">Backups are also made automatically while you work. An archive is one file with this whole {V().project} and its history, which you can keep anywhere and bring back in from the Library.</p>
         <BackupPlace onMsg={setBackupMsg} onError={setError} />
-        <div className="row"><button className="btn" onClick={() => void snapshot()}>Make a Backup Now</button><button className="btn" onClick={() => void downloadArchive()}>Save an Archive of This Novel</button></div>
+        <div className="row"><button className="btn" onClick={() => void snapshot()}>Make a Backup Now</button><button className="btn" onClick={() => void downloadArchive()}>Save an Archive of This {V().Project}</button></div>
         {backupMsg && <div className="notice" role="status" style={{ marginTop: '0.75rem' }}>{backupMsg}</div>}
       </section>
 
@@ -417,8 +417,8 @@ function SoundingBoardOff() {
 function AuthorLevel({ ctx, books, setBooks, stages, setStages }: { ctx: Ctx; books: any[] | null; setBooks: (f: (b: any[] | null) => any[] | null) => void; stages: string | null; setStages: (s: string) => void }) {
   const set = (i: number, patch: any) => setBooks((b) => (b ?? []).map((x, j) => (j === i ? { ...x, ...patch } : x)));
   return (
-    <section className="section settings-section" id="set-all" aria-label="For All My Novels">
-      <h2>For All My Novels</h2>
+    <section className="section settings-section" id="set-all" aria-label={V().kind === 'novel' ? 'For All My Novels' : 'For All My Projects'}>
+      <h2>{V().kind === 'novel' ? 'For All My Novels' : 'For All My Projects'}</h2>
       <h3 className="small">My Craft Shelf</h3>
       <p className="small muted">The books and teachers you learn from.{HAS_AI ? ' The Sounding Board starts here when it points you to where to learn more, by title and author only.' : ' Keep them here, with what you use each one for.'}</p>
       {books && (

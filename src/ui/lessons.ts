@@ -1,5 +1,6 @@
 // Common Things You Can Do Here: jobs in a writer's words, room by room, each a short lesson in the How To view.
 // Show Me (a button label) is the real button's label in the room, so the coach's pen can point at it.
+import { KIND_WORDS } from '../kinds';
 export type Room = 'write' | 'home' | 'brain' | 'zoom';
 export interface Lesson { key: string; room: Room; job: string; why: string; steps: string[]; showMe?: string; /** Only for these kinds of project; every kind when left out. */ kinds?: ('novel' | 'nonfiction' | 'publication')[] }
 
@@ -26,9 +27,9 @@ export const LESSONS: Lesson[] = [
     steps: ['Under Next is the one step that comes next.', 'Click Write, and the page opens where you stopped.'] },
   { key: 'wall', room: 'home', job: 'Put My Book on the Wall', why: 'A few big numbers to read from across the room.', showMe: 'The Wall Display',
     steps: ['Click The Wall Display, near the top of the page.', 'Pages turn on their own; click or press the arrow keys to turn them yourself.', 'Press Esc to come back.'] },
-  { key: 'mosaic', room: 'home', job: 'See My Story Taking Shape', why: 'Every decision takes its place in your mosaic.', showMe: 'See Your Story Taking Shape',
+  { key: 'mosaic', room: 'home', kinds: ['novel'], job: 'See My Story Taking Shape', why: 'Every decision takes its place in your mosaic.', showMe: 'See Your Story Taking Shape',
     steps: ['Click See Your Story Taking Shape, near the top of the page.'] },
-  { key: 'add-character', room: 'brain', job: 'Add a Character', why: 'A name is enough to start; the rest can come later.', showMe: 'Characters',
+  { key: 'add-character', room: 'brain', kinds: ['novel', 'nonfiction'], job: 'Add a Character', why: 'A name is enough to start; the rest can come later.', showMe: 'Characters',
     steps: ['In the list on the left, click Characters.', 'Type the name in the box at the foot of the list and click Add Character.', 'Open the record to fill in more, any time.'] },
   { key: 'nickname', room: 'brain', job: 'Keep Track of a Nickname', why: 'Who calls whom what, so it never slips.',
     steps: ['Open the character\'s record.', 'Under Also Called, click Add a Name.', 'Type the name, who uses it and how, then Keep This Name.'] },
@@ -54,8 +55,29 @@ export const LESSONS: Lesson[] = [
     steps: ['Click Editorial Calendar in Views on the right.', 'A late piece is marked in pink. Click it to write it.'] },
   { key: 'chapter-card', room: 'write', kinds: ['nonfiction'], job: 'Give a Chapter Its Promise and Questions', why: 'A nonfiction reader keeps reading for what each chapter gives them.', showMe: 'Chapter Card',
     steps: ['Open any section of the chapter.', 'Click Chapter Card above the page.', 'Write The Chapter\'s Promise and The Takeaway, then add Reflection Questions and Notes.'] },
+  { key: 'mosaic-book', room: 'home', kinds: ['nonfiction'], job: 'See My Book Taking Shape', why: 'Every decision and every section takes its place in your mosaic.', showMe: 'See Your Book Taking Shape',
+    steps: ['Click See Your Book Taking Shape, near the top of the page.'] },
+  { key: 'mosaic-pub', room: 'home', kinds: ['publication'], job: 'See My Publication Taking Shape', why: 'Every piece you write and every issue you send takes its place in your mosaic.', showMe: 'See Your Publication Taking Shape',
+    steps: ['Click See Your Publication Taking Shape, near the top of the page.', 'An issue you mark Sent becomes a gold piece.'] },
+  { key: 'next-issue', room: 'home', kinds: ['publication'], job: 'Get the Next Issue Ready', why: 'What the next issue still needs, before it goes out.', showMe: 'Add a Piece to This Issue',
+    steps: ['Find The Next Issue, on the Today page.', 'Read Before It Goes Out: what is still to draft, edit or check.', 'Click a piece in The Lineup to write it, or Add a Piece to This Issue.', 'When it has gone out, set its Status to Sent.'] },
+  { key: 'media-kit', room: 'home', kinds: ['publication'], job: 'Tell Sponsors and New Readers About My Publication', why: 'One place for your pitch, your About page, your numbers and your rates.',
+    steps: ['Open The Media Kit, in Views on the right.', 'Fill in For Readers, then For Sponsors and Partners.', 'Under each field, How to Write It teaches it.'] },
+  { key: 'add-person', room: 'brain', kinds: ['publication'], job: 'Keep a Record of a Person I Write About', why: 'Names, titles and how to reach them, the same in every piece.', showMe: 'People',
+    steps: ['In the list on the left, click People.', 'Type the name in the box at the foot of the list and click Add Person.', 'Open the record to fill in more, any time.'] },
   { key: 'proposal', room: 'home', kinds: ['nonfiction'], job: 'Write My Book Proposal', why: 'Nonfiction usually sells on a proposal before it is written.',
     steps: ['Open The Pitch Kit, in Views on the right.', 'Fill in The Book Proposal, under the blurb.', 'To send it, export with The Book Proposal ticked.'] },
 ];
 
-export const lessonsFor = (room: Room, kind: 'novel' | 'nonfiction' | 'publication' = 'novel') => LESSONS.filter((l) => l.room === room && (!l.kinds || l.kinds.includes(kind)));
+/** A lesson in the words of the project it is shown in: chapter and scene, chapter and section, or issue and piece. */
+export function inWords(l: Lesson, kind: 'novel' | 'nonfiction' | 'publication'): Lesson {
+  if (kind === 'novel') return l;
+  const w = KIND_WORDS[kind];
+  const sw = (t: string) => t
+    .replace(/\bChapters\b/g, w.Chapters).replace(/\bChapter\b/g, w.Chapter).replace(/\bchapters\b/g, w.chapters).replace(/\bchapter\b/g, w.chapter)
+    .replace(/\bScenes\b/g, w.Scenes).replace(/\bScene\b/g, w.Scene).replace(/\bscenes\b/g, w.scenes).replace(/\bscene\b/g, w.scene)
+    .replace(/\bMy Book\b/g, `My ${w.Project}`).replace(/\bthe book\b/g, `the ${w.project}`);
+  return { ...l, job: sw(l.job), why: sw(l.why), steps: l.steps.map(sw), ...(l.showMe ? { showMe: sw(l.showMe) } : {}) };
+}
+
+export const lessonsFor = (room: Room, kind: 'novel' | 'nonfiction' | 'publication' = 'novel') => LESSONS.filter((l) => l.room === room && (!l.kinds || l.kinds.includes(kind))).map((l) => inWords(l, kind));

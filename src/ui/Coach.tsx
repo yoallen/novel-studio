@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -88,7 +89,7 @@ export function CoachCard({ ctx }: { ctx: Ctx }) {
         </p>
       )}
       {c.pace && <p className="coach-pace" data-kind={c.pace.kind}>{c.pace.text}</p>}
-      {c.where?.beat && <p className="coach-where"><span className="coach-where-head">Where you are in the book.</span> Your next scene sits at <b>{c.where.beat}</b>.{c.where.text ? ` ${c.where.text}` : ''}</p>}
+      {c.where?.beat && <p className="coach-where"><span className="coach-where-head">Where you are in the book.</span> Your next {V().scene} sits at <b>{c.where.beat}</b>.{c.where.text ? ` ${c.where.text}` : ''}</p>}
 
       <div className="row small coach-actions">
         {c.stuck && !stuck && <button className="btn small" onClick={() => setStuck(true)}>I'm Stuck</button>}
@@ -103,7 +104,7 @@ export function CoachCard({ ctx }: { ctx: Ctx }) {
           {c.stuck.conflict && <p className="small"><span className="muted">Its conflict:</span> {c.stuck.conflict}</p>}
           <p className="coach-question">{c.stuck.question}</p>
           <div className="row small">
-            <button className="btn small write" onClick={() => void writeIt()}>Write This Scene</button>
+            <button className="btn small write" onClick={() => void writeIt()}>Write This {V().Scene}</button>
             <button className="btn link small" onClick={() => setStuck(false)}>Not Now</button>
           </div>
         </div>

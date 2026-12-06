@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -13,6 +14,9 @@ interface Mosaic { pieces: Piece[]; ink: number; pencil: number; words: number; 
 const JEWEL: Record<PieceKind, string> = { character: 'var(--jewel-ruby)', scene: 'var(--jewel-sapphire)', place: 'var(--jewel-emerald)', idea: 'var(--jewel-amethyst)', chapter: 'var(--jewel-gold)' };
 const KIND_NAME: Record<PieceKind, string> = { character: 'Character', scene: 'Scene', place: 'Place', idea: 'Idea', chapter: 'Finished Chapter' };
 const LEGEND: [PieceKind, string][] = [['character', 'Characters'], ['scene', 'Scenes'], ['place', 'Places'], ['idea', 'Ideas'], ['chapter', 'Finished Chapters']];
+// The same colors, named for a nonfiction book and a publication.
+const legendWord = (k: PieceKind, w: string) => V().kind === 'novel' ? w : k === 'character' ? 'People' : k === 'scene' ? V().Scenes : k === 'chapter' && V().kind === 'publication' ? 'Issues Sent' : w;
+const legendName = (k: PieceKind) => V().kind === 'novel' ? KIND_NAME[k] : k === 'character' ? 'Person' : k === 'scene' ? V().Scene : k === 'chapter' && V().kind === 'publication' ? 'Issue Sent' : KIND_NAME[k];
 // A person in profile, looking forward, in a 500 by 600 box.
 const HEAD = 'M150 600 C150 540 140 500 120 470 C60 400 40 320 48 240 C60 120 150 40 260 34 C350 30 410 80 425 160 C430 190 428 210 432 228 C440 255 458 280 470 300 C474 308 468 314 456 316 C446 318 442 322 444 330 C446 338 452 342 450 350 C448 356 440 358 442 364 C444 370 452 374 448 384 C446 400 444 414 432 428 C416 444 390 448 366 446 C350 446 338 456 336 476 L334 600 Z';
 const n = (x: number) => x.toLocaleString();
@@ -65,10 +69,10 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
     <div className="scroll">
       <div className="mosaic-view">
         <aside className="mosaic-side">
-          <h1>Your Story Taking Shape</h1>
+          <h1>{V().kind === 'novel' ? 'Your Story Taking Shape' : `Your ${V().Project} Taking Shape`}</h1>
           <p className="lead">{ctx.project.title}</p>
           <ul className="mosaic-legend" aria-label="What the Colors Mean">
-            {LEGEND.map(([k, w]) => <li key={k}><i style={{ background: JEWEL[k] }} />{w}</li>)}
+            {LEGEND.map(([k, w]) => <li key={k}><i style={{ background: JEWEL[k] }} />{legendWord(k, w)}</li>)}
             <li className="gap" aria-hidden="true" />
             <li><i style={{ background: 'var(--jewel-sapphire)' }} />Set in Ink</li>
             <li><i className="loose" style={{ background: 'var(--jewel-sapphire)' }} />Still in Pencil, Resting Loose</li>
@@ -115,24 +119,23 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
           </svg>
           {over && (
             <div className="mosaic-tip" role="status" style={{ left: over.x + 16, top: over.y - 20 }}>
-              <span className="k">{KIND_NAME[over.p.kind]}</span>
+              <span className="k">{legendName(over.p.kind)}</span>
               <span className="t">{over.p.title}</span>
               <span className={over.p.ink ? 's ink' : 's pencil'}><i />{over.p.ink ? 'Decided' : 'Still in Pencil'}</span>
               <span className="o">{over.p.ink ? 'Set in ink' : 'Written'} on {longDay(over.p.at)}. Click to open it.</span>
             </div>
           )}
         </figure>
-        <section className="mosaic-under" aria-label="Your Story in Numbers">
+        <section className="mosaic-under" aria-label={V().kind === 'novel' ? 'Your Story in Numbers' : `Your ${V().Project} in Numbers`}>
           <div className="mosaic-nums">
-            <div><span className="h">Manuscript</span><b>{n(m.words)}</b><span>Words Written</span></div>
+            <div><span className="h">{V().kind === 'publication' ? 'Every Issue' : 'Manuscript'}</span><b>{n(m.words)}</b><span>Words Written</span></div>
             <div><span className="h">Decisions</span><b>{n(m.ink)}</b><span>In Ink</span></div>
             <div><span className="h">Possibilities</span><b>{n(m.pencil)}</b><span>In Pencil</span></div>
           </div>
-          {m.grewToday && <p className="mosaic-grew"><b>Your Story Grew Today.</b> {m.grewToday.sentence}</p>}
+          {m.grewToday && <p className="mosaic-grew"><b>{V().kind === 'novel' ? 'Your Story Grew Today.' : `Your ${V().Project} Grew Today.`}</b> {m.grewToday.sentence}</p>}
           {fresh.size > 0 && <p className="mosaic-grew small">{fresh.size === 1 ? 'One new piece set itself in' : `${fresh.size} new pieces set themselves in`} since you last looked.</p>}
         </section>
-        <Units ctx={ctx} />
-        <Stakes ctx={ctx} />
+        {V().kind !== 'publication' && <><Units ctx={ctx} /><Stakes ctx={ctx} /></>}
       </div>
     </div>
   );

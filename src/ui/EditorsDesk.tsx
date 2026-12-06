@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
+import { V } from './vocab';
 import { findOnOpen } from './flush';
 import { HAS_AI } from '../edition';
 import { clockTime } from './clock';
@@ -16,25 +17,31 @@ interface Holes { groups: { name: string; items: Hole[] }[]; later: Hole[]; coun
 const openRecord = (ctx: Ctx, id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
 const count = (n: number, one: string, many: string) => `${n === 0 ? 'No' : n === 1 ? 'One' : n.toLocaleString()} ${n === 1 ? one : many}`;
 
-type DeskPage = 'holes' | 'self' | 'readers';
+type DeskPage = 'holes' | 'self' | 'readers' | 'facts';
 const DESK_PAGES: [DeskPage, string][] = [['holes', 'Plot Holes'], ['self', 'Self-Editing'], ['readers', 'Beta Readers']];
+// A publication checks facts before an issue goes out, where a novel looks for plot holes.
+const PUB_PAGES: [DeskPage, string][] = [['facts', 'Fact-Check'], ['self', 'Self-Editing'], ['readers', 'Beta Readers']];
 
 export function EditorsDesk({ ctx }: { ctx: Ctx }) {
   const holesOn = ctx.settings.editorsDesk?.plotHoles !== false;
   const selfOn = ctx.settings.editorsDesk?.selfEdit !== false;
-  const [pageKey, setPageKey] = useState<DeskPage>(() => { try { return (sessionStorage.getItem('ns-desk-page') as DeskPage) || 'holes'; } catch { return 'holes'; } });
+  const pub = V().kind === 'publication';
+  const pages = pub ? PUB_PAGES : DESK_PAGES;
+  const [pageKey0, setPageKey] = useState<DeskPage>(() => { try { return (sessionStorage.getItem('ns-desk-page') as DeskPage) || 'holes'; } catch { return 'holes'; } });
+  const pageKey: DeskPage = pages.some(([k]) => k === pageKey0) ? pageKey0 : pages[0]![0];
   const turn = (k: DeskPage) => { setPageKey(k); try { sessionStorage.setItem('ns-desk-page', k); } catch { /* ignore */ } };
   const readersOn = ctx.settings.editorsDesk?.betaReaders !== false;
-  const on = (k: DeskPage) => (k === 'holes' ? holesOn : k === 'self' ? selfOn : readersOn);
-  const offNote = (name: string) => <p className="muted">{name} is turned off for this novel. Turn it on in <button className="btn link" onClick={() => ctx.go('settings')}>Settings</button>, page 3.</p>;
+  const on = (k: DeskPage) => (k === 'facts' ? true : k === 'holes' ? holesOn : k === 'self' ? selfOn : readersOn);
+  const offNote = (name: string) => <p className="muted">{name} is turned off for this {V().project}. Turn it on in <button className="btn link" onClick={() => ctx.go('settings')}>Settings</button>, page 3.</p>;
   return (
     <div className="scroll"><div className="content editors-desk">
       <h1>The Editor's Desk</h1>
       <p className="lead muted desk-lead">For revising: the place to edit, tighten and find what doesn't add up yet.</p>
       <nav className="desk-tabs" aria-label="The Editor's Desk">
-        {DESK_PAGES.map(([k, name]) => <button key={k} className="desk-tab" aria-current={pageKey === k ? 'page' : undefined} onClick={() => turn(k)}>{name}</button>)}
+        {pages.map(([k, name]) => <button key={k} className="desk-tab" aria-current={pageKey === k ? 'page' : undefined} onClick={() => turn(k)}>{name}</button>)}
       </nav>
       {pageKey === 'holes' && (on('holes') ? <PlotHoles ctx={ctx} /> : offNote('Plot Holes'))}
+      {pageKey === 'facts' && <FactCheckAll ctx={ctx} />}
       {pageKey === 'self' && (on('self') ? <SelfEditing ctx={ctx} /> : offNote('Self-Editing'))}
       {pageKey === 'readers' && (on('readers') ? <BetaReaders ctx={ctx} /> : offNote('Beta Readers'))}
     </div></div>
@@ -294,5 +301,32 @@ export function ReaderLine({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
   const who = r.readers.length === 1 ? `${r.readers[0]} left ${r.notes.length === 1 ? 'a note' : `${r.notes.length} notes`} on this scene.` : `${words(r.readers.length)} readers left notes on this scene: ${r.readers.join(', ')}.`;
   return (
     <div className="reader-line small" role="note">{who} <button className="btn link small" onClick={() => { try { sessionStorage.setItem('ns-desk-page', 'readers'); sessionStorage.setItem('ns-readers-scene', sceneId); } catch { /* ignore */ } ctx.go('desk'); }}>Open Their Notes</button></div>
+  );
+}
+
+/** Fact-Check, for a publication: everything still unchecked in every issue not yet sent, issue by issue. */
+function FactCheckAll({ ctx }: { ctx: Ctx }) {
+  const [rows, setRows] = useState<{ id: string; title: string; date: string; items: any[] }[] | null>(null);
+  useEffect(() => {
+    api.get(`/api/projects/${ctx.projectId}/calendar`).then(async (c: any) => {
+      const open = c.issues.filter((i: any) => i.status !== 'sent');
+      setRows(await Promise.all(open.map(async (i: any) => ({ id: i.id, title: i.title, date: i.date, items: (await api.get(`/api/chapters/${i.id}/fact-check`)).items }))));
+    }).catch(() => setRows([]));
+  }, [ctx.projectId]);
+  const label: Record<string, string> = { claim: 'Fact to Check', quote: 'Quote', link: 'Link', source: 'Off the Record' };
+  if (!rows) return <p className="muted">Gathering what is still unchecked.</p>;
+  const total = rows.reduce((n, r) => n + r.items.length, 0);
+  return (
+    <section aria-label="Fact-Check">
+      <p className="desk-lead">Every fact, quote and link not yet checked, in every issue that has not gone out, with what to do about each. They come from each piece's Article Card, on its Sources and Facts tab; mark them checked there.</p>
+      {total === 0 ? <p className="muted">Nothing waits. Every fact, quote and link listed on your Article Cards is checked.</p> : rows.filter((r) => r.items.length).map((r) => (
+        <section key={r.id} className="desk-group" aria-label={r.title}>
+          <h2>{r.title}{r.date ? <span className="small muted"> {new Date(`${r.date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}</span> : null}</h2>
+          <ul className="list">{r.items.map((x: any, i: number) => (
+            <li key={i}><strong>{label[x.kind] ?? x.kind}</strong> in <button className="btn link small" onClick={() => ctx.openScene(x.sceneId)}>{x.piece}</button>: {x.text}<div className="small muted">{x.why}</div></li>
+          ))}</ul>
+        </section>
+      ))}
+    </section>
   );
 }

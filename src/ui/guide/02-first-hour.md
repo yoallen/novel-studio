@@ -78,12 +78,12 @@ From top to bottom, the Library holds the parts below. Several only appear when 
 | **Help** (top right of the window, on the purple edge) | The whole guide | Always |
 | The title page | <!--canon-->*Story Canon*, the line *Where your story takes shape, and nothing gets lost.*, and the motto *Story Canon remembers. You decide.*<!--/canon--><!--mosaic *Mosaic & Ink*, an ornament, and the line *. . . until the book is finished.*--> | Always |
 | **Before we begin, tell Story Canon about you** | The About You card, above | The first time only <!--ai-line--> |
-| **Your Novels** | The shelf itself | Always. With no novels, it says *Nothing here yet. Start a novel below, or bring one in from an archive.* |
+| **Your Novels** | The shelf itself. Once it holds a nonfiction book or a publication, it reads **Your Projects**, and each one shows its kind | Always. With no novels, it says *Nothing here yet. Start a novel below, or bring one in from an archive.* |
 | **On Your Other Computers** | Novels another computer has shared that are not on this one yet | Only when you share between computers and one is waiting |
 | **Your Other Computers** | Where you turn on sharing between two computers | Always |
 | **Start a Project** | What you are writing, a working title, one sentence, and the buttons to begin | Always |
 | **Bring In an Archive** | Opens a novel saved as a single file | Always |
-| **Removed Novels** | Books you have taken off the shelf | Only when you have removed one |
+| **Removed Novels** | Books you have taken off the shelf (**Removed Projects** once the shelf holds more than novels) | Only when you have removed one |
 
 ### Library: What a Book's Cover Shows
 

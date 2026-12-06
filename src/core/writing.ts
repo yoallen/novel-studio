@@ -8,6 +8,7 @@ import { Store, Row, NotFoundError, nowIso } from './store.js';
 import { Brain } from './brain.js';
 import { Manuscript } from './manuscript.js';
 import { settingsOf } from './settings.js';
+import { KIND_WORDS, kindOf } from '../kinds.js';
 
 /** Scene-plan fields shown beside the page (R-B-001). Stored as statements, so each keeps status and history. */
 export const PLAN_FIELDS = [
@@ -125,7 +126,9 @@ export class WritingDesk {
 
   /** The concrete next step (R-B-015): the author's own words if she set them, otherwise derived. */
   nextWritingAction(projectId: string) {
-    const settings = settingsOf(this.brain.project(projectId).profile);
+    const proj = this.brain.project(projectId);
+    const settings = settingsOf(proj.profile);
+    const kw = KIND_WORDS[kindOf(proj.profile as Record<string, unknown>)];
     const outline = this.ms.outline(projectId);
     const ladder = settings.sceneLadder;
     const label = (k: string) => ladder.find((x) => x.key === k)?.label ?? k;
@@ -143,16 +146,16 @@ export class WritingDesk {
     }
     const wordsSoFar = this.ms.totalWords(projectId);
     if (nextCard && (wordsSoFar === 0 || !ws?.sceneId)) {
-      return { text: `Write "${nextCard.title}"`, sceneId: nextCard.sceneId, planId: nextCard.id, detail: nextCard.beat ? `Your next planned scene, at ${nextCard.beat}` : 'Your next planned scene', source: 'plan' as const };
+      return { text: `Write "${nextCard.title}"`, sceneId: nextCard.sceneId, planId: nextCard.id, detail: nextCard.beat ? `Your next planned ${kw.scene}, at ${nextCard.beat}` : `Your next planned ${kw.scene}`, source: 'plan' as const };
     }
     const firstDraftedKey = ladder.find((x) => x.drafted)?.key;
     const notStarted = new Set(ladder.slice(0, Math.max(0, ladder.findIndex((x) => x.key === firstDraftedKey))).map((x) => x.key));
     for (const ch of outline) for (const sc of ch.scenes) {
       if (notStarted.has(sc.status as string)) return { text: `Draft "${sc.title}" in ${ch.title}`, sceneId: sc.id as string, source: 'derived' as const };
     }
-    if (!outline.length) return { text: 'Write the first line of your first scene', sceneId: null, source: 'derived' as const };
+    if (!outline.length) return { text: `Write the first line of your first ${kw.scene}`, sceneId: null, source: 'derived' as const };
     const last = outline[outline.length - 1]!;
-    return { text: `Start the next scene after "${last.scenes[last.scenes.length - 1]?.title ?? last.title}"`, sceneId: null, source: 'derived' as const };
+    return { text: `Start the next ${kw.scene} after "${last.scenes[last.scenes.length - 1]?.title ?? last.title}"`, sceneId: null, source: 'derived' as const };
   }
 
   /** "Where was I?" (R-B-018). Never mentions how long she has been away. */

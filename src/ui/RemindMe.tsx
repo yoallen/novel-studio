@@ -2,11 +2,24 @@ import { BRAND } from '../brand';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
+import { V } from './vocab';
 
 // Remind me: the story's memory and the craft, beside the page. It only reads; nothing she writes is touched,
 // and she never has to leave the scene. Each answer links to where its full page lives, for when she wants more.
 
-export type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene' | 'names' | 'when';
+export type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene' | 'names' | 'when'
+  | 'due' | 'covered' | 'unchecked' | 'piece' | 'chapter';
+
+/** The reminders that fit each kind of project. A publication asks about issues, coverage and checking;
+ *  a nonfiction book about the reader's promise; a novel about its story. */
+const FOR_KIND: Record<string, Topic[]> = {
+  novel: ['characters', 'names', 'when', 'voice', 'storylines', 'knows', 'decided', 'promises', 'next', 'beat', 'beats', 'scene'],
+  nonfiction: ['chapter', 'characters', 'names', 'when', 'voice', 'decided', 'next'],
+  publication: ['due', 'covered', 'unchecked', 'piece', 'names', 'decided'],
+};
+/** Each room's reminders, by kind: the ones a novel's room asks, and the ones that take their place elsewhere. */
+export const roomTopics = (novel: Topic[], nonfiction: Topic[], publication: Topic[]): Topic[] =>
+  V().kind === 'publication' ? publication : V().kind === 'nonfiction' ? nonfiction : novel;
 
 const QUESTIONS: Record<Topic, string> = {
   characters: 'Who Are My Characters?',
@@ -21,6 +34,11 @@ const QUESTIONS: Record<Topic, string> = {
   scene: 'What Makes a Scene Work?',
   names: 'Who Goes by What Name?',
   when: 'When Is This?',
+  due: 'What Is Due Next?',
+  covered: 'Have I Covered This Before?',
+  unchecked: 'What Still Needs Checking?',
+  piece: 'What Makes a Piece Work?',
+  chapter: 'What Does This Chapter Promise?',
 };
 
 /** Where each answer comes from, for a writer still learning the program. She can hide these lines. */
@@ -35,6 +53,11 @@ const SOURCE: Partial<Record<Topic, string>> = {
   beat: "From your beat sheet's teaching for this beat.",
   names: 'From Also Called, on each character\'s record in the Story Brain.',
   when: "From When It Happens on this scene's card, Year Born on each character, and the Story World's Time page.",
+  due: 'From the Editorial Calendar: each issue, and each piece\'s Article Card.',
+  covered: 'From the Article Cards of every other issue: headline, angle and tags.',
+  unchecked: "From this piece's Article Card: its facts, quotes and links not yet checked, and any source off the record.",
+  piece: "From this piece's Article Card.",
+  chapter: "From this chapter's Chapter Card.",
 };
 const SHOW_SOURCE = 'ns-remind-source';
 
@@ -42,7 +65,8 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
   const [menu, setMenu] = useState<any>(null);
   const [topic, setTopic] = useState<Topic | null>(startAt ?? null);
   const [showSource, setShowSource] = useState(() => { try { return localStorage.getItem(SHOW_SOURCE) !== 'off'; } catch { return true; } });
-  const has = (t: Topic) => !topics || topics.includes(t);
+  const fits = FOR_KIND[V().kind] ?? FOR_KIND.novel!;
+  const has = (t: Topic) => fits.includes(t) && (!topics || topics.includes(t));
   const [beatId, setBeatId] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -52,8 +76,17 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
   useEffect(() => {
     setData(null); setError('');
     if (!topic || topic === 'decided') return;
-    const url = topic === 'beat' && beatId ? `/api/scenes/${sceneId}/remind/beat?beat=${beatId}` : `/api/scenes/${sceneId}/remind/${topic}`;
-    api.get(url).then(setData).catch((e) => setError(e.message));
+    const url = topic === 'beat' && beatId ? `/api/scenes/${sceneId}/remind/beat?beat=${beatId}`
+      : topic === 'due' ? `/api/projects/${ctx.projectId}/issue-desk`
+      : topic === 'covered' ? `/api/projects/${ctx.projectId}/covered?sceneId=${sceneId}`
+      : topic === 'unchecked' ? `/api/scenes/${sceneId}/fact-check`
+      : topic === 'piece' ? `/api/scenes/${sceneId}/piece`
+      : topic === 'chapter' ? null
+      : `/api/scenes/${sceneId}/remind/${topic}`;
+    if (url) { api.get(url).then(setData).catch((e) => setError(e.message)); return; }
+    // The chapter this section sits in, then its card.
+    api.get(`/api/scenes/${sceneId}`).then((sc: any) => Promise.all([api.get(`/api/chapters/${sc.chapter_id}/card`), api.get(`/api/projects/${ctx.projectId}/outline`)])
+      .then(([card, o]: any[]) => setData({ card, chapter: o.chapters.find((c: any) => c.id === sc.chapter_id)?.title ?? '' }))).catch((e) => setError(e.message));
   }, [topic, beatId, sceneId]);
   // What did I decide about: looks as she types, after a short pause.
   useEffect(() => {
@@ -77,13 +110,17 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
   return (
     <div className="remind">
       <h2 className="remind-head">{title}</h2>
-      <p className="small muted remind-sub">Your story and your craft, without leaving the page.</p>
+      <p className="small muted remind-sub">{V().kind === 'novel' ? 'Your story and your craft, without leaving the page.' : `Your ${V().project} and your craft, without leaving the page.`}</p>
       {error && <div className="notice error small">{error}</div>}
       {!topic ? (
         <>
-          <p className="remind-group">Your Story</p>
+          <p className="remind-group">{V().kind === 'novel' ? 'Your Story' : `Your ${V().Project}`}</p>
           <ul className="remind-list">
-            {ask('characters', 'Remind Me, Who Are My Characters?')}
+            {ask('due', QUESTIONS.due, 'The next issue, its lineup, and anything running late.')}
+            {ask('covered', QUESTIONS.covered, 'Pieces in other issues that share this one\'s words, so you do not repeat yourself.')}
+            {ask('unchecked', QUESTIONS.unchecked, 'Facts, quotes and links on this piece not yet checked.')}
+            {ask('chapter', QUESTIONS.chapter, 'What this chapter promised the reader, and what they should take away.')}
+            {ask('characters', V().kind === 'novel' ? 'Remind Me, Who Are My Characters?' : 'Who Is in This Book?')}
             {ask('names', QUESTIONS.names, 'Nicknames, family names, and who calls whom what.')}
             {ask('when', QUESTIONS.when, "This scene's day and year, and everyone's age in it.")}
             {ask('voice', 'Whose Voice Is This?', menu?.voice ?? 'No viewpoint set for this scene yet.')}
@@ -93,8 +130,9 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
             {ask('promises', QUESTIONS.promises, 'Setups still waiting for their payoff.')}
             {ask('next', QUESTIONS.next)}
           </ul>
-          {(has('beat') || has('beats') || has('scene')) && <p className="remind-group">Your Craft</p>}
+          {(has('beat') || has('beats') || has('scene') || has('piece')) && <p className="remind-group">Your Craft</p>}
           <ul className="remind-list">
+            {ask('piece', QUESTIONS.piece, 'The headline, angle, lede, nut graf and kicker, with what you wrote for this piece.')}
             {menu?.beat && ask('beat', `What Does This Beat Need? ${menu.beat.name}`, `This scene is placed on the ${menu.beat.name}${menu.beat.decided ? '' : ', for now'}.`, menu.beat.id)}
             {menu?.hasBeats && ask('beats', QUESTIONS.beats)}
             {ask('scene', QUESTIONS.scene)}
@@ -117,6 +155,11 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
           {topic === 'scene' && <SceneWork data={data} onShowPlan={onShowPlan} />}
           {topic === 'names' && <Names data={data} openRecord={openRecord} />}
           {topic === 'when' && <When data={data} openRecord={openRecord} />}
+          {topic === 'due' && <Due data={data} open={(id) => { ctx.openScene(id); }} />}
+          {topic === 'covered' && <Covered data={data} />}
+          {topic === 'unchecked' && <Unchecked data={data} />}
+          {topic === 'piece' && <PieceWork data={data} />}
+          {topic === 'chapter' && <ChapterPromise data={data} />}
           {showSource && SOURCE[topic] && <p className="small faint remind-source">{SOURCE[topic]}</p>}
         </div>
       )}
@@ -125,6 +168,91 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
 }
 
 const Loading = () => <p className="small faint">Looking…</p>;
+const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+function Due({ data, open }: { data: any; open: (id: string) => void }) {
+  if (!data) return <><H>What Is Due Next?</H><Loading /></>;
+  const nx = data.next;
+  return (<>
+    <H>What Is Due Next?</H>
+    {data.late.length > 0 && (<>
+      <Label>Running Late</Label>
+      <ul className="remind-people">{data.late.map((p: any) => <li key={p.id}><div className="remind-name"><b>{p.title}</b><span className="small muted">{p.issue}</span></div><div className="small remind-waiting">Was due {day(p.deadline)}. {p.statusName}.</div><button className="btn link small" onClick={() => open(p.id)}>Open This Piece</button></li>)}</ul>
+    </>)}
+    {!nx ? <p className="small muted">No issue is open. Plan the next one on the Editorial Calendar.</p> : (<>
+      <Label>{nx.title}{nx.date ? `, ${day(nx.date)}` : ', no date yet'}</Label>
+      <p className="remind-line">{nx.statusName}. {nx.words.toLocaleString()}{data.issueWords ? ` of a usual ${data.issueWords.toLocaleString()}` : ''} words so far{nx.toCheck ? `, ${nx.toCheck} thing${nx.toCheck === 1 ? '' : 's'} still to check` : ''}.</p>
+      {nx.pieces.length === 0 ? <p className="small muted">Its lineup is empty.</p> : (
+        <ul className="remind-people">{nx.pieces.map((p: any) => (
+          <li key={p.id}><div className="remind-name"><b>{p.title}</b>{p.department && <span className="small muted">{p.department}</span>}</div>
+            <div className="small muted">{p.statusName}{p.deadline ? `, due ${day(p.deadline)}` : ''}, {p.words.toLocaleString()}{p.assignedWords ? ` of ${p.assignedWords.toLocaleString()}` : ''} words</div></li>
+        ))}</ul>
+      )}
+    </>)}
+  </>);
+}
+
+function Covered({ data }: { data: any[] | null }) {
+  return (<>
+    <H>Have I Covered This Before?</H>
+    {!data ? <Loading /> : data.length === 0 ? <p className="small muted">Nothing in your other issues yet. Every piece you file, with its headline, angle and tags, shows here.</p> : (
+      <ul className="remind-people">{data.slice(0, 12).map((p) => (
+        <li key={p.id}><div className="remind-name"><b>{p.headline}</b><span className="small muted">{p.issue}{p.date ? `, ${day(p.date)}` : ''}</span></div>
+          {p.angle && <div className="remind-line">{p.angle}</div>}
+          {p.shared.length > 0 && <div className="small remind-waiting">Shares: {p.shared.join(', ')}</div>}</li>
+      ))}</ul>
+    )}
+    <p className="small faint">The closest to this piece come first. A shared word is a nudge to find a new angle, not a rule.</p>
+  </>);
+}
+
+function Unchecked({ data }: { data: any }) {
+  if (!data) return <><H>What Still Needs Checking?</H><Loading /></>;
+  const label: Record<string, string> = { claim: 'Fact to Check', quote: 'Quote', link: 'Link', source: 'Off the Record' };
+  return (<>
+    <H>What Still Needs Checking?</H>
+    {data.clear ? <p className="remind-line">Everything on this piece's Article Card is checked.</p> : (
+      <ul className="remind-people">{data.items.map((x: any, i: number) => <li key={i}><div className="remind-name"><b>{label[x.kind] ?? x.kind}</b></div><div className="remind-line">{x.text}</div><div className="small muted">{x.why}</div></li>)}</ul>
+    )}
+    <p className="small faint">Mark each one checked on the Article Card once you have confirmed it.</p>
+  </>);
+}
+
+const PIECE_TEACH: [string, string, string][] = [
+  ['headline', 'Headline', 'Tells the reader what they get, in the fewest true words. A clever headline that hides the subject loses the reader who skims.'],
+  ['dek', 'Dek', 'The line under the headline: the promise in a sentence. It answers "why should I read this now?"'],
+  ['angle', 'Angle', 'The one way into the subject this piece takes. Without one, a piece tries to say everything and says little.'],
+  ['lede', 'Lede', 'The opening. It earns the second paragraph. The common slip is warming up for three sentences before the point arrives.'],
+  ['nutGraf', 'Nut Graf', 'The paragraph that says why this matters and what the piece is about. Readers who stay past it stay to the end.'],
+  ['kicker', 'Kicker', 'The ending that lands: a line, an image or a quote the reader carries out with them.'],
+];
+function PieceWork({ data }: { data: any }) {
+  return (<>
+    <H>What Makes a Piece Work?</H>
+    <p className="remind-line">A piece makes one promise and keeps it: a headline that names it, an angle that narrows it, a lede that pulls the reader in, and a kicker that sends them out. Under each is what this piece's Article Card holds.</p>
+    {!data ? <Loading /> : (
+      <ul className="remind-people">{PIECE_TEACH.map(([k, label, why]) => (
+        <li key={k}><div className="remind-name"><b>{label}</b></div><div className="small muted">{why}</div>
+          <div className="remind-line remind-yours">{data[k]?.trim() ? data[k] : <span className="faint">Not written on this piece's Article Card yet.</span>}</div></li>
+      ))}</ul>
+    )}
+  </>);
+}
+
+function ChapterPromise({ data }: { data: any }) {
+  if (!data) return <><H>What Does This Chapter Promise?</H><Loading /></>;
+  const k = data.card;
+  return (<>
+    <H>What Does This Chapter Promise?</H>
+    <Label>{data.chapter}</Label>
+    <dl className="remind-facts">
+      <dt>The Promise</dt><dd>{k.promise || <span className="faint">Not written yet.</span>}</dd>
+      <dt>The Takeaway</dt><dd>{k.takeaway || <span className="faint">Not written yet.</span>}</dd>
+    </dl>
+    {k.questions.length > 0 && (<><Label>Reflection Questions</Label><ul className="remind-bullets">{k.questions.map((q: string, i: number) => <li key={i}>{q}</li>)}</ul></>)}
+    <p className="small faint">A section earns its place when it moves the reader toward the takeaway. Open the Chapter Card in the Writing Room to change these.</p>
+  </>);
+}
 const H = ({ children }: { children: React.ReactNode }) => <h3 className="remind-title">{children}</h3>;
 const Label = ({ children }: { children: React.ReactNode }) => <p className="remind-group">{children}</p>;
 
@@ -375,7 +503,7 @@ export function RoomRemind({ ctx, topics, label }: { ctx: Ctx; topics: Topic[]; 
   return (
     <nav className="room-remind small" aria-label={label ?? 'Remind Me'}>
       <span className="room-remind-label">Remind Me</span>
-      {topics.map((t) => <button key={t} className="btn link small" onClick={() => setOpen(t)}>{QUESTIONS[t]}</button>)}
+      {topics.filter((t) => (FOR_KIND[V().kind] ?? FOR_KIND.novel!).includes(t)).map((t) => <button key={t} className="btn link small" onClick={() => setOpen(t)}>{t === 'characters' && V().kind !== 'novel' ? 'Who Is in This Book?' : QUESTIONS[t]}</button>)}
       {open && (
         <aside className="remind-peek" aria-label="Remind Me">
           <button className="btn link small remind-peek-close" onClick={() => setOpen(null)}>Close</button>
@@ -396,7 +524,7 @@ export function HighBeam({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
     {open && (
       <aside className="remind-peek" aria-label="High Beam">
         <button className="btn link small remind-peek-close" onClick={() => setOpen(false)}>Dip Back to the Page</button>
-        <RemindMe ctx={ctx} sceneId={sceneId} onShowPlan={() => setOpen(false)} topics={['next', 'storylines', 'promises', 'beat']} startAt="next" title="High Beam" />
+        <RemindMe ctx={ctx} sceneId={sceneId} onShowPlan={() => setOpen(false)} topics={roomTopics(['next', 'storylines', 'promises', 'beat'], ['chapter', 'next', 'decided'], ['due', 'covered', 'unchecked'])} startAt={roomTopics(['next'], ['chapter'], ['due'])[0]} title="High Beam" />
       </aside>
     )}
   </>);

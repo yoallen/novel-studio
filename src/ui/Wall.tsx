@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { api } from './api';
@@ -74,8 +75,9 @@ function buildPages(w: Wall) {
     { value: n(w.inInk), label: w.inInk === 1 ? 'decision in ink' : 'decisions in ink', color: 'var(--st-decided)' },
     { value: n(w.streak), label: w.streak === 1 ? 'day in a row' : 'days in a row', color: 'var(--jewel-emerald)' },
   ] });
-  const book: { value: string; label: string; color?: string }[] = [{ value: n(w.bookWords), label: 'words in the book' }];
-  if (w.targetWords) book.push({ value: `${Math.min(100, Math.round((w.bookWords / w.targetWords) * 100))}%`, label: `of ${n(w.targetWords)}`, color: 'var(--struct)' });
+  const pub = V().kind === 'publication';
+  const book: { value: string; label: string; color?: string }[] = [{ value: n(w.bookWords), label: pub ? 'words in every issue' : 'words in the book' }];
+  if (w.targetWords && !pub) book.push({ value: `${Math.min(100, Math.round((w.bookWords / w.targetWords) * 100))}%`, label: `of ${n(w.targetWords)}`, color: 'var(--struct)' });
   pages.push({ numbers: book });
   if (w.push && w.push.words && w.pushStatus === 'running') {
     pages.push({ numbers: [

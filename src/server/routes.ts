@@ -19,6 +19,7 @@ import { AppError } from '../core/store.js';
 import * as methodsLib from '../core/methods.js';
 import { saveTheCatAsBeats } from '../core/structure.js';
 import { makePractice } from '../core/practice.js';
+import { settingsOf } from '../core/settings.js';
 import { Press, LIST_KEYS } from '../core/press.js';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -96,7 +97,8 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/cast/bechdel', async (req) => svc.cast.bechdel(params(req, P).id));
   app.put('/api/projects/:id/cast/bechdel', async (req) => { const b = body(req, z.object({ unit: z.string().max(60), answer: z.enum(['yes', 'no']).nullable() })); return svc.cast.answerBechdel(params(req, P).id, b.unit, b.answer); });
   // ----- many books at once: stages, drafts, the shelf -----
-  app.get('/api/library', async () => svc.books.shelf());
+  // A publication's next step on the shelf comes from its issues, as on Where Was I?
+  app.get('/api/library', async () => svc.books.shelf().map((b) => (b.kind === 'publication' && !settingsOf(brain.project(b.id).profile).nextWritingAction.trim() ? { ...b, next: press.nextPiece(b.id).text } : b)));
   app.get('/api/library/removed', async () => brain.removedProjects());
   app.post('/api/projects/:id/restore', async (req) => brain.restoreProject(params(req, P).id));
   app.get('/api/stages', async () => svc.books.stages());
@@ -442,8 +444,10 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/elements/:id/also-called', async (req) => brain.alsoCalled(params(req, P).id));
   app.put('/api/elements/:id/also-called', async (req) => brain.setAlsoCalled(params(req, P).id, body(req, z.object({ list: z.array(z.object({ name: z.string().max(120), whoId: id.nullable().optional(), who: z.string().max(120).optional(), how: z.string().max(300).optional() })).max(100) })).list.map((x) => ({ name: x.name, whoId: x.whoId ?? null, who: x.who ?? '', how: x.how ?? '' }))));
   app.post('/api/projects/:id/found/seen', async (req) => svc.found.seen(params(req, P).id));
-  app.get('/api/projects/:id/where-was-i', async (req) => desk.whereWasI(params(req, P).id));
-  app.get('/api/projects/:id/next-action', async (req) => desk.nextWritingAction(params(req, P).id));
+  // A publication's next thing to write comes from its issues, unless she wrote her own.
+  const nextAction = (pid: string) => { const a = desk.nextWritingAction(pid); return a.source !== 'author' && press.kind(pid) === 'publication' ? press.nextPiece(pid) : a; };
+  app.get('/api/projects/:id/where-was-i', async (req) => { const pid = params(req, P).id; const w = desk.whereWasI(pid); return { ...w, nextAction: nextAction(pid) }; });
+  app.get('/api/projects/:id/next-action', async (req) => nextAction(params(req, P).id));
   app.get('/api/scenes/:id/ages', async (req) => svc.storytime.agesInScene(params(req, P).id));
   app.get('/api/elements/:id/across-time', async (req) => svc.storytime.character(params(req, P).id));
   app.get('/api/projects/:id/reader-map', async (req) => { const pid = params(req, P).id; brain.project(pid); return svc.storytime.readerMap(pid); });
@@ -464,7 +468,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const pr = svc.progress.progress(pid, { tz });
     const daily = svc.progress.dailyWords(pid, tz);
     const inInk = (store.db.prepare("SELECT COUNT(*) AS n FROM statements s JOIN elements e ON e.id=s.element_id WHERE s.project_id=? AND s.status='established' AND s.speaker_kind IN ('author','source') AND s.deleted_at IS NULL AND e.deleted_at IS NULL").get(pid) as { n: number }).n;
-    const next = desk.nextWritingAction(pid);
+    const next = nextAction(pid);
     return { title: proj.title, today: pr.todayWords, yesterday: daily.get(addDays(pr.today, -1)) ?? 0, streak: pr.streak, inInk, bookWords: pr.bookWords, targetWords: pr.targetWords, push: pr.push, pushTotal: pr.total, daysLeft: pr.daysLeft, pushStatus: pr.status, next: next ? next.text : null };
   });
   app.get('/api/projects/:id/progress', async (req) => {
@@ -1048,6 +1052,17 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/calendar', async (req) => press.calendar(params(req, P).id));
   app.get('/api/projects/:id/covered', async (req) => press.covered(params(req, P).id, (req.query as Record<string, string>).sceneId || undefined));
   app.get('/api/scenes/:id/fact-check', async (req) => press.factCheck({ sceneId: params(req, P).id }));
+  app.post('/api/projects/:id/new-issue', async (req) => { const pid = params(req, P).id; brain.project(pid); return press.newIssue(pid); });
+  app.get('/api/projects/:id/issue-desk', async (req) => { const pid = params(req, P).id; brain.project(pid); return press.issueDesk(pid); });
+  app.get('/api/projects/:id/book-desk', async (req) => { const pid = params(req, P).id; brain.project(pid); return press.bookDesk(pid); });
+  // The first questions on a blank publication or nonfiction book. Every answer is optional.
+  app.post('/api/projects/:id/press-seed', async (req) => {
+    const pid = params(req, P).id; const p = brain.project(pid);
+    const t = z.string().max(2000).optional();
+    const r = press.plantSeed(pid, body(req, z.object({ audience: t, promise: t, lead: t, reader: t, takeaway: t, why: t, chapter: t, chapterPromise: t })));
+    brain.updateProject(pid, { profile: { ...p.profile, seedStart: 'planted' } });
+    return r;
+  });
   app.get('/api/chapters/:id/fact-check', async (req) => press.factCheck({ chapterId: params(req, P).id }));
   // ----- the Practice Book: The Keeper of Gull Point, to try anything in -----
   const practiceId = () => (brain.listProjects().find((p) => (p as any).profile?.practice === true)?.id as string | undefined) ?? null;

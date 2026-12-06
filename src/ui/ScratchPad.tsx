@@ -88,7 +88,7 @@ export function ScratchPad({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) 
       {tab === 'labels' && <Labels groups={labels} entries={entries ?? []} onRemove={takeOff} />}
       {tab === 'pad' && (<>
         {which === 'book'
-          ? <p className="small muted">A page to think on. It stays outside your manuscript, and nothing here counts as story words. Select words, then right-click, to make them a task, give them a label, or add them to the Story Brain.</p>
+          ? <p className="small muted">A page to think on. It stays outside your manuscript, and nothing here counts in your word count. Select words, then right-click, to make them a task, give them a label, or add them to the Story Brain.</p>
           : <p className="small muted">Your own pad, the same in every book: for thinking that belongs to no one novel, such as your writing life, a series, or an idea for a book not started yet. Select words, then right-click, to add them to this book's Story Brain.</p>}
         <div className="row pad-actions">
           <button className="btn small" onClick={(e) => { e.currentTarget.blur(); void newEntry(); }}>New Entry</button>

@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -228,7 +229,7 @@ export function ShelfPage({ ctx }: { ctx: Ctx }) {
       <section aria-labelledby="ms-h" className="ms-so-far">
         <h3 id="ms-h">The Manuscript So Far</h3>
         <div className="ms-row">
-          <Manuscript title={ctx.project?.title || 'Your novel'} author={authorOf(s)} words={words ?? 0} pages={pages} />
+          <Manuscript title={ctx.project?.title || `Your ${V().project}`} author={authorOf(s)} words={words ?? 0} pages={pages} />
           <div className="ms-say">
             <p className="pen-big">{n(pages)} page{pages === 1 ? '' : 's'}</p>
             <p className="pen-line">{n(words ?? 0)} words, about {pp} to a page.</p>
@@ -261,7 +262,7 @@ export function Recap({ ctx, r, name }: { ctx: Ctx; r: any; name: string }) {
   return (
     <div className="recap">
       <div className="ms-row">
-        <Manuscript title={ctx.project?.title || 'Your novel'} author={authorOf(s)} words={r.bookWords} pages={pagesOf(r.bookWords, pp)} scale={0.9} />
+        <Manuscript title={ctx.project?.title || `Your ${V().project}`} author={authorOf(s)} words={r.bookWords} pages={pagesOf(r.bookWords, pp)} scale={0.9} />
         <div className="ms-say">
           {r.total > 0 ? <>
             <p className="pen-big">You wrote {n(r.total)} words.</p>

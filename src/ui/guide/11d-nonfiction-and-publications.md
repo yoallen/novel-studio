@@ -6,11 +6,86 @@ This chapter teaches what a nonfiction book and a publication add. The examples 
 
 ## What Changes for Each Kind
 
-**A Publication** (a newsletter, magazine or paper) is made of **issues**, and each issue of **pieces**. The Binder says *Issue 1* and *Piece 1*, and offers **New Issue** and **Add Piece**. Beside the page, **Show the Article Card** opens **The Article Card**. **Editorial Calendar** joins the Views, after The Writing Room. **Narrative Zoom**, **Grow Your Story** and the novel's **Scene Plan** step aside, because beats and storylines are for plots. In the Story Brain, **People**, **Places**, **Events**, **Research** and **Themes** come first, and **Archetypes**, **Series Memory** and **Companion Novels** are not shown. The project's own names follow the kind: **Publication Switch** in the header, **Publication Setup** in Settings.
+**A Publication** (a newsletter, magazine or paper) is made of **issues**, and each issue of **pieces**. The Binder says *Issue 1* and *Piece 1*, and offers **New Issue** and **Add Piece**. Beside the page, **Show the Article Card** opens **The Article Card**. **Editorial Calendar** joins the Views, after The Writing Room. **Narrative Zoom**, **Grow Your Story** and the novel's **Scene Plan** step aside, because beats and storylines are for plots. In the Story Brain, **People**, **Places**, **Events**, **Research** and **Themes** come first, and **Archetypes**, **Series Memory** and **Companion Novels** are not shown. **Book Design** steps aside too, since an issue is laid out by your email service, your printer or your website, and **The Media Kit** takes the place of **The Pitch Kit** (a publication pitches readers and sponsors, not agents). In the Editor's Desk, **Fact-Check** takes the place of **Plot Holes**. The project's own names follow the kind: **Publication Switch** in the header, **Publication Setup** in Settings, **Settings for This Publication**, and **This Publication** on its first page.
 
 **A Nonfiction Book** is made of **chapters** and **sections**. Every story tool stays, because a memoir or narrative nonfiction has real people, real places and real time. **Chapter Card** beside the page opens **The Chapter Card**; **The Back of the Book** joins the Views; and **The Pitch Kit** gains **The Book Proposal**. The header says **Book Switch**, and Settings says **Book Setup**.
 
+**Words that follow the kind everywhere.** Wherever a screen says *chapter* or *scene* for a novel, it says *issue* and *piece* for a publication, and *chapter* and *section* for a nonfiction book: the Binder, **Scene Status Steps** (which becomes **Piece Status Steps** or **Section Status Steps** in Settings), the export choices, the Common Things You Can Do Here lessons and Remind Me. In the Library, once your shelf holds anything besides novels, **Your Novels** becomes **Your Projects**, **Removed Novels** becomes **Removed Projects**, each book shows **Publication** or **Nonfiction Book** under its title, and a publication's line shows its next piece instead of a stage. In Settings, **All My Novels** reads **All My Projects** inside a nonfiction book or a publication. The Living Mosaic reads **Your Publication Taking Shape** or **Your Book Taking Shape**; for a publication its legend says **People**, **Pieces** and **Issues Sent**, and an issue you set to **Sent** becomes a gold piece.
+
 **A Novel** is everything the rest of this guide teaches.
+
+## Where Was I? for a Publication
+
+**What it is.** A publication's home page is about the next issue. **Next** names the one piece to write: a piece past its deadline first, then the first piece of the next issue not yet drafted, then *Plan the next issue* when none is open. Under it, on the **Today** page, **The Next Issue** holds what an editor checks before anything goes out:
+
+- The issue's name, the day it goes out and how far away that is (*goes out in 3 days*, *was due yesterday*).
+- **Status** (**Planning**, **In Progress**, **Ready**, **Sent**) and **Goes Out**, the date, both changed right here; the words so far against your usual issue length.
+- For a newsletter, its **Subject Line** and **Preview Text**.
+- **The Lineup**: every piece in running order, with its department, status, deadline and words against its assignment. A late piece is in pink. Click one to write it.
+- **Before It Goes Out**: what is still missing, in the order an editor would check it: a date, a first piece, pieces still to draft, pieces drafted and still to edit, facts, quotes or links still to check, and for email, a subject line and preview text. When nothing is left it says so: send it, then set its status to **Sent**.
+- **Add a Piece to This Issue** and **Editorial Calendar**. With no issue open, **Plan the Next Issue** adds one, dated for when the next would go out by how often you publish.
+- **Running Late in Later Issues**, **After That** (the next three issues) and **So Far** (issues sent and pieces published).
+
+The stage and draft line that a book shows, **I Finished This Draft**, and **Plant the Seed** do not appear: an issue is sent, not finished as a draft.
+
+**Start Your Publication.** On a blank publication, three questions take the place of Plant the Seed: **Who Is It For?**, **What Does Every Issue Promise Them?** and **What Leads the First Issue?** Answer any. The first two go on the masthead in Publication Setup; the headline becomes the first piece of your first issue, and it opens to write. **Not Now** puts it away for good. A publication's **Set Up This Publication** notice stays until you choose a kit or set how often it comes out.
+
+**Remind Me on a publication** asks **What Is Due Next?** (the next issue, its lineup and anything late), **Have I Covered This Before?** (pieces in other issues that share this one's words, closest first), **What Still Needs Checking?** (this piece's facts, quotes and links not yet checked, and sources off the record) and, beside the page, **What Makes a Piece Work?** (the headline, dek, angle, lede, nut graf and kicker taught, with what this piece's Article Card holds). The story questions, such as storylines and promises to the reader, are a novel's and do not appear.
+
+**Example.** *The Packet's* home page names *Write "Harbor Notes" for Issue 41*, past its deadline. **The Next Issue** shows Issue 41 going out Thursday, **In Progress**, 1,850 of a usual 4,000 words, with *The Boat That Came Home* drafted and *Harbor Notes* still assigned; **Before It Goes Out** lists one piece to draft, one to edit and two facts to check.
+
+## Where Was I? for a Nonfiction Book
+
+A nonfiction book's home page keeps the book's stage and draft, like a novel's, and adds **The Book at a Glance**: **Who It Is For** and **What They Take Away** from Book Setup, **What Each Chapter Promises** (each chapter with its words and the promise on its Chapter Card, and how many chapters still have none), and a line for **The Back of the Book**: sources, notes and index terms, with permissions still to get and real people not yet asked shown in pink.
+
+**Start Your Book.** On a blank nonfiction book, five questions take the place of Plant the Seed: **Who Is This Book For?**, **What Will They Take Away?**, **Why Are You the One to Write It?**, **What Is Your First Chapter?** and **What Does It Promise the Reader?** Your answers go into Book Setup and your first chapter's name and Chapter Card, then Book Setup opens.
+
+**Remind Me in a nonfiction book** adds **What Does This Chapter Promise?**: the chapter's promise, its takeaway and its reflection questions, beside the page. Its character question reads **Who Is in This Book?**
+
+## Publication Setup
+
+**What it is.** A publication's setup, in place of a novel's genres and story types. Open it from **Set Up This Publication** on Where Was I?, or from Settings.
+
+- **Start From a Kit?** **Newsletter**, **Magazine**, **Newspaper** or **Blog or Column**. Each shows what it turns on (how often, how it reaches readers, its usual departments) and its **Typical Length** for an issue and a piece. **Use the Newsletter Kit** (or whichever you chose) fills those in; **Start With Nothing Set Up** leaves them to you. **Choose Another Kit** comes back any time.
+- **What It Is**: **Kind of Publication**, **How Often** and **How It Reaches Readers** (Email, Print, The Web, Social Media). With Email ticked, the export opens on Email Newsletter (.html) and Where Was I? asks for a subject line and preview text on each issue.
+- **Its Readers and Its Promise**: **Who It Is For**, **The Promise** and **The Voice**, each with How to Write It.
+- **The Masthead**: **Tagline**, **Publisher or Byline**, and **How Issues Are Numbered**: *Issue 1, Issue 2* or *Vol. 1, No. 1*, with **This Volume**. New issues take the numbering; a name you give an issue stays.
+- **Usual Lengths**: for an issue and a piece. A new piece's **Assigned Length** starts at the usual piece length, and with the Newspaper kit its **Shape** starts at **The Inverted Pyramid**.
+- **Departments**, the same list as in the Editorial Calendar.
+
+**Why it helps.** A publication is a promise kept on a rhythm. Deciding who it is for, what it promises and how often it comes means every issue starts from the same place, and you can say no to what does not belong.
+
+**The common mistake** is a topic list instead of a promise. *Writing, faith and design* is a list; *every week, one thing you can use in your own work* is a promise.
+
+## Book Setup
+
+**What it is.** A nonfiction book's setup. **Start From a Kit?** offers **Memoir**, **Narrative Nonfiction**, **How-To and Self-Help**, **Devotional**, **Biography and History** and **Essay Collection**, each with what it leans on and its **Typical Length**; the middle of that range becomes your target length unless you set one. Every tool stays available whatever you choose. Then four pages:
+
+- **The Reader and the Promise**: **Who It Is For**, **What They Take Away**, **Why You** and **What It Leaves Out**, each with How to Write It. They show on Where Was I?, and they are where your book proposal starts. The common mistake is leaving **What It Leaves Out** blank: most nonfiction drafts run long because everything you know wants in.
+- **The Heart of the Book**: the one sentence and the one paragraph, written for a reader's promise rather than a plot.
+- **How the Book Is Told**: viewpoint, tense, setting, readership and tone. A memoir uses these as a novel does; a how-to may need only readership and tone.
+- **My Storytelling Toolkit**, as for a novel.
+
+The novel's genres, story types and **Make This My Starting Point for New Novels** do not appear.
+
+**Example.** *Keeping the Light* starts from the **Memoir** kit. **Who It Is For**: someone who grew up near the water and left. **What They Take Away**: that keeping watch over other people can be a way of hiding from them. **Why You**: twelve years as keeper of Gull Point Light. **What It Leaves Out**: the history of every light on the coast.
+
+## The Media Kit
+
+**What it is.** For a publication, in the Views where a book has The Pitch Kit. What your publication says about itself, to a new reader deciding whether to sign up and to a sponsor or partner deciding whether to work with you. It opens with your tagline, who it is for and its promise, **From Publication Setup**, then two parts, each field with How to Write It:
+
+- **For Readers**: **The One-Line Pitch** (what it is, who it is for and how often, in one sentence), **About** (your About page in full) and **The Welcome Note** (what a new reader gets first: thanks, what to expect, when the next issue comes and one thing to read now).
+- **For Sponsors and Partners**: **Who Reads It** (your readers described for a sponsor, concretely), **The Numbers** (**Readers**, **Open Rate** for email, and **Counted On**, the date you counted), **Sponsorships and Rates** (what a sponsor can buy and the price, one line each), **Who Has Worked With You** and **How to Reach You**.
+
+**Why it helps.** Readers and sponsors ask the same questions every time. Written once and kept current, the answers are ready to paste into a sign-up page, a welcome email or a reply to a sponsor.
+
+**The common mistake** is rounding the numbers up, or quoting the open rate from your best week as if it were every week. Honest numbers, dated, are what bring a sponsor back.
+
+**Example.** *The Packet's* one-line pitch: *the week on the harbor, the boats, the ferry and the people, for everyone in Port Ellery who lives by the tide table.* Its rates: a line under Harbor Notes for one issue, and a whole issue with a short note from the sponsor.
+
+## Fact-Check in the Editor's Desk
+
+For a publication, the Editor's Desk opens on **Fact-Check** in place of Plot Holes: every fact, quote and link not yet checked, and every source off the record, in every issue not yet sent, issue by issue, with what to do about each. Click a piece's name to open it; mark items checked on its Article Card, under **Sources and Facts**. **Why it helps:** checking across every open issue at once is how an editor makes sure nothing goes out unconfirmed.
 
 ## The Article Card
 
@@ -72,7 +147,7 @@ Earlier pieces in this publication that share words of the headline or angle, or
 
 ## Editorial Calendar
 
-**What it is.** A view for a publication, in the Views after The Writing Room. Every issue, by date (issues with no date come last), with its status, subject line and theme, and its pieces in the order they run: each with its department, status, deadline and words. A late piece, and the issue that holds it, is marked in pink. Click a piece to write it. **New Issue** adds an issue at the end; set its date on any piece's card, under **This Issue**.
+**What it is.** A view for a publication, in the Views after The Writing Room. Every issue, by date (issues with no date come last), with its status, subject line and theme, and its pieces in the order they run: each with its department, status, deadline and words. A late piece, and the issue that holds it, is marked in pink. Click a piece to write it. **New Issue** adds an issue at the end, dated for when the next one would go out by how often you publish (set in Publication Setup); change the date on any piece's card, under **This Issue**, or on Where Was I?.
 
 Below the issues:
 

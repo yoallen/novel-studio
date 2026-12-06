@@ -60,6 +60,22 @@ const LISTS: Record<string, (v: any) => unknown> = {
   permissions: (v) => arr(v, (x) => ({ id: s(x?.id, 20) || ID(), item: s(x?.item, 600), kind: s(x?.kind, 40), source: s(x?.source, 600), holder: s(x?.holder, 300), status: PERMISSION_STATUSES.includes(x?.status) ? x.status : 'needed', notes: s(x?.notes, 1000) }), 500),
   realPeople: (v) => arr(v, (x) => ({ id: s(x?.id, 20) || ID(), name: s(x?.name, 200), appearsAs: s(x?.appearsAs, 200), consent: CONSENT_STATUSES.includes(x?.consent) ? x.consent : 'not_asked', notes: s(x?.notes, 1000) }), 500),
   indexTerms: (v) => arr(v, (x) => s(x, 120).trim(), 500).filter(Boolean),
+  masthead: (v) => ({
+    kit: s(v?.kit, 40), type: s(v?.type, 40), frequency: ['daily', 'weekly', 'biweekly', 'monthly', 'quarterly', 'occasional'].includes(v?.frequency) ? v.frequency : '',
+    audience: s(v?.audience, 2000), promise: s(v?.promise, 2000), voice: s(v?.voice, 2000), tagline: s(v?.tagline, 200), publisher: s(v?.publisher, 200),
+    delivery: arr(v?.delivery, (x) => (['email', 'print', 'web', 'social'].includes(x) ? x : ''), 4).filter(Boolean),
+    naming: v?.naming === 'volume' ? 'volume' : 'number', volume: Math.max(1, Math.min(999, Math.round(Number(v?.volume) || 1))),
+    issueWords: Math.max(0, Math.min(500_000, Math.round(Number(v?.issueWords) || 0))), pieceWords: Math.max(0, Math.min(100_000, Math.round(Number(v?.pieceWords) || 0))),
+  }),
+  // A nonfiction book's plan: the kit it started from, who it is for, what they take away, why the author, and what it leaves out.
+  bookPlan: (v) => ({ kit: s(v?.kit, 40), reader: s(v?.reader, 2000), takeaway: s(v?.takeaway, 2000), why: s(v?.why, 2000), leaveOut: s(v?.leaveOut, 2000) }),
+  // A publication's media kit: what it says about itself to readers, sponsors and partners.
+  mediaKit: (v) => ({
+    pitch: s(v?.pitch, 600), about: s(v?.about, 8000), welcome: s(v?.welcome, 5000), readers: s(v?.readers, 3000),
+    count: s(v?.count, 60), openRate: s(v?.openRate, 60), countedOn: date(v?.countedOn),
+    rates: arr(v?.rates, (x) => ({ id: s(x?.id, 20) || ID(), what: s(x?.what, 300), price: s(x?.price, 60), notes: s(x?.notes, 600) }), 30),
+    partners: s(v?.partners, 3000), contact: s(v?.contact, 600),
+  }),
   proposal: (v) => ({
     overview: s(v?.overview, 8000), audience: s(v?.audience, 3000), platform: s(v?.platform, 5000), about: s(v?.about, 3000), marketing: s(v?.marketing, 5000),
     comps: arr(v?.comps, (x) => ({ id: s(x?.id, 20) || ID(), title: s(x?.title, 200), author: s(x?.author, 200), year: s(x?.year, 10), how: s(x?.how, 1000) }), 20),
@@ -98,7 +114,13 @@ export class Press {
   }
 
   // ----- units -----
-  piece(sceneId: string) { return this.read(this.projectOfScene(sceneId), sceneId, 'piece', cleanPiece); }
+  piece(sceneId: string) {
+    const pid = this.projectOfScene(sceneId);
+    if (this.row(pid, sceneId, 'piece')) return this.read(pid, sceneId, 'piece', cleanPiece);
+    // A piece with no card yet starts from the publication's usual piece length, and a newspaper's pieces from the inverted pyramid.
+    const m = this.list(pid, 'masthead') as { pieceWords: number; kit: string };
+    return cleanPiece({ assignedWords: m.pieceWords, shape: m.kit === 'newspaper' ? 'pyramid' : '' });
+  }
   setPiece(sceneId: string, patch: Partial<Piece>) {
     const pid = this.projectOfScene(sceneId);
     const before = this.piece(sceneId);
@@ -164,7 +186,8 @@ export class Press {
       return { id: c.id, number: c.number, title: c.title, ...i, statusName: ISSUE_STATUS_NAMES[i.status], pieces, words: pieces.reduce((n, p) => n + p.words, 0), late: pieces.some((p) => p.late) };
     });
     const dated = rows.filter((r) => r.date).sort((a, b2) => (a.date < b2.date ? -1 : a.date > b2.date ? 1 : a.number - b2.number));
-    return { today, issues: [...dated, ...rows.filter((r) => !r.date)], departments: this.list(projectId, 'departments') as string[] };
+    const m = this.list(projectId, 'masthead') as { issueWords: number; frequency: string };
+    return { today, issues: [...dated, ...rows.filter((r) => !r.date)], departments: this.list(projectId, 'departments') as string[], issueWords: m.issueWords, frequency: m.frequency };
   }
 
   /** Already Covered: every piece in other issues, with what makes it findable; the closest to this piece first. */
@@ -204,5 +227,125 @@ export class Press {
       for (const l of links) if (!p.checkedLinks.includes(l)) items.push({ sceneId: sc.id, piece: name, kind: 'link', text: l, why: 'Open it and make sure it goes where you say it does.' });
     }
     return { items, clear: items.length === 0 };
+  }
+  // ----- Where Was I? for a publication and a nonfiction book -----
+
+  /** The day the next issue would come out, from the last dated issue and how often the publication comes out. */
+  nextDate(projectId: string, today = new Date().toISOString().slice(0, 10)) {
+    const m = this.list(projectId, 'masthead') as { frequency: string };
+    const dates = [...this.issues(projectId).values()].map((i) => i.date).filter(Boolean).sort();
+    const last = dates[dates.length - 1];
+    if (!last || !m.frequency || m.frequency === 'occasional') return '';
+    const d = new Date(`${last}T12:00:00Z`);
+    if (m.frequency === 'daily') d.setUTCDate(d.getUTCDate() + 1);
+    else if (m.frequency === 'weekly') d.setUTCDate(d.getUTCDate() + 7);
+    else if (m.frequency === 'biweekly') d.setUTCDate(d.getUTCDate() + 14);
+    else if (m.frequency === 'monthly') d.setUTCMonth(d.getUTCMonth() + 1);
+    else if (m.frequency === 'quarterly') d.setUTCMonth(d.getUTCMonth() + 3);
+    const next = d.toISOString().slice(0, 10);
+    return next < today ? today : next;
+  }
+
+  /** A new issue at the end, dated for when the next one would go out. */
+  newIssue(projectId: string) {
+    const nd = this.nextDate(projectId);
+    const ch = this.ms.addChapter(projectId) as Row;
+    if (nd) this.setIssue(ch.id as string, { date: nd });
+    return { id: ch.id as string, title: ch.title as string, date: nd };
+  }
+
+  /** The publication's desk: the next issue to go out, with its lineup and what it still needs; the ones after it;
+   *  every piece running late; and what has gone out so far. */
+  issueDesk(projectId: string, today = new Date().toISOString().slice(0, 10)) {
+    const cal = this.calendar(projectId, today);
+    const open = cal.issues.filter((i) => i.status !== 'sent');
+    const next = open[0] ?? null;
+    const m = this.list(projectId, 'masthead') as { promise: string; audience: string; frequency: string; issueWords: number; kit: string };
+    const checks = next ? this.factCheck({ chapterId: next.id }).items.length : 0;
+    return {
+      today,
+      next: next ? { ...next, toCheck: checks } : null,
+      after: open.slice(1, 4).map((i) => ({ id: i.id, title: i.title, date: i.date, statusName: i.statusName, pieces: i.pieces.length })),
+      late: open.flatMap((i) => i.pieces.filter((p) => p.late).map((p) => ({ ...p, issue: i.title, issueId: i.id }))),
+      sent: cal.issues.filter((i) => i.status === 'sent').length,
+      published: cal.issues.reduce((n, i) => n + i.pieces.filter((p) => p.status === 'published' || i.status === 'sent').length, 0),
+      issueWords: m.issueWords, frequency: m.frequency, hasPromise: !!(m.promise.trim() || m.audience.trim()), setUp: !!(m.kit || m.frequency), delivery: (m as unknown as { delivery: string[] }).delivery,
+      nextDate: this.nextDate(projectId, today),
+    };
+  }
+
+  /** The next thing to write in a publication: the late piece first, then the next issue's first piece not yet drafted. */
+  nextPiece(projectId: string, today = new Date().toISOString().slice(0, 10)) {
+    const d = this.issueDesk(projectId, today);
+    const words = (p: { words: number; assignedWords: number }) => `${p.words.toLocaleString('en-US')}${p.assignedWords ? ` of ${p.assignedWords.toLocaleString('en-US')}` : ''} words`;
+    const late = d.late[0];
+    if (late) return { text: `Write "${late.title}" for ${late.issue}`, sceneId: late.id, detail: `Past its deadline, ${words(late)}`, source: 'derived' as const };
+    if (!d.next) return { text: d.sent ? 'Plan the next issue' : 'Plan your first issue', sceneId: null, detail: d.nextDate ? `The next one would go out ${new Date(`${d.nextDate}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}` : undefined, source: 'derived' as const };
+    const todo = d.next.pieces.find((p) => !['drafted', 'edited', 'fact_checked', 'ready', 'published'].includes(p.status)) ?? d.next.pieces.find((p) => !['ready', 'published'].includes(p.status));
+    if (todo) return { text: `Write "${todo.title}" for ${d.next.title}`, sceneId: todo.id, detail: `${todo.statusName}${todo.deadline ? `, due ${new Date(`${todo.deadline}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}` : ''}, ${words(todo)}`, source: 'derived' as const };
+    if (!d.next.pieces.length) return { text: `Write the first piece for ${d.next.title}`, sceneId: null, detail: 'Its lineup is empty.', source: 'derived' as const };
+    return { text: `${d.next.title} is ready. Send it out, then mark it Sent.`, sceneId: null, source: 'derived' as const };
+  }
+
+  /** The nonfiction book's desk: its plan, each chapter's card at a glance, and what The Back of the Book still needs. */
+  bookDesk(projectId: string) {
+    const cards = new Map<string, ChapterCard>();
+    for (const r of this.store.db.prepare("SELECT unit_id, data_json FROM press WHERE project_id=? AND list_key='chapter' AND deleted_at IS NULL").all(projectId) as Row[]) {
+      try { cards.set(r.unit_id as string, cleanChapter(JSON.parse(r.data_json as string))); } catch { /* skip */ }
+    }
+    const chapters = this.outline(projectId).map((c) => {
+      const k = cards.get(c.id) ?? cleanChapter({});
+      return { id: c.id, number: c.number, title: c.title, promise: k.promise, takeaway: k.takeaway, questions: k.questions.length, notes: k.notes.length, words: c.scenes.reduce((n, s2) => n + s2.word_count, 0), firstSceneId: c.scenes[0]?.id ?? null };
+    });
+    const perms = this.list(projectId, 'permissions') as { status: string }[];
+    const people = this.list(projectId, 'realPeople') as { consent: string }[];
+    return {
+      plan: this.list(projectId, 'bookPlan') as { kit: string; reader: string; takeaway: string; why: string; leaveOut: string },
+      chapters,
+      withPromise: chapters.filter((c) => c.promise.trim()).length,
+      withTakeaway: chapters.filter((c) => c.takeaway.trim()).length,
+      back: {
+        sources: (this.list(projectId, 'bibliography') as unknown[]).length,
+        notes: chapters.reduce((n, c) => n + c.notes, 0),
+        permissionsOpen: perms.filter((p) => p.status === 'needed' || p.status === 'requested').length,
+        peopleOpen: people.filter((p) => p.consent === 'not_asked' || p.consent === 'asked').length,
+        indexTerms: (this.list(projectId, 'indexTerms') as unknown[]).length,
+      },
+    };
+  }
+
+  /** The first questions on a blank publication or nonfiction book, kept in its own lists and cards.
+   *  A publication: who it is for, its promise, and what leads the first issue. A book: who it is for, what they take away,
+   *  why you, and what the first chapter promises. Every answer is optional. */
+  plantSeed(projectId: string, a: Record<string, string | undefined>) {
+    const t = (k: string) => (a[k] ?? '').trim().slice(0, 2000);
+    if (this.kind(projectId) === 'publication') {
+      const m = this.list(projectId, 'masthead') as Record<string, unknown>;
+      if (t('audience') || t('promise')) this.setList(projectId, 'masthead', { ...m, audience: t('audience') || m.audience, promise: t('promise') || m.promise });
+      const lead = t('lead').slice(0, 300);
+      if (lead) {
+        const open = this.calendar(projectId).issues.filter((i) => i.status !== 'sent');
+        const issueId = open[0]?.id ?? (this.ms.addChapter(projectId) as Row).id as string;
+        if (!open[0]) { const nd = this.nextDate(projectId); if (nd) this.setIssue(issueId, { date: nd }); }
+        // The blank first page a new publication starts with becomes the lead piece, rather than sitting empty beside it.
+        const blank = open[0]?.pieces.find((p) => p.words === 0 && !this.row(projectId, p.id, 'piece'));
+        const sceneId = blank ? blank.id : (this.ms.addScene(issueId, { title: lead }) as Row).id as string;
+        if (blank) this.ms.updateSceneMeta(sceneId, { title: lead });
+        this.setPiece(sceneId, { headline: lead, status: 'idea' });
+        return { sceneId, issueId };
+      }
+      return { sceneId: null, issueId: null };
+    }
+    const plan = this.list(projectId, 'bookPlan') as Record<string, unknown>;
+    if (t('reader') || t('takeaway') || t('why')) this.setList(projectId, 'bookPlan', { ...plan, reader: t('reader') || plan.reader, takeaway: t('takeaway') || plan.takeaway, why: t('why') || plan.why });
+    const first = this.outline(projectId)[0];
+    if (t('chapter') || t('chapterPromise')) {
+      const chId = first?.id ?? (this.ms.addChapter(projectId) as Row).id as string;
+      const name = t('chapter').slice(0, 200);
+      if (name && (!first || /^Chapter \d+$/.test(first.title))) this.ms.renameChapter(chId, name);
+      if (t('chapterPromise')) this.setChapter(chId, { promise: t('chapterPromise') });
+      return { chapterId: chId };
+    }
+    return { chapterId: first?.id ?? null };
   }
 }

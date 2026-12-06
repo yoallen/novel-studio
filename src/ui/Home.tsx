@@ -1,5 +1,5 @@
 import { CommonThings } from './HowTo';
-import { RoomRemind } from './RemindMe';
+import { RoomRemind, roomTopics } from './RemindMe';
 import { BRAND } from '../brand';
 import { LOOSE_ENDS } from '../core/labels';
 import { FoundPanel, type FoundReport } from './FoundPanel';
@@ -14,6 +14,8 @@ import { DraftingProgress, BookMap } from './Progress';
 import { ShelfPage } from './Ink';
 import { SeedStart } from './SeedStart';
 import { LaterList } from './LaterList';
+import { IssueDesk, BookDesk, PressSeed } from './HomeDesks';
+import { V } from './vocab';
 
 // "Where was I?" (R-B-018) with the Next Writing Action as the one thing that stands out (R-B-015).
 export function Home({ ctx }: { ctx: Ctx }) {
@@ -53,6 +55,9 @@ export function Home({ ctx }: { ctx: Ctx }) {
     ctx.openScene(s.id);
   }
 
+  const kind = V().kind; const pub = kind === 'publication', nf = kind === 'nonfiction';
+  const [setUp, setSetUp] = useState(true);
+  useEffect(() => { if (pub) api.get(`/api/projects/${ctx.projectId}/press/masthead`).then((m: any) => setSetUp(!!(m.kit || m.frequency))).catch(() => {}); }, [ctx.projectId, pub]);
   if (error) return <div className="content"><div className="notice error">{error}</div></div>;
   if (!w) return <div className="content muted">Gathering where you left off…</div>;
 
@@ -60,12 +65,16 @@ export function Home({ ctx }: { ctx: Ctx }) {
     <div className="scroll"><div className="content">
       <header className="home-intro">
         <h1>Where Was I?</h1>
-        <p className="home-intro-sub">This is <em>{ctx.project?.title ?? 'your novel'}</em>'s home page.</p>
-        <p className="home-intro-text">{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
+        <p className="home-intro-sub">This is <em>{ctx.project?.title ?? `your ${V().project}`}</em>'s home page.</p>
+        <p className="home-intro-text">{pub
+          ? <>{BRAND.name} opens here every time you come back to this publication. It picks up where you left off: the next piece to write, the next issue and what it still needs before it goes out, anything running late, notes you left for later, and questions still open. Whenever you lose your place, come back here.</>
+          : nf
+          ? <>{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, what each chapter promises the reader, how your words are going, what the back of the book still needs, notes you left for later, and questions still open. Whenever you lose your place, come back here.</>
+          : <>{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</>}</p>
         <p className="small"><button className="btn link small" style={{ padding: 0 }} onClick={() => setWall(true)}>The Wall Display</button> <span className="muted">puts a few big numbers on the whole screen, to read from across the room.</span></p>
         {wall && <WallDisplay ctx={ctx} onClose={() => setWall(false)} />}
       </header>
-      <RoomRemind ctx={ctx} topics={['storylines', 'next', 'promises']} label="Remind Me, on Where Was I?" />
+      <RoomRemind ctx={ctx} topics={roomTopics(['storylines', 'next', 'promises'], ['chapter', 'next', 'decided'], ['due', 'covered', 'unchecked'])} label="Remind Me, on Where Was I?" />
       <CommonThings ctx={ctx} room="home" />
       <BookMap ctx={ctx} />
       <HolesLine ctx={ctx} />
@@ -81,24 +90,31 @@ export function Home({ ctx }: { ctx: Ctx }) {
 
       {w.recoveries.length > 0 && (
         <div className="notice" role="status">
-          Unsaved typing was kept for {w.recoveries.map((r: any) => `"${r.title}"`).join(', ')}. Open the scene to choose which version to keep.
+          Unsaved typing was kept for {w.recoveries.map((r: any) => `"${r.title}"`).join(', ')}. Open the {V().scene} to choose which version to keep.
           <div className="row" style={{ marginTop: '0.5rem' }}>{w.recoveries.map((r: any) => <button key={r.scene_id} className="btn small" onClick={() => ctx.openScene(r.scene_id)}>Open "{r.title}"</button>)}</div>
         </div>
       )}
 
       <Pages storeKey={`home:${ctx.projectId}`} label="Where Was I?" pages={[
         { title: 'Today', filled: true, content: (<>
-      <BookLine ctx={ctx} />
+      {pub ? <IssueDesk ctx={ctx} /> : <BookLine ctx={ctx} />}
 
-      <SeedStart ctx={ctx} onPlanted={() => ctx.go('brain')} />
+      {kind === 'novel' ? <SeedStart ctx={ctx} onPlanted={() => ctx.go('brain')} /> : <PressSeed ctx={ctx} onPlanted={() => ctx.go('setup')} />}
+
+      {nf && <BookDesk ctx={ctx} />}
 
       <CoachCard ctx={ctx} />
 
       <DraftingProgress ctx={ctx} />
 
-      {!ctx.project?.profile?.setup?.configured && (
+      {(pub ? !setUp : !ctx.project?.profile?.setup?.configured) && (
         <div className="notice small" style={{ borderLeftColor: 'var(--struct)' }}>
-          Whenever you like: tell the program what kind of story this is and which methods you use, and it will offer the right tools. <button className="btn link small" onClick={() => ctx.go('setup')}>Set Up This Novel</button>
+          {pub
+            ? <>Whenever you like: tell the program what kind of publication this is, how often it comes out, who it is for and how it reaches them, and it will set its usual lengths and departments.</>
+            : nf
+            ? <>Whenever you like: tell the program what kind of book this is, who it is for and what they take away, and it will set its usual length and turn on the right tools.</>
+            : <>Whenever you like: tell the program what kind of story this is and which methods you use, and it will offer the right tools.</>}{' '}
+          <button className="btn link small" onClick={() => ctx.go('setup')}>Set Up This {V().Project}</button>
         </div>
       )}
 
@@ -106,7 +122,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <section style={{ marginBottom: '2rem' }}>
           <h3>Where You Stopped</h3>
           <p className="small muted">{w.lastScene.chapter}, {w.lastScene.title}</p>
-          {w.lastScene.tail ? <blockquote className="tail">{w.lastScene.tail}</blockquote> : <p className="muted">This scene is still blank.</p>}
+          {w.lastScene.tail ? <blockquote className="tail">{w.lastScene.tail}</blockquote> : <p className="muted">This {V().scene} is still blank.</p>}
         </section>
       )}
 
@@ -166,8 +182,8 @@ export function Home({ ctx }: { ctx: Ctx }) {
           <section aria-labelledby="ww-h">
             <h3 id="ww-h">This Week</h3>
             <ul className="list small">
-              <li>{week.netWords.toLocaleString()} new manuscript words</li>
-              <li>{week.scenesTouched} scene{week.scenesTouched === 1 ? '' : 's'} worked on</li>
+              <li>{week.netWords.toLocaleString()} new {pub ? '' : 'manuscript '}words</li>
+              <li>{week.scenesTouched} {week.scenesTouched === 1 ? V().scene : V().scenes} worked on</li>
               <li>{week.decisionsMade} decision{week.decisionsMade === 1 ? '' : 's'} made</li>
               <li>{week.ideasCaptured} thought{week.ideasCaptured === 1 ? '' : 's'}, question{week.ideasCaptured === 1 ? '' : 's'} or idea{week.ideasCaptured === 1 ? '' : 's'} saved, sorted or not</li>
               <li title="A connection links two records, such as a character to a scene they appear in.">{week.connectionsMade} connection{week.connectionsMade === 1 ? '' : 's'} made between records</li>
