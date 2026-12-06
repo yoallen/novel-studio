@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { newNovel, TOKEN, editor, heroWrite, waitSaved } from './helpers';
 const H = { 'x-studio-token': TOKEN, 'content-type': 'application/json' };
 
-// Read It Back, as a book: the chapter's 250-word pages side by side, numbered, turned with buttons or arrows.
+// Read It Back, reading As a Book: the chapter's 250-word pages side by side, numbered, turned with buttons or arrows.
 test('reads the chapter as a book, two pages at a time, and turns the page', async ({ page, request }) => {
   await newNovel(page, 'Gull Point, As a Book');
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'Gull Point, As a Book').id;
@@ -20,7 +20,7 @@ test('reads the chapter as a book, two pages at a time, and turns the page', asy
   await expect.poll(words, { timeout: 30_000 }).toBeGreaterThan(2);
   await page.getByRole('button', { name: 'Read It Back' }).click();
   await page.getByRole('button', { name: 'As a Book', exact: true }).click();
-  const book = page.getByRole('dialog', { name: 'Read It Back, As a Book' });
+  const book = page.getByRole('dialog', { name: 'Read It Back' });
   await expect(book).toBeVisible();
   await expect(book.locator('.book-chapter')).toContainText('Chapter 1');
   await expect(book.locator('.book-page.left')).toContainText('The boat came in on the morning tide');

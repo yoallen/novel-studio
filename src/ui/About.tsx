@@ -11,7 +11,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
   {
     title: 'December 2026',
     items: [
-      'Read It Back, As a Book: your chapter as two pages side by side, turned like a book, with the same page numbers as the Writing Room.',
+      'Read It Back has a second way to read, As a Book: your chapter as two pages side by side, turned like a book, with the same page numbers as the Writing Room.',
       'Start a New Page Here: a page break inside a chapter, with Ctrl+Enter or a right-click. Every export keeps it.',
       'Drag a scene in the Binder to move it, within a chapter or into another.',
       'How Deep, on a scene card: The Positive, The Contrary, The Contradictory or The Negation of the Negation under each value, so a scene that stays on a minus can still go deeper.',

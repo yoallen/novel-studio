@@ -271,7 +271,7 @@ The version also shows at the foot of the Library, under everything else, as the
 
 **Why it matters.** When something looks different from what you expect, the version and the build tell you which copy you are running, and What's New tells you what changed. If you ever report a problem, the version is the first thing to give.
 
-**Example.** After installing a new copy, you open **About Story Canon**, see version 0.1.80, built December 6, and open **What's New** to find **Read It Back, As a Book**.
+**Example.** After installing a new copy, you open **About Story Canon**, see version 0.1.80, built December 6, and open **What's New** to find that **Read It Back** can now read **As a Book**.
 
 ### Teaching Beside Your Work
 

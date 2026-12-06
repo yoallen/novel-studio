@@ -14,7 +14,7 @@ test('About shows the version and edition; the Wall Display shows big numbers an
   await expect(about).toContainText(/Built/);
   await expect(about).toContainText(/Sounding Board/);
   await about.getByRole('button', { name: "What's New" }).click();
-  await expect(about.getByRole('region', { name: "What's New" })).toContainText('Read It Back, As a Book');
+  await expect(about.getByRole('region', { name: "What's New" })).toContainText('Read It Back has a second way to read, As a Book');
   if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/about.png` }); }
   await about.getByRole('button', { name: 'Close' }).click();
   await expect(about).toHaveCount(0);

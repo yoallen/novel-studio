@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { api } from './api';
 import type { Ctx } from './App';
 
-// Read It Back, as a book: the chapter's pages side by side, turned like a book. The same 250-word pages and
+// Read It Back, reading As a Book: the chapter's pages side by side, turned like a book. The same 250-word pages and
 // numbers as the Writing Room. It only reads; nothing here changes a word.
 interface Line { text: string; kind: 'p' | 'cont' | 'break' | 'h' }
 interface Pages { chapter: { id: string; number: number; title: string } | null; pages: { lines: Line[] }[]; chapterStart: number; totalPages: number; scenePage: number; prev: string | null; next: string | null }
@@ -55,7 +55,7 @@ export function BookReader({ ctx, sceneId, onClose }: { ctx: Ctx; sceneId: strin
   const left = data ? data.chapterStart + at : 0;
   const hasRight = !!data && at + 1 < data.pages.length;
   return createPortal(
-    <div className="book-reader" role="dialog" aria-modal="true" aria-label="Read It Back, As a Book">
+    <div className="book-reader" role="dialog" aria-modal="true" aria-label="Read It Back">
       <div className="book-head">
         <h1>Read It Back</h1>
         <span className="book-sub">As a book: your pages side by side, turned like a book.</span>
