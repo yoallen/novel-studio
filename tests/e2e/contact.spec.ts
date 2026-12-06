@@ -14,7 +14,7 @@ test('contact sheet', async ({ page }) => {
   await newNovel(page, 'The Keeper of Gull Point');
   await page.getByRole('button', { name: 'Write' }).first().click();
   await editor(page).click();
-  await page.keyboard.type('The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her, one for each year the light had gone dark.');
+  await page.keyboard.type('The fog had found the lamp room again. Marisol ate her supper standing up at the lamp, the way she had every night for twelve years.');
   await page.keyboard.press('Enter');
   await page.keyboard.type('Below her, the harbor kept its secrets. The empty boat had come in on the tide, and no one in Gull Point would say whose it was.');
   await waitSaved(page);

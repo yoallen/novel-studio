@@ -301,7 +301,7 @@ Then, under the heading **The Turn, and Around It**:
 
 **How it saves.** Type in a field and click away. What you type is saved as Developing, in pencil gray, and the label shows *(developing)* until you decide it on the card in Narrative Zoom, when it turns to Decided ink blue. Each field is taught in full, with the common mistake and examples, in [Narrative Zoom](#narrative-zoom) and in [Every Kind and Every Field](#every-kind-and-every-field).
 
-**Example.** For *The empty boat*: **What This Scene Must Do**, *Put the mystery in Marisol's hands, so she can't ignore it.* **Central Conflict**, *Marisol wants to report the boat and forget it; Cyrus wants her to say nothing. Cyrus wins, for now.* **What's at Stake in This Scene**, *Marisol knowing the truth about the harbor.* **Opening Value**, *Curious, +*. **Ending Value**, *Shut out, -*.
+**Example.** For *The empty boat*: **What This Scene Must Do**, *Put the mystery in Marisol's hands, so she can't ignore it.* **Central Conflict**, *Marisol wants to report the boat and forget it; Cyrus wants her to say nothing. Cyrus wins, for now.* **What's at Stake in This Scene**, *Marisol's quiet, sealed-off life on the island.* **Opening Value**, *Safety +*. **Ending Value**, *Safety -*.
 
 ### Writing Room: Scene Plan Page 2, About It
 
@@ -469,7 +469,7 @@ The voices in each list are grouped by accent, such as *English (United Kingdom)
 
 **The common mistake** is expecting every computer to have the same voices. Voices come from the computer itself. If a voice you chose on one computer is not on another, a line says so and the default voice reads in its place. To add voices on Windows, open Windows **Settings**, then **Time & language**, then **Speech**, and under **Manage voices** choose **Add voices**. English voices from many countries, and other languages, are free to add.
 
-**Example.** In *The Keeper of Gull Point*, you choose an *English (United States)* voice for the narrator, an *English (Ireland)* voice for old Mrs. Avery and a younger voice for Marisol. You press **Hear a Sample** beside Mrs. Avery and hear "You'll catch your death up there." Then **Read the Scene**, and the porch conversation plays like a radio drama.
+**Example.** In *The Keeper of Gull Point*, you choose an *English (United States)* voice for the narrator, a deep, older voice for Cyrus Hale and a lower, quieter one for Marisol. You press **Hear a Sample** beside Marisol and hear "Tide doesn't care." Then **Read the Scene**, and the argument in the harbor office plays like a radio drama.
 
 ### Read It Back: Online Voices
 
@@ -488,7 +488,7 @@ Story Canon tries the key before it keeps it, so a wrong key or region says so a
 
 **The common mistake** is reading the whole book with an online voice every day and being surprised by the bill. Use online voices for the characters whose voices matter most, and the computer's voice for the narrator, or keep an eye on your account's usage page. If a service's free amount is used up, Story Canon says so plainly and you can switch back to a computer voice.
 
-**Example.** In *The Keeper of Gull Point*, you connect Microsoft Azure on its free account and give Mrs. Avery *Connor*, an *English (Ireland)* voice, and keep the narrator on your computer's voice. **Read the Scene**: the narration reads as before, and Mrs. Avery's lines come from Azure in an Irish voice.
+**Example.** In *The Keeper of Gull Point*, Marisol's mother's family came from the Azores, and you hear Marisol with a trace of it. You connect Microsoft Azure on its free account, choose a *Portuguese (Portugal)* voice for Marisol from Azure's list, and keep the narrator on your computer's voice. **Read the Scene**: the narration reads as before, and Marisol's lines come from Azure in the voice you hear in your head.
 
 Microsoft Azure and ElevenLabs are separate companies. Story Canon is not affiliated with, endorsed by or sponsored by either.
 

@@ -434,7 +434,7 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 
 **The common mistake** is reading a repeated stake as a mistake. A run of scenes on one stake can be a deliberate siege. The list only shows you the pattern; you decide what it means.
 
-**Example.** You read down the list and see five scenes in a row at stake: *Marisol keeping her job*. You decide the fourth should risk something bigger, and change its stake to *Marisol keeping her father's trust*.
+**Example.** You read down the list and see five scenes in a row at stake: *Marisol keeping the light*. You decide the fourth should risk something bigger, and change its stake to *Marisol keeping Ana's trust*.
 
 ## How Did Today Feel?
 

@@ -1865,7 +1865,7 @@ When nothing leans on it yet, the sheet says so: the choice is free to go any wa
 
 **The common mistake** is reading the evidence as a verdict. Pages that lean toward an idea show where you have been, not where you must go: a writer often finds the better choice is the one the pages have not reached yet. Which idea becomes the decision is always yours, made on the record itself.
 
-**Example.** Under **Possibilities**, Eli's **Wound** has two ideas side by side. You open **What Depends on It, and the Evidence**. Eli knows The Brass Key, and Eli is named in three scenes. The first idea, that he lost his brother in the storm, already has a scene leaning toward it: *Chapter 1, The Stair (brother, storm)*. The second, that his father left, has nothing on the page yet. You press **Open Eli** at the foot of the sheet and ink the first.
+**Example.** Under **Possibilities**, Cyrus Hale's **Private Identity** has two ideas side by side: a man who heard Eli's mayday the night Eli drowned and did not launch the rescue boat, or a man who was drinking on duty that night. You open **What Depends on It, and the Evidence**. Cyrus knows The Brass Key, and Cyrus is named in three scenes. The first idea already has a scene leaning toward it: *Chapter 1, The empty boat (radio, mayday)*. The second has nothing on the page yet. You press **Open Cyrus Hale** at the foot of the sheet and ink the first.
 
 ## Archetypes: Three Lenses on Your Characters
 
@@ -1889,7 +1889,7 @@ An **archetype** is a pattern of character so old that readers recognize it at o
 
 **The common mistake** is letting a lens write the character. "She's a Type 2, so she helps everyone" is a summary, not a person. Use the lenses to ask questions, then answer them with this character's own history and choices.
 
-**Example.** Marisol is **The Caregiver** and *Type 2, Being Needed*; Eli is **The Rebel** and **Shapeshifter**. When They Meet asks: "Marisol (Caregiver) wants to protect and care for others; Eli (Rebel) fears powerlessness. What if getting what Marisol wants is exactly what Eli fears most?" You keep it. It becomes the argument on the lighthouse stairs in chapter 9.
+**Example.** Marisol is **The Caregiver** and *Type 2, Being Needed*; Ana Ruiz is **The Explorer** and **Ally**. When They Meet asks: "Marisol (Caregiver) wants to protect and care for others; Ana (Explorer) fears being trapped. What if getting what Marisol wants is exactly what Ana fears most?" You keep it. It becomes the argument in the keeper's cottage the night the road floods.
 
 ## Series Memory: The Next Book Starts Knowing the Last
 
@@ -2041,6 +2041,8 @@ This belongs to the character's **What Opposes Them** page (see [Character Page:
 - **The negative a person has come to want.** The character stops fighting the wrong and starts choosing it: the prisoner who no longer wants to leave, the lonely woman who now turns every visitor away.
 
 **Every example is one possibility, not the answer.** For love, the ladder might run from indifference, to hate, to cruelty that calls itself love. Those are illustrations. Hate is not the only opposite of love, and a mask is not the only shape the fourth position takes. Your story decides what each position means for its own value.
+
+**The story's value and every scene's value.** The ladder is not only for the whole story. Every scene card has its own **Opening Value** and **Ending Value** (see [Opening Value and Ending Value: The Turn](#opening-value-and-ending-value-the-turn)), and a scene's value stands on the same four positions. Most scenes turn a piece of the story's value up close, such as *Trust in Cyrus* in a book about trust. Read the cards in order and you can watch the story climb down the ladder: a scene that ends in doubt, a later one that ends in betrayal, and, if the story goes all the way, one that ends at the fourth position. A + or - on a card says which side a scene ends on; the ladder says how deep. That is how a scene that starts and ends on a minus can still turn: from doubt to betrayal is minus to minus, and it is a long way down.
 
 **Why it matters.** A story that stops at the contradictory has shown the opposite of its value, but not the bottom of it. Going all the way to the fourth position shows the most a character can lose, and whatever comes after, a climb back to the positive or a fall, carries the weight of how far down the story went. It is the difference between a book about a lie and a book about what a lie does to the person who lives inside it. Stories rarely move through the positions in order; scenes swing back and forth. What matters is whether, somewhere, the story goes all the way down.
 

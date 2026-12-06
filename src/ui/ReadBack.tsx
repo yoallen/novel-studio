@@ -246,7 +246,7 @@ function ReadAloud({ text, ctx }: { text: string; ctx: Ctx }) {
     void player.play(queue, hooks());
   }
   const stop = () => { player.stop(); setState('idle'); };
-  const firstSentence = (text.match(/[^.!?\n]{12,}[.!?]/)?.[0] ?? 'The lighthouse at Gull Point had not been lit in eleven years.').trim();
+  const firstSentence = (text.match(/[^.!?\n]{12,}[.!?]/)?.[0] ?? 'The boat came in on the morning tide with nobody in it.').trim();
   const chosen = [narrator, ...Object.values(cast)].filter(Boolean);
   const missing = chosen.filter((n) => !voiceFor(n)).map((n) => (isOnline(n) ? `${n.startsWith('azure:') ? 'a Microsoft Azure voice' : 'an ElevenLabs voice'}` : n));
   const usesOnline = chosen.some((n) => isOnline(n) && voiceFor(n));

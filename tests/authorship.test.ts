@@ -29,24 +29,24 @@ function setup() {
 describe('the Authorship Record', () => {
   it('keeps typed words apart from pasted and imported ones, and names where each came from', () => {
     const { pid, ch, save, at, auth } = setup();
-    const a = env.ms.addScene(ch.id as string, { title: 'The Stair' });
+    const a = env.ms.addScene(ch.id as string, { title: 'The empty boat' });
     save(a.id as string, 300, '2026-11-02T15:00:00.000Z');
     const pasteRev = save(a.id as string, 800, '2026-11-03T15:00:00.000Z', 450); // 450 pasted, 50 typed
-    const b = env.ms.addScene(ch.id as string, { title: 'The Porch', text: words(1000), reason: 'import: Gull Point draft.docx' });
+    const b = env.ms.addScene(ch.id as string, { title: 'The lamp at dusk', text: words(1000), reason: 'import: Gull Point draft.docx' });
     const importRev = at(b.id as string, '2026-11-04T15:00:00.000Z');
     const r = auth.record(pid, 'UTC');
     expect(r).toMatchObject({ title: 'The Keeper of Gull Point', author: 'Yolanda Allen', typed: 350, brought: 1450, claimed: 0, yours: 350, days: 2, firstDay: '2026-11-02', lastDay: '2026-11-03' });
     expect(r.pieces.map((p) => [p.id, p.kind, p.words, p.from])).toEqual([[pasteRev, 'paste', 450, null], [importRev, 'import', 1000, 'Gull Point draft.docx']]);
-    expect(r.scenes.map((s) => [s.title, s.versions])).toEqual([['The Stair', 2], ['The Porch', 1]]);
+    expect(r.scenes.map((s) => [s.title, s.versions])).toEqual([['The empty boat', 2], ['The lamp at dusk', 1]]);
     // Counts, dates and titles only: none of her words.
     expect(JSON.stringify(r)).not.toContain('Lighthouse');
   });
 
   it('This Was Mine counts a piece as her writing, in the record and in her daily words, on the day it came in', () => {
     const { pid, ch, save, at, auth, progress } = setup();
-    const a = env.ms.addScene(ch.id as string, { title: 'The Stair' });
+    const a = env.ms.addScene(ch.id as string, { title: 'The empty boat' });
     const pasteRev = save(a.id as string, 600, '2026-11-03T15:00:00.000Z', 500);
-    const b = env.ms.addScene(ch.id as string, { title: 'The Porch', text: words(1000), reason: 'import: notes.docx' });
+    const b = env.ms.addScene(ch.id as string, { title: 'The lamp at dusk', text: words(1000), reason: 'import: notes.docx' });
     const importRev = at(b.id as string, '2026-11-05T15:00:00.000Z');
     expect(progress.dailyWords(pid, 'UTC').get('2026-11-03')).toBe(100);
     expect(auth.mark(pid, pasteRev, { mine: true, note: 'My notes from the ferry' })).toEqual({ mine: true, note: 'My notes from the ferry' });
@@ -69,7 +69,7 @@ describe('the Authorship Record', () => {
 
   it('makes a report of counts, dates and titles, never the book itself', async () => {
     const { pid, ch, save, auth } = setup();
-    const a = env.ms.addScene(ch.id as string, { title: 'The Stair' });
+    const a = env.ms.addScene(ch.id as string, { title: 'The empty boat' });
     save(a.id as string, 300, '2026-11-02T15:00:00.000Z');
     save(a.id as string, 900, '2026-11-03T15:00:00.000Z', 400);
     const pdf = await authorshipPdf(auth.record(pid, 'UTC'), { showBoard: false, now: new Date('2026-12-06T18:30:00') });
@@ -81,7 +81,7 @@ describe('the Authorship Record', () => {
     expect(text).toContain('The Authorship Record');
     expect(text).toContain('The Keeper of Gull Point');
     expect(text).toContain('6:30 p.m.');
-    expect(text).toContain('The Stair');
+    expect(text).toContain('The empty boat');
     expect(text).not.toContain('Lighthouse');
     expect(text).not.toContain('tide');
     expect(text).not.toMatch(/—/);

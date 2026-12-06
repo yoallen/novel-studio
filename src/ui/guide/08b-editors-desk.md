@@ -126,4 +126,4 @@ The notes are gathered by scene, in book order, each scene headed by its chapter
 
 **The common mistake** is fixing every note. Readers are reliable about where they felt something and unreliable about the cure. When one reader asks for more description and another for less, neither is wrong about how it felt to them; look for the places where several readers felt the same thing.
 
-**Example.** Three readers comment on chapter 4 of *The Keeper of Gull Point*, and all three are lost in the same place: whose lighthouse is it? You open the scene with **Show Me on the Page**, add one line where Marisol remembers her grandfather lighting it, and press **I've Dealt With It** on all three notes.
+**Example.** Three readers comment on chapter 4 of *The Keeper of Gull Point*, and all three are lost in the same place: whose lighthouse is it? You open the scene with **Show Me on the Page**, add one line where Marisol remembers her father lighting it, and press **I've Dealt With It** on all three notes.

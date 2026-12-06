@@ -4,9 +4,9 @@ const H = { 'x-studio-token': TOKEN, 'content-type': 'application/json' };
 const nav = (p: Page) => p.getByRole('navigation', { name: 'Views' });
 
 const PARAS = [
-  'The lighthouse at Gull Point had not been lit in eleven years, and Marisol had stopped counting the nights she climbed its stairs anyway. She told herself it was for the view. The town told itself something else.',
-  '“You’ll catch your death up there,” Mrs. Avery said from the porch of the general store, the way she said it every evening, as if the words were a lamp she could hold out.',
-  'Marisol smiled and kept walking. The brass key in her coat pocket was warm from her hand. Her grandfather had pressed it into her palm the winter he died, and he had not told her what it opened.',
+  'The lamp at Gull Point had been lit every night for twelve years, and Marisol had stopped counting the nights she climbed its hundred and twelve stairs. She told herself it was for the ships. The town told itself something else.',
+  '“Morning, Birdie,” Cyrus Hale said from the door of the harbor office, the way he had said it every morning since she was six, as if the words were a rope he could throw her.',
+  'Marisol nodded and kept walking. Eli’s brass compass was warm in her coat pocket. She had kept it on the lamp-room windowsill for twelve years, and she did not know why she had brought it down today.',
   'Below the cliffs the water turned from slate to pewter. A gull hung on the wind, not moving, as though someone had pinned it to the sky and gone in for supper.',
 ];
 const text = (n: number) => Array.from({ length: n }, (_, i) => PARAS[i % 4]).join('\n\n');

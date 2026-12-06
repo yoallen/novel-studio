@@ -390,7 +390,7 @@ The switch is for the whole program, every novel in your library. Each novel the
 
 **What people often get wrong.** Turning it on does not send anything anywhere, and it does not touch your pages, records or decisions. Nothing goes to Claude until you have added a key, ticked a novel, and asked a question yourself.
 
-**Example.** Three weeks into *The Keeper of Gull Point*, you are stuck on why the lighthouse keeper lies to her sister. You turn the Sounding Board on, add your key, and tick the novel. On the sister's record you click **Ask About This** and talk it through. Two answers in, you say the reason out loud yourself, and you write it into the record. That is the Sounding Board working. Now the other way: you turn it on, click **Ask About This** right away, and are told to tick the novel first. Nothing is broken; the tick box is the step that says which books it may read.
+**Example.** Three weeks into *The Keeper of Gull Point*, you are stuck on why Marisol lies to Ana about the night Eli drowned. You turn the Sounding Board on, add your key, and tick the novel. On Marisol's record you click **Ask About This** and talk it through. Two answers in, you say the reason out loud yourself, and you write it into the record. That is the Sounding Board working. Now the other way: you turn it on, click **Ask About This** right away, and are told to tick the novel first. Nothing is broken; the tick box is the step that says which books it may read.
 -->
 <!--ai-->
 ## Settings: About You

@@ -4,7 +4,7 @@ import { newNovel, open, editor, heroWrite, waitSaved, TOKEN } from './helpers';
 // The Café (Yolanda, 2026-12-03): music for the mood of the scene. The book is invented for the test.
 const H = { 'x-studio-token': TOKEN, 'content-type': 'application/json' };
 const shot = (name: string) => (process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/${name}.png` : undefined);
-const TEXT = 'The rain had found the lamp room again. Marisol counted the drips the way her mother had taught her, one for each thing she could not fix, and stopped at nine.';
+const TEXT = 'The fog had found the lamp room again. Marisol ate her supper standing up at the lamp, the way she had every night for twelve years, and did not look at the harbor.';
 
 test('The Café: moods for scenes, music that follows them, and songs suggested for a mood', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });

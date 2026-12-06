@@ -14,25 +14,25 @@ test('Read Aloud lets her choose a narrator and a voice per character, grouped b
   });
   await newNovel(page, 'The Keeper of Gull Point');
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Keeper of Gull Point').id;
-  const eli = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Eli' } })).json();
+  const eli = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Marisol Vega' } })).json();
   const o = await (await request.get(`/api/projects/${pid}/outline`, { headers: H })).json();
-  const sc = await (await request.post(`/api/chapters/${o.chapters[0].id}/scenes`, { headers: H, data: { title: 'The Stair', text: 'The wind rose.\n“The lamp needed me,” Eli said.' } })).json();
+  const sc = await (await request.post(`/api/chapters/${o.chapters[0].id}/scenes`, { headers: H, data: { title: 'The empty boat', text: 'The wind rose.\n“Tide doesn’t care,” Marisol said.' } })).json();
   await page.reload();
   await page.evaluate((id) => sessionStorage.setItem('x', id), sc.id);
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await page.getByRole('button', { name: 'The Stair' }).first().click().catch(() => {});
+  await page.getByRole('button', { name: 'The empty boat' }).first().click().catch(() => {});
   await page.getByRole('button', { name: 'Read It Back' }).click();
   await page.getByRole('button', { name: 'Choose Voices' }).click();
   const narrator = page.getByLabel("The Narrator's Voice");
   await expect(narrator.locator('optgroup[label="English (Nigeria)"]')).toHaveCount(1);
   await expect(narrator.locator('option', { hasText: 'Hindi English (online)' })).toHaveCount(1);
   await narrator.selectOption('Microsoft Sonia');
-  await page.getByLabel("Eli's Voice").selectOption('Microsoft Ezinne');
+  await page.getByLabel("Marisol Vega's Voice").selectOption('Microsoft Ezinne');
   await expect(page.getByText('speaks on this page')).toBeVisible();
   await expect.poll(async () => (await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json()).readAloud).toEqual({ narrator: 'Microsoft Sonia', cast: { [eli.id]: 'Microsoft Ezinne' } });
   if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/read-aloud-voices.png` }); }
   await page.getByRole('button', { name: 'Read the Scene' }).click();
-  await expect.poll(() => page.evaluate(() => (window as any).__spoken)).toEqual([['The wind rose.', 'Microsoft Sonia'], ['“The lamp needed me,”', 'Microsoft Ezinne'], [' Eli said.', 'Microsoft Sonia']]);
+  await expect.poll(() => page.evaluate(() => (window as any).__spoken)).toEqual([['The wind rose.', 'Microsoft Sonia'], ['“Tide doesn’t care,”', 'Microsoft Ezinne'], [' Marisol said.', 'Microsoft Sonia']]);
 });
 
 // Online voices: connect a service with her own key, choose its voices, and hear them mixed with the computer's.
@@ -50,19 +50,19 @@ test('online voices from Microsoft Azure join the lists and read alongside the c
   let connected = false;
   const sent: { voice: string; text: string }[] = [];
   await page.route('**/api/voices/online', (r) => r.fulfill({ json: connected
-    ? { azure: { connected: true, region: 'eastus' }, elevenlabs: { connected: false }, errors: [], voices: [{ id: 'azure:en-IE-ConnorNeural', provider: 'azure', name: 'Connor', accent: 'English (Ireland)', gender: 'Male', about: '' }, { id: 'azure:en-NG-EzinneNeural', provider: 'azure', name: 'Ezinne', accent: 'English (Nigeria)', gender: 'Female', about: '' }] }
+    ? { azure: { connected: true, region: 'eastus' }, elevenlabs: { connected: false }, errors: [], voices: [{ id: 'azure:pt-PT-RaquelNeural', provider: 'azure', name: 'Raquel', accent: 'Portuguese (Portugal)', gender: 'Female', about: '' }, { id: 'azure:en-NG-EzinneNeural', provider: 'azure', name: 'Ezinne', accent: 'English (Nigeria)', gender: 'Female', about: '' }] }
     : { azure: { connected: false, region: null }, elevenlabs: { connected: false }, errors: [], voices: [] } }));
   await page.route('**/api/voices/keys', async (r) => { const b = r.request().postDataJSON(); connected = !!b.azure; await r.fulfill({ json: { azure: { connected, region: 'eastus' }, elevenlabs: { connected: false }, kept: true } }); });
   await page.route('**/api/voices/speak', async (r) => { const b = r.request().postDataJSON(); sent.push(b); await r.fulfill({ json: { audio: Buffer.from(`${b.voice}|${b.text}`).toString('base64'), type: 'audio/mpeg' } }); });
 
   await newNovel(page, 'The Keeper of Gull Point');
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Keeper of Gull Point').id;
-  const avery = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Mrs. Avery' } })).json();
+  const avery = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Marisol Vega' } })).json();
   const o = await (await request.get(`/api/projects/${pid}/outline`, { headers: H })).json();
-  await request.post(`/api/chapters/${o.chapters[0].id}/scenes`, { headers: H, data: { title: 'The Porch', text: 'The kettle sang.\n“You’ll catch your death up there,” Mrs. Avery said.' } });
+  await request.post(`/api/chapters/${o.chapters[0].id}/scenes`, { headers: H, data: { title: 'The lamp at dusk', text: 'The fog came in.\n“Tide doesn’t care,” Marisol said.' } });
   await page.reload();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
-  await page.getByRole('button', { name: 'The Porch' }).first().click().catch(() => {});
+  await page.getByRole('button', { name: 'The lamp at dusk' }).first().click().catch(() => {});
   await page.getByRole('button', { name: 'Read It Back' }).click();
   await page.getByRole('button', { name: 'Choose Voices' }).click();
   await page.getByRole('button', { name: 'Connect Online Voices' }).click();
@@ -75,17 +75,17 @@ test('online voices from Microsoft Azure join the lists and read alongside the c
   await az.getByRole('button', { name: 'Connect' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Microsoft Azure is connected' })).toBeVisible();
   await expect(az.getByText('Connected, region eastus.')).toBeVisible();
-  const voice = page.getByLabel("Mrs. Avery's Voice");
-  await expect(voice.locator('optgroup[label="English (Ireland), from Microsoft Azure"]')).toHaveCount(1);
-  await voice.selectOption('azure:en-IE-ConnorNeural');
-  await expect.poll(async () => (await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json()).readAloud?.cast).toEqual({ [avery.id]: 'azure:en-IE-ConnorNeural' });
+  const voice = page.getByLabel("Marisol Vega's Voice");
+  await expect(voice.locator('optgroup[label="Portuguese (Portugal), from Microsoft Azure"]')).toHaveCount(1);
+  await voice.selectOption('azure:pt-PT-RaquelNeural');
+  await expect.poll(async () => (await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json()).readAloud?.cast).toEqual({ [avery.id]: 'azure:pt-PT-RaquelNeural' });
   await expect(page.getByText('Follow Along marks the passage being read', { exact: false })).toBeVisible();
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/read-aloud-online.png` });
   await page.getByRole('button', { name: 'Read the Scene' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__spoken)).toEqual([
-    ['The kettle sang.', ''],
-    ['audio', 'azure:en-IE-ConnorNeural|“You’ll catch your death up there,”'],
-    [' Mrs. Avery said.', ''],
+    ['The fog came in.', ''],
+    ['audio', 'azure:pt-PT-RaquelNeural|“Tide doesn’t care,”'],
+    [' Marisol said.', ''],
   ]);
-  expect(sent).toEqual([{ voice: 'azure:en-IE-ConnorNeural', text: '“You’ll catch your death up there,”' }]);
+  expect(sent).toEqual([{ voice: 'azure:pt-PT-RaquelNeural', text: '“Tide doesn’t care,”' }]);
 });

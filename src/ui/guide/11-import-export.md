@@ -476,4 +476,4 @@ The sheet needs a beat sheet. On a novel without one, Story Canon says "Choose a
 
 **The common mistake** is ticking **This Was Mine** for everything at once. The record is worth exactly as much as its honesty. Tick the pieces that really were yours to begin with, and add where they came from.
 
-**Example.** You started *The Keeper of Gull Point* in a notes app on your phone, then pasted those 3,200 words into the first chapter. The record lists *3,200 words in The Stair, Pasted*. You tick **This Was Mine** and type "my phone notes, summer 2025" under **Where It Came From**. The 3,200 words now count as yours, and the report says where they came from.
+**Example.** You started *The Keeper of Gull Point* in a notes app on your phone, then pasted those 3,200 words into the first chapter. The record lists *3,200 words in The empty boat, Pasted*. You tick **This Was Mine** and type "my phone notes, summer 2025" under **Where It Came From**. The 3,200 words now count as yours, and the report says where they came from.
