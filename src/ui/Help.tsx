@@ -1,4 +1,5 @@
 import { AboutButton } from './About';
+import { V } from './vocab';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { HAS_AI } from '../edition';
@@ -42,7 +43,7 @@ const SAME: Record<string, string[]> = {
   rename: ['rename', 'name'], move: ['drag', 'move'], reorder: ['drag', 'move'], print: ['export', 'pdf', 'book design'], publish: ['export', 'book design', 'epub'],
   spell: ['spelling'], spelling: ['spell'], synonym: ['thesaurus'], word: ['dictionary', 'thesaurus'], meaning: ['dictionary'], web: ['research'], internet: ['research'], google: ['research', 'search engine'],
   picture: ['mood board'], photo: ['mood board'], image: ['mood board'], nickname: ['also called'], todo: ['task'], reminder: ['task', 'remind me'], notes: ['scratch pad', 'capture'], journal: ['scratch pad'],
-  listen: ['read it back', 'read aloud'], hear: ['read it back', 'read aloud'], voice: ['read aloud'], goal: ['goals'], count: ['word count'], stuck: ['what if', 'remind me'],
+  listen: ['read it back', 'read aloud'], newsletter: ['publication', 'issue', 'email'], email: ['email newsletter'], facts: ['fact-check'], proposal: ['book proposal'], headline: ['article card'], hear: ['read it back', 'read aloud'], voice: ['read aloud'], goal: ['goals'], count: ['word count'], stuck: ['what if', 'remind me'],
 };
 export function plainWords(q: string): string[] {
   const ws = q.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
@@ -52,7 +53,7 @@ const has = (text: string, w: string) => text.includes(w) || (SAME[w] ?? []).som
 /** The jobs that match a plain-words question, best first. */
 export function jobsFor(q: string) {
   const ws = plainWords(q); if (!ws.length) return [];
-  return LESSONS.map((l) => { const t = `${l.job} ${l.why} ${l.steps.join(' ')}`.toLowerCase(); return { l, n: ws.filter((w) => has(t, w)).length + ws.filter((w) => has(l.job.toLowerCase(), w)).length }; })
+  return LESSONS.filter((l) => !l.kinds || l.kinds.includes(V().kind)).map((l) => { const t = `${l.job} ${l.why} ${l.steps.join(' ')}`.toLowerCase(); return { l, n: ws.filter((w) => has(t, w)).length + ws.filter((w) => has(l.job.toLowerCase(), w)).length }; })
     .filter((x) => x.n >= Math.max(1, Math.ceil(ws.length / 2))).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => x.l);
 }
 

@@ -1,4 +1,5 @@
 import { HAS_AI } from '../edition';
+import { V } from './vocab';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -108,7 +109,7 @@ export function MethodsView({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="scroll"><div className="content">
-      <button className="btn link small" onClick={() => ctx.go('setup')}>Novel Setup</button>
+      <button className="btn link small" onClick={() => ctx.go('setup')}>{V().Project} Setup</button>
       <h1>My Methods</h1>
       <p className="muted">Methods from any teacher or book, made yours. A method can be a full beat sheet, a lens with its own questions and fields, or both. They belong to you, so every novel can use them; each novel chooses its own in Novel setup.</p>
       {error && <div className="notice error" role="alert">{error}</div>}

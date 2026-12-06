@@ -1,3 +1,4 @@
+import { V } from './vocab';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Ctx, View } from './App';
@@ -14,7 +15,7 @@ const SHOW = 'ns-showme';
 export function openLesson(key: string) { try { sessionStorage.setItem(KEY, key); } catch { /* fine */ } window.dispatchEvent(new CustomEvent('ns-howto')); }
 
 export function CommonThings({ ctx, room }: { ctx: Ctx; room: Room }) {
-  const jobs = lessonsFor(room);
+  const jobs = lessonsFor(room, V().kind);
   const [again, setAgain] = useState(0);
   const open = (l: Lesson) => { try { sessionStorage.setItem(KEY, l.key); } catch { /* fine */ } ctx.go('howto'); };
   return (
@@ -63,7 +64,7 @@ function Welcome({ ctx, room, open }: { ctx: Ctx; room: Room; open: (l: Lesson) 
   }, [room]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!show) return null;
   const w = WELCOME[room];
-  const jobs = (show === 'welcome' ? w.first : lessonsFor(room).map((l) => l.key)).map((k) => LESSONS.find((l) => l.key === k)).filter((l): l is Lesson => !!l).slice(0, 3);
+  const jobs = (show === 'welcome' ? w.first : lessonsFor(room, V().kind).map((l) => l.key)).map((k) => LESSONS.find((l) => l.key === k)).filter((l): l is Lesson => !!l).slice(0, 3);
   const close = () => setShow(null);
   return createPortal(
     <aside className="welcome-note" aria-label={show === 'welcome' ? w.title : 'Looking for This?'}>
@@ -95,7 +96,7 @@ export function HowToView({ ctx }: { ctx: Ctx }) {
           {(Object.keys(ROOM_NAMES) as Room[]).map((r) => (
             <div key={r}>
               <p className="howto-room">{ROOM_NAMES[r]}</p>
-              <ul>{lessonsFor(r).map((x) => <li key={x.key}><button className="btn link small" aria-current={x.key === l.key ? 'page' : undefined} onClick={() => pick(x.key)}>{x.job}</button></li>)}</ul>
+              <ul>{lessonsFor(r, V().kind).map((x) => <li key={x.key}><button className="btn link small" aria-current={x.key === l.key ? 'page' : undefined} onClick={() => pick(x.key)}>{x.job}</button></li>)}</ul>
             </div>
           ))}
         </nav>

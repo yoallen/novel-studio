@@ -1,4 +1,5 @@
 import { goResearch } from './ResearchRoom';
+import { ArticlePanel, ChapterPanel } from './Press';
 import { V } from './vocab';
 import { HighBeam } from './RemindMe';
 import { CommonThings } from './HowTo';
@@ -30,11 +31,12 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
   // A publication has no plot plan: the scene plan and Narrative Zoom stay out of its way.
   const isPub = V().kind === 'publication';
-  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words'>('plan');
+  const isNF = V().kind === 'nonfiction';
+  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words' | 'chapter'>('plan');
   const [lookWord, setLookWord] = useState('');
   const [panelW, setPanelW] = useState(() => { try { return Number(localStorage.getItem('ns-panel-w')) || 360; } catch { return 360; } });
   useEffect(() => { try { localStorage.setItem('ns-panel-w', String(panelW)); } catch { /* fine */ } }, [panelW]);
-  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
+  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words' | 'chapter') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
   const [panel, setPanel] = useState<boolean>(() => { try { return localStorage.getItem('ns-panel') !== '0'; } catch { return true; } });
   const [focus, setFocus] = useState(false);
   const [error, setError] = useState('');
@@ -249,7 +251,9 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   }
 
   const quiet = focus || ctx.sprinting;
-  const cls = quiet ? 'desk focus' : panel && !(isPub && side === 'plan') ? 'desk' : 'desk no-panel';
+  const cls = quiet ? 'desk focus' : panel ? 'desk' : 'desk no-panel';
+  const hereChapter = (outline?.chapters as any[] | undefined)?.find((c) => c.scenes.some((x: any) => x.id === sceneId));
+  const hereScene = hereChapter?.scenes.find((x: any) => x.id === sceneId);
   return (
     <div className={cls} style={{ ['--panel-w' as string]: `${panelW}px` }} onPointerDown={(e) => {
       // Drag the panel's left edge to make it wider or narrower; the width is remembered.
@@ -339,6 +343,8 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       <div className="pagewrap">
         <div className="row page-tools">
           {!quiet && !isPub && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide Scene Plan' : 'Show Scene Plan'}</button>}
+          {!quiet && isPub && sceneId && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide the Article Card' : 'Show the Article Card'}</button>}
+          {!quiet && isNF && hereChapter && <button className="btn link small" aria-pressed={panel && side === 'chapter'} onClick={() => toggleSide('chapter')}>Chapter Card</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && !isPub && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
@@ -347,7 +353,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'words'} title="Look up a word, or find one on the tip of your tongue (Shift+F7)" onClick={() => toggleSide('words')}>Dictionary and Thesaurus</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'pad'} title="A page to think on, outside your manuscript" onClick={() => toggleSide('pad')}>Scratch Pad</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm Stuck</button>}
-          {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask About This Scene</button>}
+          {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask About This {V().Scene}</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.go('trail')}>Writing Trail</button>}
           {!quiet && <button className="btn link small" onClick={ctx.startSprint} title="A set time of nothing but the page">Sprint</button>}
           {!ctx.sprinting && !focus && <button className="btn link small" onClick={() => setFocus(true)} title="Only the page, nothing else on screen (Ctrl+Shift+F)">Focus</button>}
@@ -381,6 +387,8 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       {panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
+      {!quiet && isPub && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="The Article Card"><ArticlePanel key={sceneId} ctx={ctx} sceneId={sceneId} chapterId={hereChapter?.id ?? null} words={live && live.id === sceneId ? live.words : hereScene?.word_count} onOpenScene={(id) => ctx.openScene(id)} onRenamed={() => { void loadOutline(); api.get(`/api/scenes/${sceneId}`).then((sc: any) => window.dispatchEvent(new CustomEvent('ns-scene-renamed', { detail: { id: sceneId, title: sc.title } }))).catch(() => {}); }} /></aside>}
+      {!quiet && isNF && !found && panel && side === 'chapter' && hereChapter && <aside className="panel" aria-label="The Chapter Card"><ChapterPanel key={hereChapter.id} chapterId={hereChapter.id} chapterTitle={hereChapter.title} /></aside>}
       {!quiet && !isPub && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
     </div>
   );

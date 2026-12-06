@@ -557,7 +557,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
             </div>
           )}
           <div style={{ marginTop: '0.5rem' }}>
-            {SECTIONS.map(([k, l]) => <label key={k} className="row"><input type="checkbox" checked={req.sections.includes(k)} onChange={(e) => set({ sections: e.target.checked ? [...req.sections, k] : req.sections.filter((x: string) => x !== k) })} />{l}</label>)}
+            {[...(V().kind === 'nonfiction' ? [['proposal', 'The Book Proposal'] as [string, string]] : []), ...(V().kind === 'publication' ? [] : SECTIONS)].map(([k, l]) => <label key={k} className="row"><input type="checkbox" checked={req.sections.includes(k)} onChange={(e) => set({ sections: e.target.checked ? [...req.sections, k] : req.sections.filter((x: string) => x !== k) })} />{l}</label>)}
           </div>
           {req.sections.length > 0 && (
             <div style={{ marginTop: '0.5rem' }}>
@@ -568,7 +568,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
         </section>
         <section>
           <h2>How It Looks</h2>
-          <label className="field"><span>Format</span><select aria-label="Format" value={req.format} onChange={(e) => set({ format: e.target.value })}>{FORMATS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+          <label className="field"><span>Format</span><select aria-label="Format" value={req.format} onChange={(e) => set({ format: e.target.value })}>{[...(V().kind === 'publication' ? [['email', 'Email Newsletter (.html)'] as [string, string]] : []), ...FORMATS].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
           {req.manuscript && (
             <label className="field"><span>{V().Chapter} Headings</span><select aria-label={`${V().Chapter} Headings`} aria-describedby="heading-hint" value={req.chapterHeading} onChange={(e) => set({ chapterHeading: e.target.value })}>
               <option value="number_title">Number and Title: {V().Chapter} {sampleN}: {sampleT}</option><option value="number">Number Only: {V().Chapter} {sampleN}</option><option value="title">Title Only: {sampleT}</option>

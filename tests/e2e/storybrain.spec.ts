@@ -57,11 +57,11 @@ test('a character holds competing possibilities, decisions with history, and ide
     await page.locator('strong', { hasText: /^Lie$/i }).locator('..').getByRole('button', { name: 'Add' }).click();
     await page.getByRole('textbox', { name: 'Lie', exact: true }).fill(v);
     await page.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText(v)).toBeVisible();
+    await expect(page.getByRole('tabpanel').getByText(v)).toBeVisible();
   }
   void lie;
   // Neither is decided; deciding one keeps the other beside it.
-  await page.getByText('If I let my guard down').locator('..').getByRole('button', { name: 'Decide This' }).click();
+  await page.getByRole('tabpanel').getByText('If I let my guard down').locator('..').getByRole('button', { name: 'Decide This' }).click();
   await expect(page.locator('.st[data-s="established"]', { hasText: 'If I let my guard down' })).toBeVisible();
   await expect(page.locator('.st[data-s="developing"]', { hasText: 'If I am not in control' })).toBeVisible();
   await page.getByRole('button', { name: /Back to Cyrus Wickley/i }).click();

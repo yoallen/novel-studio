@@ -1,4 +1,5 @@
 import { CafeSettingsPage } from './CafeSettings';
+import { V } from './vocab';
 import { clockTime } from './clock';
 import { Pages } from './Pages';
 import { VersionSettingsSection } from './VersionSettings';
@@ -100,7 +101,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     <div className="scroll"><div className="content">
       <h1>Settings for This Novel</h1>
       <div className="notice" style={{ borderLeftColor: 'var(--struct)' }}>
-        <strong>Novel Setup</strong>: genres, story types, how the story is told, and your storytelling toolkit. <button className="btn link small" onClick={() => ctx.go('setup')}>Open Novel Setup</button>
+        <strong>{V().Project} Setup</strong>: genres, story types, how the story is told, and your storytelling toolkit. <button className="btn link small" onClick={() => ctx.go('setup')}>Open {V().Project} Setup</button>
       </div>
       <p className="small muted settings-model">Changes on this page are kept when you press <strong>Save Settings</strong> at the bottom of the window. A few things take effect the moment you change them; those sections say so.</p>
       {msg && <div className="notice" role="status">{msg}</div>}

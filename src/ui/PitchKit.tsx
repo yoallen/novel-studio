@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { ProposalSection } from './Press';
+import { V } from './vocab';
 import { api } from './api';
 import type { Ctx } from './App';
 import { BRAND } from '../brand';
@@ -21,6 +23,7 @@ export function PitchKit({ ctx }: { ctx: Ctx }) {
       <p className="lead muted desk-lead">The words that sell your book: a logline, a synopsis and a blurb. You write them; {BRAND.name} keeps them in step as the book changes, and tells you when the story has moved on since you wrote one.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       {!pieces ? <p className="muted">Gathering…</p> : pieces.map((p) => <PieceEditor key={p.key} ctx={ctx} piece={p} onChange={(k) => setPieces(k)} />)}
+      {V().kind === 'nonfiction' && <ProposalSection ctx={ctx} />}
     </div></div>
   );
 }

@@ -19,6 +19,7 @@ import { AppError } from '../core/store.js';
 import * as methodsLib from '../core/methods.js';
 import { saveTheCatAsBeats } from '../core/structure.js';
 import { makePractice } from '../core/practice.js';
+import { Press, LIST_KEYS } from '../core/press.js';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { Services } from './app.js';
@@ -49,6 +50,7 @@ function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { 
 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
   const pad = new Pad(svc.store);
+  const press = new Press(svc.store, svc.ms);
   const moodBoard = new Mood(svc.store);
   const companions = new Companions(svc.store, svc.brain);
   const selfEdit = new SelfEdit(svc.store, svc.ms);
@@ -929,11 +931,11 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
 
   // ----- export: choose, see what a format cannot keep, then a checked file (R-B-076 to R-B-081) -----
   const exportReq = z.object({
-    format: z.enum(['docx', 'rtf', 'txt', 'md', 'pdf', 'epub', 'odt', 'html', 'json']),
+    format: z.enum(['docx', 'rtf', 'txt', 'md', 'pdf', 'epub', 'odt', 'html', 'email', 'json']),
     draftId: id.nullable().optional(),
     manuscript: z.boolean(),
     chapterIds: z.array(id).max(2000).nullable().optional(),
-    sections: z.array(z.enum(['characters', 'beats', 'places', 'set_pieces', 'open_decisions', 'setups_payoffs', 'timeline', 'soundtrack', 'all_records'])).max(9),
+    sections: z.array(z.enum(['characters', 'beats', 'places', 'set_pieces', 'open_decisions', 'setups_payoffs', 'timeline', 'soundtrack', 'all_records', 'proposal'])).max(10),
     includePrivate: z.boolean().default(false),
     includeExamples: z.boolean().default(true),
     chapterHeading: z.enum(['number_title', 'number', 'title']).default('number_title'),
@@ -1033,6 +1035,20 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ archive: z.unknown(), asCopy: z.boolean().optional() }));
     return importArchive(store, b.archive, { asCopy: b.asCopy });
   });
+  // ----- nonfiction and publications: the article card, the issue card, the chapter card, lists, views -----
+  const anyObj = z.record(z.string(), z.unknown());
+  app.get('/api/scenes/:id/piece', async (req) => press.piece(params(req, P).id));
+  app.patch('/api/scenes/:id/piece', async (req) => press.setPiece(params(req, P).id, body(req, anyObj) as never));
+  app.get('/api/chapters/:id/issue', async (req) => press.issue(params(req, P).id));
+  app.patch('/api/chapters/:id/issue', async (req) => press.setIssue(params(req, P).id, body(req, anyObj) as never));
+  app.get('/api/chapters/:id/card', async (req) => press.chapter(params(req, P).id));
+  app.patch('/api/chapters/:id/card', async (req) => press.setChapter(params(req, P).id, body(req, anyObj) as never));
+  app.get('/api/projects/:id/press/:key', async (req) => { const k = String((req.params as Record<string, string>).key); if (!LIST_KEYS.includes(k)) throw new ValidationError('That is not a list this program keeps.'); return press.list(params(req, P).id, k); });
+  app.put('/api/projects/:id/press/:key', async (req) => { const k = String((req.params as Record<string, string>).key); if (!LIST_KEYS.includes(k)) throw new ValidationError('That is not a list this program keeps.'); return press.setList(params(req, P).id, k, (body(req, z.object({ value: z.unknown() })) as { value: unknown }).value); });
+  app.get('/api/projects/:id/calendar', async (req) => press.calendar(params(req, P).id));
+  app.get('/api/projects/:id/covered', async (req) => press.covered(params(req, P).id, (req.query as Record<string, string>).sceneId || undefined));
+  app.get('/api/scenes/:id/fact-check', async (req) => press.factCheck({ sceneId: params(req, P).id }));
+  app.get('/api/chapters/:id/fact-check', async (req) => press.factCheck({ chapterId: params(req, P).id }));
   // ----- the Practice Book: The Keeper of Gull Point, to try anything in -----
   const practiceId = () => (brain.listProjects().find((p) => (p as any).profile?.practice === true)?.id as string | undefined) ?? null;
   app.get('/api/practice', async () => ({ projectId: practiceId() }));

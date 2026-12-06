@@ -444,3 +444,16 @@ Decided: one program, one library. Each of her papers is its own project. Start 
 BUILT (step 1): the kinds, the words on screen in the Writing Room, Read It Back and Export, default names (Issue 1, Piece 1), export headings (Issue 3: December, piece titles shown).
 NEXT, in her agreed order: 2) the article card (headline, dek, angle, lede, nut graf, kicker) and article shapes; 3) sources, quotes, the fact-check list; 4) the editorial calendar, the issue lineup, departments, Already Covered, corrections log; 5) newsletter-ready export (email HTML, plain text, Markdown; subject line and preview text); 6) book side: endnotes, bibliography, index, permissions log (including Bible translations), real people's consent and changed names, memory vs record, chapter promise, takeaway, reflection questions, the proposal in the Pitch Kit. Not building: sending, subscriber lists, open rates.
 Still says novel on a publication (to do with step 2): Novel Switch, Novel Setup, Removed Novels, "your novel's home page", Ask About This Scene, Story Brain lists.
+
+## 2026-12-06, 4:37 p.m.: "Do the full thing" (nonfiction and publications, steps 2 to 6), BUILT
+
+- The Article Card (src/ui/Press.tsx, src/core/press.ts, table `press`, schema v14): The Piece (Headline, Dek, The Angle, Shape with ten taught shapes, Lede, Nut Graf, Kicker), Where It Stands (Status ladder Idea to Published, Department, Deadline, Assigned Length, Byline, Tags), Sources and Facts (Sources, Quotes, Facts to Check, The Fact-Check List with I Checked It for links), This Issue (Date, Status, Theme, Subject Line, Preview Text), Already Covered. A default-named piece takes its headline as its name.
+- Editorial Calendar (view `calendar`, publications): issues by date, pieces in lineup order, late pieces in pink, Departments, Corrections, Permissions.
+- The Chapter Card (nonfiction): promise, takeaway, summary, reflection questions (print at chapter end), notes keyed to phrases (print as Notes at the back).
+- The Back of the Book (view `backmatter`, nonfiction): Notes, Bibliography (alphabetical at the back), Index Terms (chapter index at the back), Permissions (with scripture guidance), Real People (consent).
+- The Book Proposal in The Pitch Kit (nonfiction), exported as the section "The Book Proposal" with the sample chapter.
+- Export: Email Newsletter (.html) for publications (one 600px column, inline styles, hidden preview text); headline and dek in every export of a piece.
+- Names follow the kind: Publication Switch / Book Switch, Publication Setup / Book Setup, "your publication's home page", Piece Title, Ask About This Piece. Story Brain for a publication: People, Places, Events, Research, Themes first; Archetypes, Series Memory, Companion Novels hidden.
+- How To jobs for each kind; Help understands newsletter, email, facts, proposal, headline.
+- Guide: 11d Nonfiction Books and Publications.
+Canon added for examples (keep to it): The Port Ellery Packet is the weekly paper of Port Ellery; Harbor Notes is Cyrus Hale's column in it; Keeping the Light is Marisol Vega's nonfiction book about her year on Gull Point (chapters Reading the Sea, Fog); Ana keeps her stethoscope in the glove box.

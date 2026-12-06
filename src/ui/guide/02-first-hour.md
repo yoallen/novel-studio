@@ -16,7 +16,7 @@ Once a novel is open, the **header** is the row of buttons across the top of the
 
 1. The pink **Return to Writing** ribbon, once you have been writing.
 2. **Library**, a small link. Click it to go to the Library from any screen.
-3. The **Novel Switch**: the title of the open novel, with a small arrow and the words *Novel Switch* beside it. Click the title and a menu lists all your novels (with each one's stage in gray, if it has one). Click another title to switch books without going through the Library. Each book opens where you left it.
+3. The **Novel Switch**: the title of the open novel, with a small arrow and the words *Novel Switch* beside it. Click the title and a menu lists all your novels (with each one's stage in gray, if it has one). Click another title to switch books without going through the Library. Each book opens where you left it. For a nonfiction book the words beside the title say *Book Switch*, and for a publication *Publication Switch*; it is the same switch, and it lists every project on your shelf.
 4. On the right: the **Saved** indicator (in the Writing Room only), the name of the view you are in, and the **Capture** button. Click it to catch a thought without leaving the page.
 
 Above the page, on the purple cover across the top of the window, runs the **Story Strip**, a thin map of your whole book, explained in [Narrative Zoom](#narrative-zoom). The list of views runs down the right edge of the window, each one a name on the purple cover. The view you are in is set apart: the page reaches out to meet its name. The first one is **Where Was I?**, with the words *your novel's home page* in small type under its name.
@@ -263,7 +263,7 @@ None of these locks you in. A novel started with **Start Writing** can be set up
 
 ## Novel Setup: Telling Story Canon What Kind of Book This Is
 
-**What it is.** A page of optional choices about this novel: its genres, the kind of story it is, how it is told, and the methods you use to build it. Your choices decide which fields, views and questions the program offers this book.
+**What it is.** A page of optional choices about this novel: its genres, the kind of story it is, how it is told, and the methods you use to build it. Your choices decide which fields, views and questions the program offers this book. For a nonfiction book the page is called **Book Setup**, and for a publication **Publication Setup**; it is the same page.
 
 **Why it exists.** A murder mystery needs clue tracking. A romance needs a heat level. A fantasy needs magic rules. Showing every possible field to every book would make every page feel like a tax form. Novel Setup lets the program show your book what your book needs, and nothing else.
 

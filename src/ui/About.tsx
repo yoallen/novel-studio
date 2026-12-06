@@ -34,6 +34,8 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Every Story Brain record at a glance, like the scene card.',
       'Scene and Sequel, as They Form, in The Living Mosaic, and new pieces that settle in since you last looked.',
       'Start a Project: a novel, a nonfiction book, or a publication (a newsletter, magazine or paper) in issues and pieces.',
+      'For a publication: The Article Card (headline, dek, angle, shape, lede, nut graf, kicker), Sources and Facts with The Fact-Check List, Already Covered, the Editorial Calendar with departments and corrections, and an Email Newsletter export.',
+      'For a nonfiction book: The Chapter Card (promise, takeaway, reflection questions, notes), The Back of the Book (notes, bibliography, index, permissions, real people), and The Book Proposal in The Pitch Kit.',
       'Deeper beat teaching: moments, sections and snapshots, common shapes with Gull Point examples, the threads under each beat, and whose beat it is.',
     ],
   },

@@ -1963,3 +1963,43 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .kind-choice { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; max-width: 46rem; }
 .kind-choice input { margin-top: 0.3rem; accent-color: var(--struct); }
 .kind-choice > span { display: flex; flex-direction: column; gap: 0.1rem; }
+/* Nonfiction and publications */
+.press-panel h2 { margin: 0 0 0.25rem; }
+.press-panel h3 { margin: 1.25rem 0 0.4rem; font-size: 1.05rem; }
+.press-field { margin-bottom: 0.9rem; }
+.press-field > label { display: flex; flex-direction: column; gap: 0.25rem; }
+.press-field > label > span { font-weight: 700; font-size: 0.875rem; }
+.press-teach { margin: 0.3rem 0 1rem; font-size: 0.875rem; line-height: 1.5; }
+.press-teach summary { cursor: pointer; color: var(--struct); font-family: var(--book); font-style: italic; }
+.press-teach p { margin: 0.35rem 0; }
+.press-eg { font-family: var(--book); }
+.press-shape { margin-top: 0.5rem; padding: 0.6rem 0.8rem; background: var(--sheet); border-radius: var(--r-sm); box-shadow: var(--lift); font-size: 0.9rem; line-height: 1.5; }
+.press-shape p { margin: 0 0 0.35rem; }
+.press-length { color: var(--struct); font-family: var(--book); font-style: italic; }
+.press-rows { margin-bottom: 1.5rem; }
+.press-row { padding: 0.6rem 0 0.4rem; box-shadow: inset 0 -1px 0 var(--line); margin-bottom: 0.5rem; }
+.press-row .field { margin-bottom: 0.5rem; }
+.press-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.press-check li { line-height: 1.45; padding-left: 0.6rem; box-shadow: inset 3px 0 0 var(--accent, var(--jewel-ruby)); }
+.press-check-kind { font-weight: 700; color: var(--jewel-ruby); }
+.press-clear { color: var(--ok); font-family: var(--book); font-style: italic; }
+.press-covered { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.press-covered .btn.link { padding: 0; text-align: left; }
+.press-angle { display: block; font-family: var(--book); }
+.cal-issues { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.5rem; }
+.cal-issue { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 1.5rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); }
+.cal-issue[data-late] { box-shadow: var(--lift), inset 4px 0 0 var(--jewel-ruby); }
+.cal-when { font-family: var(--book); font-size: 1.1rem; color: var(--struct); display: flex; flex-direction: column; gap: 0.3rem; }
+.cal-status { font-size: 0.8125rem; font-family: inherit; color: var(--muted); font-style: italic; }
+.cal-body h2 { margin: 0 0 0.35rem; }
+.cal-pieces { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.45rem; }
+.cal-pieces li[data-late] .btn.link { color: var(--jewel-ruby); }
+.cal-pieces .btn.link { padding: 0; }
+.cal-dept { margin-left: 0.6rem; font-size: 0.8125rem; color: var(--jewel-emerald, var(--ok)); font-family: var(--book); font-style: italic; }
+.dept-list { list-style: none; padding: 0; margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.back-notes h3 { margin: 1rem 0 0.3rem; }
+.back-notes ul { margin: 0; padding-left: 1.1rem; }
+.press-back textarea { width: 100%; max-width: 40rem; }
+.proposal-chapters { padding-left: 1.2rem; }
+.proposal-chapters li { margin-bottom: 0.6rem; }
+@media (max-width: 900px) { .cal-issue { grid-template-columns: 1fr; } }

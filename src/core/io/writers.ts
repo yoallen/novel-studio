@@ -6,11 +6,13 @@ import { BRAND } from '../../brand.js';
 import { readFileSync } from 'node:fs';
 import { Block, Run, plain, blockText } from './blocks.js';
 
-export type ExportFormat = 'docx' | 'rtf' | 'txt' | 'md' | 'pdf' | 'epub' | 'odt' | 'html';
+export type ExportFormat = 'docx' | 'rtf' | 'txt' | 'md' | 'pdf' | 'epub' | 'odt' | 'html' | 'email';
 
-export interface BookScene { title: string; blocks: Block[]; id?: string }
+export interface BookScene { title: string; blocks: Block[]; id?: string; /** A piece in a publication: its department and dek. */ department?: string; dek?: string }
 export interface BookChapter { number: number; title: string; heading: string; scenes: BookScene[]; /** A part this chapter opens, such as "Part One: Winter", printed on its own page first. */ part?: string }
 export interface Book {
+  /** For an email newsletter: the preview text most email programs show after the subject line. */
+  preview?: string;
   title: string;
   author: string;
   chapters: BookChapter[];
@@ -39,6 +41,7 @@ export const FORMAT_INFO: Record<ExportFormat, { label: string; ext: string; mim
   md: { label: 'Markdown (.md)', ext: 'md', mime: 'text/markdown; charset=utf-8', loses: ['Underline is not part of Markdown and is dropped.', 'Centered and right-aligned paragraphs become ordinary paragraphs.', 'Page layout and manuscript formatting are not kept.'] },
   txt: { label: 'Plain Text (.txt)', ext: 'txt', mime: 'text/plain; charset=utf-8', loses: ['Plain text does not keep italics, bold or underline.', 'Headings become ordinary lines.', 'Page layout and manuscript formatting are not kept.'] },
   html: { label: 'Web Page (.html)', ext: 'html', mime: 'text/html; charset=utf-8', loses: ['Page layout and manuscript formatting are not kept.'] },
+  email: { label: 'Email Newsletter (.html)', ext: 'html', mime: 'text/html; charset=utf-8', loses: ['Laid out for email programs: one column, inline styles, no page layout. Paste it into your email service as HTML, or open it and copy.'] },
 };
 
 /** What this particular book would lose in this format: only losses that apply to what is actually in it. */
@@ -471,4 +474,35 @@ export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   doc.end();
   await done;
   return Buffer.concat(chunks);
+}
+
+/**
+ * An email newsletter: one centered column 600 pixels wide, a table layout and inline styles, because email
+ * programs ignore most of what a web page can do. The preview text is hidden in the body where inboxes read it.
+ * Each piece shows its department, headline, dek and body; issues are separated by a rule.
+ */
+export function toEmail(book: Book, o: WriteOptions) {
+  const ink = '#1f1a24', soft = '#5b536a', jewel = '#4b2a6e', line = '#e3dde9';
+  const font = "Georgia,'Times New Roman',serif";
+  const runs = (rs: Run[]) => rs.map((r) => { let t = esc(r.text); if (r.b) t = `<strong>${t}</strong>`; if (r.i) t = `<em>${t}</em>`; if (r.u) t = `<u>${t}</u>`; return t; }).join('');
+  const block = (b: Block) => b.type === 'break' ? `<p style="margin:20px 0;text-align:center;color:${soft};">${esc(o.sceneBreak)}</p>`
+    : b.type === 'h' ? `<h3 style="margin:24px 0 8px;font-family:${font};font-size:19px;line-height:1.3;color:${ink};">${runs(b.runs)}</h3>`
+      : b.quote ? `<blockquote style="margin:16px 0;padding:0 0 0 16px;border-left:3px solid ${jewel};font-family:${font};font-size:17px;line-height:1.6;color:${ink};font-style:italic;">${runs(b.runs)}</blockquote>`
+        : `<p style="margin:0 0 16px;font-family:${font};font-size:17px;line-height:1.6;color:${ink};${b.align ? `text-align:${b.align};` : ''}">${runs(b.runs)}</p>`;
+  const issues = book.chapters.map((c) => {
+    const pieces = c.scenes.map((s) => `${s.department ? `<p style="margin:0 0 6px;font-family:${font};font-size:13px;letter-spacing:.06em;color:${jewel};">${esc(s.department)}</p>` : ''}${s.title ? `<h2 style="margin:0 0 8px;font-family:${font};font-size:26px;line-height:1.25;color:${ink};">${esc(s.title)}</h2>` : ''}${s.dek ? `<p style="margin:0 0 18px;font-family:${font};font-size:18px;line-height:1.5;color:${soft};font-style:italic;">${esc(s.dek)}</p>` : ''}${s.blocks.map(block).join('')}`).join(`<hr style="border:0;border-top:1px solid ${line};margin:32px 0;">`);
+    return `<p style="margin:0 0 24px;font-family:${font};font-size:15px;color:${soft};font-style:italic;">${esc(c.heading)}</p>${pieces}`;
+  }).join(`<hr style="border:0;border-top:2px solid ${jewel};margin:40px 0;">`);
+  const extras = book.extras.map((e) => `<h2 style="margin:32px 0 12px;font-family:${font};font-size:22px;color:${ink};">${esc(e.heading)}</h2>${e.blocks.map(block).join('')}`).join('');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(book.title)}</title></head>
+<body style="margin:0;padding:0;background:#f6f3ee;">
+${book.preview ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(book.preview)}</div>` : ''}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f3ee;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;"><tr><td style="padding:40px 40px 32px;">
+<p style="margin:0 0 4px;font-family:${font};font-size:30px;line-height:1.2;color:${jewel};text-align:center;">${esc(book.title)}</p>
+${book.author ? `<p style="margin:0 0 28px;font-family:${font};font-size:14px;color:${soft};text-align:center;">${esc(book.author)}</p>` : '<p style="margin:0 0 28px;"></p>'}
+${issues}${extras}
+</td></tr></table>
+</td></tr></table>
+</body></html>`;
 }

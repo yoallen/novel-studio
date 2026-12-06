@@ -543,4 +543,23 @@ CREATE TABLE shared_events (
 CREATE INDEX shared_events_group ON shared_events(group_id, sort_key);
 `,
   },
+  {
+    version: 14,
+    name: 'nonfiction and publications: the article card, issues, chapter promises, and the lists a publication or nonfiction book keeps',
+    sql: `
+CREATE TABLE press (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  unit_id TEXT,
+  list_key TEXT NOT NULL DEFAULT '',
+  data_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT,
+  version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX press_project ON press(project_id, list_key);
+CREATE INDEX press_unit ON press(unit_id);
+`,
+  },
 ];

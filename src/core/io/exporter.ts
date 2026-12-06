@@ -19,9 +19,10 @@ import { writeBeatSheet } from './spreadsheet.js';
 import { createHash } from 'node:crypto';
 import { docOf, planVersion, readVersions, type DocKey, type VersionPlan, type VersionState } from './versions.js';
 import { WORLDS, beatDef } from '../structure.js';
-import { Book, BookChapter, ExportFormat, FORMAT_INFO, WriteOptions, lossesFor, toDocx, toEpub, toHtml, toMarkdown, toOdt, toPdf, toRtf, toText } from './writers.js';
+import { Book, BookChapter, ExportFormat, FORMAT_INFO, WriteOptions, lossesFor, toDocx, toEmail, toEpub, toHtml, toMarkdown, toOdt, toPdf, toRtf, toText } from './writers.js';
+import { Press } from '../press.js';
 
-export type Section = 'characters' | 'beats' | 'places' | 'set_pieces' | 'open_decisions' | 'setups_payoffs' | 'timeline' | 'soundtrack' | 'all_records';
+export type Section = 'characters' | 'beats' | 'places' | 'set_pieces' | 'open_decisions' | 'setups_payoffs' | 'timeline' | 'soundtrack' | 'all_records' | 'proposal';
 
 export interface ExportRequest {
   format: ExportFormat | 'json';
@@ -88,7 +89,57 @@ export class Exporter {
         }),
       };
     });
-    return { title: p.title as string, author: st.byline || st.authorName, chapters, extras: this.sections(projectId, req) };
+    return this.dress(projectId, req, { title: p.title as string, author: st.byline || st.authorName, chapters, extras: this.sections(projectId, req) });
+  }
+
+  /**
+   * Nonfiction and publications. A piece prints its headline and dek (an email keeps them apart for its own layout).
+   * A nonfiction chapter ends with its reflection questions; the book ends with its notes, bibliography and index.
+   * The preview text of the first issue rides along for an email.
+   */
+  private dress(projectId: string, req: ExportRequest, book: Book): Book {
+    const press = new Press(this.store, this.ms);
+    const kind = press.kind(projectId);
+    if (kind === 'novel' || !req.manuscript) return book;
+    const P = (text: string, extra: { i?: boolean; b?: boolean } = {}): Block => ({ type: 'p', runs: [{ text, ...extra }] });
+    const H = (text: string, level = 2): Block => ({ type: 'h', level, runs: [{ text }] });
+    if (kind === 'publication') {
+      for (const c of book.chapters) {
+        const outlineChapter = this.ms.outline(projectId).find((x) => x.number === c.number);
+        if (outlineChapter && !book.preview) { const iss = press.issue(outlineChapter.id as string); if (iss.preview) book.preview = iss.preview; }
+        for (const sc of c.scenes) {
+          if (!sc.id) continue;
+          const pc = press.piece(sc.id);
+          if (pc.headline.trim()) sc.title = pc.headline.trim();
+          if (pc.department) sc.department = pc.department;
+          if (pc.dek.trim()) { if (req.format === 'email') sc.dek = pc.dek.trim(); else sc.blocks = [P(pc.dek.trim(), { i: true }), ...sc.blocks]; }
+        }
+      }
+      return book;
+    }
+    // A nonfiction book.
+    const outline = this.ms.outline(projectId);
+    const notes: Block[] = [];
+    for (const c of book.chapters) {
+      const oc = outline.find((x) => x.number === c.number); if (!oc) continue;
+      const card = press.chapter(oc.id as string);
+      if (card.questions.length && c.scenes.length) { const last = c.scenes[c.scenes.length - 1]!; last.blocks = [...last.blocks, H('Reflection Questions', 2), ...card.questions.map((q) => P(q))]; }
+      if (card.notes.length) { notes.push(H(c.heading, 2)); for (const n of card.notes) notes.push({ type: 'p', runs: [{ text: n.phrase, i: true }, { text: `: ${n.note}` }] }); }
+    }
+    if (notes.length) book.extras.push({ heading: 'Notes', blocks: notes });
+    const bib = (press.list(projectId, 'bibliography') as { entry: string }[]).map((x) => x.entry.trim()).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    if (bib.length) book.extras.push({ heading: 'Bibliography', blocks: bib.map((e) => P(e)) });
+    const terms = (press.list(projectId, 'indexTerms') as string[]).slice().sort((a, b) => a.localeCompare(b));
+    if (terms.length) {
+      const blocks: Block[] = [];
+      for (const t of terms) {
+        const re = new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        const where = book.chapters.filter((c) => c.scenes.some((sc) => sc.blocks.some((b) => b.type !== 'break' && re.test(b.runs.map((r) => r.text).join(''))))).map((c) => String(c.number));
+        blocks.push(P(`${t}${where.length ? `, ${where.length === 1 ? this.ms.words(projectId).chapter : this.ms.words(projectId).chapters} ${where.join(', ')}` : ''}`));
+      }
+      book.extras.push({ heading: 'Index', blocks });
+    }
+    return book;
   }
 
   private draftChapters(projectId: string, req: ExportRequest): BookChapter[] {
@@ -108,6 +159,30 @@ export class Exporter {
       c.scenes.push({ id: r.scene_id as string, title: r.title as string, blocks: docToBlocks(JSON.parse(r.doc_json as string)) });
     }
     return out;
+  }
+
+  /** The book proposal for a nonfiction book: overview, audience, author, platform, comps, chapter summaries, sample chapter. */
+  private proposal(pid: string): Book['extras'] | null {
+    const press = new Press(this.store, this.ms);
+    const pr = press.list(pid, 'proposal') as { overview: string; audience: string; platform: string; about: string; marketing: string; comps: { title: string; author: string; year: string; how: string }[]; sampleChapterId: string };
+    const P = (text: string, extra: { i?: boolean; b?: boolean } = {}): Block => ({ type: 'p', runs: [{ text, ...extra }] });
+    const H = (text: string, level = 2): Block => ({ type: 'h', level, runs: [{ text }] });
+    const paras = (t: string) => t.split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => P(x));
+    const out: Book['extras'] = [];
+    const part = (heading: string, text: string) => { if (text.trim()) out.push({ heading, blocks: paras(text) }); };
+    part('Overview', pr.overview); part('Who It Is For', pr.audience); part('About the Author', pr.about); part('Platform', pr.platform); part('Marketing and Promotion', pr.marketing);
+    if (pr.comps.length) out.push({ heading: 'Comparable Titles', blocks: pr.comps.flatMap((c) => [P(`${c.title}${c.author ? `, by ${c.author}` : ''}${c.year ? ` (${c.year})` : ''}`, { b: true }), ...paras(c.how)]) });
+    const outline = this.ms.outline(pid);
+    const sums: Block[] = [];
+    for (const c of outline) { const card = press.chapter(c.id as string); sums.push(H(c.title as string, 2)); if (card.promise) sums.push(P(card.promise, { i: true })); sums.push(...(card.summary.trim() ? paras(card.summary) : [P('Summary to come.', { i: true })])); }
+    if (sums.length) out.push({ heading: 'Chapter Summaries', blocks: sums });
+    const sample = outline.find((c) => c.id === pr.sampleChapterId);
+    if (sample) {
+      const blocks: Block[] = [H(sample.title as string, 2)];
+      (sample.scenes as Row[]).forEach((sc, i) => { if (i > 0) blocks.push({ type: 'break' }); blocks.push(...docToBlocks(JSON.parse(this.ms.scene(sc.id as string).doc_json as string))); });
+      out.push({ heading: 'Sample Chapter', blocks });
+    }
+    return out.length ? out : null;
   }
 
   private sections(pid: string, req: ExportRequest): Book['extras'] {
@@ -147,6 +222,7 @@ export class Exporter {
     };
     const out: Book['extras'] = [];
     for (const s of req.sections) {
+      if (s === 'proposal') { const x = this.proposal(pid); if (x) out.push(...x); }
       if (s === 'characters') { const x = kindSection('character', 'Characters'); if (x) out.push(x); }
       if (s === 'places') { const x = kindSection('location', 'Places'); if (x) out.push(x); }
       if (s === 'set_pieces') { const x = kindSection('set_piece', 'Set pieces'); if (x) out.push(x); }
@@ -238,6 +314,7 @@ export class Exporter {
       case 'pdf': data = await toPdf(book, o); break;
       case 'md': data = Buffer.from(toMarkdown(book, o), 'utf8'); break;
       case 'html': data = Buffer.from(toHtml(book, o), 'utf8'); break;
+      case 'email': data = Buffer.from(toEmail(book, o), 'utf8'); break;
       default: data = Buffer.from(toText(book, o), 'utf8');
     }
     const verification = await verify(fmt, data, book);

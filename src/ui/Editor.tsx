@@ -252,6 +252,12 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
 
   // The title is saved from a ref, so a quick Enter or a click elsewhere can never save a stale value.
   const titleRef = useRef('');
+  // A name given elsewhere (a piece taking its headline) shows above the page at once, unless she is typing a name here.
+  useEffect(() => {
+    const f = (e: Event) => { const d = (e as CustomEvent).detail as { id: string; title: string }; if (d?.id !== sceneId || document.activeElement?.classList.contains('scene-title')) return; setTitle(d.title); titleRef.current = d.title; savedTitle.current = d.title; };
+    window.addEventListener('ns-scene-renamed', f);
+    return () => window.removeEventListener('ns-scene-renamed', f);
+  }, [sceneId]);
   const savedTitle = useRef('');
   async function saveTitle() {
     const t = titleRef.current.trim();
@@ -335,7 +341,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       {error && <div className="notice error" role="alert">{error}</div>}
       {opening && <p className="opening" role="status">Opening the page…</p>}
       {scene?.reserved && <p className="hers" style={{ marginBottom: '1rem' }}>{tagWord(scene.reserved)}</p>}
-      <input className="scene-title" aria-label="Scene Title" title="Click to rename this scene" disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
+      <input className="scene-title" aria-label={`${V().Scene} Title`} title={`Click to rename this ${V().scene}`} disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
       <EditorContent editor={editor} />
       {place && lastPage != null && <div className="sheet-end" aria-hidden="true"><span className="sheet-fill" /><span className="sheet-foot">{lastPage}</span></div>}
 

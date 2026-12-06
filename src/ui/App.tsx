@@ -1,4 +1,5 @@
 import { ResearchRoom } from './ResearchRoom';
+import { BackOfBookView, CalendarView } from './Press';
 import { setKindFrom, V } from './vocab';
 import { HowToView, ShowMe } from './HowTo';
 import { teachBook } from './spelling';
@@ -33,9 +34,11 @@ import { Help } from './Help';
 import { SprintChooser, SprintClock, SprintEnd, SprintState, enterFull, leaveFull } from './Sprint';
 import { flushEditor, currentEditor } from './flush';
 
-export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'design' | 'pitch' | 'authorship' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help' | 'howto' | 'research';
+export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'design' | 'pitch' | 'authorship' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help' | 'howto' | 'research' | 'calendar' | 'backmatter';
+/** A view's name, with the project's own word where the name holds one (Novel Setup, Book Setup, Publication Setup). */
+export const viewName = (v: View) => (v === 'setup' ? `${V().Project} Setup` : VIEW_NAMES[v]);
 const VIEW_NAMES: Record<View, string> = {
-  home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', design: 'Book Design', pitch: 'The Pitch Kit', authorship: 'The Authorship Record', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help', howto: 'How To', research: 'The Research Room',
+  home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', design: 'Book Design', pitch: 'The Pitch Kit', authorship: 'The Authorship Record', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help', howto: 'How To', research: 'The Research Room', calendar: 'Editorial Calendar', backmatter: 'The Back of the Book',
 };
 
 export interface Ctx {
@@ -232,11 +235,12 @@ export function App() {
   // The Editor's Desk sits beside The Writing Room once she opens it in Settings; until then it is not on the menu.
   const desk: View[] = settings.editorsDesk?.open ? ['desk'] : [];
   const pub = V().kind === 'publication';
-  const PRIMARY: View[] = ['home', 'write', ...desk, 'brain', ...(pub ? [] : ['zoom' as View]), 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
-  const SECONDARY: View[] = [...(pub ? [] : ['grow' as View]), 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
+  const nf = V().kind === 'nonfiction';
+  const PRIMARY: View[] = ['home', 'write', ...desk, ...(pub ? ['calendar' as View] : []), 'brain', ...(pub ? [] : ['zoom' as View]), 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
+  const SECONDARY: View[] = [...(pub ? [] : ['grow' as View]), ...(nf ? ['backmatter' as View] : []), 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { howto: 'help', setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write', authorship: 'files' };
-  const tab = (v: View) => <button key={v} aria-current={view === v || PARENT[view] === v ? 'page' : undefined} onClick={() => (v === 'write' ? void goWrite() : go(v))}>{VIEW_NAMES[v]}{v === 'home' && <span className="home-tag" aria-hidden="true">your novel's home page</span>}</button>;
+  const tab = (v: View) => <button key={v} aria-current={view === v || PARENT[view] === v ? 'page' : undefined} onClick={() => (v === 'write' ? void goWrite() : go(v))}>{viewName(v)}{v === 'home' && <span className="home-tag" aria-hidden="true">your {V().project}'s home page</span>}</button>;
   return (
     <div className="app" data-sprint={sprint ? true : undefined}>
       <Strip projectId={projectId} sceneId={sceneId} refresh={view} onOpen={() => go('zoom')} />
@@ -250,7 +254,7 @@ export function App() {
           <BookSwitcher current={projectId!} title={project.title} onOpen={(id) => setProjectId(id)} />
           <span className="spacer" />
           {view === 'write' && saveText && <span className="saved" data-state={save.state} role="status" aria-live="polite"><span className="dot" />{saveText}</span>}
-          <span className="where">{VIEW_NAMES[view]}</span>
+          <span className="where">{viewName(view)}</span>
           {captured && <span className="captured-note small" role="status">{captured}</span>}
           <button className="capture-word" onClick={() => setCapturing(true)} title="Capture a thought (Ctrl+Shift+N)">Capture</button>
         </header>
@@ -279,6 +283,8 @@ export function App() {
           {view === 'help' && <Help key={helpNonce} anchor={helpAt} jobs />}
           {view === 'howto' && <HowToView ctx={ctx} />}
           {view === 'research' && <ResearchRoom ctx={ctx} />}
+          {view === 'calendar' && <CalendarView ctx={ctx} />}
+          {view === 'backmatter' && <BackOfBookView ctx={ctx} />}
           {view !== 'howto' && <ShowMe key={view} />}
         </main>
       </div>
@@ -358,8 +364,8 @@ function BookSwitcher({ current, title, onOpen }: { current: string; title: stri
   useEffect(() => { if (open) api.get('/api/library').then(setBooks).catch(() => {}); }, [open]);
   return (
     <span className="switcher">
-      <button className="title" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} title="Novel Switch: switch to another novel">{title} <span aria-hidden="true" className="faint">▾</span></button>
-      <span className="switcher-name" aria-hidden="true">Novel Switch</span>
+      <button className="title" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} title={`${V().Project} Switch: switch to another project`}>{title} <span aria-hidden="true" className="faint">▾</span></button>
+      <span className="switcher-name" aria-hidden="true">{V().Project} Switch</span>
       {open && (
         <ul role="menu" className="switch-menu" onMouseLeave={() => setOpen(false)}>
           {books.map((b) => (

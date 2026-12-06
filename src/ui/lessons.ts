@@ -1,7 +1,7 @@
 // Common Things You Can Do Here: jobs in a writer's words, room by room, each a short lesson in the How To view.
 // Show Me (a button label) is the real button's label in the room, so the coach's pen can point at it.
 export type Room = 'write' | 'home' | 'brain' | 'zoom';
-export interface Lesson { key: string; room: Room; job: string; why: string; steps: string[]; showMe?: string }
+export interface Lesson { key: string; room: Room; job: string; why: string; steps: string[]; showMe?: string; /** Only for these kinds of project; every kind when left out. */ kinds?: ('novel' | 'nonfiction' | 'publication')[] }
 
 export const ROOM_NAMES: Record<Room, string> = { write: 'The Writing Room', home: 'Where Was I?', brain: 'Story Brain', zoom: 'Narrative Zoom' };
 
@@ -44,6 +44,18 @@ export const LESSONS: Lesson[] = [
     steps: ['Click Board, at the top.', 'Drag a scene card onto the beat it belongs to.', 'Or open the scene\'s card and choose its Beat, at the top of the card.'] },
   { key: 'knows', room: 'zoom', job: 'Check Who Knows What', why: 'Who learns each secret, and when.', showMe: 'Who Knows What',
     steps: ['Click Who Knows What, under Continuity Checks.'] },
+  { key: 'article-card', room: 'write', kinds: ['publication'], job: 'Plan a Piece: Headline, Dek and Angle', why: 'A clear angle decides what goes in and what stays out.', showMe: 'Show the Article Card',
+    steps: ['Open the piece in the Binder.', 'Click Show the Article Card above the page.', 'On The Piece, write the Headline, the Dek and The Angle, and choose a Shape. How to Write It, under each one, teaches it.'] },
+  { key: 'fact-check', room: 'write', kinds: ['publication'], job: 'Check the Facts in a Piece', why: 'One wrong date and a reader stops trusting the rest.', showMe: 'Show the Article Card',
+    steps: ['Click Show the Article Card above the page.', 'Open Sources and Facts.', 'Add each fact and quote, and tick it when you have checked it. The Fact-Check List shows what is left.'] },
+  { key: 'email-issue', room: 'write', kinds: ['publication'], job: 'Send an Issue to My Email Service', why: 'The words are written here; your email service sends them.',
+    steps: ['Open Import and Export, in Views on the right, then Export.', 'Choose the issue, and the format Email Newsletter (.html).', 'Export it, then paste it into your email service as HTML.'] },
+  { key: 'calendar', room: 'home', kinds: ['publication'], job: 'See What Is Due', why: 'Every issue by date, and every piece that is late.', showMe: 'Editorial Calendar',
+    steps: ['Click Editorial Calendar in Views on the right.', 'A late piece is marked in pink. Click it to write it.'] },
+  { key: 'chapter-card', room: 'write', kinds: ['nonfiction'], job: 'Give a Chapter Its Promise and Questions', why: 'A nonfiction reader keeps reading for what each chapter gives them.', showMe: 'Chapter Card',
+    steps: ['Open any section of the chapter.', 'Click Chapter Card above the page.', 'Write The Chapter\'s Promise and The Takeaway, then add Reflection Questions and Notes.'] },
+  { key: 'proposal', room: 'home', kinds: ['nonfiction'], job: 'Write My Book Proposal', why: 'Nonfiction usually sells on a proposal before it is written.',
+    steps: ['Open The Pitch Kit, in Views on the right.', 'Fill in The Book Proposal, under the blurb.', 'To send it, export with The Book Proposal ticked.'] },
 ];
 
-export const lessonsFor = (room: Room) => LESSONS.filter((l) => l.room === room);
+export const lessonsFor = (room: Room, kind: 'novel' | 'nonfiction' | 'publication' = 'novel') => LESSONS.filter((l) => l.room === room && (!l.kinds || l.kinds.includes(kind)));

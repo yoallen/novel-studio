@@ -1,4 +1,5 @@
 import { CommonThings } from './HowTo';
+import { V } from './vocab';
 import { RoomRemind } from './RemindMe';
 import { CompanionNovels } from './CompanionNovels';
 import { StyleSheetView } from './StyleSheet';
@@ -82,7 +83,10 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const hidden = new Set(['arc', 'question', 'idea', 'thought', 'interview']);
   const world = worldbuildingOn(ctx.project?.profile?.setup);
   // Worldbuilding kinds appear only when worldbuilding is on for this book (or it already has some).
-  const usual = (k: any) => MAIN.includes(k.key) || (world && WORLD_KINDS.includes(k.key)) || k.custom || count(k.key) > 0;
+  // A publication keeps people, places, events, research and themes in front; plot kinds wait under Show Every Kind.
+  const pub = V().kind === 'publication';
+  const main = pub ? ['character', 'location', 'event', 'research', 'theme'] : MAIN;
+  const usual = (k: any) => main.includes(k.key) || (!pub && world && WORLD_KINDS.includes(k.key)) || k.custom || count(k.key) > 0;
   const visibleKinds = kinds.filter((k) => !hidden.has(k.key) && usual(k));
   const moreKinds = kinds.filter((k) => !hidden.has(k.key) && !usual(k) && !WORLD_KINDS.includes(k.key));
   const kindLabel = (key: string) => kinds.find((k) => k.key === key);
@@ -106,16 +110,16 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         <button className="scene-row" aria-current={sel.kind === 'notes' ? 'true' : undefined} onClick={() => setSel({ kind: 'notes' })}>Questions and Ideas<span className="wc">{count('question') + count('idea') + count('thought')}</span></button>
         <button className="scene-row" aria-current={sel.kind === 'map' ? 'true' : undefined} onClick={() => setSel({ kind: 'map' })}>Choices Ahead{choicesCount != null && <span className="wc">{choicesCount}</span>}</button>
         <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions Waiting<span className="wc">{pending.length + slips.length}</span></button>
-        <button className="scene-row" aria-current={sel.kind === 'archetypes' ? 'true' : undefined} onClick={() => setSel({ kind: 'archetypes' })}>Archetypes</button>
-        <button className="scene-row" aria-current={sel.kind === 'series' ? 'true' : undefined} onClick={() => setSel({ kind: 'series' })}>Series Memory</button>
-        <button className="scene-row" aria-current={sel.kind === 'companions' ? 'true' : undefined} onClick={() => setSel({ kind: 'companions' })}>Companion Novels</button>
+        {!pub && <button className="scene-row" aria-current={sel.kind === 'archetypes' ? 'true' : undefined} onClick={() => setSel({ kind: 'archetypes' })}>Archetypes</button>}
+        {!pub && <button className="scene-row" aria-current={sel.kind === 'series' ? 'true' : undefined} onClick={() => setSel({ kind: 'series' })}>Series Memory</button>}
+        {!pub && <button className="scene-row" aria-current={sel.kind === 'companions' ? 'true' : undefined} onClick={() => setSel({ kind: 'companions' })}>Companion Novels</button>}
         <button className="scene-row" aria-current={sel.kind === 'style' ? 'true' : undefined} onClick={() => setSel({ kind: 'style' })}>Style Sheet</button>
         <button className="scene-row" aria-current={sel.kind === 'mood' ? 'true' : undefined} onClick={() => setSel({ kind: 'mood' })}>Mood Board</button>
         <div className="section" />
         {visibleKinds.map((k) => (
           <button key={k.key} className="scene-row" aria-current={sel.kind === 'kind' && sel.key === k.key ? 'true' : undefined}
             // The story world is one record: open it straight away rather than a list of one.
-            onClick={() => { const only = els.filter((e) => e.kind === k.key); setSel(k.key === 'storyworld' && only.length === 1 ? { kind: 'element', id: only[0].id } : { kind: 'kind', key: k.key }); }}>{k.plural}<span className="wc">{count(k.key)}</span></button>
+            onClick={() => { const only = els.filter((e) => e.kind === k.key); setSel(k.key === 'storyworld' && only.length === 1 ? { kind: 'element', id: only[0].id } : { kind: 'kind', key: k.key }); }}>{pub && k.key === 'character' ? 'People' : k.plural}<span className="wc">{count(k.key)}</span></button>
         ))}
         {showAll && moreKinds.length > 0 && (<>
           <div className="binder-subhead">More Kinds You Can Use</div>
