@@ -50,6 +50,7 @@ test('Book Design shows the printed book, changes with a muse and an ink, and ma
   await expect(page.locator('.bd-status')).toContainText('Pages');
   if (process.env.SHOT_DIR) { await page.getByRole('button', { name: /dedication/ }).click(); await page.locator('.book-design').evaluate((e) => e.parentElement!.scrollTop = 0); await page.waitForTimeout(600); await page.screenshot({ path: `${process.env.SHOT_DIR}/book-design-erato.png` }); }
 
+  await expect.poll(async () => (await (await request.get(`/api/projects/${pid}/settings`, { headers: H })).json()).bookDesign?.trim).toBe('5.5x8.5');
   const pdf = await (await request.post(`/api/projects/${pid}/book-design/make`, { headers: H, data: { format: 'pdf' } })).json();
   expect(pdf.filename).toMatch(/Print, 5\.5 x 8\.5 - .*\.pdf$/);
   expect(Buffer.from(pdf.data, 'base64').subarray(0, 5).toString()).toBe('%PDF-');
