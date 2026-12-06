@@ -1,4 +1,5 @@
 import { BRAND } from '../brand';
+import { V } from './vocab';
 import { Pages } from './Pages';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api';
@@ -452,7 +453,7 @@ function VersionLine({ name, makeNew, setMakeNew }: { name: any; makeNew: boolea
 function ExportPanel({ ctx }: { ctx: Ctx }) {
   const [presets, setPresets] = useState<any[]>([]);
   const [outline, setOutline] = useState<any[]>([]);
-  const [req, setReq] = useState<any>({ format: 'docx', manuscript: true, chapterIds: null, sections: [], includePrivate: false, includeExamples: true, chapterHeading: 'number_title', options: { sceneBreak: '* * *', titlePage: true, manuscriptFormat: false, sceneTitles: false, chapterOnNewPage: true } });
+  const [req, setReq] = useState<any>({ format: 'docx', manuscript: true, chapterIds: null, sections: [], includePrivate: false, includeExamples: true, chapterHeading: 'number_title', options: { sceneBreak: '* * *', titlePage: true, manuscriptFormat: false, sceneTitles: V().kind === 'publication', chapterOnNewPage: true } });
   const [preset, setPreset] = useState('working');
   // Once she changes anything, the preset arriving late never overwrites her choice.
   const touched = useRef(false);
@@ -569,14 +570,14 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
           <h2>How It Looks</h2>
           <label className="field"><span>Format</span><select aria-label="Format" value={req.format} onChange={(e) => set({ format: e.target.value })}>{FORMATS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
           {req.manuscript && (
-            <label className="field"><span>Chapter Headings</span><select aria-label="Chapter Headings" aria-describedby="heading-hint" value={req.chapterHeading} onChange={(e) => set({ chapterHeading: e.target.value })}>
-              <option value="number_title">Number and Title: Chapter {sampleN}: {sampleT}</option><option value="number">Number Only: Chapter {sampleN}</option><option value="title">Title Only: {sampleT}</option>
-            </select><small id="heading-hint" className="muted">How each chapter starts in the file. A chapter with no title of its own just says Chapter {sampleN}.</small></label>
+            <label className="field"><span>{V().Chapter} Headings</span><select aria-label={`${V().Chapter} Headings`} aria-describedby="heading-hint" value={req.chapterHeading} onChange={(e) => set({ chapterHeading: e.target.value })}>
+              <option value="number_title">Number and Title: {V().Chapter} {sampleN}: {sampleT}</option><option value="number">Number Only: {V().Chapter} {sampleN}</option><option value="title">Title Only: {sampleT}</option>
+            </select><small id="heading-hint" className="muted">How each {V().chapter} starts in the file. One with no title of its own just says {V().Chapter} {sampleN}.</small></label>
           )}
           {req.manuscript && <label className="field"><span>Between Scenes</span><input type="text" value={req.options.sceneBreak} maxLength={20} onChange={(e) => setOpt({ sceneBreak: e.target.value || '* * *' })} style={{ maxWidth: 120 }} /></label>}
           {!isText && <label className="row small"><input type="checkbox" checked={req.options.titlePage} onChange={(e) => setOpt({ titlePage: e.target.checked })} />Title Page</label>}
           {['docx', 'rtf', 'odt', 'pdf'].includes(req.format) && <label className="row small"><input type="checkbox" checked={req.options.manuscriptFormat} onChange={(e) => setOpt({ manuscriptFormat: e.target.checked })} />Manuscript format (double-spaced, 12 point, name and title in the header)</label>}
-          {req.manuscript && <label className="row small"><input type="checkbox" checked={req.options.sceneTitles} onChange={(e) => setOpt({ sceneTitles: e.target.checked })} />Show Scene Titles</label>}
+          {req.manuscript && <label className="row small"><input type="checkbox" checked={req.options.sceneTitles} onChange={(e) => setOpt({ sceneTitles: e.target.checked })} />Show {V().Scene} Titles</label>}
         </section>
       </div>
       {preview && (

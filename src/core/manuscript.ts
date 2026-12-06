@@ -3,6 +3,7 @@
 // so a crash never loses more than a moment of typing.
 
 import { settingsOf } from './settings.js';
+import { KIND_WORDS, kindOf } from '../kinds.js';
 import { withoutLater, laterIn } from './later.js';
 import { type ReplaceOptions, type DocMatch, replacePattern, findInDoc, replaceInDoc, cleanFind } from './replace.js';
 import { Store, Writer, Row, IdRow, withFields, NotFoundError, ValidationError, ConflictError, nowIso, newId, latestRevisionId, restoreSceneRevision } from './store.js';
@@ -84,7 +85,7 @@ export class Manuscript {
     const p = this.store.get('projects', projectId);
     if (!p || p.deleted_at) throw new NotFoundError('novel');
     const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM chapters WHERE project_id=? AND deleted_at IS NULL').get(projectId) as { n: number }).n;
-    const t = (title ?? '').trim() || `Chapter ${count + 1}`;
+    const t = (title ?? '').trim() || `${this.words(projectId).Chapter} ${count + 1}`;
     const position = this.chapterPositionAfter(projectId, after);
     const reason = after && !(title ?? '').trim() ? `New chapter after ${this.projectOf('chapters', after).title as string}` : `Add ${t}`;
     return this.store.batch({ projectId, actor, reason }, (w) => {
@@ -108,12 +109,13 @@ export class Manuscript {
    */
   private renumber(w: Writer, projectId: string, fresh?: string) {
     const rows = this.store.db.prepare('SELECT id, title FROM chapters WHERE project_id=? AND deleted_at IS NULL ORDER BY position').all(projectId) as Row[];
-    const plain = rows.map((r) => ({ id: r.id as string, n: /^Chapter (\d+)$/.exec(r.title as string) })).filter((r) => r.n);
+    const C = this.words(projectId).Chapter;
+    const plain = rows.map((r) => ({ id: r.id as string, n: new RegExp(`^${C} (\\d+)$`).exec(r.title as string) })).filter((r) => r.n);
     const old = plain.filter((r) => r.id !== fresh);
     const first = old.length ? Number(old[0]!.n![1]) : 1;
     if (old.some((r, i) => Number(r.n![1]) !== first + i)) return;
     // The newest chapter counts as plain too, even though its title was made from the old count.
-    plain.forEach((r, i) => { const t = `Chapter ${first + i}`; if (t !== r.n![0]) w.update('chapters', r.id, { title: t }); });
+    plain.forEach((r, i) => { const t = `${C} ${first + i}`; if (t !== r.n![0]) w.update('chapters', r.id, { title: t }); });
   }
 
   /**
@@ -136,7 +138,7 @@ export class Manuscript {
     const hasBefore = bText.trim().length > 0, hasAfter = aText.trim().length > 0;
     return this.store.batch({ projectId, actor, reason: `Split ${c.title as string} at "${s.title as string}"` }, (w) => {
       const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM chapters WHERE project_id=? AND deleted_at IS NULL').get(projectId) as { n: number }).n;
-      const nc = w.insert('chapters', { project_id: projectId, title: `Chapter ${count + 1}`, position: this.chapterPositionAfter(projectId, c.id as string) });
+      const nc = w.insert('chapters', { project_id: projectId, title: `${this.words(projectId).Chapter} ${count + 1}`, position: this.chapterPositionAfter(projectId, c.id as string) });
       const moving: string[] = [];
       let open: string;
       if (!hasBefore) {
@@ -227,11 +229,17 @@ export class Manuscript {
     this.store.batch({ projectId, actor, reason: 'Reorder chapters' }, (w) => orderedIds.forEach((id, i) => w.update('chapters', id, { position: i + 1 })));
   }
 
+  /** The words for this project's units: chapter and scene, chapter and section, or issue and piece. */
+  words(projectId: string) {
+    const r = this.store.db.prepare('SELECT profile_json FROM projects WHERE id=?').get(projectId) as { profile_json: string } | undefined;
+    try { return KIND_WORDS[kindOf(r ? JSON.parse(r.profile_json) : {})]; } catch { return KIND_WORDS.novel; }
+  }
+
   // ---------- scenes ----------
   addScene(chapterId: string, input: { title?: string; text?: string; doc?: unknown; afterSceneId?: string | null; status?: string; reason?: string } = {}, actor = 'author') {
     const c = this.projectOf('chapters', chapterId);
     const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM scenes WHERE chapter_id=? AND deleted_at IS NULL').get(chapterId) as { n: number }).n;
-    const title = (input.title ?? '').trim() || `Scene ${count + 1}`;
+    const title = (input.title ?? '').trim() || `${this.words(c.project_id as string).Scene} ${count + 1}`;
     const doc = input.doc ? validateDoc(input.doc) : input.text ? textToDoc(input.text) : JSON.parse(EMPTY_DOC);
     const text = docToText(doc);
     if (input.status) this.checkStatus(c.project_id as string, input.status);

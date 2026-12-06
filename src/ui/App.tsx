@@ -1,4 +1,5 @@
 import { ResearchRoom } from './ResearchRoom';
+import { setKindFrom, V } from './vocab';
 import { HowToView, ShowMe } from './HowTo';
 import { teachBook } from './spelling';
 import { GrowView } from './GrowView';
@@ -96,7 +97,7 @@ export function App() {
     if (!projectId) return;
     try {
       const [p, s] = await Promise.all([api.get(`/api/projects/${projectId}`), api.get(`/api/projects/${projectId}/settings`)]);
-      setProject(p); setSettings(s);
+      setKindFrom(p?.profile); setProject(p); setSettings(s);
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) { setProjectId(null); return; }
       setError((e as Error).message);
@@ -230,8 +231,9 @@ export function App() {
 
   // The Editor's Desk sits beside The Writing Room once she opens it in Settings; until then it is not on the menu.
   const desk: View[] = settings.editorsDesk?.open ? ['desk'] : [];
-  const PRIMARY: View[] = ['home', 'write', ...desk, 'brain', 'zoom', 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
-  const SECONDARY: View[] = ['grow', 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
+  const pub = V().kind === 'publication';
+  const PRIMARY: View[] = ['home', 'write', ...desk, 'brain', ...(pub ? [] : ['zoom' as View]), 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
+  const SECONDARY: View[] = [...(pub ? [] : ['grow' as View]), 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { howto: 'help', setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write', authorship: 'files' };
   const tab = (v: View) => <button key={v} aria-current={view === v || PARENT[view] === v ? 'page' : undefined} onClick={() => (v === 'write' ? void goWrite() : go(v))}>{VIEW_NAMES[v]}{v === 'home' && <span className="home-tag" aria-hidden="true">your novel's home page</span>}</button>;

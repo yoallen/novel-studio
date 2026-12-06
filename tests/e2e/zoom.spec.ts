@@ -182,7 +182,7 @@ test('a field of her own can go on just one beat (finding 60)', async ({ page, r
   await expect(page.getByText('The phone call')).toBeVisible();
   await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '5. Debate' }).click();
-  await expect(page.getByRole('heading', { name: 'Debate' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Debate', exact: true })).toBeVisible();
   await expect(page.getByText('The phone call')).toHaveCount(0);
 });
 

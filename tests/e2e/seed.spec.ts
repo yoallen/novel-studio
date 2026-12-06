@@ -12,7 +12,7 @@ test('I Declare War comes in from her planning, statuses and sources intact', as
   await expect(page.getByRole('combobox', { name: 'Stage', exact: true })).toHaveValue('Plotting and planning');
 
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: 'Characters' }).or(page.getByText('Characters', { exact: true })).first().click();
+  await page.getByRole('button', { name: /^Characters \d+$/ }).click();
   await page.getByText('Kevin Wickley', { exact: true }).first().click();
   // A record is a notebook of pages; All pages shows every one of them at once.
   await page.getByRole('tab', { name: 'All Pages' }).click();

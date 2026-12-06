@@ -33,6 +33,7 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Planted for a Later Book in Series Memory, and Plot Holes across companion novels.',
       'Every Story Brain record at a glance, like the scene card.',
       'Scene and Sequel, as They Form, in The Living Mosaic, and new pieces that settle in since you last looked.',
+      'Start a Project: a novel, a nonfiction book, or a publication (a newsletter, magazine or paper) in issues and pieces.',
       'Deeper beat teaching: moments, sections and snapshots, common shapes with Gull Point examples, the threads under each beat, and whose beat it is.',
     ],
   },

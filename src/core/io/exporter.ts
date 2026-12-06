@@ -71,13 +71,15 @@ export class Exporter {
     const st = settingsOf(p.profile);
     if (req.draftId && req.manuscript) return { title: p.title as string, author: st.byline || st.authorName, chapters: this.draftChapters(projectId, req), extras: this.sections(projectId, req) };
     const outline = this.ms.outline(projectId);
+    const U = this.ms.words(projectId).Chapter;
+    const plainRe = new RegExp(`^${U}\\s+\\d+$`, 'i');
     const pick = req.chapterIds && req.chapterIds.length ? new Set(req.chapterIds) : null;
     if (pick) for (const id of pick) if (!outline.some((c) => c.id === id)) throw new ValidationError('One of the chosen chapters is not in this novel.');
     const chapters: BookChapter[] = !req.manuscript ? [] : outline.filter((c) => !pick || pick.has(c.id as string)).map((c) => {
       const n = c.number as number;
       const title = (c.title as string) || '';
-      const generic = !title || /^chapter\s+\d+$/i.test(title.trim());
-      const heading = req.chapterHeading === 'number' || generic ? `Chapter ${n}` : req.chapterHeading === 'title' ? title : `Chapter ${n}: ${title}`;
+      const generic = !title || plainRe.test(title.trim());
+      const heading = req.chapterHeading === 'number' || generic ? `${U} ${n}` : req.chapterHeading === 'title' ? title : `${U} ${n}: ${title}`;
       return {
         number: n, title, heading, part: String((c as unknown as { part_title?: string }).part_title ?? '').trim() || undefined,
         scenes: (c.scenes as Row[]).map((s) => {

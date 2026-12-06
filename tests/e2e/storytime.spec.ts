@@ -16,7 +16,7 @@ test('interview a character, then see the reader response map and soundtrack', a
   await q.blur();
   await page.reload();
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Story Brain' }).click();
-  await page.getByRole('button', { name: 'Characters' }).or(page.getByText('Characters', { exact: true })).first().click();
+  await page.getByRole('button', { name: /^Characters \d+$/ }).click();
   await page.getByText('Carlton', { exact: true }).first().click();
   await expect(page.getByRole('region', { name: 'Interview' }).getByLabel('What makes you cry?')).toHaveValue('Nothing. I make other people cry.');
 

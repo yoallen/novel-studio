@@ -1,4 +1,5 @@
 import { goResearch } from './ResearchRoom';
+import { V } from './vocab';
 import { HighBeam } from './RemindMe';
 import { CommonThings } from './HowTo';
 import { ScratchPad } from './ScratchPad';
@@ -27,6 +28,8 @@ import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
 export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   const [outline, setOutline] = useState<any>(null);
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
+  // A publication has no plot plan: the scene plan and Narrative Zoom stay out of its way.
+  const isPub = V().kind === 'publication';
   const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words'>('plan');
   const [lookWord, setLookWord] = useState('');
   const [panelW, setPanelW] = useState(() => { try { return Number(localStorage.getItem('ns-panel-w')) || 360; } catch { return 360; } });
@@ -246,7 +249,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   }
 
   const quiet = focus || ctx.sprinting;
-  const cls = quiet ? 'desk focus' : panel ? 'desk' : 'desk no-panel';
+  const cls = quiet ? 'desk focus' : panel && !(isPub && side === 'plan') ? 'desk' : 'desk no-panel';
   return (
     <div className={cls} style={{ ['--panel-w' as string]: `${panelW}px` }} onPointerDown={(e) => {
       // Drag the panel's left edge to make it wider or narrower; the width is remembered.
@@ -264,7 +267,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {outline && (
             <>
               <h2 className="binder-head">Binder</h2>
-              <p className="small muted binder-sub">Your chapters and scenes, in order. Drag a scene to move it; the others make room.</p>
+              <p className="small muted binder-sub">Your {V().chapters} and {V().scenes}, in order. Drag a {V().scene} to move it; the others make room.</p>
               <p className="small binder-moved" role="status" aria-live="polite">{moved}</p>
               <p className="small muted" style={{ margin: '0 0 0.75rem' }}>{(outline.totalWords + liveDelta(outline, live)).toLocaleString()} words{ctx.settings.targetWords ? ` of ${Number(ctx.settings.targetWords).toLocaleString()}` : ''}</p>
               {outline.chapters.map((c: any) => (
@@ -278,7 +281,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                     onDragOver={(e) => { if (!dragging) return; e.preventDefault(); if (over !== `ch:${c.id}`) setOver(`ch:${c.id}`); }}
                     onDrop={(e) => { e.preventDefault(); void dropScene(e.dataTransfer.getData('text/x-scene') || dragging || '', c.id, null); }}>
                     {renaming?.id === c.id
-                      ? <input type="text" autoFocus aria-label="Chapter Name" value={renaming!.title} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} onBlur={() => void finishRename()} onKeyDown={(e) => { if (e.key === 'Enter') void finishRename(); if (e.key === 'Escape') setRenaming(null); }} />
+                      ? <input type="text" autoFocus aria-label={`${V().Chapter} Name`} value={renaming!.title} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} onBlur={() => void finishRename()} onKeyDown={(e) => { if (e.key === 'Enter') void finishRename(); if (e.key === 'Escape') setRenaming(null); }} />
                       : <button className="name" onDoubleClick={() => setRenaming({ id: c.id, title: c.title })} title="Double-click to rename">{c.title}</button>}
                     <span className="wc">{(c.word_count + (c.scenes.some((x: any) => x.id === live?.id) ? liveDelta(outline, live) : 0)).toLocaleString()}</span>
                   </div>
@@ -294,27 +297,27 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                         <span className="wc">{(live && live.id === s.id ? live.words : s.word_count).toLocaleString()}</span>
                       </button>
                       {s.id === sceneId && (
-                        <span className="scene-tools" role="group" aria-label="This Scene">
-                          <button className="btn link small" aria-label="Move Scene Up" onClick={() => void moveScene(s, -1)}>↑ Up</button>
-                          <button className="btn link small" aria-label="Move Scene Down" onClick={() => void moveScene(s, 1)}>↓ Down</button>
-                          <button className="btn link small" title="The scene's name is above the page. Click it to rename." onClick={() => { const t = document.querySelector<HTMLInputElement>('input.scene-title'); t?.focus(); t?.select(); }}>Rename</button>
-                          <button className="btn link small" aria-label="Delete This Scene" title="Moves this scene to Deleted Things. You can restore it from Story Trail." onClick={() => void deleteScene(s)}>Delete</button>
-                          <button className="btn link small" title="Start a new chapter at the cursor. Asks first." onClick={() => void askSplit(s)}>Split the Chapter Here</button>
+                        <span className="scene-tools" role="group" aria-label={`This ${V().Scene}`}>
+                          <button className="btn link small" aria-label={`Move ${V().Scene} Up`} onClick={() => void moveScene(s, -1)}>↑ Up</button>
+                          <button className="btn link small" aria-label={`Move ${V().Scene} Down`} onClick={() => void moveScene(s, 1)}>↓ Down</button>
+                          <button className="btn link small" title={`The ${V().scene}'s name is above the page. Click it to rename.`} onClick={() => { const t = document.querySelector<HTMLInputElement>('input.scene-title'); t?.focus(); t?.select(); }}>Rename</button>
+                          <button className="btn link small" aria-label={`Delete This ${V().Scene}`} title={`Moves this ${V().scene} to Deleted Things. You can restore it from Story Trail.`} onClick={() => void deleteScene(s)}>Delete</button>
+                          <button className="btn link small" title={`Start a new ${V().chapter} at the cursor. Asks first.`} onClick={() => void askSplit(s)}>Split the {V().Chapter} Here</button>
                         </span>
                       )}
                     </div>
                   ))}
                   <div className="row" style={{ gap: '0.75rem' }}>
-                    <button className="btn link small" onClick={() => void addScene(c.id, c.scenes[c.scenes.length - 1]?.id)}>Add Scene</button>
-                    <button className="btn link small faint" aria-label={`Rename ${c.title}`} onClick={() => setRenaming({ id: c.id, title: c.title })}>Rename Chapter</button>
-                    <button className="btn link small faint" aria-label={`Delete ${c.title}`} onClick={() => void deleteChapter(c)}>Delete Chapter</button>
+                    <button className="btn link small" onClick={() => void addScene(c.id, c.scenes[c.scenes.length - 1]?.id)}>Add {V().Scene}</button>
+                    <button className="btn link small faint" aria-label={`Rename ${c.title}`} onClick={() => setRenaming({ id: c.id, title: c.title })}>Rename {V().Chapter}</button>
+                    <button className="btn link small faint" aria-label={`Delete ${c.title}`} onClick={() => void deleteChapter(c)}>Delete {V().Chapter}</button>
                     {c.part_title
                       ? <button className="btn link small faint" onClick={() => void api.put(`/api/chapters/${c.id}/part`, { title: '' }).then(() => setTick((t) => t + 1))}>Remove This Part Heading</button>
                       : <button className="btn link small faint" onClick={() => setPartEdit({ id: c.id, title: '' })}>Start a Part Here</button>}
                   </div>
                 </div>
               ))}
-              <button className="btn small" title="A blank chapter right after this one (Ctrl+Shift+Enter)" onClick={() => void newChapter()}>New Chapter</button>
+              <button className="btn small" title={`A blank ${V().chapter} right after this one (Ctrl+Shift+Enter)`} onClick={() => void newChapter()}>New {V().Chapter}</button>
               <CommonThings ctx={ctx} room="write" />
               {planned.length > 0 && (
                 <section className="planned" aria-label="Planned, Not Written Yet">
@@ -335,10 +338,10 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       )}
       <div className="pagewrap">
         <div className="row page-tools">
-          {!quiet && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide Scene Plan' : 'Show Scene Plan'}</button>}
+          {!quiet && !isPub && <button className="btn link small" onClick={() => toggleSide('plan')}>{panel && side === 'plan' ? 'Hide Scene Plan' : 'Show Scene Plan'}</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
-          {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
+          {!quiet && !isPub && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
           {!quiet && sceneId && <HighBeam ctx={ctx} sceneId={sceneId} />}
           {!quiet && <button className="btn link small" title="Look something up on the web, in a walled-off browser" onClick={() => goResearch(ctx, 'write')}>Research</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'words'} title="Look up a word, or find one on the tip of your tongue (Shift+F7)" onClick={() => toggleSide('words')}>Dictionary and Thesaurus</button>}
@@ -362,11 +365,11 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       </div>
       {split && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="split-h"><div className="dialog">
-          <h2 id="split-h">Split the Chapter Here?</h2>
+          <h2 id="split-h">Split the {V().Chapter} Here?</h2>
           <p>{split.lead}</p>
           {split.excerpt && <blockquote className="split-excerpt">{split.excerpt}</blockquote>}
           <p>{split.what} Your words don't change, and none of them count as new writing. It's one step in the Story Trail, so you can undo it.</p>
-          <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the Chapter Here</button><button className="btn" onClick={() => setSplit(null)}>Not Now</button></div>
+          <div className="row"><button className="btn write" autoFocus onClick={() => void doSplit()}>Split the {V().Chapter} Here</button><button className="btn" onClick={() => setSplit(null)}>Not Now</button></div>
         </div></div>
       )}
       {focus && cafeSettings?.on && <CafeNote />}
@@ -378,7 +381,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       {panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}
-      {!quiet && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
+      {!quiet && !isPub && !found && panel && sceneId && side === 'plan' && <aside className="panel" aria-label="Scene Plan"><ScenePanel key={sceneId} ctx={ctx} sceneId={sceneId} tick={tick} onChanged={() => setTick((t) => t + 1)} onReloadPage={() => setEditorNonce((n) => n + 1)} /></aside>}
     </div>
   );
 }

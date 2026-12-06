@@ -81,7 +81,7 @@ From top to bottom, the Library holds the parts below. Several only appear when 
 | **Your Novels** | The shelf itself | Always. With no novels, it says *Nothing here yet. Start a novel below, or bring one in from an archive.* |
 | **On Your Other Computers** | Novels another computer has shared that are not on this one yet | Only when you share between computers and one is waiting |
 | **Your Other Computers** | Where you turn on sharing between two computers | Always |
-| **Start a Novel** | A working title, one sentence, and three buttons | Always |
+| **Start a Project** | What you are writing, a working title, one sentence, and the buttons to begin | Always |
 | **Bring In an Archive** | Opens a novel saved as a single file | Always |
 | **Removed Novels** | Books you have taken off the shelf | Only when you have removed one |
 
@@ -156,13 +156,13 @@ Now and then a card may appear above your shelf, headed with a book's title and 
 <!--/ai-->
 ### The Practice Book: A Book to Try Things In
 
-**What it is.** **The Practice Book** is a section of the Library, below **Start a Novel**. It makes *The Keeper of Gull Point (Practice Book)*, the example novel this guide teaches with, as a real book on your shelf: Marisol Vega, keeper of Gull Point Light; her brother Eli's boat come home twelve years after he drowned; Ana Ruiz and Cyrus Hale; three storylines; Save the Cat with six scene cards on the board; and two short chapters already written.
+**What it is.** **The Practice Book** is a section of the Library, below **Start a Project**. It makes *The Keeper of Gull Point (Practice Book)*, the example novel this guide teaches with, as a real book on your shelf: Marisol Vega, keeper of Gull Point Light; her brother Eli's boat come home twelve years after he drowned; Ana Ruiz and Cyrus Hale; three storylines; Save the Cat with six scene cards on the board; and two short chapters already written.
 
 **How to use it.** Click **Make the Practice Book**. It opens, and from then on the button reads **Open the Practice Book**. Try anything: drag a scene in the Binder, put a fact in ink and take it back to pencil, open the Braid, design the book. **Start It Over** asks first, then moves that copy to **Removed Novels** and makes a fresh one.
 
 **Why it helps.** Most writers learn a program by doing, and nobody wants to practice on the book they care about. Every example in this guide happens in this book, so you can follow along on the real screens.
 
-**The common mistake** is writing your own novel inside the practice book. It is for trying things; start your own with **Start a Novel**.
+**The common mistake** is writing your own novel inside the practice book. It is for trying things; start your own with **Start a Project**.
 
 **Example.** Before you plan your own book, you open the practice book, open *The Empty Boat* scene card, and see how **What's at Stake in This Scene**, **Opening Value** and **Ending Value** read when they are filled in.
 
@@ -197,14 +197,30 @@ Everything else about sharing (the notices that appear above a page, choosing wh
 
 Nothing already in your library is ever overwritten. If the file is not an archive at all, the Library says *That file is not a Story Canon archive.* If an archive is damaged, the box says *This archive cannot be imported safely* and lists what is wrong, and offers only **Cancel**.
 
-## Starting a New Novel
+## Starting a New Novel, Book or Publication
 
-The **Start a Novel** section of the Library asks for a working title, offers a box for one sentence, and gives three ways to begin. There is no questionnaire. You can start with a title alone.
+The **Start a Project** section of the Library asks what you are writing, asks for a working title, offers a box for one sentence, and gives the ways to begin. There is no questionnaire. You can start with a title alone.
 
-### Start a Novel: The Working Title and the One Sentence
+### Start a Project: What Are You Writing?
 
-- **Working title.** Required, because the book needs a name on its cover. You can change it any time in **Settings**. If you click a start button with the title empty, the Library says *Give the novel a working title first. You can change it any time.* and waits.
-- **One sentence about it, if you have one (optional).** Your whole story in one line. Writers call this a **logline**. The small print under the box says *It becomes the book's one sentence. You can change it any time in Novel Setup.* It is kept as **Developing**, so it is not settled until you say so. Leave the box empty if you don't have one yet.
+**What it is.** The first question, **What Are You Writing?**, has three answers:
+
+- **A Novel**: fiction, in chapters and scenes, with every story tool. This is chosen unless you choose otherwise, and everything in this guide about novels applies.
+- **A Nonfiction Book**: memoir, narrative nonfiction, a how-to or a devotional. The screen speaks of **chapters** and **sections** (*Chapter 1*, *Section 1*), and every story tool stays, because a memoir has real people, real places and real time.
+- **A Publication**: a newsletter, a magazine or a paper that comes out again and again. The screen speaks of **issues** and **pieces**: a new one is *Issue 1* holding *Piece 1*, the Binder offers **New Issue** and **Add Piece**, and exports head each issue *Issue 3: December* with each piece's title shown. **Narrative Zoom** and **Grow Your Story** step aside, since beats and storylines are for plots; a publication starts with no structure method chosen.
+
+Each paper or newsletter is its own project. They sit on the same shelf as your novels, with the same Research Room, Trusted Sources, Style Sheet and dictionary.
+
+**Why it matters.** Most writers write in more than one form: a novel, and a newsletter about writing it; a memoir, and the magazine pieces that come out of it. One program means one library, one set of tools and one backup, with the words on screen fitting the work in front of you.
+
+**The common mistake** is choosing **A Novel** for a newsletter because it is the first choice. The words on screen would say *chapter* and *scene*, and the beat tools would ask for a plot. Choose what you are actually writing.
+
+**Example.** You start *Pix & Patter* as **A Publication**. Its first issue is *Issue 1*; you rename it *December 2026* and its first piece *Why Your Website Feels Flat*.
+
+### Start a Project: The Working Title and the One Sentence
+
+- **Working title.** Required, because the project needs a name on its cover. You can change it any time in **Settings**. If you click a start button with the title empty, the Library says *Give the novel a working title first. You can change it any time.* (with *book* or *publication* in place of *novel* for those) and waits.
+- **One sentence about it, if you have one (optional).** Your whole story in one line. Writers call this a **logline**. The small print under the box says *It becomes the novel's one sentence. You can change it any time in its setup.* For a publication the box is called **What It Is About, in One Sentence (Optional)**. It is kept as **Developing**, so it is not settled until you say so. Leave the box empty if you don't have one yet.
 
 **Example.** Working title: *The Keeper of Gull Point*. One sentence: "When an empty boat washes onto her rocks, a lighthouse keeper who has never left her island must let a stranger in to learn what the sea took from her twelve years ago."
 
@@ -221,6 +237,8 @@ The **Start a Novel** section of the Library asks for a working title, offers a 
 **When to use it.** When you plan before you write, or when you already know your genre and the methods you like (such as *Save the Cat*). Your choices decide which tools and fields the program offers this book.
 
 ### Start From a Manuscript or Story Bible
+
+(For a novel or a nonfiction book. A publication starts empty and fills issue by issue.)
 
 **What it does.** Makes the novel with no chapters at all, and opens **Import and Export**, the view for bringing files in and sending them out, on its **Bring Something In** tab, where you choose a file.
 

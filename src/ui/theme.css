@@ -1958,3 +1958,8 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .beat-forms dd { margin: 0.15rem 0 0; line-height: 1.55; }
 .beat-forms-eg { display: block; margin-top: 0.2rem; font-family: var(--book); }
 .beat-threads-all summary { cursor: pointer; color: var(--struct); font-family: var(--book); font-style: italic; }
+.kind-pick { border: 0; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.6rem; }
+.kind-pick legend { font-weight: 700; margin-bottom: 0.4rem; }
+.kind-choice { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; max-width: 46rem; }
+.kind-choice input { margin-top: 0.3rem; accent-color: var(--struct); }
+.kind-choice > span { display: flex; flex-direction: column; gap: 0.1rem; }

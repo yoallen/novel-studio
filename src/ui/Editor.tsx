@@ -1,4 +1,5 @@
 import { dateAndTime } from './clock';
+import { V } from './vocab';
 import { cleanText } from '../core/cleantext';
 import { tagWord } from '../core/labels';
 import { doorClosed } from '../core/goals';
@@ -368,7 +369,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       )}
       {conflict && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="con-h"><div className="dialog">
-          <h2 id="con-h">This Scene Was Changed in Another Window</h2>
+          <h2 id="con-h">This {V().Scene} Was Changed in Another Window</h2>
           <p>Nothing has been overwritten. Choose what to keep.</p>
           <h3>The Other Window's Version</h3><blockquote className="tail">{conflict.theirs?.text?.slice(-500) || '(empty)'}</blockquote>
           <div className="row">
@@ -383,7 +384,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       <div className="wordline">
         <span className="wordline-counts">{place ? pageLine(place) : `${words.toLocaleString()} words in this scene`}</span>
         <span className="wordline-row">
-          {onNewChapter && <span className="wordline-new"><button className="btn link small" onClick={onNewChapter}>New Chapter</button> <span className="faint">Ctrl+Shift+Enter</span></span>}
+          {onNewChapter && <span className="wordline-new"><button className="btn link small" onClick={onNewChapter}>New {V().Chapter}</button> <span className="faint">Ctrl+Shift+Enter</span></span>}
           <span className="grow">{target ? `Today's goal: ${target.toLocaleString()} words.` : ''}</span>
           {!hush && <span className="faint">{chosen ? 'Ctrl+Shift+A adds the chosen words to the Story Brain' : 'Ctrl+Shift+L leaves a note for later'}</span>}
         </span>

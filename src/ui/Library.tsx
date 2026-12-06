@@ -1,4 +1,5 @@
 import { AboutButton } from './About';
+import { KINDS, KIND_WORDS, type ProjectKind } from '../kinds';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
 import { HAS_AI, HAS_CONVERSATIONS } from '../edition';
@@ -11,6 +12,7 @@ import { Help } from './Help';
 export function Library({ onOpen }: { onOpen: (id: string) => void }) {
   const [projects, setProjects] = useState<any[] | null>(null);
   const [title, setTitle] = useState('');
+  const [kind, setKind] = useState<ProjectKind>('novel');
   const [sentence, setSentence] = useState('');
   const [error, setError] = useState('');
   const [formError, setFormError] = useState('');
@@ -57,11 +59,11 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
 
   async function create(e: React.FormEvent, thenView?: string) {
     e.preventDefault();
-    if (!title.trim()) { setFormError('Give the novel a working title first. You can change it any time.'); return; }
+    if (!title.trim()) { setFormError(`Give the ${KIND_WORDS[kind].project} a working title first. You can change it any time.`); return; }
     setFormError('');
     try {
       // The one sentence becomes the novel's one sentence (Novel setup), not a loose thought.
-      const p = await api.post('/api/projects', { title: title.trim(), profile: sentence.trim() ? { premise_sentence: sentence.trim() } : {} });
+      const p = await api.post('/api/projects', { title: title.trim(), profile: { kind, ...(sentence.trim() ? { premise_sentence: sentence.trim() } : {}) }, ...(kind === 'publication' ? { frameworks: [], spine: null } : {}) });
       if (thenView !== 'files') {
         const ch = await api.post(`/api/projects/${p.id}/chapters`, {});
         const sc = await api.post(`/api/chapters/${ch.id}/scenes`, {});
@@ -142,7 +144,7 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
         </ul>
       )}
       <Elsewhere key={syncNonce} onOpen={onOpen} />
-      {projects && projects.length === 0 && <p className="muted">Nothing here yet. Start a novel below, or bring one in from an archive.</p>}
+      {projects && projects.length === 0 && <p className="muted">Nothing here yet. Start a project below, or bring one in from an archive.</p>}
 
       <div id="other-computers">
         {syncMsg && <div className="notice" role="status">{syncMsg}</div>}
@@ -150,14 +152,21 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
       </div>
 
       <form onSubmit={create} className="section">
-        <h2>Start a Novel</h2>
+        <h2>Start a Project</h2>
         {formError && <div className="notice error" role="alert">{formError}</div>}
+        <fieldset className="kind-pick">
+          <legend>What Are You Writing?</legend>
+          {KINDS.map((k) => (
+            <label key={k.key} className="kind-choice"><input type="radio" name="kind" value={k.key} checked={kind === k.key} onChange={() => setKind(k.key)} />
+              <span><strong>{k.name}</strong><span className="small muted">{k.what}</span></span></label>
+          ))}
+        </fieldset>
         <label className="field"><span>Working Title</span><input type="text" value={title} onChange={(e) => { setTitle(e.target.value); setFormError(''); }} /></label>
-        <label className="field"><span>One Sentence About It, If You Have One (Optional)</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">It becomes the book's one sentence. You can change it any time in Novel setup.</small></label>
+        <label className="field"><span>{kind === 'publication' ? 'What It Is About, in One Sentence (Optional)' : 'One Sentence About It, If You Have One (Optional)'}</span><textarea value={sentence} onChange={(e) => setSentence(e.target.value)} rows={2} aria-describedby="one-sentence-hint" /><small id="one-sentence-hint" className="faint">It becomes the {KIND_WORDS[kind].project}'s one sentence. You can change it any time in its setup.</small></label>
         <div className="row">
           <button className="btn write" type="submit">Start Writing</button>
           <button className="btn" type="button" onClick={(e) => void create(e, 'setup')}>Set It Up First</button>
-          <button className="btn link" type="button" onClick={(e) => void create(e, 'files')}>Start From a Manuscript or Story Bible</button>
+          {kind !== 'publication' && <button className="btn link" type="button" onClick={(e) => void create(e, 'files')}>Start From a Manuscript or Story Bible</button>}
         </div>
       </form>
 

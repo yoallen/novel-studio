@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { V } from './vocab';
 import { createPortal } from 'react-dom';
 import { api } from './api';
 import type { Ctx } from './App';
@@ -44,7 +45,7 @@ export function BookReader({ ctx, sceneId, onClose }: { ctx: Ctx; sceneId: strin
     const no = data ? data.chapterStart + i : 0;
     return (
       <div className={`book-page ${side}`}>
-        {p && i === 0 && data?.chapter && <p className="book-chapter">Chapter {data.chapter.number}{data.chapter.title && !/^chapter\s+\d+$/i.test(data.chapter.title) ? `: ${data.chapter.title}` : ''}</p>}
+        {p && i === 0 && data?.chapter && <p className="book-chapter">{V().Chapter} {data.chapter.number}{data.chapter.title && !new RegExp(`^${V().chapter}\\s+\\d+$`, 'i').test(data.chapter.title) ? `: ${data.chapter.title}` : ''}</p>}
         <div className="book-text">
           {p ? p.lines.map((l, k) => <p key={k} className={`book-${l.kind}`}>{l.text}</p>) : null}
         </div>
@@ -75,7 +76,7 @@ export function BookReader({ ctx, sceneId, onClose }: { ctx: Ctx; sceneId: strin
       {data && (
         <div className="book-controls">
           <button className="btn" onClick={() => go(-1)} disabled={at === 0 && !data.prev}>Turn Back</button>
-          <span>Chapter {data.chapter?.number ?? ''}, {hasRight ? `pages ${left} and ${left + 1}` : `page ${left}`} of {data.totalPages}</span>
+          <span>{V().Chapter} {data.chapter?.number ?? ''}, {hasRight ? `pages ${left} and ${left + 1}` : `page ${left}`} of {data.totalPages}</span>
           <button className="btn" onClick={() => go(1)} disabled={at + 2 >= data.pages.length && !data.next}>Turn the Page</button>
         </div>
       )}
