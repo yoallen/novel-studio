@@ -27,6 +27,7 @@ import { PitchKit } from '../core/pitch.js';
 import { Readers } from '../core/readers.js';
 import { SeriesMemory } from '../core/series.js';
 import { CastLens } from '../core/castlens.js';
+import { BoardReads } from '../core/boardreads.js';
 import { Remind } from '../core/remind.js';
 import { bookDesignOf, TRIMS, type BookDesign } from '../core/io/bookChoices.js';
 
@@ -633,6 +634,12 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/series', async (req) => series.memory(params(req, P).id));
   app.put('/api/projects/:id/series', async (req) => { const b = body(req, z.object({ name: z.string().max(120), number: z.number().int().nullable() })); return series.set(params(req, P).id, b); });
   app.get('/api/projects/:id/archetypes', async (req) => new CastLens(svc.store, svc.brain).read(params(req, P).id));
+  app.post('/api/projects/:id/checkin/reply', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ feel: z.enum(['wonderful', 'good', 'steady', 'hard', 'stuck']).nullable(), words: z.string().max(10_000), wrote: z.number().int().min(0).max(1_000_000), minutes: z.number().int().min(0).max(100_000), scene: z.string().max(300).nullable().optional(), name: z.string().max(120).nullable().optional() }));
+    return new BoardReads(brain, svc.ai).checkin(pid, b);
+  });
+  app.post(onlyAi('/api/elements/:id/what-if'), async (req) => new BoardReads(brain, svc.ai).whatIf(params(req, P).id));
   app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });

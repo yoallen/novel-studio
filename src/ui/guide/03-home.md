@@ -442,6 +442,10 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 
 **What happens next.** The coach answers what you actually said, in a sentence or two: what the session held, and a little about writing that fits. Your answer and the coach's reply are kept in your Scratch Pad, dated, so the pad becomes a journal of how the book felt to write. Click **Close** when you are ready, or **Close Without Answering** to skip it.
 
+<!--ai-->**With the Sounding Board on.** When you write something in your own words, the Sounding Board reads them and answers instead of the coach's built-in reply, in two to four sentences that answer what you actually said. A line above the reply says "The Sounding Board read your words," and the journal entry in your Scratch Pad is signed **The Sounding Board**. It never critiques your draft or gives writing notes here. If it cannot be reached, or you only chose a word, the coach answers as usual.
+
+<!--/ai-->
+
 **Why it helps.** Ending a session on what went right, or naming what was hard, makes it easier to come back tomorrow.
 
 **The common mistake** is feeling you must answer. It is a question, not a task. Skip it any day you like.

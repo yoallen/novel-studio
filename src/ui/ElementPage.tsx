@@ -112,7 +112,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
             showHistory={!!showHistory[f.def.field]} toggleHistory={() => setShowHistory({ ...showHistory, [f.def.field]: !showHistory[f.def.field] })}
             add={add} act={act} onOrigin={(sid: string) => void api.get(`/api/origin?statement=${sid}`).then((o) => setOrigin({ ...o, factDate: madeAtOf(sid) }))} />
         ))}
-        {el.kind === 'scene_plan' && fields.some((f: any) => f.def.field === 'value_end') && <TurnTeach value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return typeof x?.value === 'string' ? x.value : ''; }} />}
+        {el.kind === 'scene_plan' && fields.some((f: any) => f.def.field === 'value_end') && <TurnTeach ctx={ctx} cardId={el.id} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return typeof x?.value === 'string' ? x.value : ''; }} />}
       </section>
     );
   };
@@ -756,13 +756,30 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
 
 /** A teaching moment, offered on the scene card and never while she drafts: when the Opening Value and the
  *  Ending Value stand the same, the stake has not moved yet. A question, not a verdict. */
-function TurnTeach({ value }: { value: (field: string) => string }) {
+function TurnTeach({ ctx, cardId, value }: { ctx: Ctx; cardId: string; value: (field: string) => string }) {
   const start = value('value_start'), end = value('value_end'), stake = value('stake');
+  const [asked, setAsked] = useState<string[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [kept, setKept] = useState<Set<string>>(new Set());
+  const [error, setError] = useState('');
   if (sceneTurn(start, end) !== 'same') return null;
+  async function ask() {
+    setBusy(true); setError('');
+    try { setAsked((await api.post(`/api/elements/${cardId}/what-if`, {})).questions); } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  }
+  async function keep(q: string) { try { await api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'question', title: q }); setKept((k) => new Set(k).add(q)); } catch (e) { setError((e as Error).message); } }
   return (
     <aside className="turn-teach" aria-label="A Thought About This Scene's Turn">
       <p className="turn-teach-q">What if {stake ? <>{stake.replace(/[.!?]+$/, '').replace(/^./, (c) => c.toLowerCase())}</> : 'the stake'} stood somewhere new by the end?</p>
       <p className="small">This scene opens at <strong>{start}</strong> and ends at <strong>{end}</strong>. Robert McKee teaches that a scene turns when the value at stake changes charge: a + that ends -, or a - that ends +. A scene that ends where it began can still be doing real work, such as a breath before a storm. If you want it to turn, ask what your viewpoint character loses or gains here.</p>
+      {HAS_AI && !asked && <button className="btn small" disabled={busy} onClick={() => void ask()}>{busy ? 'Asking…' : 'Ask the Sounding Board What If'}</button>}
+      {asked && (asked.length === 0 ? <p className="small muted">The Sounding Board has no questions for this card yet. Fill in what the scene must do and its conflict, and ask again.</p> : (
+        <ul className="list turn-whatifs" aria-label="What If, From the Sounding Board">
+          {asked.map((q) => <li key={q}>{q} {kept.has(q) ? <span className="faint small">Kept.</span> : <button className="btn link small" onClick={() => void keep(q)}>Keep This Question</button>}</li>)}
+        </ul>
+      ))}
+      {error && <p className="small notice error" role="alert">{error}</p>}
     </aside>
   );
 }

@@ -618,6 +618,9 @@ At the top of **The Scene**, a fold-out called **About scene cards: what they ar
 
 **When the values stand the same.** If the Opening Value and the Ending Value carry the same charge (both + or both -), or say the same words, the scene card offers a short teaching moment under them, as a question in the coach's hand: *What if the stake stood somewhere new by the end?* It is a rule any card can check, so it is there whether or not anything else is switched on, and it appears only on the scene card, never while you are writing on the page. It is a question, not a verdict: a scene that ends where it began can still be doing real work.
 
+<!--ai-->**Ask the Sounding Board What If.** With the Sounding Board on, the teaching moment has a button, **Ask the Sounding Board What If**. The Sounding Board reads the card (what is at stake, the two values, what the scene must do, its conflict and what turns it) and asks two or three questions, each beginning "What if", about how the stake could stand somewhere new by the end. They are questions only: it never tells you what to do or writes the scene. **Keep This Question** beside one adds it to your Questions and Ideas. Like the teaching moment itself, it is on the scene card only, never on the page while you draft.
+<!--/ai-->
+
 A **value** is something your viewpoint character cares about that can flip to its opposite: trust and betrayal, safety and danger, hope and despair, love and loneliness. Robert McKee, a teacher of story, says a scene works when it **turns** a value: it starts on one side and ends on the other.
 
 The marks **+** and **-** mean the value is standing well (+) or badly (-). Write the value and its charge, such as "Safety +".

@@ -16,6 +16,7 @@ export function CheckIn({ ctx }: { ctx: Ctx }) {
   const [feel, setFeel] = useState<Feel | null>(null);
   const [words, setWords] = useState('');
   const [reply, setReply] = useState<string | null>(null);
+  const [by, setBy] = useState('The coach');
   const [wrote, setWrote] = useState(0);
   const started = useRef(Date.now());
   const on = ctx.settings?.coach !== false || HAS_AI;
@@ -36,10 +37,15 @@ export function CheckIn({ ctx }: { ctx: Ctx }) {
   if (!open) return null;
   const minutes = Math.round((Date.now() - started.current) / 60_000);
   async function answer() {
-    const r = checkinReply({ feel, words, wrote, minutes, name: String(ctx.settings?.authorName || '').trim().split(/\s+/)[0] || null });
-    setReply(r);
+    const name = String(ctx.settings?.authorName || '').trim().split(/\s+/)[0] || null;
+    let r = checkinReply({ feel, words, wrote, minutes, name }), by = 'The coach';
+    // With the Sounding Board on, it reads her own words; otherwise, or if it cannot be reached, the coach answers.
+    if (HAS_AI && words.trim()) {
+      try { const x = await api.post(`/api/projects/${ctx.projectId}/checkin/reply`, { feel, words, wrote, minutes, name }); r = x.reply; by = x.by === 'board' ? 'The Sounding Board' : 'The coach'; } catch { /* the coach's answer stands */ }
+    }
+    setReply(r); setBy(by);
     const label = FEELS.find((f) => f.key === feel)?.label;
-    const body = [label ? `It felt ${label.toLowerCase()}.` : '', words.trim(), '', `The coach: ${r}`].filter((x, i) => x || i === 2).join('\n').trim();
+    const body = [label ? `It felt ${label.toLowerCase()}.` : '', words.trim(), '', `${by}: ${r}`].filter((x, i) => x || i === 2).join('\n').trim();
     try { await api.post(`/api/projects/${ctx.projectId}/pad`, { body, kind: 'checkin' }); } catch { /* the answer still shows */ }
   }
   const close = () => bridge()?.closeNow?.();
@@ -62,6 +68,7 @@ export function CheckIn({ ctx }: { ctx: Ctx }) {
           </>
         ) : (
           <>
+            {by === 'The Sounding Board' && <p className="small muted">The Sounding Board read your words.</p>}
             <p className="checkin-reply">{reply}</p>
             <p className="small muted">Kept in your Scratch Pad, with today's date.</p>
             <div className="row"><button className="btn write" onClick={close}>Close {BRAND.name}</button></div>
