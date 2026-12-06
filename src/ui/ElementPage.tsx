@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pagesFor, SPECIAL } from './recordPages';
 import { api } from './api';
 import { ValueSquare } from './ValueSquare';
+import { MoodStrip } from './MoodBoard';
 import type { Ctx } from './App';
 import { statusWord, AUTHOR_STATUSES, ownedWord, valueText, when } from './status';
 import { PageOffersList } from './PageOffers';
@@ -228,6 +229,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           <input className="record-title grow" aria-label="Name" defaultValue={el.title} onBlur={(e) => { if (e.target.value.trim() && e.target.value !== el.title) void act(api.patch(`/api/elements/${el.id}`, { title: e.target.value })); }} />
         </div>
       )}
+      {!embedded && <MoodStrip ctx={ctx} elementId={el.id} />}
       {el.kind === 'storyline' && !embedded && <SquareOpener ctx={ctx} storylineId={el.id} onOpen={onOpen} />}
       {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} attrs={elAttrs} onAttrs={patchAttrs} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
       {el.kind === 'hidden_move' && (

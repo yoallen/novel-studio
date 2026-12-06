@@ -504,4 +504,24 @@ CREATE TABLE pad_marks (
 CREATE INDEX pad_marks_project ON pad_marks(project_id, kind);
 `,
   },
+  {
+    version: 12,
+    name: 'the Mood Board: pictures and links for places, faces and atmosphere, each tied to a record if she likes',
+    sql: `
+CREATE TABLE mood_items (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  kind TEXT NOT NULL CHECK (kind IN ('picture','link')),
+  title TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL DEFAULT '',
+  data TEXT NOT NULL DEFAULT '',
+  element_id TEXT REFERENCES elements(id),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT,
+  version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX mood_items_project ON mood_items(project_id, created_at);
+`,
+  },
 ];

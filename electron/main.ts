@@ -151,6 +151,10 @@ ipcMain.handle('save-file', async (_e, name: unknown, data: unknown) => {
   writeFileSync(r.filePath, Buffer.from(data, 'base64'));
   return r.filePath;
 });
+// Spelling: words she adds to her dictionary, or this book's words while the book is open.
+const words = (x: unknown) => (Array.isArray(x) ? x.filter((w): w is string => typeof w === 'string' && w.length > 0 && w.length <= 80).slice(0, 5000) : []);
+ipcMain.handle('spell-learn', (_e, list: unknown) => { const s = win?.webContents.session; if (s) for (const w of words(list)) s.addWordToSpellCheckerDictionary(w); });
+ipcMain.handle('spell-forget', (_e, list: unknown) => { const s = win?.webContents.session; if (s) for (const w of words(list)) s.removeWordFromSpellCheckerDictionary(w); });
 ipcMain.handle('show-file', (_e, path: unknown) => { if (typeof path === 'string' && existsSync(path)) shell.showItemInFolder(path); });
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

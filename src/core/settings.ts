@@ -97,6 +97,9 @@ export const DEFAULT_IMPORT_LABELS: ImportLabel[] = [
   { label: 'Editorial caution', status: 'proposed' },
 ];
 
+/** One line of a book's style sheet: the word as the book writes it, the rule in her words, and forms the book never uses. */
+export interface StyleRule { word: string; rule: string; never: string[] }
+
 export interface ProjectSettings {
   authorName: string;
   /** The name on the book: a pen name, or blank to use the author's name. Printed on exported title pages. */
@@ -126,6 +129,10 @@ export interface ProjectSettings {
   doorClosedUntil: string | null;
   /** The Genre Starter Kit she started from ('none' when she chose to start with nothing set up), or null before she chose. */
   kit: string | null;
+  /** The book's style sheet: how it spells, capitalizes and names things. Each word joins This Book's Words. */
+  styleSheet: StyleRule[];
+  /** Words the spelling check accepts in this book only (the style sheet's words count too). */
+  bookWords: string[];
   /** The push coach on Where was I? A note for the day, milestones, pace help and the next scene when stuck. */
   coach: boolean;
   /** Her own notes for the push coach, carried with the novel so they reach her other computer. */
@@ -210,6 +217,8 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     foundSeenAt: typeof s.foundSeenAt === 'string' ? s.foundSeenAt : null,
     doorClosedUntil: typeof s.doorClosedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.doorClosedUntil) ? s.doorClosedUntil : null,
     kit: typeof s.kit === 'string' && s.kit.length <= 40 ? s.kit : null,
+    styleSheet: Array.isArray(s.styleSheet) ? (s.styleSheet as unknown[]).filter((r): r is StyleRule => !!r && typeof (r as StyleRule).word === 'string').map((r) => ({ word: r.word, rule: typeof r.rule === 'string' ? r.rule : '', never: Array.isArray(r.never) ? r.never.filter((x) => typeof x === 'string') : [] })) : [],
+    bookWords: Array.isArray(s.bookWords) ? (s.bookWords as unknown[]).filter((w): w is string => typeof w === 'string') : [],
     coach: s.coach !== false,
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,

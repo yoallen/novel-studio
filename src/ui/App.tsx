@@ -1,3 +1,4 @@
+import { teachBook } from './spelling';
 import { GrowView } from './GrowView';
 import { CheckIn } from './CheckIn';
 import { EditorsDesk } from './EditorsDesk';
@@ -124,6 +125,8 @@ export function App() {
   }, [projectId, refreshProject]);
 
   useEffect(() => { if (view === 'write') setBeenWriting(true); }, [view]);
+  // This book's words, taught to the computer's spelling check while the book is open.
+  useEffect(() => { if (settings) void teachBook(settings); }, [settings]);
 
   // Leaving the page for anything else records a detour on the Writing Trail (R-B-016, R-B-017).
   const go = useCallback((v: View) => {

@@ -1,3 +1,5 @@
+import { StyleSheetView } from './StyleSheet';
+import { MoodBoard } from './MoodBoard';
 import { SceneIdeas } from './SceneIdeas';
 import { tagWord } from '../core/labels';
 import { KIND_LABELS } from '../core/templates';
@@ -29,7 +31,7 @@ const KIND_NOTE: Record<string, string> = {
   hidden_move: 'A hidden move is something a character does in secret, offstage, that the reader does not see yet. Only you see these. They also show in Narrative Zoom, under Who knows what, in story order.',
   note: 'Notes that came in from your planning documents: findings, conflicts and reminders, kept word for word. Numbers in them point back to your planning documents.',
 };
-type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' } | { kind: 'series' } | { kind: 'archetypes' };
+type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' } | { kind: 'series' } | { kind: 'archetypes' } | { kind: 'style' } | { kind: 'mood' };
 
 export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const [kinds, setKinds] = useState<any[]>([]);
@@ -103,6 +105,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions Waiting<span className="wc">{pending.length + slips.length}</span></button>
         <button className="scene-row" aria-current={sel.kind === 'archetypes' ? 'true' : undefined} onClick={() => setSel({ kind: 'archetypes' })}>Archetypes</button>
         <button className="scene-row" aria-current={sel.kind === 'series' ? 'true' : undefined} onClick={() => setSel({ kind: 'series' })}>Series Memory</button>
+        <button className="scene-row" aria-current={sel.kind === 'style' ? 'true' : undefined} onClick={() => setSel({ kind: 'style' })}>Style Sheet</button>
+        <button className="scene-row" aria-current={sel.kind === 'mood' ? 'true' : undefined} onClick={() => setSel({ kind: 'mood' })}>Mood Board</button>
         <div className="section" />
         {visibleKinds.map((k) => (
           <button key={k.key} className="scene-row" aria-current={sel.kind === 'kind' && sel.key === k.key ? 'true' : undefined}
@@ -125,6 +129,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         {error && <div className="notice error" role="alert">{error}</div>}
         {sel.kind === 'notes' && <NotesView ctx={ctx} embedded onOpen={(id) => setSel({ kind: 'element', id })} />}
         {sel.kind === 'archetypes' && <ArchetypesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onKept={() => void load()} />}
+        {sel.kind === 'style' && <StyleSheetView ctx={ctx} />}
+        {sel.kind === 'mood' && <MoodBoard ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} />}
         {sel.kind === 'series' && <SeriesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onBrought={() => void load()} />}
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>

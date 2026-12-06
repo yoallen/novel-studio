@@ -5,6 +5,7 @@ import { doorClosed } from '../core/goals';
 import { withoutLater } from '../core/later';
 import { LaterNotes } from './laterMarks';
 import { PageBreak } from './pageBreak';
+import { speller, addToBook, addToMine } from './spelling';
 import { Extension } from '@tiptap/core';
 import { AddToBrain } from './AddToBrain';
 import { useEffect, useRef, useState } from 'react';
@@ -54,7 +55,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   // Add to Story Brain: selected words, from Ctrl+Shift+A or a right-click on them.
   const [chosen, setChosen] = useState(false);
   const [adding, setAdding] = useState<{ text: string; at: { left: number; top: number } } | null>(null);
-  const [pageMenu, setPageMenu] = useState<{ left: number; top: number } | null>(null);
+  const [pageMenu, setPageMenu] = useState<{ left: number; top: number; spell?: { text: string; from: number; to: number; suggestions: string[] } } | null>(null);
   const openAdd = useRef<() => boolean>(() => false);
   const [addExt] = useState(() => Extension.create({ name: 'addToBrain', addKeyboardShortcuts: () => ({ 'Mod-Shift-a': () => openAdd.current() }) }));
   const pageRef = useRef<HTMLDivElement>(null);
@@ -119,12 +120,18 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
     if (!dom) return;
     // Right-click: with words chosen, Add to Story Brain; with none, Start a New Page Here.
     const onMenu = (e: MouseEvent) => {
-      if (openAdd.current()) { e.preventDefault(); return; }
+      const at = editor?.view.posAtCoords({ left: e.clientX, top: e.clientY });
+      // A word the spelling check does not know comes first: its suggestions, and ways to teach it the word.
+      const sp = speller();
+      const word = sp && at && editor?.isEditable && editor.view.dom.getAttribute('spellcheck') !== 'false' ? wordAt(editor.state.doc, at.pos) : null;
+      const wrong = word && sp!.isMisspelled(word.text) ? word : null;
+      const sel = editor?.state.selection;
+      if (!wrong && openAdd.current()) { e.preventDefault(); return; }
+      if (wrong && sel && !sel.empty && !(sel.from === wrong.from && sel.to === wrong.to) && openAdd.current()) { e.preventDefault(); return; }
       if (!editor?.isEditable) return;
-      const at = editor.view.posAtCoords({ left: e.clientX, top: e.clientY });
       if (at) editor.commands.setTextSelection(at.pos);
       e.preventDefault();
-      setPageMenu({ left: Math.min(e.clientX, window.innerWidth - 260), top: Math.min(e.clientY, window.innerHeight - 80) });
+      setPageMenu({ left: Math.min(e.clientX, window.innerWidth - 280), top: Math.min(e.clientY, window.innerHeight - (wrong ? 360 : 80)), spell: wrong ? { ...wrong, suggestions: sp!.suggestions(wrong.text) } : undefined });
     };
     dom.addEventListener('contextmenu', onMenu);
     return () => dom.removeEventListener('contextmenu', onMenu);
@@ -331,8 +338,16 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
 
       {pageMenu && (
         <div className="page-menu-cover" onMouseDown={() => setPageMenu(null)}>
-          <div role="menu" aria-label="On the Page" className="page-menu" style={{ left: pageMenu.left, top: pageMenu.top }} onMouseDown={(e) => e.stopPropagation()}>
-            <button role="menuitem" autoFocus onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }} onClick={() => { editor?.commands.focus(); (editor?.commands as any)?.setPageBreak(); setPageMenu(null); }}>Start a New Page Here <span className="faint small">Ctrl+Enter</span></button>
+          <div role="menu" aria-label="On the Page" className="page-menu" style={{ left: pageMenu.left, top: pageMenu.top }} onMouseDown={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }}>
+            {pageMenu.spell && (() => { const w = pageMenu.spell; const done = () => { setPageMenu(null); editor?.commands.focus(); }; return (<>
+              <p className="page-menu-word">"{w.text}" is not in the spelling list.</p>
+              {w.suggestions.length ? w.suggestions.map((g, i) => <button key={g} role="menuitem" className="spell-suggest" autoFocus={i === 0} onClick={() => { editor?.chain().focus().insertContentAt({ from: w.from, to: w.to }, g).run(); setPageMenu(null); }}>{g}</button>) : <p className="page-menu-none">No suggestions.</p>}
+              <button role="menuitem" onClick={() => { void addToBook(ctx.projectId, ctx.settings, w.text).then(() => ctx.refreshProject()); done(); }}>Add to This Book's Words</button>
+              <button role="menuitem" onClick={() => { void addToMine(w.text); done(); }}>Add to My Dictionary</button>
+              <button role="menuitem" onClick={done}>Ignore Here</button>
+              <hr className="page-menu-rule" />
+            </>); })()}
+            <button role="menuitem" autoFocus={!pageMenu.spell} onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }} onClick={() => { editor?.commands.focus(); (editor?.commands as any)?.setPageBreak(); setPageMenu(null); }}>Start a New Page Here <span className="faint small">Ctrl+Enter</span></button>
           </div>
         </div>
       )}
@@ -399,4 +414,23 @@ export function selectLaterNow(raw: string, nth: number): boolean {
   let at = -1;
   for (let i = 0; i <= nth; i++) { const next = text.indexOf(raw, at + 1); if (next < 0) break; at = next; }
   return at >= 0 && selectRange(at, at + raw.length);
+}
+
+/** The word under a position on the page, with where it starts and ends. Letters and apostrophes make a word. */
+function wordAt(doc: any, pos: number): { text: string; from: number; to: number } | null {
+  const $p = doc.resolve(pos);
+  const block = $p.parent;
+  if (!block.isTextblock) return null;
+  const start = $p.start();
+  const text: string = block.textBetween(0, block.content.size, undefined, '\ufffc');
+  const off = pos - start;
+  const isW = (c: string | undefined) => !!c && /[\p{L}'’]/u.test(c);
+  let a = off, b = off;
+  while (a > 0 && isW(text[a - 1])) a--;
+  while (b < text.length && isW(text[b])) b++;
+  const raw = text.slice(a, b);
+  const trimmed = raw.replace(/^['’]+|['’]+$/g, '');
+  if (trimmed.length < 2) return null;
+  const lead = raw.indexOf(trimmed);
+  return { text: trimmed, from: start + a + lead, to: start + a + lead + trimmed.length };
 }

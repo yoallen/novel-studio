@@ -124,6 +124,22 @@ If a scene you want to write is already planned in Narrative Zoom, do not use **
 
 A chapter Story Canon makes is named with a plain number: *Chapter 1*, *Chapter 2*. When **New Chapter** or **Split the Chapter Here** puts a chapter in the middle of the book, the plain-numbered chapters after it move up by one, so the numbers always run in book order. A chapter you named yourself, such as *Prologue* or *The Storm*, is never renamed. If your plain numbers already skip on purpose (*Chapter 1*, then *Chapter 7*), Story Canon leaves all of them alone and gives the new chapter the next number in the count.
 
+### Writing Room: Spelling
+
+**What it is.** A word the spelling check does not know has a wavy red line under it. Right-click the word, and the menu on the page starts with it: *"Birdie" is not in the spelling list.*, then up to six suggestions in bold (click one to put it in place of the word), then:
+
+- **Add to This Book's Words**: the spelling check accepts it in this book only. Use it for names, places and words you made up. The list is on the Style Sheet in the Story Brain (see [The Style Sheet: How This Book Spells and Names Things](#the-style-sheet-how-this-book-spells-and-names-things)).
+- **Add to My Dictionary**: the spelling check accepts it in every book on this computer.
+- **Ignore Here**: closes the menu and leaves the word as it is.
+
+**Start a New Page Here** follows, as always. While the door is closed or a sprint is running, there are no red lines and no spelling menu.
+
+The spelling check is your computer's own; nothing is sent anywhere. In a web preview of the program, without the desktop app, the menu has no spelling part.
+
+**Why it matters.** A name you invented should not be marked wrong on every page, and should not be accepted in a book where it does not belong. This Book's Words keeps each book's words with that book.
+
+**Example.** *Birdie*, Cyrus's name for Marisol, is underlined. You right-click it and choose **Add to This Book's Words**.
+
 ### Writing Room: Start a New Page Here
 
 **What it is.** A **page break** inside a chapter, the way a word processor does it: the words after it begin on a fresh page. Use it for a letter, a diary entry, a document a character reads, or a hard pause you want the reader to feel by turning a page.

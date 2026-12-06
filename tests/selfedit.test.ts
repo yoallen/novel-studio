@@ -34,7 +34,7 @@ describe('The Editor’s Desk: Self-Editing', () => {
   });
 
   it('teaches each check in plain words, with no em dashes', () => {
-    expect(CHECKS.map((c) => c.name)).toEqual(['Adverbs', 'Your Watch Words', 'Weak Verbs', 'Repeated Words', 'Long Sentences']);
+    expect(CHECKS.map((c) => c.name)).toEqual(['Adverbs', 'Your Watch Words', 'Weak Verbs', 'Repeated Words', 'Long Sentences', 'Your Style Sheet']);
     expect(JSON.stringify(CHECKS)).not.toMatch(/—/);
   });
 });

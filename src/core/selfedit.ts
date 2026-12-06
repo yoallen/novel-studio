@@ -3,7 +3,7 @@
 
 import { Store, Row } from './store.js';
 import { Manuscript } from './manuscript.js';
-import { settingsOf } from './settings.js';
+import { settingsOf, type StyleRule } from './settings.js';
 import { echoes, watch, longSentences, tokenize, DEFAULT_WATCH_WORDS } from './revise.js';
 
 /** Words ending in -ly that are not adverbs, or that no reviser would cut. */
@@ -48,8 +48,23 @@ export const CHECKS = [
   { key: 'weak', name: 'Weak Verbs', teach: 'Verb patterns that soften the action: was doing, there was, began to, got, seemed to.' },
   { key: 'echoes', name: 'Repeated Words', teach: 'The same word used again close together. Sometimes that is rhythm; often it is an echo the reader hears.' },
   { key: 'long', name: 'Long Sentences', teach: 'Sentences over 40 words, where a reader may lose the thread. Some earn their length; you decide.' },
+  { key: 'style', name: 'Your Style Sheet', teach: 'Places the book breaks its own rules: a form your style sheet says the book never uses, or a word written with different capitals than the sheet gives it.' },
 ] as const;
 export type CheckKey = (typeof CHECKS)[number]['key'];
+
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Where the text breaks the book's own style sheet: a "never" form, or the word with other capitals. */
+export function styleBreaks(text: string, sheet: StyleRule[]): Group[] {
+  const out: Group[] = [];
+  for (const r of sheet) {
+    const hits: Hit[] = [];
+    for (const n of r.never) for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${esc(n)}(?![\\p{L}\\p{N}])`, 'giu'))) hits.push({ range: [m.index!, m.index! + m[0].length], phrase: m[0] });
+    // Capitals: only when the sheet's word has a capital in it. A lowercase word starting a sentence is fine.
+    if (/\p{Lu}/u.test(r.word)) for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${esc(r.word)}(?![\\p{L}\\p{N}])`, 'giu'))) if (m[0] !== r.word) hits.push({ range: [m.index!, m.index! + m[0].length], phrase: m[0] });
+    if (hits.length) out.push({ key: r.word.toLowerCase(), label: r.word, why: r.rule || undefined, count: hits.length, hits: hits.sort((a, b) => a.range[0] - b.range[0]) });
+  }
+  return out;
+}
 
 export interface SceneFinding { id: string; title: string; chapter: number; count: number; items: { label: string; count: number; first: string; nth: number }[] }
 
@@ -64,8 +79,8 @@ export class SelfEdit {
     const outline = this.ms.outline(projectId);
     const names = new Set((this.store.db.prepare("SELECT title, attrs_json FROM elements WHERE project_id=? AND deleted_at IS NULL AND kind IN ('character','location')").all(projectId) as Row[])
       .flatMap((e) => [String(e.title), ...((JSON.parse(String(e.attrs_json || '{}')).aliases as string[] | undefined) ?? [])]).flatMap((n) => n.toLowerCase().split(/\s+/)));
-    const totals: Record<CheckKey, Map<string, { label: string; why?: string; count: number; scenes: number }>> = { adverbs: new Map(), watch: new Map(), weak: new Map(), echoes: new Map(), long: new Map() };
-    const scenes: Record<CheckKey, SceneFinding[]> = { adverbs: [], watch: [], weak: [], echoes: [], long: [] };
+    const totals: Record<CheckKey, Map<string, { label: string; why?: string; count: number; scenes: number }>> = { adverbs: new Map(), watch: new Map(), weak: new Map(), echoes: new Map(), long: new Map(), style: new Map() };
+    const scenes: Record<CheckKey, SceneFinding[]> = { adverbs: [], watch: [], weak: [], echoes: [], long: [], style: [] };
     let words = 0;
     outline.forEach((c, ci) => {
       if (opts.chapterId && c.id !== opts.chapterId) return;
@@ -78,6 +93,7 @@ export class SelfEdit {
           watch: watch(text, watchList).map((w) => ({ key: w.phrase.toLowerCase(), label: w.phrase, count: w.count, hits: w.ranges.map((r) => ({ range: r, phrase: text.slice(r[0], r[1]) })) })),
           weak: weakVerbs(text),
           echoes: echoes(text, { ignore: [...names] }).filter((e) => e.count >= 3).map((e) => ({ key: e.key, label: e.words[0]!, count: e.count, hits: e.ranges.map((r) => ({ range: r, phrase: text.slice(r[0], r[1]) })) })),
+          style: styleBreaks(text, st.styleSheet),
           long: longSentences(text).map((l, i) => ({ key: `long${i}`, label: `${l.words} words: ${l.preview}…`, count: 1, hits: [{ range: l.range, phrase: text.slice(l.range[0], Math.min(l.range[1], l.range[0] + 60)) }] })),
         };
         for (const k of Object.keys(groups) as CheckKey[]) {

@@ -2,6 +2,7 @@ import { addDays } from '../core/progress.js';
 import { Grow } from '../core/grow.js';
 import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
+import { Mood } from '../core/mood.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
@@ -44,6 +45,7 @@ function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { 
 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
   const pad = new Pad(svc.store);
+  const moodBoard = new Mood(svc.store);
   const selfEdit = new SelfEdit(svc.store, svc.ms);
   const readers = new Readers(svc.store, svc.ms);
   const series = new SeriesMemory(svc.store, svc.brain, svc.continuity);
@@ -171,6 +173,8 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       importLabels: z.array(z.object({ label: z.string().min(1).max(80), status: z.enum(['established', 'developing', 'unanswered', 'illustrative', 'proposed', 'set_aside']) })).max(80).optional(),
       doorClosedUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
       kit: z.string().max(40).nullable().optional(),
+      styleSheet: z.array(z.object({ word: z.string().min(1).max(120), rule: z.string().max(400), never: z.array(z.string().min(1).max(120)).max(12) })).max(500).optional(),
+      bookWords: z.array(z.string().min(1).max(80)).max(5000).optional(),
       coach: z.boolean().optional(),
       foundWhen: z.enum(['scene', 'chapter', 'session', 'look']).optional(),
       notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
@@ -487,6 +491,10 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
+  app.get('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.list(pid, z.object({ element: id.optional() }).parse(req.query ?? {}).element); });
+  app.post('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.add(pid, body(req, z.object({ kind: z.enum(['picture', 'link']), title: z.string().max(200).optional(), url: z.string().max(2000).optional(), data: z.string().max(5_000_000).optional(), elementId: id.nullable().optional() }))); });
+  app.patch('/api/mood/:id', async (req) => moodBoard.update(params(req, P).id, body(req, z.object({ title: z.string().max(200).optional(), elementId: id.nullable().optional() }))));
+  app.delete('/api/mood/:id', async (req) => { moodBoard.remove(params(req, P).id); return { ok: true }; });
   app.get('/api/projects/:id/pad/marks', async (req) => { const pid = params(req, P).id; brain.project(pid); return pad.marks(pid); });
   app.post('/api/projects/:id/pad/marks', async (req) => {
     const pid = params(req, P).id; brain.project(pid);

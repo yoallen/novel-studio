@@ -89,6 +89,7 @@ Each check shows how many it found, and how many in every 1,000 words, so a long
 | **Weak Verbs** | Five patterns: **Was Doing** (*was walking*), **There Was, It Was**, **Began To, Started To**, **Got and Get**, and **Seemed, Appeared**. Each comes with a line saying why it softens the action. | Put the real subject and the real verb first: "There was a boat at the dock" becomes "A boat waited at the dock". |
 | **Repeated Words** | The same word, or a word from the same family, three or more times close together in a scene. Character and place names are left out. | Sometimes repetition is rhythm and you keep it. When it is an echo, change one. |
 | **Long Sentences** | Sentences over 40 words. | Read it aloud. If you run out of breath, the reader may lose the thread. |
+| **Your Style Sheet** | Places the book breaks its own rules, from the Style Sheet in the Story Brain: a form the sheet says the book is never written as (*grey* when the book writes *gray*), or a word written with other capitals than the sheet gives it (*gull point light* for *Gull Point Light*). With nothing on the style sheet, it finds nothing. | Change the page to match the sheet, or change the sheet if the book has changed its mind. |
 
 **Where They Gather** opens the scenes where a check found the most, each named by its chapter, with the words it found there. Click a word and the scene opens in the Writing Room with that very word selected, so you can read it in place.
 

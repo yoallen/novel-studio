@@ -1891,6 +1891,32 @@ An **archetype** is a pattern of character so old that readers recognize it at o
 
 **Example.** Marisol is **The Caregiver** and *Type 2, Being Needed*; Ana Ruiz is **The Explorer** and **Ally**. When They Meet asks: "Marisol (Caregiver) wants to protect and care for others; Ana (Explorer) fears being trapped. What if getting what Marisol wants is exactly what Ana fears most?" You keep it. It becomes the argument in the keeper's cottage the night the road floods.
 
+## The Style Sheet: How This Book Spells and Names Things
+
+**What it is.** **Style Sheet**, in the list on the left of the Story Brain, holds how this book spells, capitalizes and names things, the way a copy editor's style sheet does. Each line has the **Word** as the book writes it, **The Rule** in your own words, and **Never Written As**: forms the book never uses. **Add a Word** at the foot of the table adds one: type the word, the rule if you like, and any forms to avoid, separated by commas, then **Add to the Style Sheet**. **Remove** takes a line off.
+
+Under the table is **This Book's Words**: words the spelling check accepts in this book only, such as names, places and words you made up. You add to it by right-clicking a word on the page (see [Writing Room: Spelling](#writing-room-spelling)); **Remove** takes one off. Every word on the style sheet counts as one of This Book's Words too.
+
+**Why it matters.** A book that writes *Gull Point Light* on one page and *the Gull Point lighthouse* on another looks careless, and a copy editor will ask which you meant. Decide once, write it down, and let the program check. **Self-Editing** on The Editor's Desk has a check, **Your Style Sheet**, that finds every place the book breaks one of its rules.
+
+**The common mistake** is trying to list every word. Put down only the words the book could get wrong: invented names, places, nicknames, and spellings with more than one accepted form.
+
+**Example.** *Gull Point Light*: always capitalized, never written as *Gull Point lighthouse*. *gray*: never *grey*. *Birdie*: only Cyrus Hale calls Marisol this.
+
+## The Mood Board: Pictures and Links
+
+**What it is.** **Mood Board**, under Style Sheet in the list on the left, holds pictures and links for places, faces and atmosphere. Drop pictures onto the dashed box, or click **choose pictures from your computer**. Paste a web address into the box beside it, say what it is if you like, and click **Add the Link**. Each item has a caption you can type in, and **Tied To**, where you choose a record (a character, a place, an object, a storyline, a scene card, an event or the Story World). **Open** goes to that record; **Take Off the Board** removes the item.
+
+A picture tied to a record shows on that record's page, near the top, under **From the Mood Board**, with its caption. Links show there too.
+
+Pictures are made smaller before they are kept (no wider or taller than 1,600 pixels), and they are kept inside the novel, so they travel with it, its backups and its archive. A see-through picture is set on paper.
+
+**Why it matters.** A face you can see is easier to write than one you have to hold in your head. The board keeps the look of the book in one place, and on each record where it belongs.
+
+**The common mistake** is collecting for hours instead of writing. Pin what you need for the next few chapters.
+
+**Example.** A photograph of a lighthouse at dusk, captioned *Gull Point Light at dusk*, tied to the place record *Gull Point Light*. A face for Marisol, tied to her record. A link to an article about lighthouse keepers' logbooks, captioned *Research*.
+
 ## Series Memory: The Next Book Starts Knowing the Last
 
 A **series** is a run of books that share people, places or a world: a mystery series with the same detective, a family saga across generations, a trilogy with one long story. Series Memory lets each book in a series know what the books before it know.
