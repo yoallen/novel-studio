@@ -8,6 +8,10 @@ import { Brain } from './brain.js';
 import { Manuscript } from './manuscript.js';
 import { Structure } from './structure.js';
 import { Ripple, Finding } from './ripple.js';
+import { DEPTHS, isDepth } from './turn.js';
+
+/** The storyline fields that hold the writer's own words for the four corners of its value. */
+export const CORNER_FIELDS = ['value_positive', 'value_contrary', 'value_contradictory', 'value_negation'] as const;
 
 const DAY_PARTS = ['dawn', 'early morning', 'morning', 'late morning', 'noon', 'midday', 'afternoon', 'late afternoon', 'evening', 'dusk', 'night', 'late night', 'midnight'];
 const partRank = (t: unknown) => { const s = String(t ?? '').toLowerCase(); const i = DAY_PARTS.findIndex((p) => s.includes(p)); return i < 0 ? 99 : i; };
@@ -204,8 +208,38 @@ export class Continuity {
       values: this.brain.field(s.id as string, 'values').currentAll.map((v) => v.value),
     }));
     const moves = (unitPlan: string | null, strand: string) => !!unitPlan && links.some((l) => l.relation === 'advances' && l.from_id === unitPlan && l.to_id === strand);
-    const grid = units.map((u) => ({ index: u.index, title: u.title, planId: u.planId, standing: u.standing, strands: strands.filter((s) => moves(u.planId, s.id)).map((s) => s.id) }));
+    const chapterOf = new Map<string, number>();
+    for (const c of this.ms.outline(projectId)) for (const sc of c.scenes) chapterOf.set(sc.id as string, c.number);
+    // Only a written scene has a chapter; a planned card has none yet.
+    const grid = units.map((u) => ({ index: u.index, title: u.title, planId: u.planId, sceneId: u.sceneId, chapter: u.sceneId ? chapterOf.get(u.sceneId) ?? null : null, standing: u.standing, strands: strands.filter((s) => moves(u.planId, s.id)).map((s) => s.id) }));
     return { strands, grid, touchPoints: grid.filter((g) => g.strands.length > 1) };
+  }
+
+  /**
+   * The Value Square for one storyline (after Robert McKee): its value, the writer's words for the four corners,
+   * and its scene cards placed at the corner their Ending Value reaches. A card is placed only by the depth the
+   * writer chose under its Ending Value; nothing is guessed from a + or a -.
+   */
+  valueSquare(projectId: string, storylineId: string) {
+    const sl = this.store.get('elements', storylineId);
+    if (!sl || sl.project_id !== projectId || sl.kind !== 'storyline' || sl.deleted_at) throw new NotFoundError('storyline');
+    const { grid } = this.storylines(projectId);
+    const beatOf = new Map(this.structure.plannedOrder(projectId).map((c) => [c.id, c.beat]));
+    const attrs = (id: string): Record<string, unknown> => { try { return JSON.parse(String(this.store.get('elements', id)?.attrs_json ?? '{}')); } catch { return {}; } };
+    const scenes = grid.filter((g) => g.planId && g.strands.includes(storylineId)).map((g) => {
+      const a = attrs(g.planId!);
+      return { planId: g.planId!, sceneId: g.sceneId, index: g.index, chapter: g.chapter, title: g.title, beat: beatOf.get(g.planId!) ?? null,
+        start: (this.val(g.planId!, 'value_start') as string | null) ?? null, end: (this.val(g.planId!, 'value_end') as string | null) ?? null,
+        depthStart: isDepth(a.depth_start) ? a.depth_start : null, depthEnd: isDepth(a.depth_end) ? a.depth_end : null };
+    });
+    const values = this.brain.field(storylineId, 'values').currentAll.map((v) => String(v.value));
+    const corners = DEPTHS.map((depth, i) => ({ depth, word: (this.val(storylineId, CORNER_FIELDS[i]!) as string | null) ?? null, scenes: scenes.filter((s) => s.depthEnd === depth) }));
+    return {
+      storyline: { id: storylineId, title: sl.title as string, letter: (this.val(storylineId, 'letter') as string | null) ?? null },
+      value: values[0] ?? null, corners,
+      notPlaced: scenes.filter((s) => !s.depthEnd),
+      scenes: scenes.length,
+    };
   }
 
   // ---------- secret operations (R-C-061): author-only ----------

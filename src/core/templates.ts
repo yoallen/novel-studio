@@ -437,7 +437,11 @@ const STORYLINE: FieldDef[] = [
   f('Storyline', 'story_type', 'Story Type', { prompt: 'Blake Snyder\'s story type for this thread. A book can carry a different one in each storyline.', suggestions: ['Monster in the House', 'Golden Fleece', 'Out of the Bottle', 'Dude with a Problem', 'Rites of Passage', 'Buddy Love', 'Whydunit', 'The Fool Triumphant', 'Institutionalized', 'Superhero'] }),
   f('Storyline', 'state', 'Where It Stands', { prompt: 'Introduced, Developing, Escalating, Temporarily resolved, Dormant, Reopened, Resolved, Intentionally unresolved, or your own.' }),
   f('Storyline', 'resolution', 'Resolves Now, or Held Open on Purpose'),
-  f('Storyline', 'values', 'Values It Carries', { multi: true, prompt: 'Values ride the plot lines; they are not threads of their own.' }),
+  f('Storyline', 'values', 'Values It Carries', { multi: true, prompt: 'Values ride the plot lines; they are not threads of their own. The first one is the value its Value Square is drawn for.' }),
+  f('The Value Square', 'value_positive', 'The Positive', { prompt: 'The value whole, in your words for this storyline, such as Trust.' }),
+  f('The Value Square', 'value_contrary', 'The Contrary', { prompt: 'The first step away: a negative that is not yet the opposite, such as Doubt.' }),
+  f('The Value Square', 'value_contradictory', 'The Contradictory', { prompt: 'The value reversed, out in the open, such as Betrayal.' }),
+  f('The Value Square', 'value_negation', 'The Negation of the Negation', { prompt: 'The opposite turned on itself, worse in kind and not only in size, such as trusting no one, not even herself, and calling it keeping watch.' }),
   f('Storyline', 'promises', 'Promises Made to the Reader', { multi: true }),
 ];
 

@@ -1613,3 +1613,58 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .book-hint { text-align: center; margin: 0; }
 @media (max-width: 760px) { .book-spread { grid-template-columns: minmax(0, 1fr); } .book-page.left, .book-page.right { border-radius: var(--r-md); } .book-page { min-height: 0; padding: 2rem 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .book-reader { animation: none; } .book-spread { transition: none; } .book-spread.turning { transform: none; } }
+
+/* A sheet laid over the whole window: the Value Square. */
+.sheet-overlay { position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; animation: panel-in 320ms var(--ease-page); }
+.sheet-overlay-close { display: flex; justify-content: flex-end; max-width: 72rem; margin: 0 auto; }
+.coach-pen { font-family: var(--pen); font-size: 1.875rem; line-height: 1.1; color: var(--coach-ink); margin: 0; }
+.vs { max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.75rem; container-type: inline-size; }
+.vs header { max-width: 62ch; }
+.vs-kicker { margin: 0 0 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.vs h1 { margin: 0 0 0.4rem; font-family: var(--display); font-weight: 400; font-size: 2.5rem; color: var(--struct); }
+.vs-sub { margin: 0 0 0.9rem; font-family: var(--book); font-style: italic; font-size: 1.1875rem; color: var(--muted); }
+.vs-lead { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.vs-square { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 4rem; position: relative; }
+.vs-corner { background: var(--sheet); border-radius: var(--r-md); padding: 1.25rem 1.4rem; box-shadow: var(--lift); min-width: 0; position: relative; z-index: 1; }
+.vs-name { margin: 0 0 0.15rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.vs-word { margin: 0 0 0.65rem; font-family: var(--book); font-weight: 700; font-size: clamp(1.25rem, 4.2cqi, 1.625rem); line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+.vs-word.unset { font-weight: 400; font-style: italic; color: var(--muted); }
+.vs-label { margin: 0 0 0.35rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.vs-none { margin: 0; font-style: italic; color: var(--muted); }
+.vs-scenes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+.vs-scenes .btn.link { padding: 0; text-align: left; }
+.vs-turn { display: block; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.vs-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.vs-lines line { stroke: var(--struct); stroke-width: 1; }
+.vs-unplaced { background: var(--ground-deep); border-radius: var(--r-md); padding: 1.25rem 1.4rem; max-width: 62ch; }
+.vs-unplaced h2, .vs-teach h2 { margin: 0 0 0.6rem; font-family: var(--book); font-size: 1.375rem; color: var(--struct); }
+.vs-unplaced p { margin: 0 0 0.75rem; line-height: 1.5; }
+.vs-teach { background: var(--sheet); border-radius: var(--r-md); padding: 1.75rem 2rem; box-shadow: var(--lift); }
+.vs-teach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2.25rem; }
+.vs-teach-more { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--edge); }
+.vs-teach h3 { margin: 0 0 0.25rem; font-family: var(--book); font-size: 1.1875rem; color: var(--struct); }
+.vs-teach p { margin: 0; line-height: 1.55; }
+.vs-teach > p { margin-top: 1.25rem; }
+@container (max-width: 560px) { .vs-square { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .vs-lines { display: none; } .vs-teach-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* The Braid: storylines as threads through the book, gold knots where one scene moves two. */
+.see-as { display: flex; gap: 1.25rem; align-items: baseline; margin: 0.25rem 0 1rem; }
+.see-as [aria-pressed="true"] { font-weight: 700; color: var(--struct); box-shadow: inset 0 -2px 0 var(--yours); }
+.braid { display: flex; flex-direction: column; gap: 1.25rem; }
+.braid-sheet { background: var(--sheet); border-radius: var(--r-md); padding: 1.5rem 1.5rem 1rem; box-shadow: var(--lift); overflow-x: auto; }
+.braid-svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.braid-name { font-family: var(--book); font-size: 17px; font-weight: 700; }
+.braid-tick { font-family: var(--ui); font-size: 14px; fill: var(--muted); }
+.braid-knot { cursor: pointer; }
+.braid-knot circle { fill: var(--jewel-gold); }
+.braid-knot:hover circle, .braid-knot:focus-visible circle { stroke: var(--struct); stroke-width: 3; }
+.braid-knot:focus { outline: none; }
+.braid-key { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.braid-notes { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.braid-notes section { flex: 1 1 320px; background: var(--ground-deep); border-radius: var(--r-md); padding: 1.1rem 1.3rem; }
+.braid-notes h3 { margin: 0 0 0.45rem; font-family: var(--book); font-size: 1.125rem; color: var(--struct); }
+.braid-notes p { margin: 0 0 0.5rem; line-height: 1.5; }
+.braid-notes .btn.link { padding: 0; }
+.braid-squares { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.braid-pen { flex: 1 1 320px; align-self: center; }
+@media (prefers-reduced-motion: reduce) { .sheet-overlay { animation: none; } }

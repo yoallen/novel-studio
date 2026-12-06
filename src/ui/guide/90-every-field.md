@@ -1560,7 +1560,7 @@ A storyline is one thread of plot running through the book. Blake Snyder calls t
 
 **The common mistake.** Letting a thread go dormant without meaning to. Readers remember open threads, and a forgotten one feels like a hole.
 
-**Example.** A story: the baker fights to keep the shop. B story: she and her sister learn to trust each other. Lands: the sister's help is what saves the shop, so the B story resolves the A story. Fails: the sister vanishes after the midpoint.
+**Example.** A story: who sent the empty boat to Gull Point. B story: Marisol and Ana, two women learning to stay. Lands: what Marisol learns from Ana about staying is what lets her face Cyrus at the end, so the B story resolves the A story. Fails: Ana vanishes after the midpoint.
 
 ### Storylines: Storyline
 
@@ -1570,37 +1570,65 @@ A storyline is one thread of plot running through the book. Blake Snyder calls t
 
 The common mistake: Treating the letter as a permanent name. A thread can change role in revision.
 
-Example: Lands: the shop is A, the sisters are B, the rival chain is C. Fails: lettering every minor subplot until you reach H.
+Example: Lands: who sent the boat is A, Marisol and Ana is B, Cyrus's debt is C. Fails: lettering every minor subplot until you reach H.
 
 **Story type.** Blake Snyder's story type for this thread: Monster in the House, Golden Fleece, Out of the Bottle, Dude with a Problem, Rites of Passage, Buddy Love, Whydunit, The Fool Triumphant, Institutionalized or Superhero. A book can carry a different one in each storyline. Useful for many books. Each type has parts readers expect. Naming the type tells you what the thread owes them.
 
 The common mistake: Picking a type by mood instead of by its parts.
 
-Example: Lands: the sisters' thread is Buddy Love, so they need something that keeps them apart and a reason they're incomplete without each other. Fails: calling it Buddy Love with no barrier between them.
+Example: Lands: Marisol and Ana is Buddy Love, so they need something that keeps them apart (Ana's fear of staying anywhere too long) and a reason each is incomplete without the other. Fails: calling it Buddy Love with no barrier between them.
 
 **Where it stands.** Where the thread stands now: Introduced, Developing, Escalating, Temporarily resolved, Dormant, Reopened, Resolved, Intentionally unresolved, or your own. Useful for many books. States show at a glance which threads are moving and which have stalled. A thread dormant too long fades from the reader's mind.
 
 The common mistake: Leaving it at Introduced long after the thread has moved.
 
-Example: Lands: the rival chain thread goes Dormant after the Midpoint, then is Reopened at All Is Lost. Fails: it goes quiet in chapter 8 and is never marked.
+Example: Lands: Cyrus's debt goes Dormant after the Midpoint, then is Reopened at All Is Lost. Fails: it goes quiet in chapter 8 and is never marked.
 
 **Resolves now, or held open on purpose.** Whether the thread resolves within this book or is held open on purpose, as in a series or an ambiguous ending. Useful for many books. Deciding makes an open ending a choice instead of an oversight. Readers forgive an open thread if the story tells them it's meant to be.
 
 The common mistake: Leaving a thread open by accident and calling it ambiguity.
 
-Example: Lands: the shop is saved, but whether the sisters forgive the husband stays open, and the last scene shows her not answering his call. Fails: the rival chain is never mentioned again.
+Example: Lands: who sent the boat is answered, but whether Marisol forgives Cyrus stays open, and the last scene shows her not answering his knock. Fails: Cyrus's debt is never mentioned again.
 
 **Values it carries.** The values the thread carries, such as loyalty, independence or forgiveness. Values ride the plot lines; they are not threads of their own. Useful for many books. Naming values shows what each thread is really about and how threads echo each other's themes.
 
 The common mistake: Making a value its own storyline with no plot attached, like "the forgiveness thread."
 
-Example: Lands: the A story carries independence, the B story carries trust, and the climax forces them to collide. Fails: a "trust storyline" with no events in it.
+Example: Lands: the A story carries trust, the B story carries belonging, and the climax forces them to collide. Fails: a "trust storyline" with no events in it.
 
 **Promises made to the reader.** What this thread promises the reader: questions it raises, tensions it sets up, payoffs it implies. Most books need this. Every thread makes promises early, and readers keep track. Listing them lets you check each one is kept, broken on purpose, or held for a sequel.
 
 The common mistake: Raising a question with a strong hook and never answering it.
 
-Example: Lands: "Will the sisters ever bake together again?" answered in the Final Image. Fails: the first chapter hints at a family recipe that is never revealed.
+Example: Lands: "Who sent the boat?" answered at the harbor inquest. Fails: the first chapter shows a page cut from the harbor ledger that is never explained.
+
+### Storylines: The Value Square
+
+*The writer's own words for the four corners of the storyline's value, from its best to its darkest form. The Value Square draws them, with the storyline's scenes placed at the corner each scene's Ending Value reaches.*
+
+**The Positive.** The value whole, in your words for this storyline. Useful for many books. Naming it tells you what the thread can lose.
+
+The common mistake: Naming a feeling instead of a value: "happy" instead of trust, love or freedom.
+
+Example: Lands: Trust, for "A: Who sent the boat". Fails: "Marisol is fine."
+
+**The Contrary.** The first step away: a negative that is not yet the opposite, easy to excuse and easy to live with. Useful for many books. Many stories begin here, so it is often where your first turns land.
+
+The common mistake: Making it the plain opposite. That is the next corner.
+
+Example: Lands: Doubt, when Cyrus tows the empty boat off before Marisol can look inside. Fails: Betrayal, which belongs to the Contradictory.
+
+**The Contradictory.** The value reversed, out in the open, where someone can be blamed for it. Useful for many books.
+
+The common mistake: Stopping here and calling it the bottom.
+
+Example: Lands: Betrayal, when the logbook shows Cyrus heard Eli's mayday and did not launch the boat.
+
+**The Negation of the Negation.** The opposite turned on itself: worse in kind, not only in size, until the wrong no longer looks like a wrong. It usually takes one of three shapes: the negative turned inward, the negative done in the value's name, or the negative a person has come to want. See [Reference: McKee's Value Ladder](#reference-mckees-value-ladder). Useful for many books.
+
+The common mistake: Writing a bigger Contradictory: a worse betrayal, or more people betraying her.
+
+Example: Lands: trusting no one, not even herself, and calling it keeping watch. Fails: "Cyrus betrays her twice."
 
 ## Set Pieces: Every Field
 

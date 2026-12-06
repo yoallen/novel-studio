@@ -639,6 +639,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/knowledge', async (req) => continuity.knowledge(params(req, P).id));
   app.get('/api/projects/:id/clues', async (req) => continuity.clues(params(req, P).id));
   app.get('/api/projects/:id/storylines', async (req) => continuity.storylines(params(req, P).id));
+  app.get('/api/projects/:id/storylines/:sid/square', async (req) => { const q = params(req, z.object({ id, sid: id })); return continuity.valueSquare(q.id, q.sid); });
   app.get('/api/projects/:id/secret-log', async (req) => continuity.secretLog(params(req, P).id));
   app.get('/api/projects/:id/motifs', async (req) => continuity.motifs(params(req, P).id));
   app.get('/api/projects/:id/review', async (req) => continuity.review(params(req, P).id));

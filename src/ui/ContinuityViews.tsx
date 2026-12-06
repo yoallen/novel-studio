@@ -5,6 +5,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { valueText } from './status';
 import { ElementPage } from './ElementPage';
+import { Braid, ValueSquare } from './ValueSquare';
 
 // Continuity inside Narrative Zoom: timelines, viewpoint, knowledge, clues, storylines, and the review.
 type Open = (node: { level: 'card' | 'element'; id: string }) => void;
@@ -265,26 +266,36 @@ export function Clues({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: O
 
 export function Storylines({ ctx, tick, onOpen }: { ctx: Ctx; tick: number; onOpen: Open }) {
   const { d, e } = useData(`/api/projects/${ctx.projectId}/storylines`, tick);
+  const [seeAs, setSeeAs] = useState<'braid' | 'grid'>(() => { try { return localStorage.getItem('storycanon.storylines.see') === 'grid' ? 'grid' : 'braid'; } catch { return 'braid'; } });
+  const pick = (v: 'braid' | 'grid') => { setSeeAs(v); try { localStorage.setItem('storycanon.storylines.see', v); } catch { /* fine */ } };
+  const [square, setSquare] = useState<string | null>(null);
   if (e) return <div className="notice error">{e}</div>;
   if (!d) return <p className="muted">Weaving…</p>;
   if (!d.strands.length) return <><h1>Storylines</h1><HowItWorks view="storylines"
-        shows="Each storyline as a column and every scene and scene card as a row, with a mark where the scene moves that storyline forward."
+        shows="Your storylines as threads through the book, with a gold knot where one scene moves two of them. Or, as a grid: each storyline as a column and every scene and scene card as a row, with a mark where the scene moves that storyline forward."
         from={<>Storyline records in the Story Brain, and connections from scenes and cards to them with "moves forward". Planned cards are marked.</>}
         todo="Look for a storyline that goes quiet for a long stretch, or one that never shares a scene with another. The strongest scenes move more than one." /><p className="muted">No storylines yet. Add as many as the story needs in the Story Brain under Storylines, then connect scene cards to them with "advances".</p></>;
   return (
     <>
       <h1>Storylines</h1>
       <HowItWorks view="storylines"
-        shows="Each storyline as a column and every scene and scene card as a row, with a mark where the scene moves that storyline forward."
+        shows="Your storylines as threads through the book, with a gold knot where one scene moves two of them. Or, as a grid: each storyline as a column and every scene and scene card as a row, with a mark where the scene moves that storyline forward."
         from={<>Storyline records in the Story Brain, and connections from scenes and cards to them with "moves forward". Planned cards are marked.</>}
         todo="Look for a storyline that goes quiet for a long stretch, or one that never shares a scene with another. The strongest scenes move more than one." />
       <p className="muted small">The strongest scenes move more than one thread. {d.touchPoints.length} scene{d.touchPoints.length === 1 ? ' moves' : 's move'} more than one.</p>
+      <div className="see-as small" role="group" aria-label="See It As">
+        <span className="muted">See It As</span>
+        <button className="btn link small" aria-pressed={seeAs === 'braid'} onClick={() => pick('braid')}>The Braid</button>
+        <button className="btn link small" aria-pressed={seeAs === 'grid'} onClick={() => pick('grid')}>The Grid</button>
+      </div>
+      {square && <ValueSquare ctx={ctx} storylineId={square} onClose={() => setSquare(null)} onOpenCard={(id) => onOpen({ level: 'card', id })} />}
+      {seeAs === 'braid' ? <Braid strands={d.strands} grid={d.grid} onOpenCard={(id) => onOpen({ level: 'card', id })} onSquare={setSquare} /> : (
       <div style={{ overflowX: 'auto' }}>
         <table style={{ borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-          <thead><tr><th style={th}>Scene</th>{d.strands.map((s: any) => <th key={s.id} style={th}><button className="btn link small" onClick={() => onOpen({ level: 'element', id: s.id })}>{s.letter ? `${s.letter}: ` : ''}{s.title}</button><div className="faint" style={{ fontWeight: 400 }}>{s.storyType ? <em>{valueText(s.storyType)}. </em> : null}{valueText(s.state) || ''}{s.values.length ? ` carrying ${s.values.map(valueText).join(', ')}` : ''}</div></th>)}</tr></thead>
+          <thead><tr><th style={th}>Scene</th>{d.strands.map((s: any) => <th key={s.id} style={th}><button className="btn link small" onClick={() => onOpen({ level: 'element', id: s.id })}>{s.letter ? `${s.letter}: ` : ''}{s.title}</button><button className="btn link small" onClick={() => setSquare(s.id)}>The Value Square</button><div className="faint" style={{ fontWeight: 400 }}>{s.storyType ? <em>{valueText(s.storyType)}. </em> : null}{valueText(s.state) || ''}{s.values.length ? ` carrying ${s.values.map(valueText).join(', ')}` : ''}</div></th>)}</tr></thead>
           <tbody>{d.grid.map((g: any) => <tr key={g.index}><td style={td}>{g.planId ? <button className="btn link small" onClick={() => onOpen({ level: 'card', id: g.planId })}>{num(g.index, g.standing)}{g.title}</button> : `${num(g.index, g.standing)}${g.title}`} <Planned s={g.standing} /></td>{d.strands.map((s: any) => <td key={s.id} style={{ ...td, textAlign: 'center' }}>{g.strands.includes(s.id) ? <span className="mark" data-d="drafted" style={{ display: 'inline-block' }} aria-label="moves this storyline" /> : ''}</td>)}</tr>)}</tbody>
         </table>
-      </div>
+      </div>)}
     </>
   );
 }

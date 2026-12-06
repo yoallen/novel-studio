@@ -13,6 +13,7 @@ const MOSAIC = EDITION_ID === 'mosaic';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pagesFor, SPECIAL } from './recordPages';
 import { api } from './api';
+import { ValueSquare } from './ValueSquare';
 import type { Ctx } from './App';
 import { statusWord, AUTHOR_STATUSES, ownedWord, valueText, when } from './status';
 import { PageOffersList } from './PageOffers';
@@ -227,6 +228,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           <input className="record-title grow" aria-label="Name" defaultValue={el.title} onBlur={(e) => { if (e.target.value.trim() && e.target.value !== el.title) void act(api.patch(`/api/elements/${el.id}`, { title: e.target.value })); }} />
         </div>
       )}
+      {el.kind === 'storyline' && !embedded && <SquareOpener ctx={ctx} storylineId={el.id} onOpen={onOpen} />}
       {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} attrs={elAttrs} onAttrs={patchAttrs} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
       {el.kind === 'hidden_move' && (
         <label className="row small record-between">Whose move is this?
@@ -887,5 +889,17 @@ function CardFace({ ctx, cardId, onOpen, value, attrs, onAttrs }: { ctx: Ctx; ca
         <div><span className="tl">Ending Value</span><span className="tv">{end ? <>{words(end)} {charge(end)}</> : <span className="empty">Not written yet</span>}</span>{end && depthPick('end')}</div>
       </div>
     </section>
+  );
+}
+
+/** On a storyline's record: open its Value Square. */
+function SquareOpener({ ctx, storylineId, onOpen }: { ctx: Ctx; storylineId: string; onOpen: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="section row small record-between">
+      <span className="grow muted">The Value Square shows this storyline's scenes at the four corners of its value, from its best to its darkest form.</span>
+      <button className="btn small" onClick={() => setOpen(true)}>Open the Value Square</button>
+      {open && <ValueSquare ctx={ctx} storylineId={storylineId} onClose={() => setOpen(false)} onOpenCard={onOpen} />}
+    </div>
   );
 }

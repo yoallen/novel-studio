@@ -350,7 +350,12 @@ These appear in the Story Review:
 
 **Some terms, first.** A **storyline** is one thread of plot: the main plot, a romance, a mystery, a rivalry. Save the Cat calls the main one the A story and the next one the B story.
 
-**What it shows.** A grid. Each storyline is a column; every scene and card is a row. A mark sits where a scene moves that storyline forward. Each column heading shows the storyline's letter and name (click to open it), and under it, its story type in slanted type, where it stands, and the values it carries. Above the grid: "The strongest scenes move more than one thread", with a count of the scenes that do.
+**What it shows.** Your storylines, in one of two ways. **See It As** chooses, and the page remembers your choice.
+
+- **The Braid** (the first choice) draws each storyline as a colored thread through the book, in story order, with its letter and name at the left. A thread runs where scenes move its storyline. Where it thins to dots, no scene moves it for a long stretch. A **gold knot** is a scene that moves two storylines at once; click a knot to open that scene's card. The numbers along the foot are chapters, where scenes are written; planned cards sit between them in story order. Under the braid, **What the Braid Shows** names every knot and every quiet stretch in words, and **Each Storyline's Value Square** opens the square for any storyline.
+- **The Grid**. Each storyline is a column; every scene and card is a row. A mark sits where a scene moves that storyline forward. Each column heading shows the storyline's letter and name (click to open it), **The Value Square** for it, and under them its story type in slanted type, where it stands, and the values it carries.
+
+Above both: "The strongest scenes move more than one thread", with a count of the scenes that do.
 
 **Why it matters.** A subplot that never touches the main plot feels like a second book stapled to the first. The grid shows exactly where your threads meet, and where they could meet more.
 
@@ -366,6 +371,20 @@ These appear in the Story Review:
 
 Until you have a storyline, the page says "No storylines yet."
 
+### The Value Square
+
+**What it is.** One storyline's value drawn as a square, after Robert McKee: **The Positive** at the top left, **The Contrary** across from it, **The Negation of the Negation** under the Positive, and **The Contradictory** across from that. Each corner shows your own word for it and the storyline's scenes that stand there. It opens over the whole window, from **Each Storyline's Value Square** under the braid, from **The Value Square** in the grid, or from **Open the Value Square** at the top of the storyline's record in the Story Brain. **Close the Value Square**, or Escape, puts you back.
+
+**How a scene gets its corner.** A scene stands at the corner its **Ending Value** reaches, and only by the depth you chose under that value, in **How Deep** on its card (see [Opening Value and Ending Value: The Turn](#opening-value-and-ending-value-the-turn)). The square never guesses a corner from a + or a -. A scene that moves this storyline but has no depth chosen is listed under **Not Placed Yet**, ready for you to open and place. Click any scene to open its card.
+
+**Where the words come from.** The value is the first of the storyline's **Values It Carries**. The corner words are the four fields under **The Value Square** on the storyline's record. Until you name a corner, it says "Not named yet."
+
+**Why it matters.** It shows at a glance how far down this storyline goes. When no scene reaches the last corner, the coach's pen says so, and asks what would be worse in kind, not only in size. Under the square, **The Four Corners** teaches each corner, why the last one matters, and the common mistake.
+
+**The common mistake** is moving every scene down one corner at a time. Stories swing back and forth. What matters is whether, somewhere, the storyline goes all the way down.
+
+**Example.** For "A: Who sent the boat", whose value is trust: "The lamp at dusk" stands at Trust, "Cyrus at the harbor office" at Doubt, and "The logbook" at Betrayal. The last corner, trusting no one, not even herself, and calling it keeping watch, is empty, and "The harbor inquest" waits under Not Placed Yet until you choose how deep its Ending Value stands.
+
 ### Storylines: The Questions It Can Raise
 
 - "… never shares a scene with another storyline. Does it run untouched beside the main story?" A thread that runs alone. Braid it in, or answer that it is meant to stand apart. (The A story is never asked this.)
@@ -373,7 +392,7 @@ Until you have a storyline, the page says "No storylines yet."
 
 **The common mistake** is making a storyline for a value, like "trust" or "grief". Values ride on plot threads; they are not threads of their own. Put them on the storyline, under **Values It Carries**.
 
-**Example.** *The Keeper of Gull Point* has three storylines: "A: Who sent the boat", "B: Marisol and Ana", and "C: Cyrus's debt". Only "The harbor inquest" moves A and C together, so the line says "1 scene moves more than one." That tells you where the mystery and the harbor master's guilt touch, and that the romance with Ana never touches the mystery at all. A scene where Ana examines the boat's owner could braid all three.
+**Example.** *The Keeper of Gull Point* has three storylines: "A: Who sent the boat", "B: Marisol and Ana", and "C: Cyrus's debt". Only "The harbor inquest" moves A and C together, so the line says "1 scene moves more than one," and the braid shows a single gold knot where those two threads meet. That tells you where the mystery and the harbor master's guilt touch, and that the romance with Ana never touches the mystery at all. A scene where Ana examines the boat's owner could braid all three.
 
 ## Cast: Who Is Where, and the Bechdel Test
 
