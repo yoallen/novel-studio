@@ -32,7 +32,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | **4 The Sounding Board** | What the Sounding Board does, and the switch that turns it on <!--noai-line--> |
 | **5 About You** | The questions about you as a writer <!--ai-line--> |
 | **6 All My Novels** | **For All My Novels**: My Craft Shelf, My Methods, and the stages a book can be in |
-| **7 Appearance** | Light, dark, or matching Windows |
+| **7 Appearance** | Light, dark, or matching Windows, and the color of the binding |
 | **8 Other Computers and Backups** | **Your Other Computers** (sharing) and **Backups** |
 | **9 The Café** | Music for the mood of each scene: where it comes from, your moods and playlists, and the music you love <!--ai-line-->
 | **8 The Café** | Music for the mood of each scene: where it comes from, and your moods and playlists <!--noai-line-->
@@ -442,13 +442,33 @@ Add, rename, reorder or delete lines to make your own list, then press **Save Se
 
 ## Settings: Appearance
 
-Page **7 Appearance** has three choices, tagged **Takes effect right away**:
+Page **7 Appearance** holds two choices, tagged **Takes effect right away**. Both belong to this computer and apply to every novel.
+
+### Appearance: Light or Dark
 
 - **Match Windows** follows your Windows setting: when Windows is dark, Story Canon is too. This is the starting choice.
-- **Light**: the purple cover and cream page, always.
-- **Dark**: a deep eggplant cover and a dark page, always.
+- **Light**: a pearl page, always.
+- **Dark**: a dark page, always, easier on the eyes at night.
 
-The choice belongs to this computer and applies to every novel. The status inks keep their meaning in both: Decided is still blue, Developing is still pencil gray.
+The status inks keep their meaning in both: Decided is still blue, Developing is still pencil gray.
+
+### Appearance: Binding
+
+A **binding** is the cloth a book is bound in. Story Canon is set like a book: your page sits inside a cloth cover, and the cloth is the frame around the window, the Views list on the right and the Story Strip across the top. **Binding** chooses the color of that cloth:
+
+- **Amethyst**: the original purple cloth.
+- **Emerald**: a deep green.
+- **Sapphire**: a deep blue.
+- **Ruby**: a deep red.
+- **Midnight**: a blue so dark it is nearly black, quiet at night.
+
+Each choice shows a small book in its cloth. Click one and the window changes at once.
+
+**Why it helps.** You spend hours with this window. A cloth you love makes it feel like your own desk, and a different binding on each computer tells you at a glance which one you are on.
+
+**The common mistake** is expecting a binding to change the meaning of colors on the page. It never does: the page, headings, buttons and every status color stay the same in every binding, so what you learned still holds. Only the cloth changes.
+
+**Example.** You write at night on your laptop. You choose **Dark** and **Midnight**, and the whole window settles into deep blue and dark paper. On your work computer you keep **Light** and **Amethyst**.
 
 ## Your Other Computers: Writing on Two Machines
 

@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { SyncSettings } from './SyncViews';
 import { DoorSetting } from './Door';
+import { BINDINGS, readBinding, setBinding, type BindingKey } from './bindings';
 import type { Ctx } from './App';
 import { AboutYou } from './AboutYou';
 import { DEFAULT_STATUS_LABELS, LOOSE_ENDS } from '../core/labels';
@@ -49,6 +50,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
   const [base, setBase] = useState(() => JSON.stringify(ctx.settings) + ctx.project.title);
   const dirty = JSON.stringify(s) + title !== base
     || (books != null && JSON.stringify(books) !== orig.books) || (stages != null && stages !== orig.stages) || (about != null && JSON.stringify(about) !== orig.about);
+  const [binding, setBindingState] = useState<BindingKey>(readBinding);
   const [theme, setTheme] = useState<string>(() => { try { return localStorage.getItem('novel-studio-theme') ?? 'system'; } catch { return 'system'; } });
 
   async function save() {
@@ -249,8 +251,20 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         { title: 'Appearance', content: (<>
       <section className="section settings-section" id="set-look">
         <h2>Appearance <span className="saves-now">Takes effect right away</span></h2>
-        <div className="row" role="radiogroup" aria-label="Theme">
+        <h3 className="look-h" id="look-pages">Light or Dark</h3>
+        <div className="row" role="radiogroup" aria-labelledby="look-pages">
           {[['system', 'Match Windows'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => <label key={k} className="row small"><input type="radio" name="theme" checked={theme === k} onChange={() => setTheme2(k!)} />{l}</label>)}
+        </div>
+        <h3 className="look-h" id="look-binding">Binding</h3>
+        <p className="small muted">The color of the book cloth around your page. The page, the ink and every status color stay as they are.</p>
+        <div className="bindings" role="radiogroup" aria-labelledby="look-binding">
+          {BINDINGS.map((b) => (
+            <button key={b.key} type="button" role="radio" aria-checked={binding === b.key} className="binding" onClick={() => { setBinding(b.key); setBindingState(b.key); }}>
+              <span className="binding-swatch" style={{ background: b.cloth }} aria-hidden="true"><span /></span>
+              <span className="binding-name">{b.name}</span>
+              <span className="binding-line small muted">{b.line}</span>
+            </button>
+          ))}
         </div>
       </section>
 

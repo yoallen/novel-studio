@@ -13,6 +13,7 @@ import './theme.css';
 import { BRAND } from '../brand';
 import { SOUNDING_BOARD_SWITCH, setSoundingBoard } from '../edition';
 import { api } from './api';
+import { applyBinding, readBinding } from './bindings';
 
 document.title = BRAND.name;
 
@@ -20,6 +21,7 @@ try {
   const t = localStorage.getItem('novel-studio-theme');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
 } catch { /* per-viewer convenience only */ }
+applyBinding(readBinding());
 
 // Mosaic & Ink reads its Sounding Board switch before any screen loads, so every screen, the guide and
 // the field teaching are read for it. Turning the switch reloads the window.
