@@ -9,7 +9,7 @@ test('The Pitch Kit saves her logline into the Story World and says when the sto
   const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Keeper of Gull Point').id;
   await nav(page).getByRole('button', { name: 'The Pitch Kit' }).click();
   await expect(page.getByRole('heading', { name: 'The Pitch Kit', level: 1 })).toBeVisible();
-  await page.getByRole('textbox', { name: 'The Logline' }).fill('A lighthouse keeper who has never left her island must let a stranger in to learn who sent the boat.');
+  await page.getByRole('textbox', { name: 'The Logline' }).fill('A lighthouse keeper who has never left her island must let a stranger in to find answers.');
   await expect(page.locator('.pitch-count').first()).toContainText('17 words');
   await expect(page.locator('.pitch-count').first()).toContainText('Short of the usual 20 to 50 words.');
   await expect.poll(async () => (await (await request.get(`/api/projects/${pid}/pitch`, { headers: H })).json()).pieces[0].text).toMatch(/^A lighthouse keeper/);
