@@ -36,15 +36,16 @@ The left list has four parts, from top to bottom: the three special lists, the k
 
 ### The Three Gathering Lists at the Top of the Story Brain
 
-These three are not kinds of records. They gather things from every record in the book.
+These four are not kinds of records. The first three gather things from every record in the book; the fourth gathers from the other books in a series.
 
 | In the list | What it gathers | Its number counts |
 | --- | --- | --- |
 | **Questions and Ideas** | Every question you have about the story, every idea you are turning over, and every thought you caught with Capture. | Your questions, ideas and captured thoughts together, in every state (open and answered alike). |
 | **Choices Ahead** | A map of everything not yet decided: fields marked **Still Open**, and fields holding ideas in pencil with nothing chosen. | Those two together. Your open questions have a page of their own there but are not counted here. |
 | **Suggestions Waiting** | Ideas someone else offered (<!--ai-->the Sounding Board, or a chat or document you brought in<!--/ai--><!--noai in a document you brought in-->) that you have not accepted or turned down. | Every suggestion waiting, from both places. |
+| **Series Memory** | The books of this book's series, and what the books before it know: their people, places and threads left open. | It has no number. |
 
-Each has its own section at the end of this chapter: [Questions and Ideas: Your Open Questions and Possibilities](#questions-and-ideas-your-open-questions-and-possibilities), [Suggestions Waiting: Ideas You Have Not Taken Yet](#suggestions-waiting-ideas-you-have-not-taken-yet) and [Choices Ahead: A Map of What Is Still Undecided](#choices-ahead-a-map-of-what-is-still-undecided).
+Each has its own section at the end of this chapter: [Questions and Ideas: Your Open Questions and Possibilities](#questions-and-ideas-your-open-questions-and-possibilities), [Suggestions Waiting: Ideas You Have Not Taken Yet](#suggestions-waiting-ideas-you-have-not-taken-yet) [Choices Ahead: A Map of What Is Still Undecided](#choices-ahead-a-map-of-what-is-still-undecided) and [Series Memory: The Next Book Starts Knowing the Last](#series-memory-the-next-book-starts-knowing-the-last).
 
 ### The Kinds Your Book Uses
 
@@ -1820,6 +1821,27 @@ When nothing leans on it yet, the sheet says so: the choice is free to go any wa
 **The common mistake** is reading the evidence as a verdict. Pages that lean toward an idea show where you have been, not where you must go: a writer often finds the better choice is the one the pages have not reached yet. Which idea becomes the decision is always yours, made on the record itself.
 
 **Example.** Under **Possibilities**, Eli's **Wound** has two ideas side by side. You open **What Depends on It, and the Evidence**. Eli knows The Brass Key, and Eli is named in three scenes. The first idea, that he lost his brother in the storm, already has a scene leaning toward it: *Chapter 1, The Stair (brother, storm)*. The second, that his father left, has nothing on the page yet. You press **Open Eli** at the foot of the sheet and ink the first.
+
+## Series Memory: The Next Book Starts Knowing the Last
+
+A **series** is a run of books that share people, places or a world: a mystery series with the same detective, a family saga across generations, a trilogy with one long story. Series Memory lets each book in a series know what the books before it know.
+
+Click **Series Memory** in the left list.
+
+**This Book's Series.** Type the series name in **Series Name** and this book's place in **Book Number**, then press **Save the Series**. Give every book in the series the same name; the list offers the names you have used before, so they match. Leave the name empty and save to take a book out of a series.
+
+**The books.** Under the series name, every book on your shelf with that name, in order, with this one marked.
+
+**From the books before.** For each earlier book, a section headed with its number and title shows what its Story Brain records, gathered as **People**, **Places**, **Storylines**, **Clues**, **Secrets** and **Objects**. Beside each record: how many of its fields are decided, or *already in this book* when this book has a record of the same name.
+
+- Tick the records you want, then press **Bring the Ticked Ones Into This Book**. Each comes over as its own copy, with what was decided and what is still in pencil, and says where it came from. Changing the copy never changes the earlier book. It is one step in the Story Trail, so one Undo takes it back.
+- **Threads It Left Open** lists the promises the earlier book made and never kept (a setup with no payoff, for one) and its questions still open. These are the threads a later book can pick up, or must settle.
+
+**Why it helps.** Readers of a series remember. They remember the color of the detective's car, the scar on her hand and the clue that never paid off. A series written over years drifts unless each book starts from what the last one fixed.
+
+**The common mistake** is bringing in everything. A new book is a new story: bring the people and places it needs, and let the rest stay where they are. Anything you leave can be brought in later.
+
+**Example.** *The Harbor Fire* is book 2 of *The Gull Point Mysteries*. Series Memory shows, from book 1, *Marisol* with three decided fields and *Gull Point Light*, already in this book. Under **Threads It Left Open**: "Who lit the lamp the night Eli drowned?" You tick Marisol, bring her in, and make that question the spine of book 2.
 
 ## Story Brain Questions People Ask
 

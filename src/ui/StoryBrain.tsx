@@ -29,7 +29,7 @@ const KIND_NOTE: Record<string, string> = {
   hidden_move: 'A hidden move is something a character does in secret, offstage, that the reader does not see yet. Only you see these. They also show in Narrative Zoom, under Who knows what, in story order.',
   note: 'Notes that came in from your planning documents: findings, conflicts and reminders, kept word for word. Numbers in them point back to your planning documents.',
 };
-type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' };
+type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' } | { kind: 'series' };
 
 export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const [kinds, setKinds] = useState<any[]>([]);
@@ -101,6 +101,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         <button className="scene-row" aria-current={sel.kind === 'notes' ? 'true' : undefined} onClick={() => setSel({ kind: 'notes' })}>Questions and Ideas<span className="wc">{count('question') + count('idea') + count('thought')}</span></button>
         <button className="scene-row" aria-current={sel.kind === 'map' ? 'true' : undefined} onClick={() => setSel({ kind: 'map' })}>Choices Ahead{choicesCount != null && <span className="wc">{choicesCount}</span>}</button>
         <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions Waiting<span className="wc">{pending.length + slips.length}</span></button>
+        <button className="scene-row" aria-current={sel.kind === 'series' ? 'true' : undefined} onClick={() => setSel({ kind: 'series' })}>Series Memory</button>
         <div className="section" />
         {visibleKinds.map((k) => (
           <button key={k.key} className="scene-row" aria-current={sel.kind === 'kind' && sel.key === k.key ? 'true' : undefined}
@@ -122,6 +123,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
       <div className="pagewrap"><div className="content" style={{ maxWidth: 920 }}>
         {error && <div className="notice error" role="alert">{error}</div>}
         {sel.kind === 'notes' && <NotesView ctx={ctx} embedded onOpen={(id) => setSel({ kind: 'element', id })} />}
+        {sel.kind === 'series' && <SeriesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onBrought={() => void load()} />}
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>
           <h1>Suggestions Waiting</h1>
@@ -201,6 +203,75 @@ function byKind(rows: any[]): [string, any[]][] {
   const m = new Map<string, any[]>();
   for (const r of rows) { const k = (r.element_kind && KIND_LABELS[r.element_kind]?.plural) || (r.kind_label ? r.kind_label[0].toUpperCase() + r.kind_label.slice(1) : 'Other'); m.set(k, [...(m.get(k) ?? []), r]); }
   return [...m.entries()];
+}
+
+/** Series Memory: the books in a series, and what the books before this one know. */
+function SeriesView({ ctx, onBrought }: { ctx: Ctx; onOpen: (id: string) => void; onBrought: () => void }) {
+  const [m, setM] = useState<any>(null);
+  const [name, setName] = useState('');
+  const [num, setNum] = useState('');
+  const [picked, setPicked] = useState<Record<string, Set<string>>>({});
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const take = (x: any) => { setM(x); setName(x.series?.name ?? ''); setNum(x.series?.number ? String(x.series.number) : ''); };
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/series`).then(take).catch((e) => setError(e.message)); }, [ctx.projectId]);
+  async function save() {
+    setError(''); setMsg('');
+    try { take(await api.put(`/api/projects/${ctx.projectId}/series`, { name, number: num ? Number(num) : null })); setMsg(name.trim() ? 'Saved.' : 'This book is no longer in a series.'); } catch (e) { setError((e as Error).message); }
+  }
+  const toggle = (book: string, id: string) => setPicked((p) => { const n = new Set(p[book] ?? []); if (n.has(id)) n.delete(id); else n.add(id); return { ...p, [book]: n }; });
+  async function bring(book: any) {
+    const ids = [...(picked[book.id] ?? [])]; if (!ids.length) return;
+    setError(''); setMsg('');
+    try { const r = await api.post(`/api/projects/${ctx.projectId}/bring`, { from: book.id, ids }); setMsg(`Brought ${ids.length === 1 ? 'one record' : `${ids.length} records`} from ${book.title}, each with what was decided and what is still in pencil.`); setPicked((p) => ({ ...p, [book.id]: new Set() })); take(await api.get(`/api/projects/${ctx.projectId}/series`)); onBrought(); void r; }
+    catch (e) { setError((e as Error).message); }
+  }
+  if (!m) return error ? <div className="notice error" role="alert">{error}</div> : <p className="muted">Gathering…</p>;
+  return (
+    <>
+      <h1>Series Memory</h1>
+      <p className="muted">The books of a series, and what the books before this one know, so this book starts knowing the last: its people and places, and the threads it left open.</p>
+      <section className="section series-form" aria-label="This Book's Series">
+        <h2>This Book's Series</h2>
+        <div className="row series-fields">
+          <label className="field"><span>Series Name</span><input type="text" list="series-names" value={name} onChange={(e) => setName(e.target.value)} placeholder="For example: The Gull Point Mysteries" /></label>
+          <datalist id="series-names">{m.names.map((n: string) => <option key={n} value={n} />)}</datalist>
+          <label className="field series-num"><span>Book Number</span><input type="number" min={1} max={99} value={num} onChange={(e) => setNum(e.target.value)} /></label>
+          <button className="btn" onClick={() => void save()}>Save the Series</button>
+        </div>
+        <p className="small muted">Give every book in the series the same series name, and each its number. Leave the name empty to take this book out of a series.</p>
+      </section>
+      {msg && <div className="notice" role="status">{msg}</div>}
+      {error && <div className="notice error" role="alert">{error}</div>}
+      {m.series && (<>
+        <section className="section" aria-label="The Books">
+          <h2>{m.series.name}</h2>
+          <ol className="series-books">{m.books.map((b: any) => <li key={b.id}>{b.number ? `Book ${b.number}: ` : ''}<em>{b.title}</em>{b.isThis && <span className="faint small"> (this book)</span>}</li>)}</ol>
+          {m.books.length === 1 && <p className="small muted">This is the only book in the series on your shelf so far. When another book has the same series name, what it knows appears here.</p>}
+        </section>
+        {m.before.map((x: any) => (
+          <section key={x.book.id} className="section series-before" aria-label={`From ${x.book.title}`}>
+            <h2>From {x.book.number ? `Book ${x.book.number}, ` : ''}<em>{x.book.title}</em></h2>
+            {x.groups.length === 0 ? <p className="small muted">Nothing recorded in its Story Brain yet.</p> : x.groups.map((g: any) => (
+              <div key={g.kind} className="choices-kind">
+                <h3>{g.name} <span className="faint small">({g.records.length})</span></h3>
+                <ul className="series-records">
+                  {g.records.map((r: any) => (
+                    <li key={r.id}><label className="check"><input type="checkbox" disabled={r.here} checked={r.here || !!picked[x.book.id]?.has(r.id)} onChange={() => toggle(x.book.id, r.id)} /> <span>{r.title} <span className="faint small">{r.here ? 'already in this book' : r.decided ? `${r.decided} decided` : 'nothing decided yet'}</span></span></label></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {x.groups.length > 0 && <button className="btn write small" disabled={!(picked[x.book.id]?.size)} onClick={() => void bring(x.book)}>Bring the Ticked Ones Into This Book</button>}
+            <h3 className="series-threads-h">Threads It Left Open</h3>
+            {x.threads.length === 0 ? <p className="small muted">Every promise it made was kept, and no question is left open.</p> : (
+              <ul className="list series-threads">{x.threads.map((t: any, i: number) => <li key={i}>{t.text} <span className="faint small">{t.kind}</span></li>)}</ul>
+            )}
+          </section>
+        ))}
+      </>)}
+    </>
+  );
 }
 
 /**
