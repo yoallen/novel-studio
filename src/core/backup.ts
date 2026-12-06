@@ -44,10 +44,11 @@ export const ARCHIVE_TABLES: { table: string; scope: string }[] = [
   { table: 'drafts', scope: 'project_id = :p' },
   { table: 'draft_scenes', scope: 'draft_id IN (SELECT id FROM drafts WHERE project_id = :p)' },
   { table: 'pad_entries', scope: 'project_id = :p' },
+  { table: 'reader_notes', scope: 'project_id = :p' },
 ];
 
 /** Sections added after archives were first made: an older archive simply has none. */
-const ADDED_LATER = new Set(['pad_entries']);
+const ADDED_LATER = new Set(['pad_entries', 'reader_notes']);
 
 /** Columns holding ids of other rows, remapped when importing as a copy. */
 const REF_COLUMNS = new Set([

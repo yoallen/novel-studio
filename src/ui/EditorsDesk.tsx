@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
 import { findOnOpen } from './flush';
+import { download, SavedNote, type Saved } from './FilesView';
 
 // The Editor's Desk: the revising side of the program, beside The Writing Room. It is on the menu only when she
 // opens it in Settings. Plot Holes is its first page: every place the story may not add up yet, as questions.
@@ -13,15 +14,16 @@ interface Holes { groups: { name: string; items: Hole[] }[]; later: Hole[]; coun
 const openRecord = (ctx: Ctx, id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
 const count = (n: number, one: string, many: string) => `${n === 0 ? 'No' : n === 1 ? 'One' : n.toLocaleString()} ${n === 1 ? one : many}`;
 
-type DeskPage = 'holes' | 'self';
-const DESK_PAGES: [DeskPage, string][] = [['holes', 'Plot Holes'], ['self', 'Self-Editing']];
+type DeskPage = 'holes' | 'self' | 'readers';
+const DESK_PAGES: [DeskPage, string][] = [['holes', 'Plot Holes'], ['self', 'Self-Editing'], ['readers', 'Beta Readers']];
 
 export function EditorsDesk({ ctx }: { ctx: Ctx }) {
   const holesOn = ctx.settings.editorsDesk?.plotHoles !== false;
   const selfOn = ctx.settings.editorsDesk?.selfEdit !== false;
   const [pageKey, setPageKey] = useState<DeskPage>(() => { try { return (sessionStorage.getItem('ns-desk-page') as DeskPage) || 'holes'; } catch { return 'holes'; } });
   const turn = (k: DeskPage) => { setPageKey(k); try { sessionStorage.setItem('ns-desk-page', k); } catch { /* ignore */ } };
-  const on = (k: DeskPage) => (k === 'holes' ? holesOn : selfOn);
+  const readersOn = ctx.settings.editorsDesk?.betaReaders !== false;
+  const on = (k: DeskPage) => (k === 'holes' ? holesOn : k === 'self' ? selfOn : readersOn);
   const offNote = (name: string) => <p className="muted">{name} is turned off for this novel. Turn it on in <button className="btn link" onClick={() => ctx.go('settings')}>Settings</button>, page 3.</p>;
   return (
     <div className="scroll"><div className="content editors-desk">
@@ -32,6 +34,7 @@ export function EditorsDesk({ ctx }: { ctx: Ctx }) {
       </nav>
       {pageKey === 'holes' && (on('holes') ? <PlotHoles ctx={ctx} /> : offNote('Plot Holes'))}
       {pageKey === 'self' && (on('self') ? <SelfEditing ctx={ctx} /> : offNote('Self-Editing'))}
+      {pageKey === 'readers' && (on('readers') ? <BetaReaders ctx={ctx} /> : offNote('Beta Readers'))}
     </div></div>
   );
 }
@@ -168,5 +171,110 @@ function HoleItem({ ctx, hole, open, onToggle, onAnswer }: { ctx: Ctx; hole: Hol
         </div>
       </>)}
     </li>
+  );
+}
+
+interface Note { id: string; scene_id: string; reader: string; quote: string; body: string; file: string; state: 'new' | 'kept' | 'done'; created_at: string }
+interface Inbox { readers: string[]; open: number; scenes: { sceneId: string; title: string; chapter: number; readers: string[]; notes: Note[] }[] }
+const words = (n: number) => (n === 1 ? 'One' : n === 2 ? 'Two' : n === 3 ? 'Three' : n === 4 ? 'Four' : n === 5 ? 'Five' : n.toLocaleString());
+const BETA_COPY = { format: 'docx', manuscript: true, sections: [], includePrivate: false, includeExamples: false, chapterHeading: 'number_title', options: { manuscriptFormat: false, titlePage: true, sceneTitles: false, chapterOnNewPage: true } };
+
+/** The Beta Reader Inbox: readers' Word comments, each on the scene it is about. */
+function BetaReaders({ ctx }: { ctx: Ctx }) {
+  const [box, setBox] = useState<Inbox | null>(null);
+  const [reader, setReader] = useState('');
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [made, setMade] = useState<{ r: any; saved: Saved } | null>(null);
+  const [showDone, setShowDone] = useState(false);
+  const focusScene = (() => { try { return sessionStorage.getItem('ns-readers-scene'); } catch { return null; } })();
+  const load = () => api.get(`/api/projects/${ctx.projectId}/readers`).then(setBox).catch((e) => setError(e.message));
+  useEffect(() => { void load(); }, [ctx.projectId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (box && focusScene) { document.getElementById(`readers-${focusScene}`)?.scrollIntoView({ block: 'start' }); try { sessionStorage.removeItem('ns-readers-scene'); } catch { /* ignore */ } } }, [box, focusScene]);
+  async function makeCopy() {
+    setBusy(true); setError('');
+    try { const r = await api.post(`/api/projects/${ctx.projectId}/export`, BETA_COPY); setMade({ r, saved: await download(r) }); } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  }
+  async function bringBack(file: File) {
+    setBusy(true); setError(''); setMsg('');
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      const r = await api.post(`/api/projects/${ctx.projectId}/readers/import`, { name: file.name, data: btoa(bin), reader: reader.trim() || undefined });
+      setMsg(r.added === 0 ? (r.again ? 'Those notes are already here.' : 'No notes came in.') : `${words(r.added)} ${r.added === 1 ? 'note' : 'notes'} from ${r.readers.join(' and ')}, on ${r.scenes === 1 ? 'one scene' : `${r.scenes} scenes`}.${r.again ? ` ${r.again} already here were left as they were.` : ''}${r.missing ? ` ${r.missing} on scenes no longer in the book were left out.` : ''}`);
+      setReader(''); await load();
+    } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  }
+  async function setState(n: Note, state: Note['state']) { try { await api.put(`/api/reader-notes/${n.id}`, { state }); await load(); } catch (e) { setError((e as Error).message); } }
+  const show = (n: Note) => { findOnOpen(n.quote.slice(0, 48), 0); ctx.openScene(n.scene_id); };
+  const done = box ? box.scenes.flatMap((s) => s.notes.filter((n) => n.state === 'done')) : [];
+  return (
+    <section aria-label="Beta Readers">
+      <p className="muted desk-intro">Send readers a copy of your book in Word. They comment on the passages that moved them, lost them or made them laugh, and send it back. Each comment lands here, on the scene it is about.</p>
+      <div className="readers-steps">
+        <div>
+          <h2>Send Readers a Copy</h2>
+          <p className="small muted">A Word file of your story, with nothing private and no planning notes. Each scene carries a hidden marker, so comments find their way home.</p>
+          <button className="btn" disabled={busy} onClick={() => void makeCopy()}>Make a Beta Reader Copy</button>
+          {made && <SavedNote saved={made.saved} onAgain={() => void download(made.r).then((saved) => setMade({ ...made, saved }))} />}
+        </div>
+        <div>
+          <h2>Bring Back a Reader's Copy</h2>
+          <p className="small muted">The Word file a reader sent back, with their comments in it.</p>
+          <label className="field"><span>Reader's Name <span className="faint">(optional: Word's own name for the reader is used otherwise)</span></span><input type="text" value={reader} onChange={(e) => setReader(e.target.value)} /></label>
+          <label className="btn write readers-file">Choose the Reader's File<input type="file" accept=".docx" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void bringBack(f); }} /></label>
+        </div>
+      </div>
+      {msg && <div className="notice" role="status">{msg}</div>}
+      {error && <div className="notice error" role="alert">{error}</div>}
+      {!box ? <p className="muted">Gathering…</p> : box.scenes.length === 0 ? (
+        <div className="desk-clear"><p><strong>No reader notes yet.</strong> When a reader's copy comes back, their comments appear here, scene by scene, in book order.</p></div>
+      ) : (<>
+        <p className="small faint">{box.open === 0 ? 'Every note is dealt with.' : `${words(box.open)} ${box.open === 1 ? 'note' : 'notes'} open, from ${box.readers.join(', ')}.`}</p>
+        {box.scenes.map((s) => {
+          const open = s.notes.filter((n) => n.state !== 'done');
+          if (!open.length) return null;
+          const who = [...new Set(open.map((n) => n.reader))];
+          return (
+            <section key={s.sceneId} id={`readers-${s.sceneId}`} className="desk-group readers-scene" aria-label={`Chapter ${s.chapter}, ${s.title}`}>
+              <h2>Chapter {s.chapter}, {s.title} <span className="self-count">{who.length === 1 ? `${who[0]} left a note` : `${words(who.length)} readers left notes`}</span></h2>
+              <ul className="holes">
+                {open.map((n) => (
+                  <li key={n.id} className="hole open reader-note">
+                    {n.quote && <blockquote className="reader-quote">{n.quote}</blockquote>}
+                    <p className="reader-body"><strong>{n.reader}:</strong> {n.body}</p>
+                    <div className="row hole-acts">
+                      <button className="btn write small" onClick={() => show(n)}>Show Me on the Page</button>
+                      {n.state !== 'kept' && <button className="btn small" onClick={() => void setState(n, 'kept')}>Keep It</button>}
+                      <button className="btn small" onClick={() => void setState(n, 'done')}>I've Dealt With It</button>
+                    </div>
+                    {n.state === 'kept' && <p className="small faint">Kept for later.</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+        {done.length > 0 && (
+          <section className="desk-group">
+            <button className="btn link" aria-expanded={showDone} onClick={() => setShowDone(!showDone)}>{words(done.length)} {done.length === 1 ? 'note' : 'notes'} dealt with</button>
+            {showDone && <ul className="holes later">{done.map((n) => <li key={n.id}><div className="hole-q">{n.reader}: {n.body}</div><div className="hole-meta small"><button className="btn link small" onClick={() => void setState(n, 'new')}>Bring It Back</button></div></li>)}</ul>}
+          </section>
+        )}
+      </>)}
+    </section>
+  );
+}
+
+/** Above the page in the Writing Room: readers left notes on this scene. Quiet while the door is closed. */
+export function ReaderLine({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
+  const [r, setR] = useState<{ readers: string[]; notes: unknown[] } | null>(null);
+  useEffect(() => { setR(null); api.get(`/api/scenes/${sceneId}/readers`).then(setR).catch(() => {}); }, [sceneId]);
+  if (!r || !r.notes.length) return null;
+  const who = r.readers.length === 1 ? `${r.readers[0]} left ${r.notes.length === 1 ? 'a note' : `${r.notes.length} notes`} on this scene.` : `${words(r.readers.length)} readers left notes on this scene: ${r.readers.join(', ')}.`;
+  return (
+    <div className="reader-line small" role="note">{who} <button className="btn link small" onClick={() => { try { sessionStorage.setItem('ns-desk-page', 'readers'); sessionStorage.setItem('ns-readers-scene', sceneId); } catch { /* ignore */ } ctx.go('desk'); }}>Open Their Notes</button></div>
   );
 }

@@ -165,7 +165,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [The Living Mosaic](#the-living-mosaic) | Your story taking shape, piece by piece. |
 | [Grow Your Story](#grow-your-story-step-by-step) | Grow a novel from one sentence to a whole book, step by step. |
 | [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
-| [The Editor's Desk](#the-editors-desk) | Revising: Plot Holes, every place your story may not add up yet, and Self-Editing, your own words counted. |
+| [The Editor's Desk](#the-editors-desk) | Revising: Plot Holes, every place your story may not add up yet, Self-Editing, your own words counted, and Beta Readers, your readers' comments on their scenes. |
 | [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding Things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |
 | [Bringing Things in and Sending Things Out](#bringing-things-in-and-sending-things-out) | Importing your files and exporting your book. |

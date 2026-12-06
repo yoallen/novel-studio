@@ -462,4 +462,25 @@ CREATE TABLE pad_entries (
 CREATE INDEX pad_entries_project ON pad_entries(project_id, created_at);
 `,
   },
+  {
+    version: 10,
+    name: "the Beta Reader Inbox: readers' notes, each on the scene it is about",
+    sql: `
+CREATE TABLE reader_notes (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  scene_id TEXT NOT NULL REFERENCES scenes(id),
+  reader TEXT NOT NULL,
+  quote TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  file TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT 'new' CHECK (state IN ('new','kept','done')),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT
+);
+CREATE INDEX reader_notes_scene ON reader_notes(scene_id);
+CREATE INDEX reader_notes_project ON reader_notes(project_id, created_at);
+`,
+  },
 ];

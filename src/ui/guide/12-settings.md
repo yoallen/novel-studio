@@ -344,7 +344,7 @@ There is nothing to fill in here. The stages are the same in every novel, so a t
 -->
 ## Settings: The Editor's Desk
 
-**The Editor's Desk** is at the end of page **3 Writing**. Its switch, **Open The Editor's Desk**, puts the Desk in Views beside The Writing Room; under it, **Plot Holes** turns on the Desk's first page, **Self-Editing** its second, and **Show Plot Holes on Where Was I?** adds a count to your novel's home page. It is closed on a new book, so a draft can simply be written. Everything about it is taught in [Opening The Editor's Desk](#opening-the-editors-desk).
+**The Editor's Desk** is at the end of page **3 Writing**. Its switch, **Open The Editor's Desk**, puts the Desk in Views beside The Writing Room; under it, **Plot Holes** turns on the Desk's first page, **Self-Editing** its second, **Beta Readers** its third, and **Show Plot Holes on Where Was I?** adds a count to your novel's home page. It is closed on a new book, so a draft can simply be written. Everything about it is taught in [Opening The Editor's Desk](#opening-the-editors-desk).
 
 <!--ai-->
 ## Settings: The Sounding Board

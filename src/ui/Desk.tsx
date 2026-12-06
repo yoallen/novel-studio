@@ -1,5 +1,7 @@
 import { ScratchPad } from './ScratchPad';
 import { ReadBack } from './ReadBack';
+import { ReaderLine } from './EditorsDesk';
+import { doorClosed } from '../core/goals';
 import { askAbout } from './askAbout';
 import { HAS_AI } from '../edition';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -297,6 +299,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
             <div className="row"><button className="btn link small" onClick={() => { setNotOnPlan(false); ctx.go('zoom'); }}>Open Narrative Zoom Anyway</button><button className="btn link small" onClick={() => setNotOnPlan(false)}>Close</button></div>
           </div>
         )}
+        {sceneId && !quiet && ctx.settings.editorsDesk?.open && ctx.settings.editorsDesk?.betaReaders !== false && !doorClosed(ctx.settings) && <ReaderLine ctx={ctx} sceneId={sceneId} />}
         {sceneId ? <Editor key={sceneId + ':' + editorNonce} ctx={ctx} sceneId={sceneId} quiet={ctx.sprinting} chapters={outline?.chapters} onNewChapter={() => void newChapter()} onChanged={() => { setLive(null); setTick((t) => t + 1); }} onWords={(n) => setLive({ id: sceneId, words: n })} />
           : <div className="page"><p className="muted">Choose a scene on the left, or add one, and start writing.</p></div>}
       </div>

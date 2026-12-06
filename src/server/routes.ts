@@ -24,6 +24,7 @@ import { DEFAULT_STATUS_LABELS } from '../core/labels.js';
 import { createHash } from 'node:crypto';
 import { SelfEdit } from '../core/selfedit.js';
 import { PitchKit } from '../core/pitch.js';
+import { Readers } from '../core/readers.js';
 import { Remind } from '../core/remind.js';
 import { bookDesignOf, TRIMS, type BookDesign } from '../core/io/bookChoices.js';
 
@@ -40,6 +41,7 @@ function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
   const pad = new Pad(svc.store);
   const selfEdit = new SelfEdit(svc.store, svc.ms);
+  const readers = new Readers(svc.store, svc.ms);
   const pitchKit = () => new PitchKit(svc.store, svc.brain, svc.continuity, svc.setup);
   const { brain, ms, store, desk, convs, structure, ripple, zoom, continuity } = svc;
 
@@ -167,7 +169,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       foundWhen: z.enum(['scene', 'chapter', 'session', 'look']).optional(),
       notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
       writingNow: z.array(z.string().max(64)).max(40).nullable().optional(),
-      editorsDesk: z.object({ open: z.boolean(), plotHoles: z.boolean(), onHome: z.boolean(), selfEdit: z.boolean().default(true) }).optional(),
+      editorsDesk: z.object({ open: z.boolean(), plotHoles: z.boolean(), onHome: z.boolean(), selfEdit: z.boolean().default(true), betaReaders: z.boolean().default(true) }).optional(),
       readAloud: z.object({ narrator: z.string().max(300), cast: z.record(z.string().max(64), z.string().max(300)) }).optional(),
       bookDesign: z.record(z.string(), z.unknown()).optional().transform((v) => (v === undefined ? undefined : bookDesignOf(v))),
     }).strict());
@@ -616,6 +618,14 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/pitch', async (req) => pitchKit().get(params(req, P).id));
   app.put('/api/projects/:id/pitch', async (req) => { const b = body(req, z.object({ key: z.enum(['logline', 'synopsis', 'blurb']), text: z.string().max(20000) })); return pitchKit().write(params(req, P).id, b.key, b.text); });
   app.post('/api/projects/:id/pitch/checked', async (req) => pitchKit().checked(params(req, P).id, body(req, z.object({ key: z.enum(['logline', 'synopsis', 'blurb']) })).key));
+  app.get('/api/projects/:id/readers', async (req) => { const pid = params(req, P).id; brain.project(pid); return readers.inbox(pid); });
+  app.post('/api/projects/:id/readers/import', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ name: z.string().min(1).max(300), data: z.string().max(80_000_000), reader: z.string().max(120).optional() }));
+    return readers.read(pid, { name: b.name, data: Buffer.from(b.data, 'base64') }, b.reader ?? '');
+  });
+  app.get('/api/scenes/:id/readers', async (req) => readers.onScene(params(req, P).id));
+  app.put('/api/reader-notes/:id', async (req) => readers.setState(params(req, P).id, body(req, z.object({ state: z.enum(['new', 'kept', 'done']) })).state));
   app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });

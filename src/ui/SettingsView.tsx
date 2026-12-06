@@ -232,6 +232,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
           <div className="desk-choices">
             <label className="check"><input type="checkbox" checked={s.editorsDesk.plotHoles !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, plotHoles: e.target.checked } })} /> <span><strong>Plot Holes</strong>: <span className="muted">every place your story may not add up yet</span></span></label>
             <label className="check"><input type="checkbox" checked={s.editorsDesk.selfEdit !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, selfEdit: e.target.checked } })} /> <span><strong>Self-Editing</strong>: <span className="muted">your own words counted: adverbs, watch words, weak verbs, repeats, long sentences</span></span></label>
+            <label className="check"><input type="checkbox" checked={s.editorsDesk.betaReaders !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, betaReaders: e.target.checked } })} /> <span><strong>Beta Readers</strong>: <span className="muted">your readers' comments, each on the scene it is about</span></span></label>
             <label className="check"><input type="checkbox" checked={s.editorsDesk.onHome !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, onHome: e.target.checked } })} /> <span><strong>Show Plot Holes on Where Was I?</strong>: <span className="muted">a count, with a link to the Desk</span></span></label>
           </div>
         )}

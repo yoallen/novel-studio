@@ -1473,3 +1473,12 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .pitch-changes { margin: 0.8rem 0 0; padding: 0.8rem 1rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: inset 3px 0 0 var(--yours), var(--lift); }
 .pitch-changes p { margin: 0.2rem 0; }
 .pitch-changes ul { margin: 0.3rem 0 0.5rem; padding-left: 1.1rem; }
+
+/* The Editor's Desk: Beta Readers */
+.readers-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem 2.4rem; margin: 1.2rem 0 1.4rem; }
+.readers-steps h2 { font-size: 1.1rem; }
+.readers-file { position: relative; overflow: hidden; display: inline-block; margin-top: 0.4rem; }
+.readers-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.reader-quote { margin: 0 0 0.4rem; padding-left: 0.8rem; box-shadow: inset 2px 0 0 var(--edge); font-family: var(--book); font-style: italic; color: var(--muted); }
+.reader-body { margin: 0 0 0.3rem; }
+.reader-line { margin: 0 auto 0.6rem; max-width: 720px; padding: 0.45rem 0.8rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: inset 3px 0 0 var(--yours), var(--lift); }

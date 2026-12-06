@@ -49,8 +49,8 @@ describe("The Editor's Desk: Plot Holes", () => {
   });
 
   it('the Desk is closed on a new book and keeps her choices', () => {
-    expect(settingsOf({}).editorsDesk).toEqual({ open: false, plotHoles: true, onHome: true, selfEdit: true });
-    const next = mergeSettings({}, { editorsDesk: { open: true, plotHoles: true, onHome: false, selfEdit: false } });
-    expect(settingsOf({ settings: next } as never).editorsDesk ?? next.editorsDesk).toEqual({ open: true, plotHoles: true, onHome: false, selfEdit: false });
+    expect(settingsOf({}).editorsDesk).toEqual({ open: false, plotHoles: true, onHome: true, selfEdit: true, betaReaders: true });
+    const next = mergeSettings({}, { editorsDesk: { open: true, plotHoles: true, onHome: false, selfEdit: false, betaReaders: true } });
+    expect(settingsOf({ settings: next } as never).editorsDesk ?? next.editorsDesk).toEqual({ open: true, plotHoles: true, onHome: false, selfEdit: false, betaReaders: true });
   });
 });

@@ -69,3 +69,31 @@ test("Self-Editing counts her habits and shows a word on the page", async ({ pag
   await expect(page.locator('.ProseMirror')).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('just');
 });
+
+// Beta Readers: a reader's comments land on their scene, and the Writing Room says so above the page.
+test('Beta Readers brings back a reader’s comments onto the scene they are about', async ({ page, request }) => {
+  const JSZip = (await import('jszip')).default;
+  await newNovel(page, 'The Keeper of Gull Point');
+  const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Keeper of Gull Point').id;
+  await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { editorsDesk: { open: true, plotHoles: true, onHome: true, selfEdit: true, betaReaders: true } } });
+  const ch = await (await request.post(`/api/projects/${pid}/chapters`, { headers: H, data: { title: 'Fog Week' } })).json();
+  const sc = await (await request.post(`/api/chapters/${ch.id}/scenes`, { headers: H, data: { title: 'The Stair', text: 'The lighthouse had not been lit in eleven years.' } })).json();
+  const zip = new JSZip();
+  zip.file('word/document.xml', `<w:document xmlns:w="w"><w:body><w:p><w:bookmarkStart w:id="1" w:name="sc_${sc.id}"/><w:commentRangeStart w:id="0"/><w:r><w:t>The lighthouse had not been lit in eleven years.</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:bookmarkStart w:id="2" w:name="se_${sc.id}"/></w:p></w:body></w:document>`);
+  zip.file('word/comments.xml', '<w:comments xmlns:w="w"><w:comment w:id="0" w:author="Dana"><w:p><w:r><w:t>I got lost here: whose lighthouse?</w:t></w:r></w:p></w:comment></w:comments>');
+  const file = await zip.generateAsync({ type: 'nodebuffer' });
+  await page.reload();
+  await nav(page).getByRole('button', { name: "The Editor's Desk" }).click();
+  await page.getByRole('button', { name: 'Beta Readers' }).click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'Dana.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file });
+  await expect(page.getByRole('status')).toContainText('One note from Dana, on one scene.');
+  const scene = page.getByRole('region', { name: /The Stair/ });
+  await expect(scene).toContainText('I got lost here: whose lighthouse?');
+  await expect(scene.locator('.reader-quote')).toContainText('The lighthouse had not been lit');
+  if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/desk-beta-readers.png` }); }
+  await scene.getByRole('button', { name: 'Show Me on the Page' }).click();
+  await expect(page.locator('.reader-line')).toContainText('Dana left a note on this scene.');
+  await page.getByRole('button', { name: 'Open Their Notes' }).click();
+  await page.getByRole('region', { name: /The Stair/ }).getByRole('button', { name: "I've Dealt With It" }).click();
+  await expect(page.getByRole('button', { name: 'One note dealt with' })).toBeVisible();
+});

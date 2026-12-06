@@ -8,10 +8,11 @@ The Desk stays off the menu until you open it, so a draft can simply be written.
 
 Click **Settings**, then the tab **3 Writing**, and find **The Editor's Desk** at the end of the page. Tick **Open The Editor's Desk**, then press **Save Settings**. **The Editor's Desk** appears in Views on the right, just under **The Writing Room**.
 
-Three choices appear under the switch once it is ticked:
+Four choices appear under the switch once it is ticked:
 
 - **Plot Holes**: every place your story may not add up yet. This is the Desk's first page.
 - **Self-Editing**: your own words counted, so you can see your habits: adverbs, your watch words, weak verbs, repeated words and long sentences. This is the Desk's second page.
+- **Beta Readers**: your readers' comments, each on the scene it is about. This is the Desk's third page.
 - **Show Plot Holes on Where Was I?**: a line on your novel's home page that says how many questions wait, with a link to the Desk. The line shows only when there is at least one question.
 
 To close the Desk again, untick **Open The Editor's Desk** and save. Nothing is lost: your answers to its questions are kept, and they are there when you open it again.
@@ -82,3 +83,33 @@ Each check shows how many it found, and how many in every 1,000 words, so a long
 **Example.** You open **Self-Editing** for *The Keeper of Gull Point*. **Your Watch Words** shows *just* 212 times, about 3 in every 1,000 words. You open **Where They Gather**; chapter 6 has 31 of them. You click *just* and the scene opens with the first one selected. You keep it in Marisol's dialogue, where it sounds like her, and cut it from the narration.
 
 Self-Editing is never shown while you draft: it lives only on the Desk, and the Desk stays closed until you open it.
+
+## Beta Readers: Comments on the Scene They Are About
+
+A **beta reader** is someone who reads your book before it is published and tells you how it felt to read: where they were lost, bored, moved or surprised. They are readers, not editors. They tell you where the book is not working; working out why, and what to do, is yours.
+
+**Beta Readers** is the Desk's third page. It sends readers a copy of your book in Word, and when they send it back with comments, every comment lands on the scene it is about.
+
+**Why it helps.** One reader's note is an opinion. Three readers lost in the same scene is a finding. Gathered scene by scene, your readers' notes show you where the book needs work, and the line above the page in the Writing Room keeps them in front of you while you revise that scene.
+
+### Beta Readers: Sending and Bringing Back
+
+1. Press **Make a Beta Reader Copy**. Story Canon makes a Word file of your story, with nothing private and no planning notes, and saves it like any export. Each scene in it carries a hidden marker, so comments can find their way home.
+2. Send the file to your readers. Ask them to use Word's comments on the passages they want to talk about: select the words, then **Review**, then **New Comment**. Any program that writes Word comments works the same way.
+3. When a copy comes back, type the reader's name in **Reader's Name** if you like (Word's own name for them is used otherwise), then press **Choose the Reader's File** and choose it. A line says what came in, such as "Twelve notes from Dana, on 7 scenes."
+
+Bringing the same file back twice adds nothing new. Comments on scenes you have since deleted are left out, and the line says how many.
+
+### Beta Readers: Reading the Notes
+
+The notes are gathered by scene, in book order, each scene headed by its chapter and title, with how many readers left notes there. Each note shows the passage the reader commented on, then their name and what they said. Three buttons sit under it:
+
+- **Show Me on the Page** opens the scene in the Writing Room with the start of that passage selected.
+- **Keep It** marks it for later. It stays in the list with "Kept for later."
+- **I've Dealt With It** says you have answered it. It moves to a short list at the bottom, under a link such as "Four notes dealt with", where **Bring It Back** returns it.
+
+**On the page.** While the Desk is open, a scene with open notes shows a line above the page in the Writing Room, such as "Three readers left notes on this scene: Dana, Sam, Priya." **Open Their Notes** takes you straight to that scene's notes here. The line stays quiet while the door is closed, because a first draft is not the time for readers' notes.
+
+**The common mistake** is fixing every note. Readers are reliable about where they felt something and unreliable about the cure. When one reader asks for more description and another for less, neither is wrong about how it felt to them; look for the places where several readers felt the same thing.
+
+**Example.** Three readers comment on chapter 4 of *The Keeper of Gull Point*, and all three are lost in the same place: whose lighthouse is it? You open the scene with **Show Me on the Page**, add one line where Marisol remembers her grandfather lighting it, and press **I've Dealt With It** on all three notes.
