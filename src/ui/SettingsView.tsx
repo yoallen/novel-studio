@@ -58,8 +58,8 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
       if (stages != null && stages !== orig.stages) { await api.patch('/api/author-profile', { stages: stages.split('\n').map((x) => x.trim()).filter(Boolean) }); setOrig((o) => ({ ...o, stages })); }
       if (about != null && JSON.stringify(about) !== orig.about) { await api.patch('/api/author-profile', { about: { ...about, asked: true } }); setOrig((o) => ({ ...o, about: JSON.stringify(about) })); }
       if (title.trim() && title !== ctx.project.title) await api.patch(`/api/projects/${ctx.projectId}`, { title });
-      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach, foundWhen, versions } = s;
-      await api.patch(`/api/projects/${ctx.projectId}/settings`, { foundWhen, sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false, versions });
+      const { sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push, nextPush, targetWords, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach, foundWhen, versions, editorsDesk } = s;
+      await api.patch(`/api/projects/${ctx.projectId}/settings`, { foundWhen, sceneLadder, authorName, byline, guidanceWhileDrafting, guidanceWhilePlanning, goal, push: push && push.start && push.end ? { ...push, words: push.words ? Number(push.words) : null } : null, nextPush: nextPush && nextPush.start && nextPush.end ? { ...nextPush, words: nextPush.words ? Number(nextPush.words) : null } : null, targetWords: targetWords ? Number(targetWords) : null, wordsPerPage, statusLabels, ownedLabel, reservedMarkers, nextWritingAction, coach: coach !== false, versions, editorsDesk });
       await ctx.refreshProject();
       setBase(JSON.stringify(s) + title);
       setSaved(`Saved at ${clockTime(new Date())}.`);
@@ -85,7 +85,7 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
     } catch (e) { setError((e as Error).message); }
   }
   async function snapshot() { try { const r = await api.post('/api/backups/snapshot'); setBackupMsg(`Backup made and checked (${Math.round(r.bytes / 1024).toLocaleString()} KB).`); } catch (e) { setError((e as Error).message); } }
-  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups'], ['set-cafe', 'The Café']];
+  const SECTIONS: [string, string][] = [['set-novel', 'This Novel'], ['set-goals', HAS_AI ? 'Guidance and Goals' : 'Goals'], ['set-push', 'Writing Push'], ['set-steps', 'Scene Status Steps'], ['set-found', 'New on Your Pages'], ...(MOSAIC ? [['set-tag', "I've Got It"]] as [string, string][] : []), ['set-words', 'Words for Decisions'], ['set-desk', "The Editor's Desk"], ...(HAS_AI ? [['set-collab', 'The Sounding Board'], ['set-about', 'About You']] as [string, string][] : SOUNDING_BOARD_SWITCH ? [['set-collab', 'The Sounding Board']] as [string, string][] : []), ['set-all', 'For All My Novels'], ['set-look', 'Appearance'], ['set-sync', 'Your Other Computers'], ['set-backups', 'Backups'], ['set-cafe', 'The Café']];
   const GOAL_HELP: Record<string, string> = {
     none: 'No daily number. Where was I? still shows what you wrote.',
     words: 'A number of words each day. Where was I? tracks it every day you write.',
@@ -219,6 +219,18 @@ export function SettingsView({ ctx }: { ctx: Ctx }) {
         {!MOSAIC && (
         <label className="field"><span>Other Markers for Work You Keep (One Per Line)</span><small className="muted" style={{ display: 'block', marginBottom: '0.3rem' }}>Different kinds of work you keep for yourself, such as Mine to build or Mine to choreograph. Marking a record or scene with one shows at a glance what kind of work waits for you there.</small>
           <textarea rows={4} value={(s.reservedMarkers as string[]).join('\n')} onChange={(e) => setS({ ...s, reservedMarkers: e.target.value.split('\n').map((x) => x.trim()).filter(Boolean) })} /></label>
+        )}
+      </section>
+
+      <section className="section settings-section" id="set-desk" aria-label="The Editor's Desk">
+        <h2>The Editor's Desk</h2>
+        <p className="muted">For revising: the place to edit, tighten and find what doesn't add up yet. Open it whenever you're ready to edit, in any draft. Until you turn it on, it stays out of your way.</p>
+        <label className="check desk-switch"><input type="checkbox" checked={!!s.editorsDesk?.open} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, open: e.target.checked } })} /> <strong>Open The Editor's Desk</strong></label>
+        {s.editorsDesk?.open && (
+          <div className="desk-choices">
+            <label className="check"><input type="checkbox" checked={s.editorsDesk.plotHoles !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, plotHoles: e.target.checked } })} /> <span><strong>Plot Holes</strong>: <span className="muted">every place your story may not add up yet</span></span></label>
+            <label className="check"><input type="checkbox" checked={s.editorsDesk.onHome !== false} onChange={(e) => setS({ ...s, editorsDesk: { ...s.editorsDesk, onHome: e.target.checked } })} /> <span><strong>Show Plot Holes on Where Was I?</strong>: <span className="muted">a count, with a link to the Desk</span></span></label>
+          </div>
         )}
       </section>
 

@@ -137,7 +137,12 @@ export interface ProjectSettings {
   writingNow: string[] | null;
   /** How this book's exported files are named and stamped, and the version each document is on. */
   versions: VersionSettings;
+  /** The Editor's Desk: the revising tools. Closed on a new book, so a draft can simply be written. */
+  editorsDesk: EditorsDesk;
 }
+
+export interface EditorsDesk { open: boolean; plotHoles: boolean; onHome: boolean }
+export const DEFAULT_EDITORS_DESK: EditorsDesk = { open: false, plotHoles: true, onHome: true };
 
 const STORY_CANON_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
 // Mosaic & Ink: the tag's other two stages (its first is the owned label, I've got it).
@@ -200,6 +205,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,
     versions: readVersions(s.versions),
+    editorsDesk: { ...DEFAULT_EDITORS_DESK, ...Object.fromEntries(Object.entries((s.editorsDesk ?? {}) as Record<string, unknown>).filter(([k, v]) => k in DEFAULT_EDITORS_DESK && typeof v === 'boolean')) },
   };
 }
 

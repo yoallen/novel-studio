@@ -13,6 +13,26 @@ const DAY_PARTS = ['dawn', 'early morning', 'morning', 'late morning', 'noon', '
 const partRank = (t: unknown) => { const s = String(t ?? '').toLowerCase(); const i = DAY_PARTS.findIndex((p) => s.includes(p)); return i < 0 ? 99 : i; };
 const yes = (v: unknown) => /^(y|yes|true|significant|must)/i.test(String(v ?? '').trim());
 
+/** The groups Plot Holes are gathered into, in the order she reads them. */
+export const HOLE_GROUPS = ['Promises Not Kept', 'Knowledge and Time', 'People and Threads'] as const;
+/** Which checks amount to a hole, their plain names, and why each may be one. Checks not listed here are not holes. */
+export const HOLE_KINDS: Record<string, { group: (typeof HOLE_GROUPS)[number]; kind: string; why: string }> = {
+  'unpaid promise': { group: 'Promises Not Kept', kind: 'A Setup With No Payoff', why: 'You marked this as a detail that matters. Readers remember a detail like that and wait for it to pay off; if the book ends first, it reads as forgotten. Pay it off, cut it, or mark it intentional if it belongs to a later book.' },
+  'payoff without a plant': { group: 'Promises Not Kept', kind: 'A Payoff With No Setup', why: 'A payoff lands when the reader saw it coming without knowing it. With nothing planted earlier, it can read as convenient. A small mention in an earlier scene is often all it takes.' },
+  'setup before payoff': { group: 'Promises Not Kept', kind: 'Paid Off Before It Is Set Up', why: 'In your story order, the payoff comes before the scene that plants it. The reader meets the answer before the question exists.' },
+  'foreshadowing': { group: 'Promises Not Kept', kind: 'Foreshadowed Out of Order', why: 'A hint works by coming first. Here the hint falls after the thing it points to, so it reads as a reminder instead of a promise.' },
+  'raised before answered': { group: 'Promises Not Kept', kind: 'Answered Before It Is Asked', why: 'The answer arrives before the question is raised, so the reader never feels the question pull them forward.' },
+  'acting before knowing': { group: 'Knowledge and Time', kind: 'Knows Too Soon', why: 'A character acts on something before the scene where they learn it. Readers notice when someone knows what they could not know yet.' },
+  'two places at once': { group: 'Knowledge and Time', kind: 'In Two Places at Once', why: 'Your scene clock puts this character in two places at the same story time. One of the times or places may need to move.' },
+  'cause before effect': { group: 'Knowledge and Time', kind: 'Effect Before Its Cause', why: 'Something happens before the event that causes it, in your story order.' },
+  'dependency': { group: 'Knowledge and Time', kind: 'Happens Before What It Needs', why: 'This depends on something that, in your story order, has not happened yet.' },
+  'Ghost timing': { group: 'Knowledge and Time', kind: 'A Ghost in the Wrong Time', why: 'A Ghost is the wound from before the story begins. One placed during the story may be a different kind of event.' },
+  'storyline continues': { group: 'People and Threads', kind: 'A Thread Dropped', why: 'This storyline stops well before the end and has no ending of its own. Readers who followed it will wonder where it went.' },
+  'storyline weave': { group: 'People and Threads', kind: 'A Thread on Its Own', why: 'This storyline never meets another one. A thread that never touches the main story can feel like a separate book.' },
+  'viewpoint balance': { group: 'People and Threads', kind: 'Missing From the Viewpoint', why: 'A viewpoint character the reader has been following goes quiet for a long stretch. That can feel like a dropped thread.' },
+  'withheld viewpoint': { group: 'People and Threads', kind: 'A Secret Seen Too Soon', why: 'You chose to keep the reader out of this character\'s head until a later beat, and this scene lets the reader in early.' },
+};
+
 export class Continuity {
   constructor(private store: Store, private brain: Brain, private ms: Manuscript, readonly structure: Structure, private ripple: Ripple) {}
 
@@ -292,6 +312,26 @@ export class Continuity {
       else if (n.status === 'deferred') later.push({ ...f, note: n });
     }
     return { open, later, answered: notes.filter((n) => n.status !== 'deferred'), total: all.length };
+  }
+
+  /**
+   * Plot Holes, for The Editor's Desk: the questions from every check that amount to a hole in the story,
+   * gathered into three groups, each with a plain name for its kind and a short reason it may be a hole.
+   * Questions she has answered (It's Intentional, I've Dealt With It) leave the list; Not Now sets one aside.
+   */
+  holes(projectId: string) {
+    const r = this.review(projectId);
+    const units = this.ripple.order(projectId, { plans: true });
+    const sceneOf = (id: string) => units.find((u) => u.planId === id || u.sceneId === id)?.sceneId ?? null;
+    const shape = (f: Finding) => {
+      const k = HOLE_KINDS[f.rule]; if (!k) return null;
+      const links = f.elements.filter((e) => e.id && e.title).map((e) => ({ ...e, sceneId: sceneOf(e.id) }));
+      return { key: f.key, group: k.group, kind: k.kind, question: f.message, why: k.why, links, sceneId: links.find((l) => l.sceneId)?.sceneId ?? null };
+    };
+    const open = r.open.map(shape).filter((x): x is NonNullable<typeof x> => !!x);
+    const later = r.later.map((f) => { const h = shape(f); return h ? { ...h, noteId: f.note.id as string } : null; }).filter((x): x is NonNullable<typeof x> => !!x);
+    const groups = HOLE_GROUPS.map((name) => ({ name, items: open.filter((h) => h.group === name) })).filter((g) => g.items.length);
+    return { groups, later, count: open.length };
   }
 
   /** Respond to a finding: intentional (with her reason), not now, or resolved. Quiets that exact question. */

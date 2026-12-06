@@ -72,6 +72,7 @@ The first names are large. These are the main rooms, where you will spend most o
 | --- | --- |
 | **Where Was I?** | Your novel's home page. Under its name in the list are the words "your novel's home page". It shows the next thing to write (with a **Write** button), then four numbered pages: **Today** (how your writing is going and notes you left for later), **Still Open** (questions you have not answered yet and what you decided most recently), **This Week** and **The Shelf** (your manuscript so far and a shelf for every writing push). Your novel opens here every time you come back to it. |
 | **The Writing Room** | Where you write the book. Your chapters and scenes are in the **Binder** on the left, the page you are writing is in the middle, and the plan for that scene sits on the right. Clicking this name always lands you on a page you can write on: the scene you had open; or, if none is open, the scene Where Was I? suggests next; or a new page for the next scene you planned but haven't written; or the scene you worked on most recently; or, in an empty book, a first empty scene. |
+| **The Editor's Desk** | Where you revise: it reads what you have written and asks where the story may not add up yet. It appears here, just under The Writing Room, once you open it in **Settings**, page **3 Writing**. See [The Editor's Desk](#the-editors-desk). |
 | **Story Brain** | Everything you know about your story, with each person, place, clue or question on its own page. This is where you keep track of what is decided and what is still open. |
 | **Narrative Zoom** | The shape of your plot, from the whole book down to one scene, like zooming a map. It also holds the checks that catch problems, such as a character who knows something before they could have learned it. |
 | **The Living Mosaic** | Your story taking shape: every decision you make, as a jewel-colored tile filling a mind, in the order you made it. |
@@ -162,6 +163,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [The Living Mosaic](#the-living-mosaic) | Your story taking shape, piece by piece. |
 | [Grow Your Story](#grow-your-story-step-by-step) | Grow a novel from one sentence to a whole book, step by step. |
 | [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks) | The checks that catch timeline, viewpoint and knowledge slips. |
+| [The Editor's Desk](#the-editors-desk) | Revising: Plot Holes, every place your story may not add up yet. |
 | [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding Things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |
 | [Bringing Things in and Sending Things Out](#bringing-things-in-and-sending-things-out) | Importing your files and exporting your book. |

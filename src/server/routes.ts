@@ -161,6 +161,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       foundWhen: z.enum(['scene', 'chapter', 'session', 'look']).optional(),
       notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
       writingNow: z.array(z.string().max(64)).max(40).nullable().optional(),
+      editorsDesk: z.object({ open: z.boolean(), plotHoles: z.boolean(), onHome: z.boolean() }).optional(),
     }).strict());
     return brain.updateSettings(params(req, P).id, b);
   });
@@ -599,6 +600,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/secret-log', async (req) => continuity.secretLog(params(req, P).id));
   app.get('/api/projects/:id/motifs', async (req) => continuity.motifs(params(req, P).id));
   app.get('/api/projects/:id/review', async (req) => continuity.review(params(req, P).id));
+  app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });
 

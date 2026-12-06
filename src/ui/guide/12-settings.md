@@ -27,7 +27,7 @@ Settings holds a lot, so it is laid out like a notebook with numbered pages, the
 | --- | --- |
 | **1 This Novel** | **Title**, **Your Name**, **Author Name on This Book**, **Target Length in Words**, **Words Per Page for Page Estimates**, **Your Next Writing Action**, and **Versions and File Names** |
 | **2 Goals and Focused Efforts** | **Guidance and Goals** (the guidance levels and your everyday goal), **A Writing Push**, and **Door Closed** |
-| **3 Writing** | **Scene Status Steps**, **New on Your Pages** and **Words for Decisions** |
+| **3 Writing** | **Scene Status Steps**, **New on Your Pages**, **Words for Decisions** and **The Editor's Desk** |
 | **4 The Sounding Board** | Your API key, sharing, and which Claude answers <!--ai-line--> |
 | **4 The Sounding Board** | What the Sounding Board does, and the switch that turns it on <!--noai-line--> |
 | **5 About You** | The questions about you as a writer <!--ai-line--> |
@@ -342,6 +342,10 @@ Under it are the three stages, each with its line: **I've Got It** (waiting on y
 
 There is nothing to fill in here. The stages are the same in every novel, so a tag means the same thing wherever you see it. You tag work from the **Tag** dropdown on a record, a beat or a scene's plan; see [I've Got It: Work You Will Handle Yourself](#ive-got-it-work-you-will-handle-yourself).
 -->
+## Settings: The Editor's Desk
+
+**The Editor's Desk** is at the end of page **3 Writing**. Its switch, **Open The Editor's Desk**, puts the Desk in Views beside The Writing Room; under it, **Plot Holes** turns on the Desk's first page and **Show Plot Holes on Where Was I?** adds a count to your novel's home page. It is closed on a new book, so a draft can simply be written. Everything about it is taught in [Opening The Editor's Desk](#opening-the-editors-desk).
+
 <!--ai-->
 ## Settings: The Sounding Board
 

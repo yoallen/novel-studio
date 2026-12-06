@@ -59,6 +59,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <p className="home-intro-text">{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
       </header>
       <BookMap ctx={ctx} />
+      <HolesLine ctx={ctx} />
       <section className="hero" aria-labelledby="next-h">
         <h2 id="next-h" className="muted small" style={{ fontFamily: 'var(--ui)', fontWeight: 400 }}>Next</h2>
         <p className="next">{w.nextAction.text}</p>
@@ -194,4 +195,13 @@ function BookLine({ ctx }: { ctx: Ctx }) {
       <p className="small muted bookline-hint">The stage is what you are doing with the book now. The draft is which full pass of the manuscript you are on.</p>
     </div>
   );
+}
+
+/** With The Editor's Desk open and the count turned on: how many plot hole questions wait, with a link. Quiet when none. */
+function HolesLine({ ctx }: { ctx: Ctx }) {
+  const d = ctx.settings.editorsDesk; const on = !!d?.open && d.plotHoles !== false && d.onHome !== false;
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => { if (on) api.get(`/api/projects/${ctx.projectId}/holes`).then((h: { count: number }) => setN(h.count)).catch(() => setN(null)); }, [ctx.projectId, on]);
+  if (!on || !n) return null;
+  return <p className="holes-line small"><strong>Plot Holes:</strong> {n === 1 ? 'one question waits' : `${n.toLocaleString()} questions wait`} at The Editor's Desk. <button className="btn link small" onClick={() => ctx.go('desk')}>Open The Editor's Desk</button></p>;
 }

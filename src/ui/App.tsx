@@ -1,5 +1,6 @@
 import { GrowView } from './GrowView';
 import { CheckIn } from './CheckIn';
+import { EditorsDesk } from './EditorsDesk';
 import { LivingMosaic } from './LivingMosaic';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
@@ -25,9 +26,9 @@ import { Help } from './Help';
 import { SprintChooser, SprintClock, SprintEnd, SprintState, enterFull, leaveFull } from './Sprint';
 import { flushEditor, currentEditor } from './flush';
 
-export type View = 'home' | 'write' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help';
+export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help';
 const VIEW_NAMES: Record<View, string> = {
-  home: 'Where Was I?', write: 'The Writing Room', brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help',
+  home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help',
 };
 
 export interface Ctx {
@@ -218,7 +219,9 @@ export function App() {
     showBeat: (id: string) => { setZoomReq({ node: { level: 'beat', id }, nonce: Date.now() }); go('zoom'); } };
   const saveText = save.state === 'saving' ? 'Saving…' : save.state === 'saved' ? 'Saved' : save.state === 'unsaved' ? 'Not saved yet' : save.state === 'error' ? (save.message ?? 'Not saved') : '';
 
-  const PRIMARY: View[] = HAS_CONVERSATIONS ? ['home', 'write', 'brain', 'zoom', 'mosaic', 'conversations'] : ['home', 'write', 'brain', 'zoom', 'mosaic'];
+  // The Editor's Desk sits beside The Writing Room once she opens it in Settings; until then it is not on the menu.
+  const desk: View[] = settings.editorsDesk?.open ? ['desk'] : [];
+  const PRIMARY: View[] = ['home', 'write', ...desk, 'brain', 'zoom', 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
   const SECONDARY: View[] = ['grow', 'search', 'history', 'files', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write' };
@@ -244,6 +247,7 @@ export function App() {
         <main className="main">
           {view === 'home' && <Home ctx={ctx} />}
           {view === 'write' && <Desk ctx={ctx} sceneId={sceneId} />}
+          {view === 'desk' && <EditorsDesk ctx={ctx} />}
           {view === 'brain' && <StoryBrain ctx={ctx} />}
           {view === 'zoom' && <NarrativeZoom ctx={ctx} request={zoomReq} />}
           {view === 'mosaic' && <LivingMosaic ctx={ctx} />}

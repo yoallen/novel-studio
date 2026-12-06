@@ -203,7 +203,15 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Built-in music cannot play a genre; for genres, her own playlists and folders.
 - Built 2026-12-05 with A Little of Everything shown; the five new feels are written and recorded for her (scratchpad listen2) but stay off the Sounds Like list until she has listened and approves.
 
-## Plot Holes mockups (shown 2026-12-03; three questions open)
+## The Editor's Desk and Plot Holes (approved by Yolanda 2026-12-05; BUILT 2026-12-05)
+
+- Her name for the revising side: **The Editor's Desk** (a place, beside The Writing Room). "Second Draft" was limiting: a writer may revise in any draft.
+- Settings page 3: **Open The Editor's Desk** (off on a new book), with **Plot Holes** and **Show Plot Holes on Where Was I?** under it.
+- The Desk is its own view, under The Writing Room in Views, shown only when open. Plot Holes is its first page; the self-editing pass will join it.
+- Under her laws: a calm list; only the question she opens lifts onto a sheet with its reason and the four actions (Show Me on the Page, It's Intentional, Not Now, I've Dealt With It). Not Now sets a question aside under the list with Bring It Back.
+- Groups: Promises Not Kept, Knowledge and Time, People and Threads, from the Continuity Checks. Still to come: From the Sounding Board (motive, cause and effect), and an unanswered-question check (a question asked and never answered).
+
+## Plot Holes mockups (shown 2026-12-03; answered 2026-12-05)
 
 - Mockups holes-1 to holes-3 shown: Second Draft Tools switch on Settings page 3; a Plot Holes page after Story Review in the Continuity Checks; groups Promises Not Kept, Knowledge and Time, People and Threads, From the Sounding Board.
 - Open for her: the switch's name (Second Draft Tools, Revision Tools, The Second Look); buttons on every item or only on the one clicked; inside the Continuity Checks or its own view.
@@ -325,4 +333,4 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 - Scene Ideas with Becoming a Scene, Brainstorming, Undecided, Set Aside; every scene card grows from an idea.
 - Narrative Zoom: Kishotenketsu, Romancing the Beat, Freytag's Pyramid, Set Your Own; both meanings of beat taught.
 - Grow Your Story: the Snowflake Method's ten steps, each landing where it belongs (the name used: Grow Your Story).
-- Still to build (round 2): Book Design, Plot Holes (three questions open), Read Aloud, the Pitch Kit, the Beta Reader Inbox, Series Memory, archetypes and the Enneagram, the question sets, the self-editing pass, the Sounding Board part of New on Your Pages, the Sounding Board's version of the check-in and the stake teaching, color presets, Choices Ahead.
+- Still to build (round 2): Book Design, Read Aloud, the Pitch Kit, the Beta Reader Inbox, Series Memory, archetypes and the Enneagram, the question sets, the self-editing pass, the Sounding Board part of New on Your Pages, the Sounding Board's version of the check-in and the stake teaching, color presets, Choices Ahead.
