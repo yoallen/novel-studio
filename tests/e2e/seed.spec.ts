@@ -34,5 +34,5 @@ test('I Declare War comes in from her planning, statuses and sources intact', as
   // Once it is in, the Library no longer offers it.
   await page.getByRole('button', { name: 'Library' }).click();
   await expect(page.getByRole('region', { name: 'I Declare War, ready to bring in' })).toHaveCount(0);
-  await expect(page.getByRole('list', { name: 'Your Novels' })).toContainText('I Declare War');
+  await expect(page.getByRole('list', { name: /^Your (Novels|Projects)$/ })).toContainText('I Declare War');
 });

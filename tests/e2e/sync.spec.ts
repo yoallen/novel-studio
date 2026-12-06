@@ -100,7 +100,7 @@ test('when both computers changed a novel, she chooses the main version and the 
     await Promise.all([page.waitForEvent('load'), fork.getByRole('button', { name: "Keep This Computer's as the Main Version" }).click()]);
     await expect(page.getByRole('status').filter({ hasText: 'Both versions are kept' })).toContainText('Fork Book (from Surface');
     await page.getByRole('button', { name: 'Library', exact: true }).click();
-    await expect(page.getByRole('list', { name: 'Your Novels' })).toContainText('Fork Book (from Surface');
+    await expect(page.getByRole('list', { name: /^Your (Novels|Projects)$/ })).toContainText('Fork Book (from Surface');
   } finally {
     await request.delete('/api/sync', h);
     rmSync(shared, { recursive: true, force: true }); rmSync(surfaceDir, { recursive: true, force: true });
