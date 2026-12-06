@@ -5,6 +5,7 @@ import { Pad } from '../core/pad.js';
 import { Mood } from '../core/mood.js';
 import { Companions } from '../core/companions.js';
 import { lookUp, tipOfTongue, wiktionary } from '../core/words.js';
+import { Research } from '../core/research.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
@@ -504,6 +505,17 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
+  // ----- the Research Room -----
+  const research = new Research(store, brain);
+  app.get('/api/research/prefs', async () => research.prefs());
+  app.put('/api/research/prefs', async (req) => research.setPrefs(body(req, z.object({ engine: z.string().max(40).nullable().optional(), ownEngine: z.string().max(300).optional(), allowed: z.array(z.string().max(200)).max(500).optional() }))));
+  app.get('/api/research/search-url', async (req) => ({ url: research.searchUrl(z.object({ q: z.string().min(1).max(500) }).parse(req.query ?? {}).q) }));
+  app.get('/api/projects/:id/trusted-sources', async (req) => research.sources(params(req, P).id));
+  app.post('/api/projects/:id/trusted-sources', async (req) => research.addSource(body(req, z.object({ name: z.string().max(120), url: z.string().max(600), why: z.string().max(600).optional() })), params(req, P).id));
+  app.patch('/api/trusted-sources/:sid', async (req) => { research.updateSource(z.object({ sid: z.string().max(60) }).parse(req.params).sid, body(req, z.object({ name: z.string().max(120).optional(), why: z.string().max(600).optional() }))); return { ok: true }; });
+  app.delete('/api/trusted-sources/:sid', async (req) => { research.removeSource(z.object({ sid: z.string().max(60) }).parse(req.params).sid); return { ok: true }; });
+  app.put('/api/projects/:id/trusted-sources/:sid/pin', async (req) => { const q = z.object({ id, sid: z.string().max(60) }).parse(req.params); return research.pin(q.id, q.sid, body(req, z.object({ on: z.boolean() })).on); });
+  app.post('/api/projects/:id/clips', async (req) => research.clip(params(req, P).id, body(req, z.object({ text: z.string().max(20_000), title: z.string().max(300), url: z.string().max(2000), note: z.string().max(2000).optional(), tieTo: id.nullable().optional() }))));
   // ----- the Dictionary and Thesaurus, and the writer's own word tools -----
   const WT = z.object({ first: z.enum(['wordnet', 'wiktionary']), online: z.boolean(), sites: z.array(z.object({ name: z.string().min(1).max(60), url: z.string().max(300).regex(/^https?:\/\/\S*\{word\}\S*$/) })).max(12) });
   const wordTools = () => { const r = store.db.prepare("SELECT value_json FROM settings WHERE key='word_tools'").get() as { value_json: string } | undefined; const d = { first: 'wordnet', online: false, sites: [] }; try { return r ? { ...d, ...JSON.parse(r.value_json) } : d; } catch { return d; } };

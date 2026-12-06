@@ -143,6 +143,31 @@ These are your tools, for every book on this computer.
 
 **Example.** You wrote *the light swept the water* and want something stronger than *swept*. You right-click it, choose **Look Up "swept"**. It finds *sweep*, the base of *swept*, and under **Other Words** offers *brush* and *sail*. You write *the light brushed the water*.
 
+### The Research Room
+
+**What it is.** **The Research Room** is a full-width room with its own walled-off web browser, for looking things up without leaving the program. Open it with **Research**, in the row of tools above the page, or **The Research Room** in Views. **Back to** (the room you came from) at the top left returns you exactly where you were; from the Writing Room, to your page.
+
+**Nothing is kept.** The line under the title says it every time: nothing you sign into here is kept. When you leave the Research Room, every sign-in and every page you visited is forgotten, and none of it ever touches your books. The browser cannot see your books, your files or the rest of the program, and it cannot download files. That is a feature: a library database or a newspaper archive can ask you to sign in, and you never have to wonder where that sign-in went.
+
+**How to use it.**
+
+1. The first time, choose **Your Search Engine** from the list: DuckDuckGo, Google, Bing, Brave Search, Startpage or Ecosia. Each one says plainly whether it puts AI answers at the top of its results, so you can decide. **Change My Search Engine**, at the foot of the room, chooses again.
+2. Type a search, or a page's address, in the box at the top and click **Go**. **Back**, **Forward** and **Reload** work as in any browser.
+3. **This Page**, on the right, shows the page you are on. Ads and trackers are blocked, and it says how many on this page. If a site will not work without them, click **Allow This Site**; **Block Ads on This Site Again** undoes it. **Open in My Browser** opens the page in your own web browser for deeper digging.
+4. To keep something, select the words on the page and click **Clip the Words I Selected**. The clip shows the words and where they came from. Under **Where Should It Go?**, choose a record to tie it to, such as a character or a place, or leave it on **Research, in the Story Brain**. Add **Why I Kept It** if you like, then **Keep the Clip**.
+
+Every clip keeps its attribution: the page's title, its address, the date you clipped it and, if the site is one of your Trusted Sources, its name. A clip is a Research record in the Story Brain, so you can always answer "where did I read that?"
+
+**Trusted Sources.** One list for all your books, on the right of the room. **Add This Site to Trusted Sources** keeps the site you are on, with a line on **Why You Trust It** if you like. Each book pins the sources it uses (**Pin to This Book**), and those come first, under **This Book's Sources**; the rest wait under **All My Sources**. Click a source's name to go straight there. A series or a pair of companion books shares one list, so you judge a source once.
+
+**In Focus**, the Research Room is out of reach, with everything else that reaches the web.
+
+**Why it matters.** Research is where a writing day leaks away: one fact becomes an hour in a browser. The room keeps you in your study, keeps out the ads, and keeps what you found with the book, with its source.
+
+**The common mistake** is researching instead of writing. Leave a note for later on the page, such as [[how did keepers log a mayday?]], and research at the end of the session.
+
+**Example.** You need to know how keepers logged a passing boat in 2012. You click **Research**, search with your engine, and land on a Coast Guard history page. You add it to Trusted Sources ("primary records of keepers"), select the paragraph on logbooks, tie the clip to *The logbook* scene card, and click **Back to The Writing Room**.
+
 ### Writing Room: Spelling
 
 **What it is.** A word the spelling check does not know has a wavy red line under it. Right-click the word, and the menu on the page starts with it: *"Birdie" is not in the spelling list.*, then up to six suggestions in bold (click one to put it in place of the word), then:

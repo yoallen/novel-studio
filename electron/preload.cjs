@@ -9,6 +9,17 @@ contextBridge.exposeInMainWorld('storyCanon', {
   // How Did Today Feel?: the window may ask before it closes, then says when it is ready.
   onCloseAsked: (fn) => { ipcRenderer.removeAllListeners('close-asked'); ipcRenderer.on('close-asked', () => { try { fn(); } catch { ipcRenderer.send('close-now'); } }); ipcRenderer.send('close-listening'); },
   closeNow: () => ipcRenderer.send('close-now'),
+  // The Research Room: a walled-off browser the window places and steers. It never sees the books.
+  research: {
+    open: (url, allowed) => ipcRenderer.invoke('research-open', String(url), Array.isArray(allowed) ? allowed.map(String) : []),
+    bounds: (r) => ipcRenderer.invoke('research-bounds', r ? { x: +r.x, y: +r.y, width: +r.width, height: +r.height } : null),
+    go: (how) => ipcRenderer.invoke('research-go', String(how)),
+    allow: (list) => ipcRenderer.invoke('research-allow', Array.isArray(list) ? list.map(String) : []),
+    selection: () => ipcRenderer.invoke('research-selection'),
+    external: (url) => ipcRenderer.invoke('research-external', String(url)),
+    close: () => ipcRenderer.invoke('research-close'),
+    onState: (fn) => { ipcRenderer.removeAllListeners('research-state'); ipcRenderer.on('research-state', (_e, s) => { try { fn(s); } catch { /* fine */ } }); },
+  },
   // Spelling: the computer's own spelling check, asked about one word at a time. Nothing leaves the computer.
   spell: {
     isMisspelled: (word) => { try { return webFrame.isWordMisspelled(String(word).slice(0, 80)); } catch { return false; } },

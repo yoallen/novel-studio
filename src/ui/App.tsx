@@ -1,3 +1,4 @@
+import { ResearchRoom } from './ResearchRoom';
 import { HowToView, ShowMe } from './HowTo';
 import { teachBook } from './spelling';
 import { GrowView } from './GrowView';
@@ -31,9 +32,9 @@ import { Help } from './Help';
 import { SprintChooser, SprintClock, SprintEnd, SprintState, enterFull, leaveFull } from './Sprint';
 import { flushEditor, currentEditor } from './flush';
 
-export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'design' | 'pitch' | 'authorship' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help' | 'howto';
+export type View = 'home' | 'write' | 'desk' | 'brain' | 'zoom' | 'grow' | 'mosaic' | 'conversations' | 'search' | 'trail' | 'history' | 'trash' | 'files' | 'design' | 'pitch' | 'authorship' | 'settings' | 'setup' | 'drafts' | 'methods' | 'help' | 'howto' | 'research';
 const VIEW_NAMES: Record<View, string> = {
-  home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', design: 'Book Design', pitch: 'The Pitch Kit', authorship: 'The Authorship Record', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help', howto: 'How To',
+  home: 'Where Was I?', write: 'The Writing Room', desk: "The Editor's Desk", brain: 'Story Brain', zoom: 'Narrative Zoom', grow: 'Grow Your Story', mosaic: 'The Living Mosaic', conversations: 'Conversations', search: 'Search', trail: 'Writing Trail', history: 'Story Trail', trash: 'Deleted Things', files: 'Import and Export', design: 'Book Design', pitch: 'The Pitch Kit', authorship: 'The Authorship Record', settings: 'Settings', setup: 'Novel Setup', drafts: 'Drafts', methods: 'My Methods', help: 'Help', howto: 'How To', research: 'The Research Room',
 };
 
 export interface Ctx {
@@ -229,7 +230,7 @@ export function App() {
   // The Editor's Desk sits beside The Writing Room once she opens it in Settings; until then it is not on the menu.
   const desk: View[] = settings.editorsDesk?.open ? ['desk'] : [];
   const PRIMARY: View[] = ['home', 'write', ...desk, 'brain', 'zoom', 'mosaic', ...(HAS_CONVERSATIONS ? ['conversations' as View] : [])];
-  const SECONDARY: View[] = ['grow', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
+  const SECONDARY: View[] = ['grow', 'research', 'search', 'history', 'files', 'design', 'pitch', 'settings', 'help'];
   // Pages reached from another one light up the tab they belong to.
   const PARENT: Partial<Record<View, View>> = { howto: 'help', setup: 'settings', methods: 'settings', trash: 'history', drafts: 'write', trail: 'write', authorship: 'files' };
   const tab = (v: View) => <button key={v} aria-current={view === v || PARENT[view] === v ? 'page' : undefined} onClick={() => (v === 'write' ? void goWrite() : go(v))}>{VIEW_NAMES[v]}{v === 'home' && <span className="home-tag" aria-hidden="true">your novel's home page</span>}</button>;
@@ -274,6 +275,7 @@ export function App() {
           {view === 'methods' && <MethodsView ctx={ctx} />}
           {view === 'help' && <Help key={helpNonce} anchor={helpAt} />}
           {view === 'howto' && <HowToView ctx={ctx} />}
+          {view === 'research' && <ResearchRoom ctx={ctx} />}
           {view !== 'howto' && <ShowMe key={view} />}
         </main>
       </div>

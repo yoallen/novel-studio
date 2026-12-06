@@ -449,6 +449,15 @@ const MOTIF: FieldDef[] = [f('Motif', 'meaning', 'What It Means', { multi: true,
 
 const GENERIC: FieldDef[] = [f('Notes', 'description', 'Description')];
 
+// A clip from the Research Room keeps its attribution: what the page was, where, and when.
+const RESEARCH: FieldDef[] = [
+  f('The Source', 'source_title', 'Page Title'),
+  f('The Source', 'source_url', 'Address', { prompt: 'Where the words came from, so you can find it again and cite it.' }),
+  f('The Source', 'clipped_on', 'Clipped On'),
+  f('The Source', 'trusted_source', 'From a Trusted Source', { prompt: 'The name of the source in your Trusted Sources, if it came from one.' }),
+  f('The Source', 'why_it_matters', 'Why I Kept It'),
+];
+
 export const TEMPLATES: Record<string, FieldDef[]> = {
   character: CHARACTER,
   arc: ARC,
@@ -480,6 +489,7 @@ export const TEMPLATES: Record<string, FieldDef[]> = {
   source: SOURCE,
   document: DOCUMENT,
   era: ERA,
+  research: RESEARCH,
 };
 
 export const KIND_LABELS: Record<string, { label: string; plural: string }> = {

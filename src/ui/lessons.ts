@@ -16,6 +16,8 @@ export const LESSONS: Lesson[] = [
     steps: ['Put your cursor where the new page should start.', 'Press Ctrl+Enter, or right-click and choose Start a New Page Here.', 'To take it out, click Remove beside the line.'] },
   { key: 'look-up', room: 'write', job: 'Look Up a Word', why: 'A meaning, or a better word, without leaving the page.', showMe: 'Dictionary and Thesaurus',
     steps: ['Right-click the word on the page and choose Look Up, or select it and press Shift+F7.', 'Or click Dictionary and Thesaurus above the page and type the word.', 'Reaching for a word you cannot name? Choose Tip of My Tongue and describe it.'] },
+  { key: 'research', room: 'write', job: 'Look Something Up on the Web', why: 'A walled-off browser that forgets every sign-in, and clips that keep their source.', showMe: 'Research',
+    steps: ['Click Research above the page, or The Research Room in Views.', 'Type a search or an address and click Go. The first time, choose your search engine.', 'Select words on a page and click Clip the Words I Selected; choose where the clip goes, or let it go to Research in the Story Brain.', 'Back to The Writing Room returns you to your page.'] },
   { key: 'hear-it', room: 'write', job: 'Hear My Scene Read Aloud', why: 'Your ear catches what your eye skims.', showMe: 'Read It Back',
     steps: ['Click Read It Back above the page.', 'Click Read the Scene, or From the Cursor.', 'To read it as a book instead, click As a Book.'] },
   { key: 'bring-back', room: 'write', job: 'Bring Back Something I Deleted', why: 'Nothing you delete is gone.',

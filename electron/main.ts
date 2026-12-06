@@ -10,6 +10,7 @@ import { basename, join } from 'node:path';
 import { buildApp } from '../src/server/app.js';
 import { BRAND } from '../src/brand.js';
 import { EDITION_ID } from '../src/edition.js';
+import { researchRoom } from './research.js';
 
 app.setName(BRAND.name);
 // Each edition keeps its library in its own folder: %APPDATA%\Story Canon or %APPDATA%\Mosaic & Ink.
@@ -119,6 +120,8 @@ async function start() {
     webPreferences: { preload: join(here, 'dist-electron', 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },
   });
   const origin = `http://127.0.0.1:${port}`;
+  // The Research Room: a walled-off browser inside the window, forgotten when the room closes.
+  researchRoom(() => win, () => origin);
   // Only her own pages load in this window. Links to the web open in her browser.
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(origin)) { e.preventDefault(); if (/^https?:/.test(url)) void shell.openExternal(url); } });

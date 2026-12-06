@@ -1,3 +1,4 @@
+import { goResearch } from './ResearchRoom';
 import { CommonThings } from './HowTo';
 import { ScratchPad } from './ScratchPad';
 import { WordsPanel } from './WordsPanel';
@@ -326,6 +327,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
+          {!quiet && <button className="btn link small" title="Look something up on the web, in a walled-off browser" onClick={() => goResearch(ctx, 'write')}>Research</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'words'} title="Look up a word, or find one on the tip of your tongue (Shift+F7)" onClick={() => toggleSide('words')}>Dictionary and Thesaurus</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'pad'} title="A page to think on, outside your manuscript" onClick={() => toggleSide('pad')}>Scratch Pad</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm Stuck</button>}
