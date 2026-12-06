@@ -1,4 +1,4 @@
-import { sceneTurn, chargeOf } from '../core/turn';
+import { sceneTurnDeep, chargeOf, DEPTHS, turnSignature } from '../core/turn';
 import { tagWord } from '../core/labels';
 import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
@@ -56,6 +56,9 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
   useEffect(() => { void load(); api.get(`/api/projects/${ctx.projectId}/elements`).then(setAll).catch(() => {}); }, [load, ctx.projectId]);
 
   const el = page?.element;
+  const elAttrs: Record<string, unknown> = (() => { try { return JSON.parse(String(el?.attrs_json ?? '{}')); } catch { return {}; } })();
+  const patchAttrs = async (patch: Record<string, unknown>) => { try { await api.patch(`/api/elements/${elementId}`, { attrs: patch }); await load(); } catch (e) { setError((e as Error).message); } };
+  const changeEnding = () => { setOpen((o) => ({ ...o, value_end: true })); setTimeout(() => document.getElementById('field-value_end')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
   const groups = useMemo(() => {
     const g: Record<string, any[]> = {};
     for (const f of page?.fields ?? []) (g[f.def.group] ??= []).push(f);
@@ -112,7 +115,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
             showHistory={!!showHistory[f.def.field]} toggleHistory={() => setShowHistory({ ...showHistory, [f.def.field]: !showHistory[f.def.field] })}
             add={add} act={act} onOrigin={(sid: string) => void api.get(`/api/origin?statement=${sid}`).then((o) => setOrigin({ ...o, factDate: madeAtOf(sid) }))} />
         ))}
-        {el.kind === 'scene_plan' && fields.some((f: any) => f.def.field === 'value_end') && <TurnTeach ctx={ctx} cardId={el.id} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return typeof x?.value === 'string' ? x.value : ''; }} />}
+        {el.kind === 'scene_plan' && fields.some((f: any) => f.def.field === 'value_end') && <TurnTeach ctx={ctx} cardId={el.id} attrs={elAttrs} onAttrs={patchAttrs} onChangeEnding={changeEnding} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return typeof x?.value === 'string' ? x.value : ''; }} />}
       </section>
     );
   };
@@ -224,7 +227,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
           <input className="record-title grow" aria-label="Name" defaultValue={el.title} onBlur={(e) => { if (e.target.value.trim() && e.target.value !== el.title) void act(api.patch(`/api/elements/${el.id}`, { title: e.target.value })); }} />
         </div>
       )}
-      {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
+      {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} attrs={elAttrs} onAttrs={patchAttrs} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
       {el.kind === 'hidden_move' && (
         <label className="row small record-between">Whose move is this?
           <select value={el.parent_id ?? ''} onChange={(e) => void act(api.patch(`/api/elements/${el.id}`, { parentId: e.target.value || null }))} style={{ width: 'auto' }}>
@@ -362,7 +365,7 @@ function FieldBlock({ ctx, elId, kind, f, open, setOpen, showHistory, toggleHist
     </div>
   );
   return (
-    <div className="field-block" style={{ marginBottom: '1rem' }}>
+    <div className="field-block" id={`field-${d.field}`} style={{ marginBottom: '1rem' }}>
       <div className="row"><strong className="grow">{d.label}{d.private ? <span className="faint small"> (private, never exported)</span> : ''}{d.custom ? <span className="faint small"> ({d.own ? 'your field, here only' : 'your field'})</span> : ''}</strong>
         {d.custom && !d.own && d.id && <button className="btn link small faint" title="Takes this field off every record of this kind. Anything written in it stays in Story Trail and search." onClick={() => { if (window.confirm(`Remove your field "${d.label}" from every record of this kind?\n\nAnything already written in it stays in Story Trail and search.`)) void act(api.del(`/api/fields/${d.id}`)); }}>Remove Field</button>}
         <button className="btn link small" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Add'}</button></div>
@@ -755,25 +758,50 @@ function OriginDialog({ ctx, origin, onClose }: { ctx: Ctx; origin: any; onClose
 }
 
 /** A teaching moment, offered on the scene card and never while she drafts: when the Opening Value and the
- *  Ending Value stand the same, the stake has not moved yet. A question, not a verdict. */
-function TurnTeach({ ctx, cardId, value }: { ctx: Ctx; cardId: string; value: (field: string) => string }) {
+ *  Ending Value keep the same sign, it reads the depth she chose for each (McKee's value ladder) and says
+ *  whether the scene went deeper, climbed, or held still. A question, never a verdict, and the choice is hers:
+ *  change the Ending Value, or keep the turn as it is (folded to one line until a value or depth changes). */
+function TurnTeach({ ctx, cardId, value, attrs, onAttrs, onChangeEnding }: { ctx: Ctx; cardId: string; value: (field: string) => string; attrs: Record<string, unknown>; onAttrs: (p: Record<string, unknown>) => Promise<void>; onChangeEnding: () => void }) {
   const start = value('value_start'), end = value('value_end'), stake = value('stake');
   const [asked, setAsked] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [kept, setKept] = useState<Set<string>>(new Set());
   const [error, setError] = useState('');
-  if (sceneTurn(start, end) !== 'same') return null;
+  const turn = sceneTurnDeep(start, end, attrs.depth_start, attrs.depth_end);
+  if (!turn || turn === 'turns') return null;
+  const sig = turnSignature(start, end, attrs.depth_start, attrs.depth_end);
+  const folded = attrs.turn_kept === sig;
   async function ask() {
     setBusy(true); setError('');
     try { setAsked((await api.post(`/api/elements/${cardId}/what-if`, {})).questions); } catch (e) { setError((e as Error).message); }
     setBusy(false);
   }
   async function keep(q: string) { try { await api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'question', title: q }); setKept((k) => new Set(k).add(q)); } catch (e) { setError((e as Error).message); } }
+  const stakeWords = stake ? stake.replace(/[.!?]+$/, '').replace(/^(The|A|An|Her|His|Their|Its|My|Our|Your|Whether|What|Who|How)\b/, (w) => w.toLowerCase()) : 'the stake';
+  const ds = String(attrs.depth_start ?? ''), de = String(attrs.depth_end ?? '');
+  const pen = turn === 'deeper' ? `${ds} to ${de}. Same side, and further down.`
+    : turn === 'climbing' ? `${ds} to ${de}. Still a minus, but climbing.`
+    : turn === 'unset' ? 'Both values are minus. How deep does each one stand?'
+    : `What if ${stakeWords} stood somewhere new by the end?`;
+  const explain = turn === 'deeper' ? <>Both values are minus, so the sign did not change, but the depth did: this scene goes from <strong>{ds}</strong> to <strong>{de}</strong>. That is a turn. If the story needs it to go further here, the deeper corners are still open.</>
+    : turn === 'climbing' ? <>Both values are minus, but this scene climbs from <strong>{ds}</strong> back toward <strong>{de}</strong>. That is a turn too: things are still bad, and less bad than they were.</>
+    : turn === 'unset' ? <>Choose a depth under each value at the top of the card, and it can tell whether this scene went deeper or held still. Or leave them empty: the + and - work as they always have.</>
+    : <>This scene opens at <strong>{start}</strong> and ends at <strong>{end}</strong>{ds && de ? <>, and both stand at <strong>{ds}</strong></> : null}. Robert McKee teaches that a scene turns when the value at stake changes: its charge, or how deep it goes. A scene that ends where it began can still be doing real work, such as a breath before a storm. If you want it to turn, ask what your viewpoint character loses or gains here.</>;
+  const keepLabel = turn === 'deeper' || turn === 'climbing' ? 'Keep This Turn' : turn === 'unset' ? 'Not Now' : 'It Holds Still on Purpose';
+  if (folded) return (
+    <p className="small muted turn-kept">{turn === 'deeper' || turn === 'climbing' ? 'You kept this turn as it is.' : 'You chose to let this scene hold still.'} <button className="btn link small" onClick={() => void onAttrs({ turn_kept: null })}>Show the Note Again</button></p>
+  );
   return (
     <aside className="turn-teach" aria-label="A Thought About This Scene's Turn">
-      <p className="turn-teach-q">What if {stake ? <>{stake.replace(/[.!?]+$/, '').replace(/^./, (c) => c.toLowerCase())}</> : 'the stake'} stood somewhere new by the end?</p>
-      <p className="small">This scene opens at <strong>{start}</strong> and ends at <strong>{end}</strong>. Robert McKee teaches that a scene turns when the value at stake changes charge: a + that ends -, or a - that ends +. A scene that ends where it began can still be doing real work, such as a breath before a storm. If you want it to turn, ask what your viewpoint character loses or gains here.</p>
-      {HAS_AI && !asked && <button className="btn small" disabled={busy} onClick={() => void ask()}>{busy ? 'Asking…' : 'Ask the Sounding Board What If'}</button>}
+      <p className="turn-teach-q">{pen}</p>
+      <p className="small">{explain}</p>
+      <div className="row turn-teach-do">
+        {turn === 'unset'
+          ? <button className="btn write small" onClick={() => { const el = document.getElementById('depth-start'); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); (el as HTMLSelectElement | null)?.focus(); }}>Choose the Depths</button>
+          : <button className="btn write small" onClick={onChangeEnding}>Change the Ending Value</button>}
+        <button className="btn small" onClick={() => void onAttrs({ turn_kept: sig })}>{keepLabel}</button>
+      </div>
+      {HAS_AI && turn !== 'deeper' && turn !== 'climbing' && !asked && <button className="btn link small" disabled={busy} onClick={() => void ask()}>{busy ? 'Asking…' : 'Ask the Sounding Board What If'}</button>}
       {asked && (asked.length === 0 ? <p className="small muted">The Sounding Board has no questions for this card yet. Fill in what the scene must do and its conflict, and ask again.</p> : (
         <ul className="list turn-whatifs" aria-label="What If, From the Sounding Board">
           {asked.map((q) => <li key={q}>{q} {kept.has(q) ? <span className="faint small">Kept.</span> : <button className="btn link small" onClick={() => void keep(q)}>Keep This Question</button>}</li>)}
@@ -819,7 +847,7 @@ function BeatChoice({ ctx, cardId, beat, onChange }: { ctx: Ctx; cardId: string;
   );
 }
 
-function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; onOpen: (id: string) => void; value: (field: string) => { text: string; decided: boolean } }) {
+function CardFace({ ctx, cardId, onOpen, value, attrs, onAttrs }: { ctx: Ctx; cardId: string; onOpen: (id: string) => void; value: (field: string) => { text: string; decided: boolean }; attrs: Record<string, unknown>; onAttrs: (p: Record<string, unknown>) => Promise<void> }) {
   const [place, setPlace] = useState<any>(null);
   const loadPlace = () => api.get(`/api/elements/${cardId}/card-place`).then(setPlace).catch(() => setPlace(null));
   useEffect(() => { void loadPlace(); }, [cardId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -828,6 +856,15 @@ function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; on
   const start = value('value_start').text, end = value('value_end').text, stake = value('stake').text;
   const charge = (t: string) => { const c = chargeOf(t); return c ? <span className={c === '+' ? 'plus' : 'minus'} aria-label={c === '+' ? 'plus' : 'minus'}>{c === '+' ? '+' : '\u2212'}</span> : null; };
   const words = (t: string) => t.replace(/\s*[,;:]?\s*\(?\s*([+\-\u2212\u2013]|plus|minus|positive|negative)\s*\)?\s*$/i, '');
+  // How deep each value stands, on McKee's ladder. Never required; it lets the card tell a deeper scene from a still one.
+  const depthPick = (which: 'start' | 'end') => (
+    <label className="face-depth">How Deep
+      <select id={`depth-${which}`} value={String(attrs[`depth_${which}`] ?? '')} onChange={(e) => void onAttrs({ [`depth_${which}`]: e.target.value || null })}>
+        <option value="">Not chosen</option>
+        {DEPTHS.map((d) => <option key={d} value={d}>{d}</option>)}
+      </select>
+    </label>
+  );
   return (
     <section className="card-face" aria-label="The Scene at a Glance">
       <p className="face-ladder">
@@ -845,9 +882,9 @@ function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; on
       </dl>
       <div className="face-stake"><span className="sh">What's at Stake in This Scene</span><span className={stake ? 'sv' : 'sv empty'}>{stake || 'Not written yet'}</span></div>
       <div className="face-turn">
-        <div><span className="tl">Opening Value</span><span className="tv">{start ? <>{words(start)} {charge(start)}</> : <span className="empty">Not written yet</span>}</span></div>
+        <div><span className="tl">Opening Value</span><span className="tv">{start ? <>{words(start)} {charge(start)}</> : <span className="empty">Not written yet</span>}</span>{start && depthPick('start')}</div>
         <span className="arrow" aria-hidden="true" />
-        <div><span className="tl">Ending Value</span><span className="tv">{end ? <>{words(end)} {charge(end)}</> : <span className="empty">Not written yet</span>}</span></div>
+        <div><span className="tl">Ending Value</span><span className="tv">{end ? <>{words(end)} {charge(end)}</> : <span className="empty">Not written yet</span>}</span>{end && depthPick('end')}</div>
       </div>
     </section>
   );

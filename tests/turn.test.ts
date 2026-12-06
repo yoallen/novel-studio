@@ -16,3 +16,19 @@ describe('Does the scene turn?', () => {
     expect(sceneTurn('Safety +', '')).toBeNull();
   });
 });
+
+import { sceneTurnDeep, turnSignature } from '../src/core/turn.js';
+describe('a turn can go deeper, not only across', () => {
+  it('reads depth when the sign holds', () => {
+    expect(sceneTurnDeep('Trust in Cyrus +', 'Trust in Cyrus -')).toBe('turns');
+    expect(sceneTurnDeep('Trust in Cyrus -', 'Trust in Cyrus -', 'The Contrary', 'The Contradictory')).toBe('deeper');
+    expect(sceneTurnDeep('Trust in Cyrus -', 'Trust in Cyrus -', 'The Negation of the Negation', 'The Contrary')).toBe('climbing');
+    expect(sceneTurnDeep('Trust in Cyrus -', 'Trust in Cyrus -', 'The Contrary', 'The Contrary')).toBe('same');
+    expect(sceneTurnDeep('Trust in Cyrus -', 'Trust in Cyrus -')).toBe('unset');
+    expect(sceneTurnDeep('Safety +', 'Hope +')).toBe('same');
+    expect(sceneTurnDeep('Trust -', 'Trust -', 'nonsense', 'The Contrary')).toBe('unset');
+  });
+  it('ties a kept turn to its values and depths, so a change brings the note back', () => {
+    expect(turnSignature('A -', 'B -', 'The Contrary', 'The Contrary')).not.toBe(turnSignature('A -', 'B -', 'The Contrary', 'The Contradictory'));
+  });
+});

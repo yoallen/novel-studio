@@ -1,5 +1,6 @@
 // Whole-book lenses: the names the book uses (and their near-miss spellings), and the shape of the book's pacing.
 
+import { sceneTurnDeep, chargeOf } from './turn.js';
 import { Store, Row } from './store.js';
 import { Brain } from './brain.js';
 import { Manuscript } from './manuscript.js';
@@ -65,8 +66,18 @@ export class Lenses {
     if (median) for (const r of rows) {
       if (r.words > median * 2.5 && r.words > 2500) notes.push(`"${r.title}" runs ${r.words.toLocaleString()} words, well over your usual scene (${median.toLocaleString()}). Intended, or two scenes in one?`);
     }
-    const flat = rows.filter((r) => r.valueStart && r.valueEnd && r.valueStart === r.valueEnd);
-    for (const r of flat) notes.push(`"${r.title}" starts and ends on the same value (${r.valueStart}). Every scene has to turn. Intended?`);
+    // A scene that keeps its sign can still turn deeper or climb, when the writer has said how deep each value stands.
+    const depthOf = (id: string | null) => { if (!id) return {}; try { return JSON.parse(String(this.brain.element(id).attrs_json ?? '{}')) as Record<string, unknown>; } catch { return {}; } };
+    const inOrder = this.scenes(projectId);
+    for (const [i, r] of rows.entries()) {
+      if (!r.valueStart || !r.valueEnd) continue;
+      const plan = (inOrder[i]?.scene.plan_element_id as string | null) ?? null;
+      const a = depthOf(plan);
+      const turn = sceneTurnDeep(r.valueStart, r.valueEnd, a.depth_start, a.depth_end);
+      (r as Record<string, unknown>).turn = turn;
+      if (turn === 'same' && (r.valueStart === r.valueEnd || chargeOf(r.valueStart))) notes.push(`"${r.title}" starts and ends on the same value (${r.valueStart}). Every scene has to turn. Intended?`);
+      if (turn === 'unset') notes.push(`"${r.title}" starts and ends on a minus. Did it go deeper, or hold still? Choose how deep each value stands on its scene card.`);
+    }
     // Scene cards with no written scene yet have no length, so they are counted here rather than drawn.
     const written = new Set(this.scenes(projectId).map((x) => x.scene.plan_element_id).filter(Boolean));
     const unwritten = this.brain.elements(projectId, { kind: 'scene_plan' }).filter((p) => !written.has(p.id)).length;

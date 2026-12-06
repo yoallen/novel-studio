@@ -1555,3 +1555,11 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
   .auth-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .auth-piece { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* How deep a value stands, under each value on the scene card. */
+.face-depth { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.face-turn > div:last-child { align-items: flex-end; text-align: right; }
+.face-turn > div:last-child .face-depth { align-items: flex-end; }
+.face-depth select { width: auto; max-width: 100%; font-weight: 400; font-size: 0.9375rem; padding: 0.3em 0.5em; }
+.turn-teach-do { gap: 0.6rem; margin: 0.9rem 0 0.5rem; flex-wrap: wrap; }
+.turn-kept { margin: 0.8rem 0 0; }

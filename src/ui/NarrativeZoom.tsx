@@ -1,5 +1,6 @@
 import { tagWord } from '../core/labels';
 import { BRAND } from '../brand';
+import { sceneTurnDeep } from '../core/turn';
 import { DoorNote } from './Door';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
@@ -425,7 +426,7 @@ function CardMarks({ c }: { c: any }) {
     <div className="small card-marks">
       {(c.valueStart || c.valueEnd) && (
         <span className="card-turn" title={`${valueText(c.valueStart) || '?'} to ${valueText(c.valueEnd) || '?'}`}>
-          {a && z ? <><b>{a}</b> to <b>{z}</b>{a === z && <span className="faint"> (no turn yet?)</span>}</> : <span className="faint">{valueText(c.valueStart) || '?'} to {valueText(c.valueEnd) || '?'}</span>}
+          {a && z ? <><b>{a}</b> to <b>{z}</b>{(() => { const t = sceneTurnDeep(valueText(c.valueStart), valueText(c.valueEnd), c.depthStart, c.depthEnd); return t === 'deeper' ? <span>, deeper</span> : t === 'climbing' ? <span>, climbing</span> : a === z ? <span className="faint"> (no turn yet?)</span> : null; })()}</> : <span className="faint">{valueText(c.valueStart) || '?'} to {valueText(c.valueEnd) || '?'}</span>}
         </span>
       )}
       {conflict ? <span className="card-conflict" title={conflict} aria-label={`Conflict: ${conflict}`}>&gt;&lt;</span> : <span className="faint">no conflict yet</span>}

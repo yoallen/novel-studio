@@ -494,7 +494,8 @@ You may also see "Never in a scene with another woman:" followed by names.
 These show as boxes above the chart:
 
 - "… runs 8,400 words, well over your usual scene (2,200). Intended, or two scenes in one?" This appears only for a scene over 2,500 words and more than two and a half times your usual.
-- "… starts and ends on the same value (Trust +). Every scene has to turn. Intended?" A scene's **turn** is how the value it is about (trust, safety, hope) changes from start to end. A scene that ends where it began may not be doing its job.
+- "… starts and ends on the same value (Trust +). Every scene has to turn. Intended?" A scene's **turn** is how the value it is about (trust, safety, hope) changes from start to end. A scene that ends where it began may not be doing its job. When both values share a sign and you chose **How Deep** for each on the scene card, this asks only if the depth held too; a scene that went deeper or climbed back has turned.
+- "… starts and ends on a minus. Did it go deeper, or hold still? Choose how deep each value stands on its scene card." This appears when both values are minus and no depth is chosen yet.
 
 **What to look for.** A run of very long scenes, a run of very short ones, or one scene far longer than the rest.
 

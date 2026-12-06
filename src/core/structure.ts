@@ -372,10 +372,11 @@ export class Structure {
     const cards = this.brain.elements(projectId, { kind: 'scene_plan' });
     const scenes = this.store.db.prepare('SELECT id, title, plan_element_id, status, word_count, chapter_id FROM scenes WHERE project_id=? AND deleted_at IS NULL').all(projectId) as Row[];
     const sceneOf = (planId: string) => scenes.find((s) => s.plan_element_id === planId) ?? null;
+    const attrsOf = (c: Row): Record<string, unknown> => { try { return JSON.parse(String(c.attrs_json ?? '{}')); } catch { return {}; } };
     const cardInfo = (c: Row) => {
       const pm = this.placements(c.id as string);
       const pm2 = this.brain.field(c.id as string, 'value_start'), pm3 = this.brain.field(c.id as string, 'value_end'), cf = this.brain.field(c.id as string, 'conflict');
-      return { id: c.id, title: c.title, sort: c.sort_key, reserved: c.reserved, scene: sceneOf(c.id as string), placements: pm, valueStart: pm2.latest?.value ?? null, valueEnd: pm3.latest?.value ?? null, conflict: cf.latest?.value ?? null };
+      return { id: c.id, title: c.title, sort: c.sort_key, reserved: c.reserved, scene: sceneOf(c.id as string), placements: pm, valueStart: pm2.latest?.value ?? null, valueEnd: pm3.latest?.value ?? null, conflict: cf.latest?.value ?? null, depthStart: attrsOf(c).depth_start ?? null, depthEnd: attrsOf(c).depth_end ?? null };
     };
     // A placement on a beat that is no longer in this novel (removed, or another sheet) is not a spot on this board.
     const live = new Set(beats.map((b) => b.element.id as string));
