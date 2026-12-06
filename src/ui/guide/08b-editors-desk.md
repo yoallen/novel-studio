@@ -8,9 +8,10 @@ The Desk stays off the menu until you open it, so a draft can simply be written.
 
 Click **Settings**, then the tab **3 Writing**, and find **The Editor's Desk** at the end of the page. Tick **Open The Editor's Desk**, then press **Save Settings**. **The Editor's Desk** appears in Views on the right, just under **The Writing Room**.
 
-Two choices appear under the switch once it is ticked:
+Three choices appear under the switch once it is ticked:
 
 - **Plot Holes**: every place your story may not add up yet. This is the Desk's first page.
+- **Self-Editing**: your own words counted, so you can see your habits: adverbs, your watch words, weak verbs, repeated words and long sentences. This is the Desk's second page.
 - **Show Plot Holes on Where Was I?**: a line on your novel's home page that says how many questions wait, with a link to the Desk. The line shows only when there is at least one question.
 
 To close the Desk again, untick **Open The Editor's Desk** and save. Nothing is lost: your answers to its questions are kept, and they are there when you open it again.
@@ -53,3 +54,31 @@ These are the same answers the Continuity Checks use, so a question answered her
 ### Plot Holes When the List Is Empty
 
 When nothing needs asking, the page says so: every setup you marked has its payoff, no one knows something before they learn it, and every thread you are following is still moving. As you mark clues, secrets, storylines and scene times in the Story Brain, the Desk has more to read, and new questions appear as soon as there is something to ask.
+
+## Self-Editing: Your Own Words, Counted
+
+**Self-Editing** is the Desk's second page. Click its name under the heading, beside **Plot Holes**; the page you are on is underlined in ruby. It reads every word you have written and counts five habits that most writers trim when they revise. It uses rules only: nothing is sent anywhere, and nothing on your pages is changed.
+
+**Why it helps.** Every writer leans on a few words without knowing it. On the page you are too close to see them; counted across a book, they jump out. Seeing that "just" appears 212 times tells you more than any single sentence can, and it shows you where to look first.
+
+**Read** chooses what to count: **The Whole Book**, or one chapter. Beside it, a line says how many words were read.
+
+### Self-Editing: The Five Checks
+
+Each check shows how many it found, and how many in every 1,000 words, so a long book and a short chapter can be compared fairly. Under that, the words or patterns it found most often, each with its count.
+
+| Check | What it counts | What to try |
+| --- | --- | --- |
+| **Adverbs** | Words ending in -ly that tell how something was done, such as *slowly* or *quietly*. Words that only look like adverbs (*family*, *lonely*, *early*), the names in your Story Brain and your watch words (counted in the next check) are left out. | One strong verb often does the work of a weak verb and an adverb: "ran quickly" becomes "sprinted". |
+| **Your Watch Words** | The words on your own watch list, the same list as **Read It Back** in the Writing Room. Until you change it, a starter list of words many writers lean on. | Keep the one that earns its place; cut or change the rest. |
+| **Weak Verbs** | Five patterns: **Was Doing** (*was walking*), **There Was, It Was**, **Began To, Started To**, **Got and Get**, and **Seemed, Appeared**. Each comes with a line saying why it softens the action. | Put the real subject and the real verb first: "There was a boat at the dock" becomes "A boat waited at the dock". |
+| **Repeated Words** | The same word, or a word from the same family, three or more times close together in a scene. Character and place names are left out. | Sometimes repetition is rhythm and you keep it. When it is an echo, change one. |
+| **Long Sentences** | Sentences over 40 words. | Read it aloud. If you run out of breath, the reader may lose the thread. |
+
+**Where They Gather** opens the scenes where a check found the most, each named by its chapter, with the words it found there. Click a word and the scene opens in the Writing Room with that very word selected, so you can read it in place.
+
+**The common mistake** is treating every count as something to fix. These are habits to notice, not errors. An adverb can be exactly right, a long sentence can be the best one in the chapter, and dialogue is full of words narration would cut. Change only what you would change if you read it aloud.
+
+**Example.** You open **Self-Editing** for *The Keeper of Gull Point*. **Your Watch Words** shows *just* 212 times, about 3 in every 1,000 words. You open **Where They Gather**; chapter 6 has 31 of them. You click *just* and the scene opens with the first one selected. You keep it in Marisol's dialogue, where it sounds like her, and cut it from the narration.
+
+Self-Editing is never shown while you draft: it lives only on the Desk, and the Desk stays closed until you open it.

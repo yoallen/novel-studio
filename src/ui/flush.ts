@@ -8,7 +8,21 @@ export async function flushEditor() { if (current) await current(); }
 import type { Editor as TipTapEditor } from '@tiptap/react';
 let editorNow: TipTapEditor | null = null;
 const listeners = new Set<() => void>();
-export function registerEditor(e: TipTapEditor | null) { editorNow = e; listeners.forEach((f) => f()); }
+export function registerEditor(e: TipTapEditor | null) {
+  editorNow = e; listeners.forEach((f) => f());
+  if (e && pendingFind) { const p = pendingFind; pendingFind = null; window.setTimeout(() => { if (editorNow === e) selectPhrase(p.phrase, p.nth); }, 150); }
+}
+/** A word to select once the next page opens: The Editor's Desk's Show Me on the Page. */
+let pendingFind: { phrase: string; nth: number } | null = null;
+export function findOnOpen(phrase: string, nth = 0) { pendingFind = { phrase, nth }; }
+/** Select the nth time a phrase appears on the open page, ignoring case. */
+export function selectPhrase(phrase: string, nth = 0) {
+  const ed = editorNow; if (!ed || !phrase) return false;
+  const t = textMap(ed).text.toLowerCase(); const p = phrase.toLowerCase();
+  let i = t.indexOf(p); for (let k = 0; k < nth && i !== -1; k++) i = t.indexOf(p, i + 1);
+  if (i === -1) i = t.indexOf(p);
+  return i === -1 ? false : selectRange(i, i + phrase.length);
+}
 export function currentEditor() { return editorNow; }
 export function onEditorChange(f: () => void) { listeners.add(f); return () => { listeners.delete(f); }; }
 

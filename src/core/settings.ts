@@ -144,8 +144,8 @@ export interface ProjectSettings {
   bookDesign: BookDesign;
 }
 
-export interface EditorsDesk { open: boolean; plotHoles: boolean; onHome: boolean }
-export const DEFAULT_EDITORS_DESK: EditorsDesk = { open: false, plotHoles: true, onHome: true };
+export interface EditorsDesk { open: boolean; plotHoles: boolean; onHome: boolean; selfEdit: boolean }
+export const DEFAULT_EDITORS_DESK: EditorsDesk = { open: false, plotHoles: true, onHome: true, selfEdit: true };
 
 const STORY_CANON_MARKERS = ['Mine to write', 'Mine to build', 'Mine to design', 'Mine to choreograph', 'Mine to time', 'Mine to escalate', 'Mine to settle'];
 // Mosaic & Ink: the tag's other two stages (its first is the owned label, I've got it).

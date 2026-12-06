@@ -1347,7 +1347,9 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 /* The Editor's Desk: a calm list of questions; only the one she opens lifts onto a sheet with its reason and actions. */
 .desk-lead { margin-top: 0; max-width: 46rem; }
 .desk-tabs { display: flex; gap: 1.6rem; margin: 1.4rem 0 0.6rem; border-bottom: 1px solid var(--line); }
-.desk-tabs span { padding: 0.4rem 0; font-weight: 700; color: var(--struct); border-bottom: 2px solid var(--jewel-ruby); margin-bottom: -1px; }
+.desk-tab { background: none; border: 0; padding: 0.4rem 0; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.desk-tab:hover { color: var(--struct); }
+.desk-tab[aria-current='page'] { font-weight: 700; color: var(--struct); border-bottom-color: var(--jewel-ruby); }
 .desk-intro { max-width: 48rem; margin-top: 1rem; }
 .desk-group { margin: 2.2rem 0 0; }
 .desk-group h2 { margin: 0 0 0.4rem; }
@@ -1440,3 +1442,16 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .choice-options p { margin: 0.15rem 0; }
 .choice-idea { font-family: var(--book); }
 .choice-excerpt { margin: 0.3rem 0; padding-left: 0.8rem; box-shadow: inset 2px 0 0 var(--edge); color: var(--muted); font-style: italic; }
+
+/* The Editor's Desk: Self-Editing */
+.self-scope label { display: inline-flex; gap: 0.5rem; align-items: center; margin: 0; }
+.self-scope { gap: 1rem; align-items: center; margin: 0.4rem 0 0.8rem; flex-wrap: wrap; }
+.self-check h2 { flex-wrap: wrap; }
+.self-count { font-family: var(--ui); font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.self-teach { margin: 0.2rem 0 0.6rem; max-width: 46rem; }
+.self-top { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.self-word { font-family: var(--book); font-size: 1.05rem; }
+.self-whys { margin: 0 0 0.6rem; padding-left: 1.1rem; color: var(--muted); max-width: 46rem; }
+.self-whys li { margin: 0.15rem 0; }
+.self-scene { font-family: var(--book); cursor: default; }
+.self-items { flex-wrap: wrap; gap: 0.1rem 0.6rem; margin-top: 0.3rem; }

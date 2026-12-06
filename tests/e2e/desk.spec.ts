@@ -46,3 +46,26 @@ test("The Editor's Desk opens from Settings, asks about plot holes, and quiets a
   await expect(page.getByText('Nothing to ask right now.')).toBeVisible();
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/desk-clear.png` });
 });
+
+// Self-Editing: her own words counted on the Desk; a word opens the page with that word selected.
+test("Self-Editing counts her habits and shows a word on the page", async ({ page, request }) => {
+  await newNovel(page, 'The Keeper of Gull Point');
+  const list = await (await request.get('/api/projects', { headers: H })).json();
+  const pid = list.find((p: any) => p.title === 'The Keeper of Gull Point').id;
+  await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { editorsDesk: { open: true, plotHoles: true, onHome: true, selfEdit: true } } });
+  const ch = await (await request.post(`/api/projects/${pid}/chapters`, { headers: H, data: { title: 'Fog Week' } })).json();
+  await request.post(`/api/chapters/${ch.id}/scenes`, { headers: H, data: { title: 'The Stair', text: 'She just climbed slowly. There was a lamp. She was really tired, and she just kept going.\n\nThe lamp, the lamp, the old lamp hung there quietly.' } });
+  await page.reload();
+  await nav(page).getByRole('button', { name: "The Editor's Desk" }).click();
+  await page.getByRole('button', { name: 'Self-Editing' }).click();
+  const adverbs = page.getByRole('region', { name: 'Adverbs' });
+  await expect(adverbs.getByRole('heading')).toContainText('in every 1,000 words');
+  await expect(page.getByRole('region', { name: 'Weak Verbs' })).toContainText('There Was, It Was');
+  await expect(page.getByRole('region', { name: 'Repeated Words' })).toContainText('lamp');
+  if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/desk-self-editing.png`, fullPage: false }); }
+  const watch = page.getByRole('region', { name: 'Your Watch Words' });
+  await watch.getByRole('button', { name: /Where They Gather/ }).click();
+  await watch.getByRole('button', { name: /^just/ }).click();
+  await expect(page.locator('.ProseMirror')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('just');
+});
