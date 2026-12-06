@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Ctx, View } from './App';
-import { LESSONS, ROOM_NAMES, lessonsFor, type Room, type Lesson } from './howto';
+import { LESSONS, ROOM_NAMES, lessonsFor, type Room, type Lesson } from './lessons';
 
 // Common Things You Can Do Here: one quiet line in each room that folds open into jobs in a writer's words.
 // A job opens the How To view, apart from the room so the room stays uncluttered. Show Me in the Room goes back,
