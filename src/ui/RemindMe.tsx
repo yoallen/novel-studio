@@ -385,3 +385,19 @@ export function RoomRemind({ ctx, topics, label }: { ctx: Ctx; topics: Topic[]; 
     </nav>
   );
 }
+
+/** High Beam (hers): while drafting, the page lights only the next stretch of road. High Beam is the deliberate
+ *  look further ahead: what comes next in the plan, where each storyline stands, what is still promised. Then dip back. */
+export function HighBeam({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
+  return (<>
+    <button className="btn link small" aria-pressed={open} title="See further down the road, then dip back to the page" onClick={() => setOpen(!open)}>High Beam</button>
+    {open && (
+      <aside className="remind-peek" aria-label="High Beam">
+        <button className="btn link small remind-peek-close" onClick={() => setOpen(false)}>Dip Back to the Page</button>
+        <RemindMe ctx={ctx} sceneId={sceneId} onShowPlan={() => setOpen(false)} topics={['next', 'storylines', 'promises', 'beat']} startAt="next" title="High Beam" />
+      </aside>
+    )}
+  </>);
+}

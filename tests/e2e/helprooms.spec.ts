@@ -54,3 +54,20 @@ test('look up a word beside the page; Remind Me answers in the Story Brain; a Ho
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await expect(page.getByRole('navigation', { name: 'Remind Me, in Narrative Zoom' }).getByRole('button', { name: 'When Is This?' })).toBeVisible();
 });
+
+test('High Beam shows the road ahead, then dips back; the panel beside the page can be widened', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await newNovel(page, 'Gull Point, High Beam');
+  await heroWrite(page).click(); await editor(page).click();
+  await page.keyboard.insertText('The lamp at dusk.');
+  await page.getByRole('button', { name: 'High Beam', exact: true }).click();
+  const beam = page.getByRole('complementary', { name: 'High Beam' });
+  await expect(beam).toContainText('What Comes Next in My Plan?');
+  if (process.env.SHOT_DIR) { await page.waitForTimeout(350); await page.screenshot({ path: `${process.env.SHOT_DIR}/high-beam.png` }); }
+  await beam.getByRole('button', { name: 'Dip Back to the Page' }).click();
+  await expect(beam).toHaveCount(0);
+  const panel = page.locator('.desk > .panel').first();
+  const before = (await panel.boundingBox())!;
+  await page.mouse.move(before.x + 3, before.y + 200); await page.mouse.down(); await page.mouse.move(before.x - 120, before.y + 200, { steps: 5 }); await page.mouse.up();
+  await expect.poll(async () => Math.round((await panel.boundingBox())!.width)).toBeGreaterThan(Math.round(before.width) + 80);
+});

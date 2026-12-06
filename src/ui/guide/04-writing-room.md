@@ -631,6 +631,14 @@ Microsoft Azure and ElevenLabs are separate companies. Story Canon is not affili
 
 **Example.** Lands: forty thousand words into *The Keeper of Gull Point*, you are writing the storm and stop: does Marisol know yet that Cyrus cut the page from the harbor ledger? You press **Ctrl+Shift+M** and choose **What Does Marisol Know Right Now?**. Under *Not yet. Marisol learns these later* is *Cyrus cut the page (in The storm)*. So she can't know it before this scene ends. You close Remind Me and keep writing, sure of it, two seconds later. Misleads: you ask the same thing in a book where nothing was connected in **Who Knows What**. The answer says nothing is on record, which does not mean she knows nothing. Remind Me can only remember what you told Story Canon.
 
+### High Beam: Seeing Further, Then Dipping Back
+
+**What it is.** While you draft, the Writing Room lights only the next stretch of road: this scene, and what you need to remember right now. **High Beam**, in the row of tools above the page, is the deliberate look further: it opens a peek on the right with **What Comes Next in My Plan?** already answered, and **Where Did I Leave a Storyline?**, **What Did I Promise the Reader?** and **What Does This Beat Need?** one click away. **Dip Back to the Page**, or Esc, closes it.
+
+**Why it matters.** Like driving at night, you only need to see as far as your headlights to make the whole trip. Sometimes you need to see the turn coming. High Beam shows the road ahead when you choose to look, and keeps the whole map out of the way the rest of the time.
+
+**The panel beside the page** (the Scene Plan, Read It Back, Remind Me and the others) can be made wider or narrower: drag its left edge. The width is remembered.
+
 ### Remind Me in the Other Rooms
 
 Remind Me is not only beside the page. Near the top of three other rooms is one quiet line, **Remind Me**, followed by the questions that room needs most:

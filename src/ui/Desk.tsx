@@ -1,4 +1,5 @@
 import { goResearch } from './ResearchRoom';
+import { HighBeam } from './RemindMe';
 import { CommonThings } from './HowTo';
 import { ScratchPad } from './ScratchPad';
 import { WordsPanel } from './WordsPanel';
@@ -28,6 +29,8 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
   const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words'>('plan');
   const [lookWord, setLookWord] = useState('');
+  const [panelW, setPanelW] = useState(() => { try { return Number(localStorage.getItem('ns-panel-w')) || 360; } catch { return 360; } });
+  useEffect(() => { try { localStorage.setItem('ns-panel-w', String(panelW)); } catch { /* fine */ } }, [panelW]);
   const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
   const [panel, setPanel] = useState<boolean>(() => { try { return localStorage.getItem('ns-panel') !== '0'; } catch { return true; } });
   const [focus, setFocus] = useState(false);
@@ -245,7 +248,16 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   const quiet = focus || ctx.sprinting;
   const cls = quiet ? 'desk focus' : panel ? 'desk' : 'desk no-panel';
   return (
-    <div className={cls}>
+    <div className={cls} style={{ ['--panel-w' as string]: `${panelW}px` }} onPointerDown={(e) => {
+      // Drag the panel's left edge to make it wider or narrower; the width is remembered.
+      const aside = (e.target as HTMLElement).closest('.desk > .panel') as HTMLElement | null;
+      if (!aside || e.clientX - aside.getBoundingClientRect().left > 8) return;
+      e.preventDefault();
+      const startX = e.clientX, startW = aside.getBoundingClientRect().width;
+      const move = (ev: PointerEvent) => setPanelW(Math.max(300, Math.min(720, Math.round(startW + startX - ev.clientX))));
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    }}>
       {!quiet && (
         <aside className="binder" aria-label="Binder">
           {error && <div className="notice error">{error}</div>}
@@ -327,6 +339,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
+          {!quiet && sceneId && <HighBeam ctx={ctx} sceneId={sceneId} />}
           {!quiet && <button className="btn link small" title="Look something up on the web, in a walled-off browser" onClick={() => goResearch(ctx, 'write')}>Research</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'words'} title="Look up a word, or find one on the tip of your tongue (Shift+F7)" onClick={() => toggleSide('words')}>Dictionary and Thesaurus</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'pad'} title="A page to think on, outside your manuscript" onClick={() => toggleSide('pad')}>Scratch Pad</button>}
