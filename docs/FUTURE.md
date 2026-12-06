@@ -403,3 +403,12 @@ Not built in this push, and why:
 - Remind Me in every room (hers: decide as a bestselling author would, for new and established, mainstream and African American authors). BUILT: Where Was I? (storylines, next, promises), Story Brain (characters, who goes by what name, decided), Narrative Zoom (beat, knows, storylines, when). New questions: Who Goes by What Name? and When Is This?. Every answer says where it comes from; Hide Where Answers Come From puts those lines away.
 - Common Things You Can Do Here (hers: a list that points to a separate view). BUILT: a folding line in each room; the How To view; Show Me in the Room with the coach's pen.
 - Noticed, not yet fixed: the field teaching in 90-every-field.md still uses generic examples (a baker named Rosa and others) instead of The Keeper of Gull Point. It shows in the teaching folds on records.
+
+## 2026-12-06, 12:37 p.m.: the Research Room, decided (hers)
+
+- A full-width Research Room, not a pane beside the page: room to breathe. It links back to the exact place she came from.
+- Search engine: the writer chooses. If she picks one that puts AI answers first, that is her choice; the program tells her plainly and lets her decide.
+- Ads and trackers blocked by default, with a one-click Allow This Site.
+- Clips keep the words, the page's title and address, and the date (attribution matters for history and references). She chooses where a clip goes; if she does not choose, it goes to a Research list in the Story Brain. Pictures can go to the Mood Board.
+- Sign-ins are never kept. Everything is forgotten when the room closes, and the room says so every time, as a feature.
+- Trusted sources: per book, or one library-wide vault each book draws from (her question, answered below).
