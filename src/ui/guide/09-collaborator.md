@@ -302,12 +302,29 @@ Under the key is a tick box that reads **Use the Sounding Board with** and your 
 - **When it sends:** only when you click **Ask**. Story Canon never sends anything in the background.
 - **Each novel is separate.** Turning it on for *The Keeper of Gull Point* does not turn it on for your other books.
 
-The box below it, **Also share the prose of a scene when I ask about that scene**, is off at first, and can only be ticked once the first box is. **Prose** means your actual written sentences, as opposed to your notes and plans.
+The box below it, **Also Share the Prose of a Scene When I Ask About That Scene**, is off at first, and can only be ticked once the first box is. **Prose** means your actual written sentences, as opposed to your notes and plans.
 
 - **Off:** the Sounding Board sees your plans and records, never your pages.
 - **On:** when you ask from inside a scene (with **Ask About This Scene** in the Writing Room), it also sees the text of that one scene, up to about the last twelve thousand characters. It never sees other scenes' pages, and it is told never to rewrite them.
 
 **When to turn it on:** when you want the Sounding Board to comment on a scene you wrote, for example with **Critique** (one of the six ways to ask, explained in [The Six Ways to Ask](#the-six-ways-to-ask)). Many writers leave it off while drafting and turn it on in revision.
+
+### What the Sounding Board May Do
+
+**What it is.** Under the prose box, **What the Sounding Board May Do** lists four permissions, each on its own, all on at first:
+
+- **Help Me Brainstorm**: what-ifs and ideas of its own.
+- **Teach Me**: it explains craft, methods and terms as they come up.
+- **Show Me Examples**: short passages that show a technique, labeled *One way it could be done*. Never your scene.
+- **Critique My Work**: it says plainly what is not working yet, and why.
+
+Untick one, and the Sounding Board keeps to it from its next answer, whatever is said in a conversation: the permission is a standing rule from the program, not a request it can be talked out of. Asking for something by name still works: with **Teach Me** off, "explain the Midpoint" still gets an explanation, and with **Critique My Work** off, "critique this chapter" still gets a critique.
+
+Under them, **Promises It Keeps, Whatever Is On**: it doesn't write your story, it doesn't decide for you, and it reads your pages only if you tick the prose box above. These are not switches; they are always true, and they are shown so you can see them.
+
+**Why it matters.** Writers use a thinking partner differently. One wants every idea it has; another wants only questions, so the ideas stay hers. Turning off **Help Me Brainstorm** and **Show Me Examples** gives you a Sounding Board that asks and listens, and nothing more.
+
+**Example.** You are drafting and want no one else's ideas in the book. You untick **Help Me Brainstorm** and **Show Me Examples**. When you ask why the harbor inquest feels flat, it asks what Marisol wants from Cyrus in that room, instead of offering a twist.
 
 ### Choosing Which Claude Answers
 
@@ -341,7 +358,7 @@ Every time you click **Ask**, Story Canon gathers a briefing about your book and
 
 **What is never sent:**
 
-- Your manuscript pages, unless you ticked **Also share the prose of a scene when I ask about that scene**, and then only the one scene you asked from.
+- Your manuscript pages, unless you ticked **Also Share the Prose of a Scene When I Ask About That Scene**, and then only the one scene you asked from.
 - Your private writing aids on a character: casting notes, theme music and playlists.
 - Documents you brought in, other conversations, and earlier versions of anything.
 
@@ -504,7 +521,7 @@ While the door is closed, any question you ask about a scene (from a conversatio
 
 **To turn it off for every novel:** click **Remove Key** in the same section. The key belongs to you, not to one book, so removing it stops the Sounding Board in every novel until you add a key again.
 
-**To stop sharing your pages but keep the Sounding Board:** untick **Also share the prose of a scene when I ask about that scene**. It goes back to seeing plans and records only.
+**To stop sharing your pages but keep the Sounding Board:** untick **Also Share the Prose of a Scene When I Ask About That Scene**. It goes back to seeing plans and records only.
 
 **To never use AI at all:** do nothing. Never add a key and never tick the box. Story Canon works fully without it: the Story Brain, Narrative Zoom and every continuity check, the Writing Room, Search, Story Trail, bringing in chats and documents, keeping lines, and Harvest. None of them needs the internet, and nothing about your book leaves your computer.
 

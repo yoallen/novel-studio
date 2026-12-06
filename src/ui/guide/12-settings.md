@@ -359,7 +359,7 @@ In order, the section holds:
 
 - A box, **Claude API Key**, and **Use This Key**. Once a key is set, the box is replaced by "Your key is set." and a **Remove Key** button. A faint line says where the key is kept: "The key is kept in Windows secure storage."
 - **Use the Sounding Board with** (your novel's title). The line under it says: "When you ask about something, that record goes to Claude with your question." Nothing is sent until this is ticked.
-- **Also share the prose of a scene when I ask about that scene.** This can only be ticked once the Sounding Board is on.
+- **Also Share the Prose of a Scene When I Ask About That Scene.** This can only be ticked once the Sounding Board is on.
 - **Which Claude Answers**: **Opus** (the most careful, slower, costs the most per question), **Sonnet** (a good everyday choice at a middle cost), **Haiku** (the fastest and least costly) or **Fable** (another model your key may reach; check its price with Anthropic first).
 
 If Windows cannot store the key securely, a message says the key works for now but you will need to enter it again next time.

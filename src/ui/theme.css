@@ -1884,3 +1884,7 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .research-clip blockquote { margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; background: var(--sheet); border-left: 3px solid var(--jewel-sapphire); font-family: var(--book); overflow-wrap: anywhere; }
 .research-trust { margin-top: 0.75rem; }
 @media (max-width: 900px) { .research-body { flex-direction: column; } .research-side { flex: none; } .research-pane { min-height: 50vh; } }
+.board-may { margin: 1rem 0; }
+.board-may .choice { margin: 0.4rem 0; }
+.board-promises-head { margin: 1rem 0 0.3rem; font-family: var(--book); font-style: italic; color: var(--struct); }
+.board-promises { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; line-height: 1.45; }

@@ -159,3 +159,14 @@ describe('when Claude cannot be reached', () => {
     expect(focus).toMatch(/What this beat is/);
   });
 });
+
+import { mayLines, DEFAULT_MAY } from '../src/core/ai.js';
+describe('the Sounding Board, permission by permission', () => {
+  it('turns each permission she switches off into a standing rule', () => {
+    expect(mayLines(DEFAULT_MAY)).toEqual([]);
+    const lines = mayLines({ ...DEFAULT_MAY, brainstorm: false, examples: false });
+    expect(lines.join('\n')).toMatch(/turned off brainstorming/);
+    expect(lines.join('\n')).toMatch(/never write example passages/);
+    expect(lines.join('\n')).not.toMatch(/turned off critique/);
+  });
+});

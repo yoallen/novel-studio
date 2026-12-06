@@ -333,7 +333,20 @@ function AiSettings({ ctx }: { ctx: Ctx }) {
       <p className="small faint">{(window as any).storyCanon?.isDesktop ? 'The key is kept in Windows secure storage.' : 'In this preview the key is kept only while the program is open.'}</p>
       <label className="row"><input type="checkbox" checked={st.enabled} onChange={(e) => void set({ enabled: e.target.checked })} />Use the Sounding Board with {ctx.project.title}</label>
       <p className="small muted" style={{ marginTop: 0 }}>When you ask about something, that record goes to Claude with your question.</p>
-      <label className="row"><input type="checkbox" checked={st.shareManuscript} disabled={!st.enabled} onChange={(e) => void set({ shareManuscript: e.target.checked })} />Also share the prose of a scene when I ask about that scene</label>
+      <label className="row"><input type="checkbox" checked={st.shareManuscript} disabled={!st.enabled} onChange={(e) => void set({ shareManuscript: e.target.checked })} />Also Share the Prose of a Scene When I Ask About That Scene</label>
+      <fieldset className="board-may" disabled={!st.enabled}>
+        <legend>What the Sounding Board May Do</legend>
+        <p className="small muted">Each one on its own. Turn off what you don't want, and the Sounding Board keeps to it, whatever is said in a conversation.</p>
+        {([['brainstorm', 'Help Me Brainstorm', 'What-ifs and ideas of its own.'], ['teach', 'Teach Me', 'Explains craft, methods and terms as they come up.'], ['examples', 'Show Me Examples', 'Short passages that show a technique, labeled "One way it could be done." Never your scene.'], ['critique', 'Critique My Work', 'Says plainly what is not working yet, and why.']] as const).map(([k, label, help]) => (
+          <label key={k} className="choice"><input type="checkbox" checked={st.may?.[k] !== false} onChange={(e) => void set({ may: { [k]: e.target.checked } })} /><span><strong>{label}</strong><small>{help}</small></span></label>
+        ))}
+        <p className="board-promises-head">Promises It Keeps, Whatever Is On</p>
+        <ul className="board-promises small">
+          <li><strong>It doesn't write your story.</strong> It never drafts your scenes or continues your pages, and nothing it says goes onto your page.</li>
+          <li><strong>It doesn't decide for you.</strong> Its ideas wait as suggestions until you say yes.</li>
+          <li><strong>It reads your pages only if you let it</strong>, with Also Share the Prose of a Scene When I Ask About That Scene, above.</li>
+        </ul>
+      </fieldset>
       <fieldset className="model-choice">
         <legend>Which Claude Answers</legend>
         <p className="small muted">Each question is billed to your own key. Longer questions and longer answers cost more.</p>

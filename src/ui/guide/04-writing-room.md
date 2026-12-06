@@ -826,7 +826,7 @@ With two names or more, a button at the bottom adds them all as characters (**Ad
 <!--ai-->
 ### Writing Room: What the Sounding Board Finds on Your Pages
 
-**What it is.** If the Sounding Board is on for this novel and you have ticked **Also share the prose** in Settings, it reads the same pages at the same moment and adds what it finds to the column, below the names. While it reads, a line says *The Sounding Board is reading these pages. What it finds will wait here for you.* It reads each scene once: pages you haven't changed since it last read them are not read (or paid for) again.
+**What it is.** If the Sounding Board is on for this novel and you have ticked **Also Share the Prose of a Scene When I Ask About That Scene** in Settings, it reads the same pages at the same moment and adds what it finds to the column, below the names. While it reads, a line says *The Sounding Board is reading these pages. What it finds will wait here for you.* It reads each scene once: pages you haven't changed since it last read them are not read (or paid for) again.
 
 **What it offers.** Every one of these is a suggestion, and nothing changes until you choose. Each shows, in small type, the exact words on your page it came from, such as *From your pages, Scene 1: "the week the lamp went dark"*. Story Canon checks those words really are on your page before you see anything, so it can never offer something it imagined.
 

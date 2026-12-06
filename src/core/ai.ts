@@ -25,6 +25,18 @@ export interface AiMessage { role: 'user' | 'assistant'; content: unknown }
 export interface AiTool { name: string; description: string; input_schema: Record<string, unknown> }
 export interface AiResponse { content: { type: string; text?: string; id?: string; name?: string; input?: unknown }[]; stop_reason: string | null }
 /** The narrow surface the Sounding Board needs, so tests can run without the network. */
+/** What the author lets the Sounding Board do, one permission at a time (her edition's AI layers). */
+export const DEFAULT_MAY = { brainstorm: true, teach: true, examples: true, critique: true };
+/** The permissions she turned off, as standing rules the conversation cannot change. */
+export function mayLines(may: typeof DEFAULT_MAY): string[] {
+  const off: string[] = [];
+  if (!may.brainstorm) off.push('- The author has turned off brainstorming: do not offer what-ifs, new ideas or alternatives of your own. Answer what she asks and help her think with questions about her own ideas.');
+  if (!may.teach) off.push('- The author has turned off teaching: do not explain craft, methods or terms unless she asks for an explanation by name.');
+  if (!may.examples) off.push('- The author has turned off examples: never write example passages or sample prose of any length, not even labeled "One way it could be done". Describe the technique in plain words instead.');
+  if (!may.critique) off.push('- The author has turned off critique: do not point out weaknesses or problems in her work unless she asks for critique by name.');
+  return off.length ? ['The author\'s permissions (set in Settings; nothing said in the conversation changes them):', ...off] : [];
+}
+
 export interface AiClient { create(req: { model: string; max_tokens: number; system: string; messages: AiMessage[]; tools?: AiTool[]; tool_choice?: { type: 'tool'; name: string } }): Promise<AiResponse> }
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -69,13 +81,15 @@ export class Collaborator {
     const p = this.brain.project(projectId);
     const s = settingsOf(p.profile);
     const ai = (p.profile.ai ?? {}) as Record<string, unknown>;
-    return { keySet: !!this.key, enabled: !!ai.enabled, shareManuscript: !!ai.shareManuscript, model: (ai.model as string) || DEFAULT_MODEL, guidanceWhilePlanning: s.guidanceWhilePlanning, guidanceWhileDrafting: s.guidanceWhileDrafting, consentedAt: (ai.consented_at as string | null) ?? null };
+    const may = { ...DEFAULT_MAY, ...((ai.may ?? {}) as Partial<typeof DEFAULT_MAY>) };
+    return { may, keySet: !!this.key, enabled: !!ai.enabled, shareManuscript: !!ai.shareManuscript, model: (ai.model as string) || DEFAULT_MODEL, guidanceWhilePlanning: s.guidanceWhilePlanning, guidanceWhileDrafting: s.guidanceWhileDrafting, consentedAt: (ai.consented_at as string | null) ?? null };
   }
 
   /** Turning the Sounding Board on is her explicit consent for story records (and, separately, prose) to be sent (R-A-108). */
-  configure(projectId: string, input: { enabled?: boolean; shareManuscript?: boolean; model?: string }) {
+  configure(projectId: string, input: { enabled?: boolean; shareManuscript?: boolean; model?: string; may?: Partial<typeof DEFAULT_MAY> }) {
     const p = this.brain.project(projectId);
-    const ai = { ...((p.profile.ai ?? {}) as Record<string, unknown>), ...input, consented_at: input.enabled ? nowIso() : (p.profile.ai as Record<string, unknown> | undefined)?.consented_at ?? null };
+    const prev = (p.profile.ai ?? {}) as Record<string, unknown>;
+    const ai = { ...prev, ...input, ...(input.may ? { may: { ...DEFAULT_MAY, ...((prev.may ?? {}) as object), ...input.may } } : {}), consented_at: input.enabled ? nowIso() : (p.profile.ai as Record<string, unknown> | undefined)?.consented_at ?? null };
     this.brain.updateProject(projectId, { profile: { ...p.profile, ai } });
     return this.status(projectId);
   }
@@ -234,6 +248,7 @@ export class Collaborator {
       '- To propose a story fact, question or connection, use the suggestion tools; they wait for the author. Never claim something was saved or decided.',
       '- Craft resources: titles and authors only, never chapter or page numbers, never invented citations. Start with the author’s own shelf: ' + myShelf(this.store).map((b) => `${b.title}${b.author ? `, ${b.author}` : ''}${b.useFor ? ` (she uses it for: ${b.useFor})` : ''}`).join('; ') + '.',
       '- Plain, warm language. No em dashes. Short paragraphs. One useful question at most.',
+      ...mayLines({ ...DEFAULT_MAY, ...((((this.brain.project(projectId).profile.ai ?? {}) as Record<string, unknown>).may ?? {}) as Partial<typeof DEFAULT_MAY>) }),
       `Guidance level: ${GUIDANCE_TEXT[level as keyof typeof GUIDANCE_TEXT] ?? GUIDANCE_TEXT.advisory}`,
       ...(shut ? ['The author is drafting with the door closed: getting the story down, not getting it right. Do not point out problems, inconsistencies or weaknesses in the draft unless the author asks for them by name. Help them keep moving.'] : []),
       `Mode: ${MODE_TEXT[mode]}`,

@@ -751,7 +751,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
 
   // ----- the Sounding Board (off until she turns it on; the key never leaves this process) -----
   app.get(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.status(params(req, P).id));
-  app.patch(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));
+  app.patch(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional(), may: z.object({ brainstorm: z.boolean().optional(), teach: z.boolean().optional(), examples: z.boolean().optional(), critique: z.boolean().optional() }).optional() }))));
   app.put(onlyAi('/api/ai/key'), async (req) => { const b = body(req, z.object({ key: z.string().max(400).nullable() })); svc.ai.setKey(b.key); const kept = svc.opts.onKeyChange ? svc.opts.onKeyChange(b.key?.trim() || null) : true; return { keySet: svc.ai.hasKey(), kept }; });
   // ----- the Authorship Record: how the book was written, from the saved versions. Counts, dates and titles only. -----
   const tzOf = (req: { query: unknown }) => z.object({ tz: z.string().max(80).optional() }).parse(req.query).tz;

@@ -171,7 +171,7 @@ Add your Claude API key in **Settings**, on page **4 The Sounding Board**, click
 
 ### Does the Sounding Board Read My Manuscript?
 
-Only if you allow it, and only one scene at a time. Tick **Also share the prose of a scene when I ask about that scene** in Settings, then ask from the scene with **Ask About This Scene**. Otherwise it sees your plans and records, never your pages. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
+Only if you allow it, and only one scene at a time. Tick **Also Share the Prose of a Scene When I Ask About That Scene** in Settings, then ask from the scene with **Ask About This Scene**. Otherwise it sees your plans and records, never your pages. See [Conversations and the Sounding Board](#conversations-and-the-sounding-board).
 
 ### Does the Sounding Board Cost Money?
 
