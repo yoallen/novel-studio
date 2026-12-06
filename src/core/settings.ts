@@ -124,6 +124,8 @@ export interface ProjectSettings {
   dayGoals: Record<string, number>;
   /** Door closed: through this day (YYYY-MM-DD), nothing judges the draft. null when the door is open. */
   doorClosedUntil: string | null;
+  /** The Genre Starter Kit she started from ('none' when she chose to start with nothing set up), or null before she chose. */
+  kit: string | null;
   /** The push coach on Where was I? A note for the day, milestones, pace help and the next scene when stuck. */
   coach: boolean;
   /** Her own notes for the push coach, carried with the novel so they reach her other computer. */
@@ -207,6 +209,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     notNames: Array.isArray(s.notNames) ? s.notNames.filter((x): x is string => typeof x === 'string') : [],
     foundSeenAt: typeof s.foundSeenAt === 'string' ? s.foundSeenAt : null,
     doorClosedUntil: typeof s.doorClosedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.doorClosedUntil) ? s.doorClosedUntil : null,
+    kit: typeof s.kit === 'string' && s.kit.length <= 40 ? s.kit : null,
     coach: s.coach !== false,
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,

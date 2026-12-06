@@ -1,3 +1,4 @@
+import { StarterKit } from './StarterKit';
 import { Pages } from './Pages';
 import { BRAND } from '../brand';
 import { clockTime } from './clock';
@@ -57,11 +58,13 @@ export function NovelSetup({ ctx }: { ctx: Ctx }) {
   return (
     <div className="scroll"><div className="content" style={{ maxWidth: 980 }}>
       <button className="btn link small" onClick={() => ctx.go('settings')}>Settings</button>
-      <h1>How {d.title} is set up</h1>
+      <h1>How {d.title} Is Set Up</h1>
       <p className="muted">Every list here is optional and can change whenever the story does. What you choose decides which fields, views and questions the program offers this novel. Nothing you have written is ever hidden or removed by a change here.</p>
       <p className="small muted">Every choice here is kept the moment you make it. There is nothing else to save.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       {msg && <div className="notice" role="status">{msg}</div>}
+
+      <StarterKit ctx={ctx} setup={s} frameworks={fw} catalog={d.catalog} save={save} />
 
       <Pages storeKey={`setup:${ctx.projectId}`} label="Novel Setup" pages={[
         { title: 'The Heart of the Book', content: (<>

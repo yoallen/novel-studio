@@ -93,7 +93,7 @@ test('a novel can be set up first: genres, story types with ingredients, charact
   await page.goto('/#t=e2etoken0123456789');
   await page.getByLabel('Working Title').fill('Setup Test');
   await page.getByRole('button', { name: 'Set It Up First' }).click();
-  await expect(page.getByRole('heading', { name: 'How Setup Test is set up' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How Setup Test Is Set Up' })).toBeVisible();
   await page.getByRole('tab', { name: /Genres/i }).click();
   const genres = page.getByRole('region', { name: 'Genres' });
   await genres.getByLabel('Comedy', { exact: true }).click();

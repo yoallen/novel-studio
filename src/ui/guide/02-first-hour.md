@@ -243,11 +243,26 @@ None of these locks you in. A novel started with **Start Writing** can be set up
 - On **Where Was I?**, until you make your first choice here, a note says *Whenever you like: tell the program what kind of story this is and which methods you use, and it will offer the right tools.* with a **Set Up This Novel** link.
 - Any time: **Settings**, then **Open Novel Setup** in the box at the top of the page.
 
-The page title says *How (your title) is set up*. The **Settings** link at its top left takes you to Settings.
+The page title says *How (your title) Is Set Up*. The **Settings** link at its top left takes you to Settings.
 
 **Do most writers need it?** Not before they write. It helps most once you know what the book is. Every part is optional.
 
 **The common mistake** is treating setup as homework to finish before writing. It changes whenever the story does: before the first word, after a few chapters, or halfway through revision when you realize the book is really a romance.
+
+### Novel Setup: Start From a Kit?
+
+**What it is.** The first time you open Novel Setup, above its pages, is **Start From a Kit?**: four choices, **Mystery**, **Romance**, **Fantasy** and **Women's Fiction**, each with a few words on what books of that kind are about. Click one, and beside it you see what that kit turns on and its **Typical Length**, the range of words agents commonly ask for in that genre, with a **Your Target** box already filled in at the middle of the range. Change the target if you like.
+
+- **Use the Mystery Kit** (the button names the kit you chose) sets up, in one click, choices you could make on these pages yourself: the genre, a Blake Snyder story type that fits it (Whydunit for a mystery, Buddy Love for a romance, Golden Fleece for a fantasy, Rites of Passage for women's fiction), Save the Cat as a plan to start from, and your target length.
+- **Start With Nothing Set Up** skips the kits. Nothing is chosen for you.
+
+Either way, the panel folds to one line. **Mix In Another Kit** opens it again: a second kit's genre comes in as secondary, and nothing you already chose is taken away. **Start From a Kit** does the same if you skipped the kits at first.
+
+**Why it matters.** Most books in a genre need the same handful of tools. A kit saves you finding them one by one, and the length tells you early whether your plan is a 60,000-word book or a 120,000-word one.
+
+**The common mistake** is treating a kit as a rule. Every part of it is an ordinary choice on these pages. Turn off what you do not use.
+
+**Example.** *The Keeper of Gull Point* is a mystery with a love story inside it. You choose **Mystery**, keep 85,000 words, and click **Use the Mystery Kit**. Then **Mix In Another Kit**, **Romance**, brings Romance in as a secondary genre.
 
 ### Novel Setup: Its Pages
 
