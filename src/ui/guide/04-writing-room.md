@@ -440,7 +440,7 @@ The row of links above the page holds the tools for the moments when writing get
 
 - **Read the Scene** reads from the top. **From the Cursor** starts where your cursor is.
 - While it reads: **Pause**, then **Go On**; or **Stop**.
-- **Default Voice** is a dropdown of the voices on this computer. **Speed** is a slider.
+- **Speed** is a slider.
 - **Follow Along**, when ticked, selects each word on the page as it is read, so you can see where you are.
 
 **Echoes.** An **echo** is the same word, or a word from the same family (*walked* and *walking*), used twice or more within about 120 words. Only words of four letters or more count, and common little words and your characters' and places' names are left out. Each echo shows as a small chip, such as *tide ×2*. Click a chip to select the first use on the page; click again for the next. Sometimes a repeat is rhythm and you keep it. Sometimes it is an echo and you change one.
@@ -452,6 +452,24 @@ The row of links above the page holds the tools for the moments when writing get
 While the door is closed (a setting that stops Story Canon judging your draft until a day you choose, taught in [Goals: Door Closed](#goals-door-closed)), Echoes, watch words and Long sentences wait, and a line says so, with **Look Anyway** to see them on purpose. **Hear It** always works.
 
 **The common mistake** is fixing every chip. The panel points; you decide.
+
+### Read It Back: Choosing Voices
+
+Under the buttons, a line says who is reading, such as "Read by Aria, with two characters in voices of their own." Click **Choose Voices** beside it to open the voices.
+
+- **The Narrator** is the voice for everything that is not dialogue. Choose it from the list; **The default voice** is the computer's own.
+- Under it, every character in your Story Brain has a voice list too, starting at **The narrator's voice**. Give a character a voice of their own and every line of dialogue they speak is read in it. A character who speaks on the page you have open says so beside the name.
+- **Hear a Sample** beside each one reads a short line in that voice before you choose: for the narrator, the first sentence of your page; for a character, the first line of dialogue they speak on it.
+
+The voices in each list are grouped by accent, such as *English (United Kingdom)*, *English (India)* or *English (Nigeria)*, so you can find a voice like your characters' or your own. Voices marked *online* need the internet. Your choices are kept with this novel and go with it to your other computers.
+
+**How a line finds its speaker.** A line of dialogue goes to the character named beside it in the same paragraph: in *"You came back," Marisol said.*, the line is Marisol's. When two people trade lines with no names, Story Canon follows the back and forth. A line with no one to say it is read by the narrator.
+
+**Why it helps.** Hearing each character in a voice of their own shows you at once whether their dialogue sounds like them, or like you. A voice that matches how you picture a character makes a slip easy to hear.
+
+**The common mistake** is expecting every computer to have the same voices. Voices come from the computer itself. If a voice you chose on one computer is not on another, a line says so and the default voice reads in its place. To add voices on Windows, open Windows **Settings**, then **Time & language**, then **Speech**, and under **Manage voices** choose **Add voices**. English voices from many countries, and other languages, are free to add.
+
+**Example.** In *The Keeper of Gull Point*, you choose an *English (United States)* voice for the narrator, an *English (Ireland)* voice for old Mrs. Avery and a younger voice for Marisol. You press **Hear a Sample** beside Mrs. Avery and hear "You'll catch your death up there." Then **Read the Scene**, and the porch conversation plays like a radio drama.
 
 ### Writing Room: Remind Me
 

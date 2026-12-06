@@ -142,7 +142,10 @@ export interface ProjectSettings {
   editorsDesk: EditorsDesk;
   /** Book Design: how the book looks in print and as an e-book. Never changes the manuscript. */
   bookDesign: BookDesign;
+  /** Read Aloud's voices for this book: the narrator's, and one for any character she gives a voice of their own. */
+  readAloud: ReadAloudVoices;
 }
+export interface ReadAloudVoices { narrator: string; cast: Record<string, string> }
 
 export interface EditorsDesk { open: boolean; plotHoles: boolean; onHome: boolean; selfEdit: boolean }
 export const DEFAULT_EDITORS_DESK: EditorsDesk = { open: false, plotHoles: true, onHome: true, selfEdit: true };
@@ -209,6 +212,10 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,
     versions: readVersions(s.versions),
     bookDesign: bookDesignOf(s.bookDesign),
+    readAloud: {
+      narrator: typeof (s.readAloud as ReadAloudVoices | undefined)?.narrator === 'string' ? (s.readAloud as ReadAloudVoices).narrator : '',
+      cast: Object.fromEntries(Object.entries(((s.readAloud as ReadAloudVoices | undefined)?.cast ?? {}) as Record<string, unknown>).filter(([, v]) => typeof v === 'string' && v)) as Record<string, string>,
+    },
     editorsDesk: { ...DEFAULT_EDITORS_DESK, ...Object.fromEntries(Object.entries((s.editorsDesk ?? {}) as Record<string, unknown>).filter(([k, v]) => k in DEFAULT_EDITORS_DESK && typeof v === 'boolean')) },
   };
 }

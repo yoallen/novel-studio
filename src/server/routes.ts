@@ -166,6 +166,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
       writingNow: z.array(z.string().max(64)).max(40).nullable().optional(),
       editorsDesk: z.object({ open: z.boolean(), plotHoles: z.boolean(), onHome: z.boolean(), selfEdit: z.boolean().default(true) }).optional(),
+      readAloud: z.object({ narrator: z.string().max(300), cast: z.record(z.string().max(64), z.string().max(300)) }).optional(),
       bookDesign: z.record(z.string(), z.unknown()).optional().transform((v) => (v === undefined ? undefined : bookDesignOf(v))),
     }).strict());
     return brain.updateSettings(params(req, P).id, b);
