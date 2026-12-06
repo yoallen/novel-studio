@@ -273,6 +273,8 @@ Nothing deleted is really gone. **Story Trail** is the view (in the lower group 
 
 The part's name appears in slanted purple type above that chapter. The part runs from that chapter until the next part heading.
 
+**In your exports**, each part's name prints on a page of its own before its first chapter. A manuscript you bring in with *Part One* headings comes in with its parts already started.
+
 **To rename it,** double-click the part's name. **To remove it,** click **Remove This Part Heading**, which replaces **Start a Part Here** under the chapter that starts a part. The chapters from there on are no longer a separate part. No chapters or words are removed.
 
 **Example.** Your book has two halves: the weeks before the empty boat is explained, and the storm after. Under Chapter 1 you click **Start a Part Here** and type *Part One: The Boat*. Under Chapter 14 you start *Part Two: The Storm*.

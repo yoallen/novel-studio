@@ -368,9 +368,10 @@ Just above the **Export** button, a short summary updates as you choose, such as
 
 - What the format cannot keep, counted for your book: "Plain text does not keep italics (12 passages). Your manuscript itself is unchanged."
 - "2 notes left for later, [[in double brackets]], are still in the text and will print as written. They are listed on Where Was I?." A **note for later** is a reminder you typed inside your pages between double square brackets (see [The Writing Room](#the-writing-room)). Notes print exactly as typed, so clear them first, or leave them on purpose for a working copy.
-- "Part titles (such as "Part One") are not printed yet. The chapters export without them."
 
 Read these before you click. They are the reason nothing surprises you after the file is sent.
+
+**Parts.** A chapter that opens a part (see [Writing Room: Parts, for Grouping Chapters](#writing-room-parts-for-grouping-chapters)) exports with the part's title on a page of its own just before it, such as *Part One: Winter*, centered, in every format. In Markdown it is a top-level heading; in plain text it sits between page breaks. Bringing in a manuscript works the other way: a heading such as *Part One: Winter* above a chapter makes that chapter open the part, so the Binder shows it, instead of becoming a note.
 
 ### After Export: The Check and Where the File Goes
 

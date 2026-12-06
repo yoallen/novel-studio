@@ -79,7 +79,7 @@ export class Exporter {
       const generic = !title || /^chapter\s+\d+$/i.test(title.trim());
       const heading = req.chapterHeading === 'number' || generic ? `Chapter ${n}` : req.chapterHeading === 'title' ? title : `Chapter ${n}: ${title}`;
       return {
-        number: n, title, heading,
+        number: n, title, heading, part: String((c as unknown as { part_title?: string }).part_title ?? '').trim() || undefined,
         scenes: (c.scenes as Row[]).map((s) => {
           const full = this.ms.scene(s.id as string);
           return { id: full.id as string, title: full.title as string, blocks: docToBlocks(JSON.parse(full.doc_json as string)) };
@@ -199,7 +199,8 @@ export class Exporter {
   partsNote(projectId: string, req: ExportRequest): string[] {
     if (!req.manuscript) return [];
     const parts = (this.ms.outline(projectId) as unknown as { part_title?: string }[]).filter((c) => c.part_title).length;
-    const out = parts ? [`Part titles (such as "Part One") are not printed yet. The chapters export without them.`] : [];
+    const out: string[] = [];
+    void parts; // Part titles now print on their own page before the part's first chapter.
     // Notes left for later print exactly as written, so she sees them before the file goes anywhere.
     const chosen = req.chapterIds?.length ? new Set((this.ms.outline(projectId) as unknown as { id: string; number: number }[]).filter((c) => req.chapterIds!.includes(c.id)).map((c) => c.number)) : null;
     const notes = this.ms.laterNotes(projectId).filter((n) => !chosen || chosen.has(n.chapterNumber));

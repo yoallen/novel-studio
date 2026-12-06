@@ -181,7 +181,10 @@ export class Importer {
     this.store.batch({ projectId: pid, actor: 'author', reason: `Import manuscript "${r.name}"` }, () => {
       for (const c of shape) {
         const ch = this.ms.addChapter(pid, c.title || undefined);
-        if (c.note) this.store.db.prepare('UPDATE chapters SET notes=? WHERE id=?').run(c.note, ch.id);
+        // A "Part One" heading above a chapter makes that chapter open the part, as in the Binder.
+        const part = /^Begins (.+)$/.exec(c.note)?.[1];
+        if (part) this.ms.setPart(ch.id as string, part.trim().slice(0, 200));
+        else if (c.note) this.store.db.prepare('UPDATE chapters SET notes=? WHERE id=?').run(c.note, ch.id);
         const sceneIds: string[] = [];
         for (const s of c.scenes) sceneIds.push(this.ms.addScene(ch.id as string, { title: s.title, doc: blocksToDoc(s.blocks), reason: `import: ${String(r.name).slice(0, 180)}` }).id as string);
         made.push({ chapterId: ch.id as string, sceneIds });

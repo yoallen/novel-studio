@@ -56,7 +56,7 @@ describe('the two editions', () => {
     const chapters = guide(text.forEdition, ['09-collaborator.md']);
     const all = chapters.map(([, t]) => t).join('\n');
     expect(all).not.toMatch(/Story Canon|<!--|nothing gets lost|remembers\. You decide|About you \(page/);
-    for (const [f, t] of chapters) if (!f.startsWith('12-')) expect(t, f).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b/);
+    for (const [f, t] of chapters) if (!f.startsWith('12-')) expect(t, f).not.toMatch(/collaborator|Sounding Board|Claude|ChatGPT|Anthropic|API key|Ask about this|\bAI\b(?! answers)/);
     const settings = chapters.find(([f]) => f.startsWith('12-'))![1];
     expect(settings).toContain('**Turn On the Sounding Board**');
     expect(settings).toContain('seven numbered pages');

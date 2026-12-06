@@ -20,6 +20,11 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Online voices for Read It Back, from Microsoft Azure or ElevenLabs, with your own key.',
       'The Wall Display: a few big numbers to read from across the room.',
       'About, under Help, and the version at the foot of the Library.',
+      'The Research Room: a walled-off browser that forgets every sign-in, with your own search engine, ads blocked, clips that keep their source, and Trusted Sources for all your books.',
+      'Dictionary and Thesaurus beside the page, built in and without ads, with Tip of My Tongue.',
+      'Remind Me in every room, with Who Goes by What Name? and When Is This?, and Common Things You Can Do Here.',
+      'Spelling suggestions on the page, the Style Sheet, the Mood Board, Companion Novels and Genre Starter Kits.',
+      'Parts print on their own page in every export, and come in from an imported manuscript.',
     ],
   },
 ];

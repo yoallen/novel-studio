@@ -9,7 +9,7 @@ import { Block, Run, plain, blockText } from './blocks.js';
 export type ExportFormat = 'docx' | 'rtf' | 'txt' | 'md' | 'pdf' | 'epub' | 'odt' | 'html';
 
 export interface BookScene { title: string; blocks: Block[]; id?: string }
-export interface BookChapter { number: number; title: string; heading: string; scenes: BookScene[] }
+export interface BookChapter { number: number; title: string; heading: string; scenes: BookScene[]; /** A part this chapter opens, such as "Part One: Winter", printed on its own page first. */ part?: string }
 export interface Book {
   title: string;
   author: string;
@@ -90,7 +90,7 @@ function blocksHtml(blocks: Block[], sceneBreak: string) {
 }
 
 function chapterHtml(c: BookChapter, o: WriteOptions) {
-  const parts: string[] = [`<h1>${esc(c.heading)}</h1>`];
+  const parts: string[] = [...(c.part ? [`<section class="part-page" style="break-after: page; page-break-after: always; text-align: center; padding-top: 30vh"><h1 class="part">${esc(c.part)}</h1></section>`] : []), `<h1>${esc(c.heading)}</h1>`];
   c.scenes.forEach((s, i) => {
     if (i > 0) parts.push(`<p class="break">${esc(o.sceneBreak)}</p>`);
     if (o.sceneTitles && s.title) parts.push(`<h2>${esc(s.title)}</h2>`);
@@ -124,6 +124,7 @@ export function toText(book: Book, o: WriteOptions) {
   if (stampAt(o) === 'top') out.push(o.stamp!, '');
   const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (b.page ? '\f' : o.sceneBreak) : plain(b.runs)));
   for (const c of book.chapters) {
+    if (c.part) out.push('\f', '', c.part.toUpperCase(), '', '\f');
     out.push('', c.heading, '');
     c.scenes.forEach((s, i) => {
       if (i > 0) out.push(o.sceneBreak, '');
@@ -154,6 +155,7 @@ export function toMarkdown(book: Book, o: WriteOptions) {
   if (stampAt(o) === 'top') out.push(`*${o.stamp}*`, '');
   const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (b.page ? '<div style="page-break-after: always"></div>' : o.sceneBreak === '* * *' ? '\\* \\* \\*' : o.sceneBreak) : b.type === 'h' ? `${'#'.repeat(Math.min(b.level + 2, 6))} ${mdRuns(b.runs)}` : `${b.quote ? '> ' : ''}${mdRuns(b.runs)}`));
   for (const c of book.chapters) {
+    if (c.part) out.push(`# ${c.part}`, '');
     out.push(`## ${c.heading}`, '');
     c.scenes.forEach((s, i) => {
       if (i > 0) out.push(o.sceneBreak === '* * *' ? '\\* \\* \\*' : o.sceneBreak, '');
@@ -198,6 +200,7 @@ export function toRtf(book: Book, o: WriteOptions) {
     else out.push(`\\pard${b.align === 'center' ? '\\qc' : b.align === 'right' ? '\\qr' : ''}${b.quote ? '\\li720\\ri720' : ''}${para} ${rtfRuns(b.runs)}\\par`);
   });
   book.chapters.forEach((c, ci) => {
+    if (c.part) out.push(`\\pard${ci > 0 || o.titlePage ? '\\pagebb' : ''}\\qc\\sb4320\\sa480\\outlinelevel0 {\\b\\fs36 ${rtfEsc(c.part)}}\\par`, '\\pard\\page\\par');
     out.push(`\\pard${o.chapterOnNewPage && (ci > 0 || o.titlePage) ? '\\pagebb' : ''}\\qc\\sb${ms ? 2880 : 480}\\sa480\\outlinelevel0 {\\b\\fs28 ${rtfEsc(c.heading)}}\\par`);
     c.scenes.forEach((s, i) => {
       if (i > 0) out.push(`\\pard\\qc\\sb240\\sa240 ${rtfEsc(o.sceneBreak)}\\par`);
@@ -247,7 +250,8 @@ export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
   }
   if (stampAt(o) === 'top') children.push(new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 240 }, children: [new TextRun({ text: o.stamp!, italics: true, size: 18 })] }));
   book.chapters.forEach((c, ci) => {
-    children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, pageBreakBefore: o.chapterOnNewPage && (ci > 0 || o.titlePage), spacing: { before: ms ? 2880 : 480, after: 480 }, children: [new TextRun(c.heading)] }));
+    if (c.part) children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, pageBreakBefore: ci > 0 || o.titlePage, spacing: { before: 4320, after: 480 }, children: [new TextRun({ text: c.part, size: 36 })] }));
+    children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, pageBreakBefore: !!c.part || (o.chapterOnNewPage && (ci > 0 || o.titlePage)), spacing: { before: ms ? 2880 : 480, after: 480 }, children: [new TextRun(c.heading)] }));
     c.scenes.forEach((s, i) => {
       if (i > 0) children.push(breakPara());
       if (o.sceneTitles && s.title) children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(s.title)] }));
@@ -297,7 +301,8 @@ export async function toOdt(book: Book, o: WriteOptions): Promise<Buffer> {
   if (o.titlePage) body.push(`<text:p text:style-name="TitleP">${x(book.title)}</text:p><text:p text:style-name="Center">${x(book.author ? `by ${book.author}` : '')}</text:p>${stampAt(o) === 'title' ? `<text:p text:style-name="Stamp">${x(o.stamp!)}</text:p>` : ''}`);
   if (stampAt(o) === 'top') body.push(`<text:p text:style-name="StampTop">${x(o.stamp!)}</text:p>`);
   book.chapters.forEach((c, ci) => {
-    body.push(`<text:h text:style-name="${o.chapterOnNewPage && (ci > 0 || o.titlePage) ? 'ChapterBreak' : 'Chapter'}" text:outline-level="1">${x(c.heading)}</text:h>`);
+    if (c.part) body.push(`<text:h text:style-name="${ci > 0 || o.titlePage ? 'ChapterBreak' : 'Chapter'}" text:outline-level="1">${x(c.part)}</text:h>`);
+    body.push(`<text:h text:style-name="${c.part || (o.chapterOnNewPage && (ci > 0 || o.titlePage)) ? 'ChapterBreak' : 'Chapter'}" text:outline-level="1">${x(c.heading)}</text:h>`);
     c.scenes.forEach((s, i) => {
       if (i > 0) body.push(`<text:p text:style-name="Break">${x(o.sceneBreak)}</text:p>`);
       if (o.sceneTitles && s.title) body.push(`<text:h text:style-name="Heading_20_2" text:outline-level="2">${x(s.title)}</text:h>`);
@@ -428,6 +433,7 @@ export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   }
   if (stampAt(o) === 'top') { doc.font('I').fontSize(9).text(o.stamp!, 72, undefined, { align: 'right', width: doc.page.width - 144 }); doc.moveDown(1); }
   for (const c of book.chapters) {
+    if (c.part) { if (pageUsed) doc.addPage(); doc.moveDown(14); doc.font('B').fontSize(22).text(c.part, 72, undefined, { align: 'center', width: doc.page.width - 144 }); doc.addPage(); pageUsed = false; }
     if (pageUsed && o.chapterOnNewPage) doc.addPage(); else if (pageUsed) doc.moveDown(2);
     doc.moveDown(o.manuscriptFormat ? 8 : 4);
     doc.font('B').fontSize(18).text(c.heading, 72, undefined, { align: 'center', width: doc.page.width - 144 });
