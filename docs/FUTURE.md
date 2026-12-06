@@ -346,3 +346,13 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 - Question sets for places, relationships, storylines, the Story World, events and set pieces; two more character sets (Under Pressure, In Their Own Words); Ask Them All on the Characters list.
 - The Sounding Board: its reply to How Did Today Feel? when she writes her own words (falls back to the coach), and Ask the Sounding Board What If on the scene card's turn teaching. The Sounding Board part of New on Your Pages was already built (src/core/pagereader.ts, with Update the Plan, Keep the Plan, I'm Not Sure Yet).
 - Still to come from earlier notes: Plot Holes' From the Sounding Board group and an unanswered-question check.
+
+## 2026-12-06, 6:09 a.m.: what was left, and her answers
+- BUILT: Plot Holes, A Question Never Answered (a scene raises a question nothing answers) and From the Sounding Board (on request; A Motive in Question, Cause and Effect, Something Does Not Add Up; at most eight; answered like every other question).
+- BUILT (her word): a Beat on the scene card from any method, even one the book does not use and even with no structure chosen; her plan first, then methods in the book, then the rest. A beat from an unused method is made alone, so her plan and board are untouched. Rename Chapter in the Binder, Rename in the scene's tools, a dotted line under the scene's name on hover.
+- Read Aloud online voices: recommended Azure (widest English accents, about $16 per million characters, 500,000 free a month), ElevenLabs as an option; the writer's own key. Waiting on her yes.
+- Brand marks: she has not started the artwork.
+- Deeper beat teaching: legal notes given (ideas free, wording not; trademark line); stays in the rights review.
+- Mockups shown (canvas "Story Canon Round 3 Mockups"), waiting on her: movement in the Writing Room, Start a New Page Here, Read It Back as a Book, the Value Square, the Braid, About Mosaic & Ink, the phone, the wall display, Scratch Pad tasks and labels, genre starter kits, style sheet and mood board, companion novels, the authorship record.
+- Rights review: on hold (her word).
+- Not answered yet: Remind Me on the room lists; Common Things You Can Do in This Room.
