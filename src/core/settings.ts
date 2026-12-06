@@ -133,6 +133,8 @@ export interface ProjectSettings {
   styleSheet: StyleRule[];
   /** Words the spelling check accepts in this book only (the style sheet's words count too). */
   bookWords: string[];
+  /** Companion novels: the group of books this one shares events with, or null. */
+  companionGroup: string | null;
   /** The push coach on Where was I? A note for the day, milestones, pace help and the next scene when stuck. */
   coach: boolean;
   /** Her own notes for the push coach, carried with the novel so they reach her other computer. */
@@ -218,6 +220,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     doorClosedUntil: typeof s.doorClosedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.doorClosedUntil) ? s.doorClosedUntil : null,
     kit: typeof s.kit === 'string' && s.kit.length <= 40 ? s.kit : null,
     styleSheet: Array.isArray(s.styleSheet) ? (s.styleSheet as unknown[]).filter((r): r is StyleRule => !!r && typeof (r as StyleRule).word === 'string').map((r) => ({ word: r.word, rule: typeof r.rule === 'string' ? r.rule : '', never: Array.isArray(r.never) ? r.never.filter((x) => typeof x === 'string') : [] })) : [],
+    companionGroup: typeof s.companionGroup === 'string' && s.companionGroup.length <= 60 ? s.companionGroup : null,
     bookWords: Array.isArray(s.bookWords) ? (s.bookWords as unknown[]).filter((w): w is string => typeof w === 'string') : [],
     coach: s.coach !== false,
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],

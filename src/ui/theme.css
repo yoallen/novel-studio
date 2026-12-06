@@ -1793,3 +1793,17 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .mood-choose { color: var(--struct); text-decoration: underline; cursor: pointer; position: relative; }
 .mood-item .mood-title { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0.25rem 0; background: transparent; box-shadow: none; font-family: var(--book); font-style: italic; }
 .mood-linkcard a, .mood-strip-link { color: var(--struct); }
+
+/* Companion novels: shared events, each told, hidden or missed by each book. */
+.companions h2 { margin-top: 0; }
+.companions-join, .companions-add { align-items: flex-end; gap: 0.75rem 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.companions-join .field, .companions-add .field { margin: 0; flex: 1 1 14rem; }
+.shared-events { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); overflow: hidden; table-layout: fixed; }
+.shared-events th, .shared-events td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.shared-events thead th { font-family: var(--book); font-style: italic; color: var(--struct); border-top: 0; border-bottom: 1px solid var(--edge); }
+.shared-events tbody th { font-weight: 400; width: 26%; }
+.shared-events td textarea { margin-top: 0.4rem; min-height: 0; }
+.shared-events td[data-mode="hides"] { box-shadow: inset 3px 0 0 var(--jewel-ruby); }
+.shared-events td[data-mode="tells"] { box-shadow: inset 3px 0 0 var(--jewel-emerald); }
+.shared-events td[data-mode="absent"] { box-shadow: inset 3px 0 0 var(--edge); }
+.shared-mode { font-weight: 700; color: var(--muted); }

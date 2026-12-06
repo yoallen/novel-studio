@@ -1891,6 +1891,18 @@ An **archetype** is a pattern of character so old that readers recognize it at o
 
 **Example.** Marisol is **The Caregiver** and *Type 2, Being Needed*; Ana Ruiz is **The Explorer** and **Ally**. When They Meet asks: "Marisol (Caregiver) wants to protect and care for others; Ana (Explorer) fears being trapped. What if getting what Marisol wants is exactly what Ana fears most?" You keep it. It becomes the argument in the keeper's cottage the night the road floods.
 
+## Companion Novels: One Story From Different Sides
+
+**What it is.** **Companion Novels**, in the list on the left of the Story Brain, joins this book with other books on your shelf that tell the same story from another side. Choose a book under **Join a Companion Book** and click **Join as Companions**. Then each **shared event** lives once, for every book joined: add one with **A Shared Event** and, if you like, **When**, then **Add the Event**.
+
+The table has a column for each book, this one first. In this book's column, choose how it handles the event: **Tells It**, **Hides It** (the narrator knows and keeps it from the reader), **Not There** (the narrator never sees it), or **Not Decided**, and write where and how, such as *Chapter 9, as a memory*. The other books' columns show what they decided, in their words; you change those from inside those books. **Remove** takes an event away from every companion. **This Book Leaves Its Companions** takes this book out; the events stay with the books still joined.
+
+**Why it matters.** When two books tell one story, the facts have to agree, and each book's silences have to be on purpose. Seeing every event once, with each book's telling beside it, shows where one book reveals what the other hides, and where a reader of both will put the pieces together.
+
+**The common mistake** is telling the same event the same way in both books. A companion earns its place by showing what the other book could not: a different side, a hidden reason, a missing piece.
+
+**Example.** *The Keeper of Gull Point* and *The Harbor Master*. The night Eli drowned, October 2012: the Keeper tells it in chapter 9, as a memory; the Harbor Master tells it in chapter 1, when Cyrus hears the mayday and does not launch the boat. The page cut from the harbor ledger: the Keeper is not there, and finds only the gap; the Harbor Master hides it.
+
 ## The Style Sheet: How This Book Spells and Names Things
 
 **What it is.** **Style Sheet**, in the list on the left of the Story Brain, holds how this book spells, capitalizes and names things, the way a copy editor's style sheet does. Each line has the **Word** as the book writes it, **The Rule** in your own words, and **Never Written As**: forms the book never uses. **Add a Word** at the foot of the table adds one: type the word, the rule if you like, and any forms to avoid, separated by commas, then **Add to the Style Sheet**. **Remove** takes a line off.

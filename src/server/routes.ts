@@ -3,6 +3,7 @@ import { Grow } from '../core/grow.js';
 import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
 import { Mood } from '../core/mood.js';
+import { Companions } from '../core/companions.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
@@ -46,6 +47,7 @@ function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
   const pad = new Pad(svc.store);
   const moodBoard = new Mood(svc.store);
+  const companions = new Companions(svc.store, svc.brain);
   const selfEdit = new SelfEdit(svc.store, svc.ms);
   const readers = new Readers(svc.store, svc.ms);
   const series = new SeriesMemory(svc.store, svc.brain, svc.continuity);
@@ -491,6 +493,12 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
+  app.get('/api/projects/:id/companions', async (req) => companions.get(params(req, P).id));
+  app.post('/api/projects/:id/companions', async (req) => companions.join(params(req, P).id, body(req, z.object({ otherId: id })).otherId));
+  app.delete('/api/projects/:id/companions', async (req) => companions.leave(params(req, P).id));
+  app.post('/api/projects/:id/shared-events', async (req) => companions.addEvent(params(req, P).id, body(req, z.object({ title: z.string().max(200), when: z.string().max(120).optional() }))));
+  app.patch('/api/projects/:id/shared-events/:eid', async (req) => { const q = params(req, z.object({ id, eid: id })); return companions.updateEvent(q.id, q.eid, body(req, z.object({ title: z.string().max(200).optional(), when: z.string().max(120).optional(), telling: z.object({ mode: z.enum(['tells', 'hides', 'absent', '']), where: z.string().max(600) }).optional() }))); });
+  app.delete('/api/projects/:id/shared-events/:eid', async (req) => { const q = params(req, z.object({ id, eid: id })); return companions.removeEvent(q.id, q.eid); });
   app.get('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.list(pid, z.object({ element: id.optional() }).parse(req.query ?? {}).element); });
   app.post('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.add(pid, body(req, z.object({ kind: z.enum(['picture', 'link']), title: z.string().max(200).optional(), url: z.string().max(2000).optional(), data: z.string().max(5_000_000).optional(), elementId: id.nullable().optional() }))); });
   app.patch('/api/mood/:id', async (req) => moodBoard.update(params(req, P).id, body(req, z.object({ title: z.string().max(200).optional(), elementId: id.nullable().optional() }))));

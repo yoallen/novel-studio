@@ -47,16 +47,17 @@ export const ARCHIVE_TABLES: { table: string; scope: string }[] = [
   { table: 'reader_notes', scope: 'project_id = :p' },
   { table: 'pad_marks', scope: 'project_id = :p' },
   { table: 'mood_items', scope: 'project_id = :p' },
+  { table: 'shared_events', scope: "group_id IN (SELECT json_extract(profile_json, '$.settings.companionGroup') FROM projects WHERE id = :p)" },
 ];
 
 /** Sections added after archives were first made: an older archive simply has none. */
-const ADDED_LATER = new Set(['pad_entries', 'reader_notes', 'pad_marks', 'mood_items']);
+const ADDED_LATER = new Set(['pad_entries', 'reader_notes', 'pad_marks', 'mood_items', 'shared_events']);
 
 /** Columns holding ids of other rows, remapped when importing as a copy. */
 const REF_COLUMNS = new Set([
   'id', 'project_id', 'source_id', 'excerpt_id', 'element_id', 'parent_id', 'from_id', 'to_id', 'chapter_id',
   'scene_id', 'pov_element_id', 'plan_element_id', 'conversation_id', 'turn_id', 'statement_id', 'supersedes_id',
-  'superseded_by_id', 'focus_element_id', 'batch_id', 'record_id', 'reverted_by', 'result_batch_id', 'draft_id', 'entry_id',
+  'superseded_by_id', 'focus_element_id', 'batch_id', 'record_id', 'reverted_by', 'result_batch_id', 'draft_id', 'entry_id', 'group_id',
 ]);
 
 function canonical(rows: Row[]): string {

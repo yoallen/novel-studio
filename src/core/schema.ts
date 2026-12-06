@@ -524,4 +524,23 @@ CREATE TABLE mood_items (
 CREATE INDEX mood_items_project ON mood_items(project_id, created_at);
 `,
   },
+  {
+    version: 13,
+    name: 'companion novels: events two books share, each told, hidden or missed by each book',
+    sql: `
+CREATE TABLE shared_events (
+  id TEXT PRIMARY KEY,
+  group_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  when_text TEXT NOT NULL DEFAULT '',
+  tellings_json TEXT NOT NULL DEFAULT '{}',
+  sort_key REAL NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT,
+  version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX shared_events_group ON shared_events(group_id, sort_key);
+`,
+  },
 ];
