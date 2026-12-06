@@ -10,7 +10,7 @@ afterEach(() => env?.cleanup());
 function shelf() {
   env = freshStore();
   const { brain } = env;
-  const old = brain.createProject('I Declare War').id;
+  const old = brain.createProject('The Harbor Master').id;
   const fresh = brain.createProject('The Keeper of Gull Point').id;
   const marisol = brain.createElement(old, { kind: 'character', title: 'Marisol Vega', body: 'Keeps the light. Never sleeps before two.' });
   const ana = brain.createElement(old, { kind: 'character', title: 'Ana Ruiz' });
@@ -44,7 +44,7 @@ describe('bring a record from another novel', () => {
     const s = shelf();
     const r = s.brain.bring(s.fresh, s.old, [s.marisol.id]);
     expect(r.brought).toHaveLength(1);
-    expect(r.novel).toBe('I Declare War');
+    expect(r.novel).toBe('The Harbor Master');
     const copy = s.brain.element(r.brought[0]!.id, s.fresh);
     expect(copy.title).toBe('Marisol Vega');
     expect(copy.kind).toBe('character');
@@ -76,10 +76,10 @@ describe('bring a record from another novel', () => {
     const id = s.brain.bring(s.fresh, s.old, [s.marisol.id]).brought[0]!.id;
     const role = s.brain.field(id, 'role').current!;
     expect(role.speaker_kind).toBe('source');
-    expect(role.speaker_name).toBe('I Declare War');
-    expect(String(role.note)).toMatch(/^Brought from I Declare War on [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
+    expect(role.speaker_name).toBe('The Harbor Master');
+    expect(String(role.note)).toMatch(/^Brought from The Harbor Master on [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
     const q = role.qualifiers as Record<string, any>;
-    expect(q.brought_from.novel).toBe('I Declare War');
+    expect(q.brought_from.novel).toBe('The Harbor Master');
     expect(q.brought_from.projectId).toBe(s.old);
     expect(q.brought_from.elementId).toBe(s.marisol.id);
     // The note it had in the other novel is kept too.
@@ -88,9 +88,9 @@ describe('bring a record from another novel', () => {
     expect((s.brain.field(id, 'ghost').possibilities[0]!.qualifiers as any).brought_from.speaker).toBe('assistant');
     // The record itself says where it came from.
     const attrs = JSON.parse(s.brain.element(id).attrs_json as string);
-    expect(attrs.brought_from).toMatchObject({ novel: 'I Declare War', projectId: s.old, elementId: s.marisol.id });
+    expect(attrs.brought_from).toMatchObject({ novel: 'The Harbor Master', projectId: s.old, elementId: s.marisol.id });
     // "Where did this come from?" has an answer.
-    expect(s.brain.statementProvenance(role.id).statement.note).toContain('I Declare War');
+    expect(s.brain.statementProvenance(role.id).statement.note).toContain('The Harbor Master');
   });
 
   it('leaves connections behind and does not copy other records', () => {
@@ -144,7 +144,7 @@ describe('bring a record from another novel', () => {
     expect(r.words.many).toBe('characters');
     const trail = s.store.history(s.fresh);
     expect(trail.length).toBe(before + 1);
-    expect(trail[0]!.reason).toBe('Brought 2 characters from I Declare War');
+    expect(trail[0]!.reason).toBe('Brought 2 characters from The Harbor Master');
     expect(trail[0]!.id).toBe(r.batchId);
     expect(undoMeaning(trail[0]!.reason as string)).toMatch(/originals in the other novel stay/);
     s.store.revert(r.batchId, 'author');
@@ -191,6 +191,6 @@ describe('bring a record from another novel', () => {
     expect(els[0]!.id).not.toBe(id);
     const role = s.brain.field(els[0]!.id as string, 'role').current!;
     expect(role.value).toBe('Protagonist');
-    expect(role.speaker_name).toBe('I Declare War');
+    expect(role.speaker_name).toBe('The Harbor Master');
   });
 });

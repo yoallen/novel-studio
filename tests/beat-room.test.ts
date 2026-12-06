@@ -39,7 +39,7 @@ describe('how much room a beat takes (Jessica Brody)', () => {
     const a = card('The dog in the garden', 'catalyst'), b = card('The violation notice', 'catalyst');
     write(a.id, ch1, 30); write(b.id, ch1, 30);
     expect(room()[beat('catalyst')]).toMatchObject({ cards: 2, chapters: 1, question: null });
-    const c = card('Kevin vows war', 'catalyst');
+    const c = card('Cyrus vows war', 'catalyst');
     write(c.id, ch2, 30);
     expect(room()[beat('catalyst')]!.question).toBe('Catalyst is a single-scene beat and holds 3 scene cards. A single-scene beat lands in one scene or one chapter. Is all of this the Catalyst, or is some of it the Debate?');
 

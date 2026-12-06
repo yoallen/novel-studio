@@ -8,7 +8,7 @@ afterEach(() => env?.cleanup());
 
 const EXPORT = `### YOLANDA | 2026-10-14 21:05 ET | text
 
-Let's start with Kevin. If you were to write Kevin's last page of the novel in one line, who is he now?
+Let's start with Cyrus. If you were to write Cyrus's last page of the novel in one line, who is he now?
 
 ### CHATGPT | 2026-10-14 21:05 ET | reasoning_recap
 
@@ -18,11 +18,11 @@ Let's start with Kevin. If you were to write Kevin's last page of the novel in o
 
 Here is one way his wife might put it: "First of all, I don't appreciate the implication."
 
-What if Kevin keeps a notebook of 17 violations?
+What if Cyrus keeps a notebook of 17 violations?
 
 ### YOLANDA | 2026-10-14 21:11 ET | text
 
-I'm keeping that for the book!  Anthony would be a notebook wielding fool too!
+I'm keeping that for the book!  Eli would be a notebook wielding fool too!
 `;
 
 describe('conversations are kept whole (R-A-054)', () => {
@@ -33,7 +33,7 @@ describe('conversations are kept whole (R-A-054)', () => {
     expect(turns[0]!.speaker_kind).toBe('author');
     expect(turns[2]!.speaker_kind).toBe('assistant');
     expect(turns[1]!.speaker_name).toBe('CHATGPT (reasoning_recap)');
-    expect(turns[3]!.text).toBe("I'm keeping that for the book!  Anthony would be a notebook wielding fool too!");
+    expect(turns[3]!.text).toBe("I'm keeping that for the book!  Eli would be a notebook wielding fool too!");
     expect(turns[0]!.said_at).toBe('2026-10-15T01:05:00.000Z');
   });
 
@@ -49,7 +49,7 @@ describe('conversations are kept whole (R-A-054)', () => {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
     const conv = new Conversations(env.store, env.brain);
-    const r = conv.importText(pid, { title: 'Kevin, 10-14 evening', text: EXPORT });
+    const r = conv.importText(pid, { title: 'Cyrus, 10-14 evening', text: EXPORT });
     expect(r).toMatchObject({ turnsFound: 4, turnsStored: 4, complete: true, byAuthor: 2 });
     const hits = env.brain.search(pid, 'notebook wielding fool');
     expect(hits.some((h) => h.hit === 'turn')).toBe(true);
@@ -68,9 +68,9 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
   function setup() {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
-    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Kevin Wickley' });
+    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus Wickley' });
     const conv = new Conversations(env.store, env.brain);
-    const r = conv.importText(pid, { title: 'Kevin, 10-14 evening', text: EXPORT, focusElementId: kevin.id });
+    const r = conv.importText(pid, { title: 'Cyrus, 10-14 evening', text: EXPORT, focusElementId: kevin.id });
     const { turns } = conv.full(r.conversation.id as string);
     return { pid, kevin, conv, convId: r.conversation.id as string, turns };
   }
@@ -85,7 +85,7 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
     expect(el.kind).toBe('line');
     expect(el.body).toBe(line);
     expect(JSON.parse(el.attrs_json as string)).toMatchObject({ written_by: 'assistant', kept_by: 'author', placement: 'open' });
-    expect(conv.originOf({ elementId: el.id as string })).toMatchObject({ speakerKind: 'assistant', conversationTitle: 'Kevin, 10-14 evening' });
+    expect(conv.originOf({ elementId: el.id as string })).toMatchObject({ speakerKind: 'assistant', conversationTitle: 'Cyrus, 10-14 evening' });
     // Nothing was placed anywhere.
     expect(env.ms.outline(pid)).toHaveLength(0);
   });
@@ -93,7 +93,7 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
   it('a possibility from the assistant stays a suggestion; from her it is developing; both trace to the message', () => {
     const { conv, turns, kevin } = setup();
     const t = turns[2]!;
-    const idea = 'What if Kevin keeps a notebook of 17 violations?';
+    const idea = 'What if Cyrus keeps a notebook of 17 violations?';
     const s = (t.text as string).indexOf(idea);
     const m = conv.possibility(t.id as string, s, s + idea.length, { elementId: kevin.id, field: 'habits' });
     const st = env.store.get('statements', m.statement_id as string)!;
@@ -108,7 +108,7 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
   it('questions the assistant raised are suggestions, not filed as hers', () => {
     const { conv, turns } = setup();
     const t = turns[2]!;
-    const q = 'What if Kevin keeps a notebook of 17 violations?';
+    const q = 'What if Cyrus keeps a notebook of 17 violations?';
     const s = (t.text as string).indexOf(q);
     const m = conv.capture(t.id as string, s, s + q.length, 'question');
     expect(JSON.parse(env.brain.element(m.element_id as string).attrs_json as string).suggested).toBe(true);
@@ -122,7 +122,7 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
     const line = '"First of all, I don\'t appreciate the implication."';
     const a = (t.text as string).indexOf(line);
     conv.keep(t.id as string, a, a + line.length, { linkTo: [kevin.id] });
-    const idea = 'What if Kevin keeps a notebook of 17 violations?';
+    const idea = 'What if Cyrus keeps a notebook of 17 violations?';
     const b = (t.text as string).indexOf(idea);
     conv.possibility(t.id as string, b, b + idea.length, { elementId: kevin.id, field: 'habits' });
     conv.notCanon(turns[0]!.id as string, 0, 10, 'not this');
@@ -130,7 +130,7 @@ describe('catching what matters inside a conversation (R-A-055, R-A-029)', () =>
     expect(h.kept).toHaveLength(1);
     expect(h.possibilities).toHaveLength(1);
     expect(h.notCanon).toHaveLength(1);
-    expect(h.implicated.map((e) => e.title)).toContain('Kevin Wickley');
+    expect(h.implicated.map((e) => e.title)).toContain('Cyrus Wickley');
     expect(h.statements.every((s) => s.status !== 'established')).toBe(true);
     expect(h.speakers).toEqual(expect.arrayContaining(['YOLANDA', 'CHATGPT']));
   });
@@ -140,7 +140,7 @@ describe('statuses, possibilities and suggestions (R-A-023 to R-A-028)', () => {
   it('competing possibilities coexist and none wins by being newest', () => {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
-    const arc = env.brain.createElement(pid, { kind: 'arc', title: "Kevin's arc" });
+    const arc = env.brain.createElement(pid, { kind: 'arc', title: "Cyrus's arc" });
     for (const v of ['If I let my guard down, I could lose everything again.', 'If I am not in control, everything I have worked for can be taken away.', 'A third option'])
       env.brain.addStatement({ elementId: arc.id, field: 'lie', value: v, status: 'developing', speaker: { kind: 'author' } });
     const f = env.brain.field(arc.id, 'lie');
@@ -155,7 +155,7 @@ describe('statuses, possibilities and suggestions (R-A-023 to R-A-028)', () => {
   it('a suggestion waits; accepting records who accepted it; rejecting or deferring changes nothing', () => {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
-    const anthony = env.brain.createElement(pid, { kind: 'character', title: 'Anthony Vernon' });
+    const anthony = env.brain.createElement(pid, { kind: 'character', title: 'Eli Vernon' });
     const p1 = env.brain.propose(pid, { origin: 'assistant', kind: 'statement', target: { elementId: anthony.id, field: 'humor' }, after: { value: 'Expressive, physical, code-switching' }, rationale: 'From the 10-15 discussion' });
     const p2 = env.brain.propose(pid, { origin: 'assistant', kind: 'statement', target: { elementId: anthony.id, field: 'temperament' }, after: { value: 'dry' } });
     expect(env.brain.field(anthony.id, 'humor').latest).toBeNull();
@@ -174,7 +174,7 @@ describe('statuses, possibilities and suggestions (R-A-023 to R-A-028)', () => {
   it('multi-value fields keep several decisions at once; timing says when a fact is true', () => {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
-    const k = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    const k = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     env.brain.addStatement({ elementId: k.id, field: 'values', value: 'Being taken seriously', status: 'established', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: k.id, field: 'values', value: 'His family', status: 'established', speaker: { kind: 'author' } });
     expect(env.brain.field(k.id, 'values').currentAll.map((s) => s.value)).toEqual(['His family', 'Being taken seriously']);
@@ -212,10 +212,10 @@ describe('the map of choices ahead (R-A-042)', () => {
   it('lists what is still open, what has options but no decision, open questions, her reserved work and waiting suggestions', () => {
     env = freshStore();
     const pid = env.brain.createProject('IDW').id as string;
-    const anthony = env.brain.createElement(pid, { kind: 'arc', title: "Anthony's arc" });
+    const anthony = env.brain.createElement(pid, { kind: 'arc', title: "Eli's arc" });
     env.brain.addStatement({ elementId: anthony.id, field: 'ghost', value: null, status: 'unanswered', speaker: { kind: 'author' } });
     const ev = env.brain.createElement(pid, { kind: 'event', title: 'The distraction', reserved: 'Mine to build' });
-    env.brain.addStatement({ elementId: ev.id, field: 'function', value: 'Francine needs both men distracted', status: 'established', speaker: { kind: 'author' } });
+    env.brain.addStatement({ elementId: ev.id, field: 'function', value: 'Ana needs both men distracted', status: 'established', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: ev.id, field: 'execution', value: 'A five-dollar bill', status: 'developing', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: ev.id, field: 'execution', value: 'Something else', status: 'developing', speaker: { kind: 'author' } });
     env.brain.capture(pid, 'Where does the Confession go?', { kind: 'question' });

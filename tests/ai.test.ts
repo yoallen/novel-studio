@@ -58,25 +58,25 @@ describe('the collaborator (R-A-089 to R-A-108)', () => {
 
   it('reads her decisions, guardrails and kept scenes first, and labels assistant-origin facts', async () => {
     const { pid, convs, ai, calls } = setup(() => say('Here is a thought.'));
-    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     env.brain.addStatement({ elementId: kevin.id as string, field: 'lie', value: 'Love must be earned by being useful', status: 'established', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: kevin.id as string, field: 'ghost', value: 'An old possibility', status: 'set_aside', speaker: { kind: 'author' } });
-    env.brain.createElement(pid, { kind: 'guardrail', title: 'Kevin is never cruel', parentId: kevin.id as string });
+    env.brain.createElement(pid, { kind: 'guardrail', title: 'Cyrus is never cruel', parentId: kevin.id as string });
     const ch = env.ms.addChapter(pid);
     env.ms.addScene(ch.id as string, { title: 'The Confession' });
     const sc = env.ms.addScene(ch.id as string, { title: 'Porch talk', text: 'He sat down.' });
     env.ms.updateSceneMeta(sc.id as string, { reserved: 'Mine to write' });
     ai.setKey('sk-test'); ai.configure(pid, { enabled: true });
-    const c = convs.create(pid, { title: 'Kevin' });
-    await ai.ask(c.id as string, { text: 'What is Kevin afraid of?', mode: 'teach' });
+    const c = convs.create(pid, { title: 'Cyrus' });
+    await ai.ask(c.id as string, { text: 'What is Cyrus afraid of?', mode: 'teach' });
     const first = calls[0]!;
     const ctx = String(first.messages[0]!.content);
     expect(ctx).toContain('Love must be earned by being useful');
     expect(ctx).toContain('[Decided');
     expect(ctx).not.toContain('An old possibility');
-    expect(ctx).toContain('Kevin is never cruel');
+    expect(ctx).toContain('Cyrus is never cruel');
     expect(ctx).toContain('Porch talk (Mine to write)');
-    expect(ctx).toContain('What is Kevin afraid of?');
+    expect(ctx).toContain('What is Cyrus afraid of?');
     expect(first.system).toContain('Never write or rewrite the author’s manuscript');
     expect(first.system).toContain('Teach it');
     expect(first.model).toBe('claude-opus-5-5');
@@ -99,11 +99,11 @@ describe('the collaborator (R-A-089 to R-A-108)', () => {
   it('suggestions wait for her; nothing becomes a decision on its own', async () => {
     let kevinId = '';
     const { pid, convs, ai } = setup((req, n) => n === 1
-      ? { content: [{ type: 'text', text: 'Two ideas.' }, { type: 'tool_use', id: 't1', name: 'suggest_fact', input: { element_id: kevinId, field: 'Fear', value: 'Being left behind' } }, { type: 'tool_use', id: 't2', name: 'suggest_question', input: { question: 'Who taught Kevin to be useful?', about_element_id: kevinId } }, { type: 'tool_use', id: 't3', name: 'suggest_fact', input: { element_id: 'nope', field: 'x', value: 'y' } }], stop_reason: 'tool_use' }
+      ? { content: [{ type: 'text', text: 'Two ideas.' }, { type: 'tool_use', id: 't1', name: 'suggest_fact', input: { element_id: kevinId, field: 'Fear', value: 'Being left behind' } }, { type: 'tool_use', id: 't2', name: 'suggest_question', input: { question: 'Who taught Cyrus to be useful?', about_element_id: kevinId } }, { type: 'tool_use', id: 't3', name: 'suggest_fact', input: { element_id: 'nope', field: 'x', value: 'y' } }], stop_reason: 'tool_use' }
       : say(JSON.stringify(req.messages).includes('Not recorded') ? 'One could not be saved.' : 'Done.'));
-    kevinId = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' }).id as string;
+    kevinId = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' }).id as string;
     ai.setKey('k'); ai.configure(pid, { enabled: true });
-    const c = convs.create(pid, { title: 'Kevin' });
+    const c = convs.create(pid, { title: 'Cyrus' });
     const r = await ai.ask(c.id as string, { text: 'Ideas?' });
     expect(r.reply.text).toContain('Two ideas.');
     expect(r.reply.text).toContain('One could not be saved.');
@@ -121,7 +121,7 @@ describe('the collaborator (R-A-089 to R-A-108)', () => {
     env.brain.acceptProposal(ask.id as string);
     const q = env.brain.elements(pid, { kind: 'question' });
     expect(q).toHaveLength(1);
-    expect(q[0]!.title).toBe('Who taught Kevin to be useful?');
+    expect(q[0]!.title).toBe('Who taught Cyrus to be useful?');
     expect(env.brain.elementPage(q[0]!.id as string).links.length).toBe(1);
     const full = convs.full(c.id as string);
     expect((full.turns as { speaker_kind: string }[]).map((t) => t.speaker_kind)).toEqual(['author', 'assistant']);
@@ -129,7 +129,7 @@ describe('the collaborator (R-A-089 to R-A-108)', () => {
 
   it('never passes on page or chapter citations, or em dashes', () => {
     expect(stripPageCitations('See Story by Robert McKee, p. 112, and The Anatomy of Story (chapter 4).')).toBe('See Story by Robert McKee, and The Anatomy of Story.');
-    expect(stripPageCitations('In your chapter 3, Kevin waits.')).toBe('In your chapter 3, Kevin waits.');
+    expect(stripPageCitations('In your chapter 3, Cyrus waits.')).toBe('In your chapter 3, Cyrus waits.');
     expect(stripPageCitations('A beat—then silence')).toBe('A beat, then silence');
   });
 });
@@ -147,12 +147,12 @@ describe('when Claude cannot be reached', () => {
     const { pid, ai, st } = setup(() => say('ok'));
     st.applyTemplate(pid, 'save_the_cat');
     const setupBeat = st.beats(pid).find((b) => b.element.title === 'Set-up' || b.element.title === 'Setup')!;
-    env.brain.addStatement({ elementId: setupBeat.element.id as string, field: 'plan', value: 'Kevin guards his driveway like a border.', status: 'developing', speaker: { kind: 'author' } });
+    env.brain.addStatement({ elementId: setupBeat.element.id as string, field: 'plan', value: 'Cyrus guards his driveway like a border.', status: 'developing', speaker: { kind: 'author' } });
     const card = st.addCard(pid, { title: 'The five-dollar bill', beatId: setupBeat.element.id as string });
     void card;
     const all = ai.context(pid);
     expect(all).toMatch(/BEAT SHEET/);
-    expect(all).toContain('Kevin guards his driveway like a border.');
+    expect(all).toContain('Cyrus guards his driveway like a border.');
     expect(all).toMatch(/scenes placed here: The five-dollar bill/);
     const focus = ai.context(pid, setupBeat.element.id as string);
     expect(focus).toMatch(/FOCUS: beat/);

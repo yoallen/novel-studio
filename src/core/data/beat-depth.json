@@ -1,0 +1,439 @@
+{
+ "source": "Organized from Yolanda's own Save the Cat beat notes (her teaching guide, v1.0, November 2026), which draw on Blake Snyder's Save the Cat! and Jessica Brody's Save the Cat! Writes a Novel. Written in this program's own words; every example is from The Keeper of Gull Point. Not affiliated with or endorsed by Jessica Brody, Blake Snyder Enterprises or Save the Cat!",
+ "kinds": {
+  "moment": {
+   "name": "A Moment",
+   "what": "A single point in the story. It happens fast, often in a few paragraphs or as the last page of a chapter; the rest of that scene is the fallout. Moments are the hinges between the longer stretches."
+  },
+  "section": {
+   "name": "A Section",
+   "what": "A stretch of the book, several scenes or chapters long, that carries the reader from one hinge to the next."
+  },
+  "snapshot": {
+   "name": "A Snapshot",
+   "what": "A picture of the hero, the before or the after, that frames the whole book. It can be a paragraph or a full first chapter; its job is the picture, not the length."
+  },
+  "thread": {
+   "name": "A Running Thread",
+   "what": "It starts at one point and then runs under the rest of the book, surfacing in nearly every chapter."
+  }
+ },
+ "threads": "Four threads run under every beat. The Want is what the hero thinks will fix her life; the Need is the inner change that actually will. The A Story chases the Want; the B Story, usually a relationship, teaches the Need, and the hero cannot win the first until she learns the second. The Flaw is the blind spot that keeps her stuck; most of the structure exists to show it, punish it and finally break it. The Theme cycles: said aloud in Act One, tested in Act Two, accepted at the Dark Night, proven in the Finale.",
+ "pov": {
+  "what": "With two or more viewpoint characters, the fifteen beats are shared, not doubled. Thirty beats would wreck the pacing. Decide whose beat each one is, or one character takes over and the other becomes a passenger.",
+  "frame": "A frame beat. With two leads, one often owns the Opening Image and the other the Final Image, so the book is framed by both.",
+  "shared": "A shared beat. It hits the world both leads live in, so it happens to both, often from opposite angles: the same event can ruin one lead's day and hand the other an opening.",
+  "choice": "A choice beat. Alternate who makes it: if one lead makes the reckless choice that crosses into Act Two, let the other make the humbling choice that breaks into Act Three. Both earn the story.",
+  "carried": "Whoever is doing this beat's work carries it. With two leads, check that the same one is not carrying every stretch."
+ },
+ "beats": {
+  "opening_image": {
+   "kind": "snapshot",
+   "pov": "frame",
+   "screenplay": "Snyder: page 1 of about 110.",
+   "fails": "It fails when it is busy instead of telling: an action scene that says nothing about who the hero is before the story changes her.",
+   "threads": "Show the Flaw in a picture, not a sentence. The Want can be there; the Need is still invisible to her."
+  },
+  "theme_stated": {
+   "kind": "moment",
+   "pov": "carried",
+   "screenplay": "Snyder: page 5.",
+   "rules": [
+    "Someone else says it, never the hero.",
+    "She dismisses it, argues with it, or does not hear it.",
+    "It sounds like an ordinary remark, not a lesson."
+   ],
+   "fails": "It fails three ways: it sounds like a lecture, the hero agrees on the spot, or the hero says it herself. Any of these tells the reader the lesson is already learned, and leaves the book nothing to prove.",
+   "forms": {
+    "title": "Common Shapes",
+    "items": [
+     {
+      "name": "Advice in Passing",
+      "what": "A friend, a coworker or a child says something that seems small.",
+      "example": "Ana, bandaging Marisol's hand: \"You can't keep a light for people you won't let in.\" Marisol changes the subject."
+     },
+     {
+      "name": "Said in a Fight",
+      "what": "Someone throws the truth at the hero in anger.",
+      "example": "Cyrus, losing his temper: \"You watch that water like it owes you something.\"",
+      "alt": true
+     },
+     {
+      "name": "Said by the World",
+      "what": "A sign, a song, a line in a book the hero rolls her eyes at.",
+      "example": "The plaque on the lighthouse door, which Marisol walks past every day: a keeper's duty is to the ships, not the stones.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "This is the first turn of the Theme cycle: said aloud, and rejected because of the Flaw."
+  },
+  "setup": {
+   "kind": "section",
+   "pov": "carried",
+   "screenplay": "Snyder: pages 1 to 10.",
+   "fails": "It fails when it is all introduction and no trouble. The Setup shows what is wrong with her life (the things that need fixing) and that staying put is slowly killing her, not just who lives where.",
+   "threads": "The Flaw is visible to the reader in everything she does. The Want takes shape. Stasis means death: if nothing changes, something in her will die."
+  },
+  "catalyst": {
+   "kind": "moment",
+   "pov": "shared",
+   "screenplay": "Snyder: page 12, about 12%; Brody: 10%.",
+   "rules": [
+    "It happens to the hero; it is not her choice.",
+    "It breaks the old life so it cannot simply resume.",
+    "It touches the Want: an opening toward it, or a threat to it."
+   ],
+   "fails": "The common failure is merging it with Break into Two. The Catalyst is the disruption; Break into Two is her choice about it; the Debate is the space between where she takes in the shock.",
+   "forms": {
+    "title": "Four Kinds of Catalyst",
+    "items": [
+     {
+      "name": "The Invitation",
+      "what": "A chance to get what she wants, with a price: she has to leave home to take it.",
+      "example": "A letter offers Marisol the keeper's post on the mainland, and the island light will be shut off.",
+      "alt": true
+     },
+     {
+      "name": "The Loss",
+      "what": "Her safe place or safety net is taken away.",
+      "example": "The coast guard announces Gull Point Light will be decommissioned.",
+      "alt": true
+     },
+     {
+      "name": "The Arrival",
+      "what": "A new person, object or fact arrives and upsets the way things are.",
+      "example": "Eli's boat, gone twelve years, is in the cove at first light."
+     },
+     {
+      "name": "The Discovery",
+      "what": "She finds something she was never meant to see.",
+      "example": "Eli's knife, laid out on the thwart: he was on that boat."
+     }
+    ]
+   },
+   "threads": "The Want gets its first push or its first threat."
+  },
+  "debate": {
+   "kind": "section",
+   "pov": "carried",
+   "screenplay": "Snyder: pages 12 to 25; Brody: 10% to 20%.",
+   "rules": [
+    "She tries the easy way first, and the easy way fails.",
+    "It circles one real question.",
+    "It ends with every way out closed."
+   ],
+   "fails": "It fails when nothing is at stake in the choice, or when she drifts into Act Two because the chapters ran out. The Debate ends because the old life has collapsed behind her.",
+   "forms": {
+    "title": "Four Shapes of a Debate",
+    "items": [
+     {
+      "name": "This Can't Be Real",
+      "what": "She treats the Catalyst as a mistake and tries to carry on as before.",
+      "example": "Marisol tells herself the boat is someone else's, ties it off, and goes back up to the lamp.",
+      "alt": true
+     },
+     {
+      "name": "Not Me",
+      "what": "She admits the problem and tries to hand it to someone else.",
+      "example": "She calls the coast guard and tells them it's their job."
+     },
+     {
+      "name": "How Do I Even Do This?",
+      "what": "She accepts it at once, and the Debate is about getting ready: resources, a plan, proof.",
+      "example": "She goes through the old harbor logs, night after night, before she will ask anyone a question.",
+      "alt": true
+     },
+     {
+      "name": "The Trap Tightens",
+      "what": "She tries to ignore it, and the pressure keeps rising until staying is impossible.",
+      "example": "The coast guard shrugs, the boat is gone from the cove the next morning, and someone has left the knife on her step.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "The Flaw does the debating. Every reason she gives for staying is the Flaw talking."
+  },
+  "break_into_two": {
+   "kind": "moment",
+   "pov": "choice",
+   "screenplay": "Snyder: page 25, about 20% to 25%; Brody: 20%.",
+   "rules": [
+    "It is her choice, made on purpose, not something that happens to her.",
+    "Act Two looks and feels different from Act One.",
+    "The door closes behind her.",
+    "She goes in for the wrong reason, chasing the Want."
+   ],
+   "fails": "It fails when she is carried across by events, or when Act Two looks just like Act One.",
+   "forms": {
+    "title": "Common Shapes",
+    "items": [
+     {
+      "name": "The Journey Starts",
+      "what": "A boat, a road, a door she walks through.",
+      "example": "Marisol rows to Port Ellery to find out whose boat it was."
+     },
+     {
+      "name": "The Deal Is Made",
+      "what": "A handshake, a signature, \"Fine. I'm in.\"",
+      "example": "She asks Cyrus for the harbor ledger, and he says yes too quickly.",
+      "alt": true
+     },
+     {
+      "name": "The First Day",
+      "what": "She walks into the new world as someone new.",
+      "example": "She takes a room in town for the first time in twenty years.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "The Want leads her in. The choice clashes with the Theme: she is choosing what she wants, not what she needs."
+  },
+  "b_story": {
+   "kind": "thread",
+   "pov": "carried",
+   "screenplay": "Snyder: page 30; Brody: about 22%.",
+   "fails": "It fails when the B Story is just a romance subplot. Its job is the theme: the person who holds up the mirror to her Flaw.",
+   "forms": {
+    "title": "Who Can Carry the B Story",
+    "items": [
+     {
+      "name": "Love",
+      "what": "Someone who challenges the hero's way of seeing herself.",
+      "example": "Ana Ruiz, who will not let Marisol hide behind the light."
+     },
+     {
+      "name": "A Mentor",
+      "what": "Someone who has already learned what she needs.",
+      "example": "An old keeper on the mainland who left his light and lived.",
+      "alt": true
+     },
+     {
+      "name": "Family",
+      "what": "A relative the story forces her to face again.",
+      "example": "Marisol's grandmother's letters from the Azores.",
+      "alt": true
+     },
+     {
+      "name": "A Rival or a Foil",
+      "what": "Someone who solves problems the opposite way.",
+      "example": "Cyrus, who trusts the harbor's rules over people."
+     },
+     {
+      "name": "Someone Who Depends on Her",
+      "what": "A child, a patient, an animal: someone whose need wears down her selfishness.",
+      "example": "A boy who rows out to the light every Saturday.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "Meets her just after Break into Two (about 22%), collides with the A Story at the Midpoint (50%), breaks at All Is Lost (75%), and gives her the missing piece at Break into Three."
+  },
+  "fun_and_games": {
+   "kind": "section",
+   "pov": "carried",
+   "screenplay": "Snyder: pages 30 to 55; Brody: 20% to 50%.",
+   "fails": "It fails when it forgets the promise of the premise: the scenes the cover and blurb promised readers. It also fails when it stays a game: by its second half, her choices have to start costing her.",
+   "forms": {
+    "title": "Two Slopes and Two Halves",
+    "items": [
+     {
+      "name": "Going Up",
+      "what": "It works better than it should; she climbs, and it leads to a false victory at the Midpoint.",
+      "example": "People in Port Ellery answer Marisol's questions, and she starts to think she will have the answer in a week."
+     },
+     {
+      "name": "Going Down",
+      "what": "Everything goes wrong, and it leads to a false defeat at the Midpoint.",
+      "example": "Every door in town closes on her, and she ends up sleeping in the boat.",
+      "alt": true
+     },
+     {
+      "name": "First Half: Exploring",
+      "what": "The new world is new; the stakes feel small; she learns the rules.",
+      "example": "Marisol learns the town: the fish house, the clinic, who drinks where."
+     },
+     {
+      "name": "Second Half: Paying For It",
+      "what": "Early choices start to cost her, and someone takes notice.",
+      "example": "Cyrus hears she has been asking about October 2012.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "The Theme is tested: she tries to solve everything her old way, and for now it seems to work."
+  },
+  "midpoint": {
+   "kind": "moment",
+   "pov": "shared",
+   "screenplay": "Snyder: page 55; Brody: 50%.",
+   "fails": "It fails when it is merely the biggest event so far. The Midpoint turns the direction: the stakes rise, the clock may start, and A Story and B Story collide.",
+   "forms": {
+    "title": "Two Kinds of Midpoint",
+    "items": [
+     {
+      "name": "A False Victory",
+      "what": "She seems to have won. The upward slope peaks, and it is a trap.",
+      "example": "The ledger shows a name for the night of the mayday, and Marisol thinks it is over.",
+      "alt": true
+     },
+     {
+      "name": "A False Defeat",
+      "what": "She seems to have lost. The downward slope bottoms out, and it gives her a way forward.",
+      "example": "The boat is towed away and burned, and the ashes hold the one clue that was hidden in it.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "A Story and B Story collide here. The Want shifts toward the Need."
+  },
+  "bad_guys_close_in": {
+   "kind": "section",
+   "pov": "carried",
+   "screenplay": "Snyder: pages 55 to 75; Brody: 50% to 75%.",
+   "fails": "The mid-book sag: pressure that comes from only one direction, or a stretch where nothing gets worse.",
+   "forms": {
+    "title": "Where the Pressure Comes From",
+    "items": [
+     {
+      "name": "From Outside",
+      "what": "The antagonist, the law, the clock.",
+      "example": "Cyrus starts closing doors in town."
+     },
+     {
+      "name": "From Inside",
+      "what": "Her own Flaw, her secrets, her fear.",
+      "example": "Marisol checks everything twice and stops telling Ana what she finds.",
+      "alt": true
+     },
+     {
+      "name": "From the Situation",
+      "what": "Weather, bad luck, the ferry that will not run in fog.",
+      "example": "The ferry stops for the season, and she is cut off with what she knows.",
+      "alt": true
+     },
+     {
+      "name": "First Half, Then Second",
+      "what": "First the outside pressure tightens; then the inside cracks open and the team splits.",
+      "example": "First Cyrus's doors, then Marisol's own silence with Ana.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "After a false victory, she loses ground; after a false defeat, she climbs against brutal resistance. Either way the Flaw flares under pressure."
+  },
+  "all_is_lost": {
+   "kind": "moment",
+   "pov": "shared",
+   "screenplay": "Snyder: page 75; Brody: 75%.",
+   "rules": [
+    "It is caused by her own choices, not bad luck.",
+    "Something or someone dies, at least in spirit: the whiff of death.",
+    "The B Story relationship breaks here."
+   ],
+   "fails": "It fails when the blow comes from nowhere, or when it costs her nothing she cared about.",
+   "threads": "The B Story breaks. The Want is out of reach, and the Flaw is to blame."
+  },
+  "dark_night": {
+   "kind": "section",
+   "pov": "carried",
+   "screenplay": "Snyder: pages 75 to 85; Brody: 75% to 80%.",
+   "fails": "It fails when it is rushed through to get to the action. She must sit in it long enough for the reader to feel it.",
+   "threads": "The Theme is accepted: she sees that what the B Story was teaching was true. All Is Lost is the event; the Dark Night is her reckoning with it."
+  },
+  "break_into_three": {
+   "kind": "moment",
+   "pov": "choice",
+   "screenplay": "Snyder: page 85; Brody: 80%.",
+   "fails": "It fails when the answer falls from the sky. The missing piece comes from what she learned, usually from the B Story.",
+   "forms": {
+    "title": "Common Shapes",
+    "items": [
+     {
+      "name": "The Apology",
+      "what": "She goes to the person she pushed away, admits the Flaw, says the Theme in her own words.",
+      "example": "Marisol knocks on Ana's door: \"I can't do this without you.\"",
+      "alt": true
+     },
+     {
+      "name": "The Clue Clicks",
+      "what": "A thing or a line she dismissed turns out to be the key.",
+      "example": "A line of Eli's, in the margin of a tide table, that she read a hundred times and never understood.",
+      "alt": true
+     },
+     {
+      "name": "The Mask Comes Off",
+      "what": "She stops pretending and acts as who she really is.",
+      "example": "She stops keeping watch and asks for help, in public, at the harbor inquest.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "The A Story and B Story meet: what she learned answers what she wanted."
+  },
+  "finale": {
+   "kind": "section",
+   "pov": "shared",
+   "screenplay": "Snyder: pages 85 to 110; Brody: 80% to 99%.",
+   "fails": "It fails when the hero wins with the old self. The Finale proves the change: she wins because she changed, and in a way she could not have at the start.",
+   "forms": {
+    "title": "Five Steps of the Finale",
+    "items": [
+     {
+      "name": "Gathering the Team",
+      "what": "She acts on the choice, mends what she broke, gathers what she needs.",
+      "example": "Marisol asks Ana to stand with her at the inquest.",
+      "alt": true
+     },
+     {
+      "name": "Carrying Out the Plan",
+      "what": "It works, at first, better than expected.",
+      "example": "The harbor commission agrees to hear her, and the first witness backs her up.",
+      "alt": true
+     },
+     {
+      "name": "The Surprise in the Tower",
+      "what": "The plan fails; a trap, a betrayal, a hidden lever.",
+      "example": "Cyrus produces the missing ledger page, and it names Marisol.",
+      "alt": true
+     },
+     {
+      "name": "Digging Deep",
+      "what": "With no plan left, she has only who she has become.",
+      "example": "She tells the room the truth about the night she told Eli to go.",
+      "alt": true
+     },
+     {
+      "name": "The New Plan",
+      "what": "She improvises from the changed self, and wins.",
+      "example": "She trusts Ana's word over the ledger, and the room follows.",
+      "alt": true
+     }
+    ]
+   },
+   "threads": "The Theme is proven: acting on it is what wins."
+  },
+  "final_image": {
+   "kind": "snapshot",
+   "pov": "frame",
+   "screenplay": "Snyder: page 110, the last page; Brody: 99% to 100%.",
+   "rules": [
+    "It proves the change: she lives the new truth.",
+    "It settles the B Story.",
+    "It shows a new normal."
+   ],
+   "fails": "It fails when it only wraps up the plot. It is the mirror of the Opening Image, proof the journey was worth taking.",
+   "threads": "Mirror the Opening Image: same place, same hour, changed hero.",
+   "forms": {
+    "title": "The Mirror",
+    "items": [
+     {
+      "name": "Same Picture, Changed Hero",
+      "what": "Return to the opening picture, and change one thing that shows everything.",
+      "example": "Supper on the gallery again, lamp lit, but the radio is on, and the door below is open."
+     }
+    ]
+   }
+  }
+ }
+}

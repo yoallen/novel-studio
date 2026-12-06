@@ -27,6 +27,13 @@ export const WHATS_NEW: { title: string; items: string[] }[] = [
       'Parts print on their own page in every export, and come in from an imported manuscript.',
       'Right-click a picture in the Research Room to keep it on the Mood Board, with the page it came from.',
       'Your Book Is Yours, said plainly in About.',
+      'The Practice Book: The Keeper of Gull Point as a real book to try anything in, from the Library.',
+      'A welcome the first time you open each room, Looking for This? when you seem to be hunting, and Help that understands plain words.',
+      'My Pad for Every Book, beside each book\'s own Scratch Pad.',
+      'Planted for a Later Book in Series Memory, and Plot Holes across companion novels.',
+      'Every Story Brain record at a glance, like the scene card.',
+      'Scene and Sequel, as They Form, in The Living Mosaic, and new pieces that settle in since you last looked.',
+      'Deeper beat teaching: moments, sections and snapshots, common shapes with Gull Point examples, the threads under each beat, and whose beat it is.',
     ],
   },
 ];

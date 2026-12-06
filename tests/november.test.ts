@@ -26,15 +26,15 @@ describe('notes left for later', () => {
     env = freshStore();
     const p = env.brain.createProject('IDW');
     const c1 = env.ms.addChapter(p.id), c2 = env.ms.addChapter(p.id);
-    const a = env.ms.addScene(c2.id, { title: 'Garden', text: 'Kevin pulled weeds. [[what does Francine grow?]] Anthony watched. [[what does Francine grow?]]' });
+    const a = env.ms.addScene(c2.id, { title: 'Garden', text: 'Cyrus pulled weeds. [[what does Ana grow?]] Eli watched. [[what does Ana grow?]]' });
     const b = env.ms.addScene(c1.id, { title: 'Kitchen', text: 'No notes here.' });
     const c = env.ms.addScene(c1.id, { title: 'Porch', text: 'She sat. [[year her husband died]]' });
     expect(env.ms.scene(a.id).word_count).toBe(5);
     const list = env.ms.laterNotes(p.id);
     expect(list.map((x) => [x.sceneTitle, x.note, x.nth])).toEqual([
       ['Porch', 'year her husband died', 0],
-      ['Garden', 'what does Francine grow?', 0],
-      ['Garden', 'what does Francine grow?', 1],
+      ['Garden', 'what does Ana grow?', 0],
+      ['Garden', 'what does Ana grow?', 1],
     ]);
     expect(list[0]!.before).toBe('She sat. ');
     void b; void c;
@@ -94,10 +94,10 @@ describe('notes from the road', () => {
 
   it('makes one notes file per novel, brings in each finished paragraph once, and never changes her file', async () => {
     const { shared, notes, write, tick } = setupNotes();
-    const p = env.brain.createProject('I Declare War');
+    const p = env.brain.createProject('The Keeper of Gull Point');
     const at = (await notes.ensure(p.id))!;
-    expect(at.path).toBe(join(shared, NOTES_DIR, 'I Declare War.docx'));
-    expect(await paragraphs(at.path)).toEqual([headerFor('I Declare War')]);
+    expect(at.path).toBe(join(shared, NOTES_DIR, 'The Keeper of Gull Point.docx'));
+    expect(await paragraphs(at.path)).toEqual([headerFor('The Keeper of Gull Point')]);
     // Making the file records nothing in the novel.
     expect(env.brain.project(p.id).profile.roadNotes).toBeUndefined();
 
@@ -105,7 +105,7 @@ describe('notes from the road', () => {
     const txt = at.path.replace(/\.docx$/, '.txt');
     const { unlinkSync } = await import('node:fs');
     unlinkSync(at.path);
-    write(txt, 'Kevin hums when he lies.\n\nFrancine keeps the seed packets in a coffee can.\n');
+    write(txt, 'Cyrus hums when he lies.\n\nAna keeps her stethoscope in the glove box.\n');
     expect((await notes.check(p.id)).added).toBe(0);
     tick(60_000); expect((await notes.check(p.id)).added).toBe(0);
     tick(60_000); expect((await notes.check(p.id)).added).toBe(0);
@@ -113,20 +113,20 @@ describe('notes from the road', () => {
     const before = readFileSync(txt, 'utf8');
     expect((await notes.check(p.id)).added).toBe(2);
     const thoughts = env.brain.elements(p.id, { kind: 'thought' });
-    expect(thoughts.map((t) => t.body).sort()).toEqual(['Francine keeps the seed packets in a coffee can.', 'Kevin hums when he lies.']);
+    expect(thoughts.map((t) => t.body).sort()).toEqual(['Ana keeps her stethoscope in the glove box.', 'Cyrus hums when he lies.']);
     expect(JSON.parse(thoughts[0]!.attrs_json as string).from).toBe('Notes from the road');
     expect((await notes.check(p.id)).added).toBe(0);
 
     // A note still being dictated waits until the file has been still for a minute.
     tick(30_000);
-    write(txt, before + 'Anthony says it at the funer', 0);
+    write(txt, before + 'Eli says it at the funer', 0);
     expect((await notes.check(p.id)).added).toBe(0);
     tick(20_000);
-    write(txt, before + 'Anthony says it at the funeral, not the garden.\n', 0);
+    write(txt, before + 'Eli says it at the funeral, not the garden.\n', 0);
     tick(30_000); expect((await notes.check(p.id)).added).toBe(0);
     tick(31_000); expect((await notes.check(p.id)).added).toBe(1);
-    expect(env.brain.elements(p.id, { kind: 'thought' }).map((t) => t.body)).not.toContain('Anthony says it at the funer');
-    expect(readFileSync(txt, 'utf8')).toBe(before + 'Anthony says it at the funeral, not the garden.\n');
+    expect(env.brain.elements(p.id, { kind: 'thought' }).map((t) => t.body)).not.toContain('Eli says it at the funer');
+    expect(readFileSync(txt, 'utf8')).toBe(before + 'Eli says it at the funeral, not the garden.\n');
 
     // What came in is remembered with the novel, so the other computer will not bring it in again.
     const other = new RoadNotes(env.store, env.brain, () => shared, () => Date.now() + 10 * 60_000, { quietMs: 0, wakeHoldMs: 0 });
@@ -135,15 +135,15 @@ describe('notes from the road', () => {
 
   it('keeps the file she knows when the novel is renamed, and gives a same-named novel its own', async () => {
     const { shared, notes } = setupNotes();
-    const a = env.brain.createProject('Francine');
-    const b = env.brain.createProject('Francine');
-    expect((await notes.ensure(a.id))!.file).toBe('Francine.docx');
-    expect((await notes.ensure(b.id))!.file).toBe('Francine (2).docx');
-    env.brain.updateProject(a.id, { title: 'Miss Francine' });
-    expect((await notes.ensure(a.id))!.path).toBe(join(shared, NOTES_DIR, 'Francine.docx'));
+    const a = env.brain.createProject('Ana');
+    const b = env.brain.createProject('Ana');
+    expect((await notes.ensure(a.id))!.file).toBe('Ana.docx');
+    expect((await notes.ensure(b.id))!.file).toBe('Ana (2).docx');
+    env.brain.updateProject(a.id, { title: 'Miss Ana' });
+    expect((await notes.ensure(a.id))!.path).toBe(join(shared, NOTES_DIR, 'Ana.docx'));
     // The pairing lives in the shared folder, so the other computer reads the same one.
     const index = JSON.parse(readFileSync(join(shared, NOTES_DIR, '.story-canon-index.json'), 'utf8'));
-    expect(index).toEqual({ [a.id]: 'Francine.docx', [b.id]: 'Francine (2).docx' });
+    expect(index).toEqual({ [a.id]: 'Ana.docx', [b.id]: 'Ana (2).docx' });
   });
 
   it('never rewrites an index it could not read', async () => {

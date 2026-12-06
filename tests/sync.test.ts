@@ -32,7 +32,7 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 
 async function start() {
   const pcs = computers();
-  const pid = pcs.laptop.env.brain.createProject('I Declare War').id as string;
+  const pid = pcs.laptop.env.brain.createProject('The Keeper of Gull Point').id as string;
   const ch = pcs.laptop.env.ms.addChapter(pid, 'One').id as string;
   write(pcs.laptop, ch, 'L0');
   await pcs.laptop.sync.share(pid);
@@ -73,7 +73,7 @@ describe('sharing a novel between her computers', () => {
     expect(await surface.sync.takeIncoming(pid)).toMatchObject({ result: 'diverged' });
     expect(texts(surface, pid)).toEqual(['L0', 'S1 lunch']);
     expect(laptop.sync.status(pid)).toMatchObject({ diverged: { deviceName: 'Surface' } });
-    expect(titles(surface)).toEqual(['I Declare War']);
+    expect(titles(surface)).toEqual(['The Keeper of Gull Point']);
     // She chooses on the laptop: hers stays main, the Surface's is kept beside it.
     const r = await laptop.sync.resolve(pid, 'mine');
     expect(r).toMatchObject({ result: 'kept_both' });
@@ -106,7 +106,7 @@ describe('sharing a novel between her computers', () => {
     write(laptop, ch, 'L1 never shared');
     expect(await laptop.sync.takeIncoming(pid)).toMatchObject({ result: 'diverged' });
     const r = await laptop.sync.resolve(pid, 'theirs');
-    expect(r.copyTitle).toMatch(/^I Declare War \(Laptop version, /);
+    expect(r.copyTitle).toMatch(/^The Keeper of Gull Point \(Laptop version, /);
     expect(texts(laptop, pid)).toEqual(['L0', 'S1']);
     expect(texts(laptop, r.copyId!)).toEqual(['L0', 'L1 never shared']);
     await laptop.sync.pass({ shareChanged: true });
@@ -123,7 +123,7 @@ describe('sharing a novel between her computers', () => {
     const { laptop, surface, pid, ch } = await start();
     write(laptop, ch, 'L1');
     for (const t of ['S1', 'S2', 'S3']) { write(surface, ch, t); await surface.sync.share(pid); await laptop.sync.pass({ shareChanged: false }); }
-    expect(titles(laptop)).toEqual(['I Declare War']);
+    expect(titles(laptop)).toEqual(['The Keeper of Gull Point']);
     expect(laptop.sync.status(pid)).toMatchObject({ diverged: { deviceName: 'Surface' } });
     const r = await laptop.sync.resolve(pid, 'mine');
     expect(texts(laptop, r.copyId!)).toEqual(['L0', 'S1', 'S2', 'S3']);
@@ -180,7 +180,7 @@ describe('sharing a novel between her computers', () => {
   it('the same starting novel on both computers, untouched, does not make a copy', async () => {
     const { laptop, surface } = computers();
     const pid = laptop.env.brain.createProject('Seed').id as string;
-    laptop.env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    laptop.env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     importArchive(surface.env.store, exportArchive(laptop.env.store, pid));
     await laptop.sync.share(pid);
     expect(await surface.sync.takeIncoming(pid)).toMatchObject({ result: 'same' });
@@ -265,7 +265,7 @@ describe('her choice holds on both computers', () => {
     write(surface, ch, 'S1'); await surface.sync.share(pid);
     write(laptop, ch, 'L1');
     expect(await laptop.sync.resolve(pid, 'mine', 'an-older-copy.novel.gz')).toMatchObject({ result: 'changed' });
-    expect(titles(laptop)).toEqual(['I Declare War']);
+    expect(titles(laptop)).toEqual(['The Keeper of Gull Point']);
   });
 
   it('a library restored from a backup never reuses a count, so its new work still reaches the other computer', async () => {

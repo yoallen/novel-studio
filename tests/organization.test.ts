@@ -24,10 +24,10 @@ function setup() {
 const me = { kind: 'author' as const };
 
 describe('the Story Trail in a writer\'s words', () => {
-  const look = { fieldLabel: (t: string, f: string) => (t.startsWith('Kevin') && f === 'arc_type' ? 'Arc Type' : null) };
+  const look = { fieldLabel: (t: string, f: string) => (t.startsWith('Cyrus') && f === 'arc_type' ? 'Arc Type' : null) };
   it('reads connections the right way round, with no program names', () => {
-    expect(describeChange("Link Miss Francine's garden located_at Opening image", look)).toBe("Connected: Miss Francine's garden happens at Opening image");
-    expect(describeChange('Kevin Wickley: arc 2: arc_type', look)).toBe('Kevin Wickley: arc 2: Arc Type');
+    expect(describeChange("Link Miss Ana's garden located_at Opening image", look)).toBe("Connected: Miss Ana's garden happens at Opening image");
+    expect(describeChange('Cyrus Wickley: arc 2: arc_type', look)).toBe('Cyrus Wickley: arc 2: Arc Type');
     expect(describeChange('Setup: some_field', look)).toBe('Setup: some field');
     expect(describeChange('Add location "The garden"', look)).toBe('Added the place "The garden"');
     expect(describeChange('Add location', look)).toBe('Added a place');
@@ -35,10 +35,10 @@ describe('the Story Trail in a writer\'s words', () => {
     expect(describeChange('Undo: Link A causes B', look)).toBe('Undid: Connected: A causes B');
     // Scenes and moves already read well and stay as they are.
     expect(describeChange('Edit scene "Renamed scene"', look)).toBe('Edit scene "Renamed scene"');
-    expect(describeChange('Move "Kevin shows Anthony" to Fun and Games', look)).toBe('Move "Kevin shows Anthony" to Fun and Games');
+    expect(describeChange('Move "Cyrus shows Eli" to Fun and Games', look)).toBe('Move "Cyrus shows Eli" to Fun and Games');
   });
   it('says what each Undo will do, including for a chat message', () => {
-    expect(undoMeaning('Message in "Kevin, 10-14"')).toMatch(/Removes this message from the conversation\. Nothing in your story changes/);
+    expect(undoMeaning('Message in "Cyrus, 10-14"')).toMatch(/Removes this message from the conversation\. Nothing in your story changes/);
     expect(undoMeaning('Undo: Link A causes B')).toMatch(/Puts back/);
   });
   it('names what changed in settings, and marks which change an undo undid', () => {
@@ -56,7 +56,7 @@ describe('connections read the right way round', () => {
     expect(RELATION_INFO.map((r) => r.key).sort()).toEqual([...RELATIONS].sort());
     for (const r of RELATION_INFO) { expect(r.about.length).toBeGreaterThan(10); expect(r.forward).not.toMatch(/_/); expect(r.back).not.toMatch(/_/); }
     expect(relationPhrase('located_at', 'back', 'Opening image')).toBe('is where Opening image happens');
-    expect(relationSentence('appears_in', 'Kevin', 'The five-dollar bill')).toBe('Kevin appears in The five-dollar bill');
+    expect(relationSentence('appears_in', 'Cyrus', 'The five-dollar bill')).toBe('Cyrus appears in The five-dollar bill');
   });
 });
 

@@ -21,7 +21,7 @@ let env: ReturnType<typeof freshStore>;
 afterEach(() => env?.cleanup());
 function setup(target = 90000) {
   env = freshStore();
-  const pid = env.brain.createProject('I Declare War').id as string;
+  const pid = env.brain.createProject('The Keeper of Gull Point').id as string;
   env.brain.updateSettings(pid, { targetWords: target, wordsPerPage: [250, 300] });
   const st = new Structure(env.store, env.brain, env.ms);
   const rp = new Ripple(env.store, env.brain, env.ms, st);
@@ -87,13 +87,13 @@ describe('the Ripple Effect (R-C-075 to R-C-078)', () => {
   function story() {
     const s = setup();
     const { pid, st, beat } = s;
-    const plant = st.addCard(pid, { title: 'Francine writes in the ledger', beatId: beat('setup') });
-    const find = st.addCard(pid, { title: 'Kevin finds the ledger', beatId: beat('all_is_lost') });
-    const confront = st.addCard(pid, { title: 'Kevin shows Anthony', beatId: beat('dark_night') });
+    const plant = st.addCard(pid, { title: 'Ana writes in the ledger', beatId: beat('setup') });
+    const find = st.addCard(pid, { title: 'Cyrus finds the ledger', beatId: beat('all_is_lost') });
+    const confront = st.addCard(pid, { title: 'Cyrus shows Eli', beatId: beat('dark_night') });
     const win = st.addCard(pid, { title: 'They use the ledger', beatId: beat('finale') });
     const ledger = env.brain.createElement(pid, { kind: 'clue', title: 'The ledger' });
-    const truth = env.brain.createElement(pid, { kind: 'event', title: 'Francine started the war' });
-    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    const truth = env.brain.createElement(pid, { kind: 'event', title: 'Ana started the war' });
+    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     const link = (fromId: string, toId: string, relation: string) => env.brain.link(pid, { fromId, toId, relation: relation as never });
     link(plant.id, ledger.id, 'plants');
     link(win.id, ledger.id, 'pays_off');
@@ -111,8 +111,8 @@ describe('the Ripple Effect (R-C-075 to R-C-078)', () => {
     const before = exportArchive(env.store, pid).checksums;
     const r = rp.preview(pid, { type: 'moveCard', planId: find.id, beatId: beat('midpoint') });
     expect(exportArchive(env.store, pid).checksums).toEqual(before);
-    expect(r.moves.find((m) => m.title === 'Francine started the war')).toMatchObject({ from: { beat: 'All Is Lost' }, to: { beat: 'Midpoint' } });
-    expect([...r.moves, ...r.touches].map((t) => t.title)).toEqual(expect.arrayContaining(['Kevin', 'Kevin shows Anthony', 'Francine started the war']));
+    expect(r.moves.find((m) => m.title === 'Ana started the war')).toMatchObject({ from: { beat: 'All Is Lost' }, to: { beat: 'Midpoint' } });
+    expect([...r.moves, ...r.touches].map((t) => t.title)).toEqual(expect.arrayContaining(['Cyrus', 'Cyrus shows Eli', 'Ana started the war']));
     expect(r.newQuestions).toHaveLength(0);
   });
 
@@ -122,7 +122,7 @@ describe('the Ripple Effect (R-C-075 to R-C-078)', () => {
     const preview = rp.preview(pid, { type: 'moveCard', planId: confront.id, beatId: beat('fun_and_games') });
     const rules = preview.newQuestions.map((q) => q.rule).sort();
     expect(rules).toEqual(['acting before knowing', 'cause before effect']);
-    expect(preview.newQuestions.find((q) => q.rule === 'cause before effect')!.message).toContain('"Kevin shows Anthony" is caused by "Kevin finds the ledger"');
+    expect(preview.newQuestions.find((q) => q.rule === 'cause before effect')!.message).toContain('"Cyrus shows Eli" is caused by "Cyrus finds the ledger"');
     const done = rp.commit(pid, { type: 'moveCard', planId: confront.id, beatId: beat('fun_and_games') });
     expect(done.committed).toBe(true);
     expect(rp.current(pid).length).toBe(2);
@@ -163,7 +163,7 @@ describe('the Midpoint trust test (R-C-079, R-A-041)', () => {
     const { pid, st, rp, beat } = setup();
     // 1. Establish all fifteen beats.
     for (const b of st.beats(pid).filter((x) => x.attrs.number)) env.brain.addStatement({ elementId: b.element.id as string, field: 'function', value: `What ${b.element.title} does in this book`, status: 'established', speaker: { kind: 'author' } });
-    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    const kevin = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     env.brain.addStatement({ elementId: kevin.id, field: 'goal', value: 'Win the war', status: 'established', speaker: { kind: 'author' } });
     const mpCard = st.addCard(pid, { title: 'The pie scene', beatId: beat('midpoint') });
     const ail = st.addCard(pid, { title: 'All Is Lost scene', beatId: beat('all_is_lost') });

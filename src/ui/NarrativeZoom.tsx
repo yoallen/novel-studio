@@ -6,6 +6,7 @@ import { sceneTurnDeep } from '../core/turn';
 import { DoorNote } from './Door';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import depthData from '../core/data/beat-depth.json';
 import type { Ctx } from './App';
 import { ElementPage } from './ElementPage';
 import { valueText, charge } from './status';
@@ -232,6 +233,7 @@ function ZoomBody({ ctx, view, go, onMove, refresh }: { ctx: Ctx; view: any; go:
             {d.test && <p className="small"><strong>A question to ask:</strong> {d.test}</p>}
             {d.example && <SheetExample text={d.example} from={d.exampleFrom} />}
             {d.brody && <BeatRoom b={d.brody} room={view.room} />}
+            {d.depth && <BeatDepthView x={d.depth} />}
             {view.key === 'stasis_death' && view.parent && <p className="small">The six things that need fixing have their own list on <button className="btn link small" style={{ padding: 0 }} onClick={() => go(view.parent.node)}>{view.parent.label}</button>.</p>}
           </div>
         )}
@@ -724,5 +726,39 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
         <p className="small faint">Drawn from Jessica Brody's <em>Save the Cat! Writes a Novel</em>, in {BRAND.name}'s own words. {BRAND.name} is not affiliated with or endorsed by Jessica Brody or Save the Cat!</p>
       </section>
     </>
+  );
+}
+
+/** The deeper teaching for one beat: what kind of beat it is, its rules, how it fails, its common shapes with
+ *  examples from The Keeper of Gull Point, the threads under it, and whose beat it is with more than one viewpoint. */
+function BeatDepthView({ x }: { x: any }) {
+  const D = depthData as any;
+  const kind = D.kinds[x.kind];
+  return (
+    <section className="beat-room beat-depth">
+      <h2>{kind.name}</h2>
+      <p>{kind.what}</p>
+      <p className="small"><strong>Where the sources differ:</strong> {x.screenplay} This program follows Brody's novel percentages; Snyder's screenplay pages are for a script of about 110 pages.</p>
+      {x.rules && (<><h3>Its Rules</h3><ul>{x.rules.map((r: string) => <li key={r}>{r}</li>)}</ul></>)}
+      <h3>How It Fails</h3>
+      <p>{x.fails}</p>
+      {x.forms && (<>
+        <h3>{x.forms.title}</h3>
+        <dl className="beat-forms">
+          {x.forms.items.map((f: any) => (
+            <div key={f.name}>
+              <dt>{f.name}</dt>
+              <dd>{f.what}<span className="beat-forms-eg"><em>{f.alt ? 'Another way Gull Point could go:' : 'In The Keeper of Gull Point:'}</em> {f.example}</span></dd>
+            </div>
+          ))}
+        </dl>
+      </>)}
+      <h3>The Threads Under It</h3>
+      <p>{x.threads}</p>
+      <details className="beat-threads-all"><summary>The four threads, explained</summary><p>{D.threads}</p></details>
+      <h3>Whose Beat Is It?</h3>
+      <p>{D.pov[x.pov]} <span className="muted">{D.pov.what}</span></p>
+      <p className="small faint">Drawn from Blake Snyder's <em>Save the Cat!</em> and Jessica Brody's <em>Save the Cat! Writes a Novel</em>, in {BRAND.name}'s own words. Not affiliated with or endorsed by Jessica Brody, Blake Snyder Enterprises or Save the Cat!</p>
+    </section>
   );
 }

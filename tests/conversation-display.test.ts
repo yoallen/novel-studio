@@ -67,7 +67,7 @@ describe('behind-the-scenes steps and citation markers are kept but never shown 
     conv.addTurn(c.id as string, { speaker_kind: 'author', speaker_name: 'YOLANDA', text: 'Hello' });
     conv.addTurn(c.id as string, { speaker_kind: 'assistant', speaker_name: 'TOOL (api_tool) (multimodal_text)', text: '[L1] <PARSED TEXT FOR PAGE: 1 / 57>' });
     conv.addTurn(c.id as string, { speaker_kind: 'assistant', speaker_name: 'CHATGPT', text: 'Hi' });
-    conv.addTurn(c.id as string, { speaker_kind: 'assistant', speaker_name: 'Now look at their comic engines again. (Anthony |)', text: '|---|---|' });
+    conv.addTurn(c.id as string, { speaker_kind: 'assistant', speaker_name: 'Now look at their comic engines again. (Eli |)', text: '|---|---|' });
     const h = conv.harvest(c.id as string);
     expect(h.speakers).toEqual(['YOLANDA', 'CHATGPT']);
     expect(h.turnCount).toBe(2);

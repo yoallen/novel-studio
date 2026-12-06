@@ -74,7 +74,7 @@ describe('validation (D5, D15, AC17)', () => {
 });
 
 describe('end-to-end author workflows over HTTP', () => {
-  it('AC01: a second novel in another genre needs no I Declare War defaults', async () => {
+  it('AC01: a second novel in another genre needs no The Keeper of Gull Point defaults', async () => {
     const p = (await call('POST', '/api/projects', { title: 'The Replacement', profile: { genres: [{ name: 'Psychological thriller', role: 'primary' }] } })).body;
     expect(p.profile.genres[0].name).toBe('Psychological thriller');
     expect((await call('GET', `/api/projects/${p.id}/elements`)).body).toEqual([]);
@@ -125,10 +125,10 @@ describe('end-to-end author workflows over HTTP', () => {
     const ch = (await call('POST', `/api/projects/${p.id}/chapters`, {})).body;
     const s = (await call('POST', `/api/chapters/${ch.id}/scenes`, { text: 'drafting here' })).body;
     await call('PUT', `/api/projects/${p.id}/writing-state`, { sceneId: s.id, cursor: { from: 7, to: 7 } });
-    await call('POST', `/api/projects/${p.id}/trail`, { from: { sceneId: s.id }, to: { elementId: 'kevin' }, reason: 'Checking Kevin’s Lie' });
+    await call('POST', `/api/projects/${p.id}/trail`, { from: { sceneId: s.id }, to: { elementId: 'kevin' }, reason: 'Checking Cyrus’s Lie' });
     const ws = (await call('GET', `/api/projects/${p.id}/writing-state`)).body;
     expect(ws.state.sceneId).toBe(s.id);
     expect(ws.state.cursor).toEqual({ from: 7, to: 7 });
-    expect(ws.trail[0].reason).toBe('Checking Kevin’s Lie');
+    expect(ws.trail[0].reason).toBe('Checking Cyrus’s Lie');
   });
 });

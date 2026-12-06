@@ -24,7 +24,7 @@ function setup() {
 describe('many books at once, each at its own stage', () => {
   it('the shelf shows every book with its own stage, draft and next step', () => {
     const { su, books } = setup();
-    const a = su.createNovel('I Declare War').id as string;
+    const a = su.createNovel('The Keeper of Gull Point').id as string;
     const b = su.createNovel('The Replacement').id as string;
     const c = su.createNovel('Midnight Blues').id as string;
     books.setStage(a, 'Plotting and planning');
@@ -32,22 +32,22 @@ describe('many books at once, each at its own stage', () => {
     books.setStage(c, 'Third draft');
     const ch = env.ms.addChapter(b); env.ms.addScene(ch.id as string, { title: 'Open', text: 'She woke up as someone else.' });
     const shelf = books.shelf();
-    expect(shelf.map((x) => [x.title, x.stage]).sort()).toEqual([['I Declare War', 'Plotting and planning'], ['Midnight Blues', 'Third draft'], ['The Replacement', 'First draft']]);
+    expect(shelf.map((x) => [x.title, x.stage]).sort()).toEqual([['Midnight Blues', 'Third draft'], ['The Keeper of Gull Point', 'Plotting and planning'], ['The Replacement', 'First draft']]);
     expect(shelf.find((x) => x.title === 'The Replacement')!.words).toBe(6);
-    expect(Object.fromEntries(shelf.map((x) => [x.title, x.draft.name]))).toEqual({ 'I Declare War': 'First draft', 'The Replacement': 'First draft', 'Midnight Blues': 'Third draft' });
+    expect(Object.fromEntries(shelf.map((x) => [x.title, x.draft.name]))).toEqual({ 'The Keeper of Gull Point': 'First draft', 'The Replacement': 'First draft', 'Midnight Blues': 'Third draft' });
   });
 
   it('a novel taken off the shelf keeps everything and comes back exactly as it was', () => {
     const { su, books } = setup();
-    const keep = su.createNovel('I Declare War').id as string;
+    const keep = su.createNovel('The Keeper of Gull Point').id as string;
     const test = su.createNovel('Test novel').id as string;
     const ch = env.ms.addChapter(test); env.ms.addScene(ch.id as string, { title: 'Fake', text: 'Just trying things out.' });
     env.brain.removeProject(test);
-    expect(books.shelf().map((x) => x.title)).toEqual(['I Declare War']);
+    expect(books.shelf().map((x) => x.title)).toEqual(['The Keeper of Gull Point']);
     expect(env.brain.removedProjects().map((x) => x.title)).toEqual(['Test novel']);
     expect(() => env.brain.project(test)).toThrow();
     env.brain.restoreProject(test);
-    expect(books.shelf().map((x) => x.title).sort()).toEqual(['I Declare War', 'Test novel']);
+    expect(books.shelf().map((x) => x.title).sort()).toEqual(['Test novel', 'The Keeper of Gull Point']);
     expect(books.shelf().find((x) => x.title === 'Test novel')!.words).toBe(4);
     expect(env.brain.removedProjects()).toEqual([]);
     void keep;
@@ -58,24 +58,24 @@ describe('many books at once, each at its own stage', () => {
     const pid = su.createNovel('Drafted').id as string;
     books.setStage(pid, 'First draft');
     const ch = env.ms.addChapter(pid);
-    const s1 = env.ms.addScene(ch.id as string, { title: 'One', text: 'Kevin said it was not his fault.' });
-    env.ms.addScene(ch.id as string, { title: 'Two', text: 'Anthony laughed.' });
+    const s1 = env.ms.addScene(ch.id as string, { title: 'One', text: 'Cyrus said it was not his fault.' });
+    env.ms.addScene(ch.id as string, { title: 'Two', text: 'Eli laughed.' });
     const r = books.complete(pid, { note: 'The shape is there.' });
     expect(r.completed.words).toBe(9);
     expect(r.now.name).toBe('Second draft');
     expect(env.brain.project(pid).profile.stage).toBe('Second draft');
     const cur = env.ms.scene(s1.id as string);
-    env.ms.saveScene(s1.id as string, { doc: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Kevin swore it was not his fault.' }] }] }, expectVersion: cur.prose_version as number });
+    env.ms.saveScene(s1.id as string, { doc: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Cyrus swore it was not his fault.' }] }] }, expectVersion: cur.prose_version as number });
     env.ms.addScene(ch.id as string, { title: 'Three', text: 'New scene.' });
     const cmp = books.compare(pid, r.completed.id as string);
     expect(cmp.changed.map((c) => c.title)).toEqual(['One']);
     expect(cmp.added.map((c) => c.title)).toEqual(['Three']);
     expect(cmp.unchanged).toBe(1);
     const across = books.sceneAcross(s1.id as string);
-    expect(across.drafts[0]!.text).toBe('Kevin said it was not his fault.');
-    expect(across.scene.text).toBe('Kevin swore it was not his fault.');
+    expect(across.drafts[0]!.text).toBe('Cyrus said it was not his fault.');
+    expect(across.scene.text).toBe('Cyrus swore it was not his fault.');
     const out = await ex.export(pid, { format: 'txt', manuscript: true, sections: [], includePrivate: false, includeExamples: true, chapterHeading: 'number_title', options: {}, draftId: r.completed.id as string });
-    expect(out.data.toString()).toContain('Kevin said it was not his fault.');
+    expect(out.data.toString()).toContain('Cyrus said it was not his fault.');
     expect(out.data.toString()).not.toContain('New scene.');
     expect(out.verification.ok).toBe(true);
     books.reopenLast(pid);

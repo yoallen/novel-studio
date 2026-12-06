@@ -13,7 +13,7 @@ afterEach(() => env?.cleanup());
 
 function setup() {
   env = freshStore();
-  const pid = env.brain.createProject('I Declare War').id as string;
+  const pid = env.brain.createProject('The Keeper of Gull Point').id as string;
   const st = new Structure(env.store, env.brain, env.ms);
   const rp = new Ripple(env.store, env.brain, env.ms, st);
   const ct = new Continuity(env.store, env.brain, env.ms, st, rp);
@@ -31,30 +31,30 @@ describe('continuity sees the planned scene cards, marked apart from written sce
   it('places decided, might-go and unplaced cards, and keeps the structural rules on the firm order', () => {
     const { pid, st, rp, ct, cast, beat, el, link } = setup();
     const ch = env.ms.addChapter(pid, 'Chapter 1');
-    const s1 = env.ms.addScene(ch.id as string, { title: 'Scene 1', text: 'Kevin waved.' });
+    const s1 = env.ms.addScene(ch.id as string, { title: 'Scene 1', text: 'Cyrus waved.' });
     const opening = st.addCard(pid, { title: 'Scene 1', beatId: beat('opening_image') });
     env.ms.updateSceneMeta(s1.id as string, { planElementId: opening.id });
     st.addCard(pid, { title: 'The brawl', beatId: beat('midpoint') });
     const pie = st.addCard(pid, { title: 'Block-party pie', beatId: beat('fun_and_games'), mode: 'candidate' });
-    const apology = st.addCard(pid, { title: "Kevin's apology" });
-    const kevin = el('character', 'Kevin');
+    const apology = st.addCard(pid, { title: "Cyrus's apology" });
+    const kevin = el('character', 'Cyrus');
     link(kevin.id, apology.id, 'appears_in'); link(kevin.id, pie.id, 'appears_in');
 
     // The story's firm order is unchanged.
     expect(rp.order(pid).map((u) => u.title)).toEqual(['Scene 1', 'The brawl']);
     const all = rp.order(pid, { plans: true });
-    expect(all.map((u) => [u.title, u.standing])).toEqual([['Scene 1', 'written'], ['Block-party pie', 'might'], ['The brawl', 'card'], ["Kevin's apology", 'unplaced']]);
+    expect(all.map((u) => [u.title, u.standing])).toEqual([['Scene 1', 'written'], ['Block-party pie', 'might'], ['The brawl', 'card'], ["Cyrus's apology", 'unplaced']]);
 
     const t = ct.timelines(pid);
     expect(t.narrative.map((r) => r.standing)).toEqual(['written', 'might', 'card', 'unplaced']);
 
     const c = cast.presence(pid);
-    const unplaced = c.places.find((p) => p.title === "Kevin's apology")!;
+    const unplaced = c.places.find((p) => p.title === "Cyrus's apology")!;
     expect(unplaced).toMatchObject({ act: 'none', standing: 'unplaced', drafted: false });
-    const row = c.rows.find((r) => r.title === 'Kevin')!;
+    const row = c.rows.find((r) => r.title === 'Cyrus')!;
     expect(row.cells[unplaced.key]).toBe('planned');
     expect(row.cells[pie.id]).toBe('planned');
-    expect(c.notes.some((n) => n.text.startsWith('Kevin has a record but'))).toBe(false);
+    expect(c.notes.some((n) => n.text.startsWith('Cyrus has a record but'))).toBe(false);
   });
 
   it('counts the clue\'s own "Where it is planted" and "Where it pays off" words, pointing at the cards and beats they name', () => {
@@ -85,25 +85,25 @@ describe('viewpoint defaults and what a scene says for itself', () => {
   it('drops the stray period from the book default and keeps the scene\'s own values apart', () => {
     const { pid, ct, say } = setup();
     const world = ct.storyWorld(pid, true)!;
-    say(world.id as string, 'pov_person', 'Kevin narrates in first person.');
+    say(world.id as string, 'pov_person', 'Cyrus narrates in first person.');
     const ch = env.ms.addChapter(pid, 'Chapter 1');
     const s = env.ms.addScene(ch.id as string, { title: 'Porch' });
     ct.setScenePov(s.id as string, { tense: 'Past' });
     const cov = ct.povCoverage(pid);
-    expect(cov.defaults.person).toBe('Kevin narrates in first person');
-    expect(cov.chapters[0]!.scenes[0]).toMatchObject({ person: 'Kevin narrates in first person', tense: 'Past', own: { person: null, tense: 'Past', povId: null } });
+    expect(cov.defaults.person).toBe('Cyrus narrates in first person');
+    expect(cov.chapters[0]!.scenes[0]).toMatchObject({ person: 'Cyrus narrates in first person', tense: 'Past', own: { person: null, tense: 'Past', povId: null } });
   });
 });
 
 describe('names at the start of a sentence', () => {
   it('counts a known name that only ever starts sentences, and not other capitalized words', () => {
-    const t = 'Kevin slammed the door. Anthony laughed. Then nobody spoke.';
+    const t = 'Cyrus slammed the door. Eli laughed. Then nobody spoke.';
     expect([...namesIn(t).keys()]).toEqual([]);
-    expect([...namesIn(t, new Set(['Kevin', 'Anthony'])).entries()].sort()).toEqual([['Anthony', 1], ['Kevin', 1]]);
+    expect([...namesIn(t, new Set(['Cyrus', 'Eli'])).entries()].sort()).toEqual([['Cyrus', 1], ['Eli', 1]]);
     const { pid, ln, el } = setup();
-    el('character', 'Kevin Wickley');
+    el('character', 'Cyrus Wickley');
     const ch = env.ms.addChapter(pid);
     env.ms.addScene(ch.id as string, { title: 'Door', text: t });
-    expect(ln.names(pid).names.map((n) => n.name)).toEqual(['Kevin']);
+    expect(ln.names(pid).names.map((n) => n.name)).toEqual(['Cyrus']);
   });
 });

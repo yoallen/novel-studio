@@ -319,10 +319,35 @@ Then, on Save the Cat beats, two more sections:
 
 - **How Much Room It Takes**: whether this is a single-scene or a multi-scene beat, and how that fits what you have planned. Taught in full in [Scene Type: How Much Room the Beat Takes](#scene-type-how-much-room-the-beat-takes).
 - **Going Deeper**: **What it does**, **Where it usually falls**, the moves that make the beat work, and **Questions to Check It**, for checking the beat once it is written. The section ends with its credit: *Drawn from Jessica Brody's Save the Cat! Writes a Novel, in Story Canon's own words. Story Canon is not affiliated with or endorsed by Jessica Brody or Save the Cat!* The headings are Story Canon's own, so nothing reads as if she worked on the program; the credit line says where the craft comes from. Your own sheet's lesson, above it under **What This Beat Really Does**, is kept exactly as you wrote it; this section sits beside it, never in place of it.
+- **A Moment**, **A Section**, **A Snapshot** or **A Running Thread**: the kind of beat it is, and then the deeper teaching. Taught in full in [The Kind of Beat, and Going Further](#the-kind-of-beat-and-going-further).
 
 On Stasis = Death, this page also points you to the Setup beat, where the six things that need fixing have their own list.
 
 If the beat has smaller steps inside it, they're listed at the bottom of this page under **Inside This Beat**. Click one to open its own page.
+
+#### The Kind of Beat, and Going Further
+
+**What it is.** The last section on a Save the Cat beat page is headed by the kind of beat it is:
+
+- **A Moment**: a single point, often a few paragraphs or the last page of a chapter, with the rest of that scene as its fallout. Theme Stated, Catalyst, Break into Two, Midpoint, All Is Lost and Break into Three are moments: the hinges.
+- **A Section**: a stretch of several scenes or chapters between two hinges. Setup, Debate, Fun and Games, Bad Guys Close In, Dark Night of the Soul and Finale are sections.
+- **A Snapshot**: the before and after pictures that frame the book, Opening Image and Final Image. A snapshot can be a paragraph or a whole chapter; the picture is the job, not the length.
+- **A Running Thread**: the B Story, which starts at one point and then surfaces in nearly every chapter.
+
+Under the kind come:
+
+- **Where the sources differ**: Snyder's page in a screenplay of about 110 pages, and Brody's percentage for a novel. This program follows Brody's novel percentages.
+- **Its Rules**, on the beats that have them, such as *Someone else says it, never the hero* on Theme Stated.
+- **How It Fails**: the usual way the beat goes wrong.
+- **Common shapes**, under a heading that names them for that beat: **Four Kinds of Catalyst** (The Invitation, The Loss, The Arrival, The Discovery), **Four Shapes of a Debate**, **Two Slopes and Two Halves** for Fun and Games, **Two Kinds of Midpoint**, **Where the Pressure Comes From** for Bad Guys Close In, **Five Steps of the Finale**, and more. Each shape has an example from *The Keeper of Gull Point*. An example marked *In The Keeper of Gull Point* is what happens in the example book; one marked *Another way Gull Point could go* shows the shape on the same people, as a different story.
+- **The Threads Under It**: what the Want and the Need, the A Story and the B Story, the Flaw and the Theme are doing at this beat. **The four threads, explained** folds out the full explanation.
+- **Whose Beat Is It?**: for a book with two or more viewpoint characters, whether the beat is a **frame** beat (one lead may own the Opening Image and the other the Final Image), a **shared** beat that happens to both, a **choice** beat to alternate between them, or one carried by whoever does its work. Share the fifteen beats; never double them.
+
+**Why it helps.** Knowing the kind of beat tells you how much room to give it: a moment stretched over three chapters goes slack, and a section crammed into a page goes by too fast to land. The shapes give you options when the first idea is the obvious one.
+
+**The common mistake** is treating the shapes as a menu you must choose from. They are the shapes writers reach for most often; your beat can be something else entirely, as long as it does the beat's job.
+
+**Example.** On the Catalyst page you read **A Moment**, then **Four Kinds of Catalyst**. *The Arrival* is what happens in Gull Point: Eli's boat in the cove at first light. *The Discovery* is right behind it: his knife on the thwart.
 
 #### Beat Page: Scenes Here
 

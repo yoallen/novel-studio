@@ -419,3 +419,21 @@ Not built in this push, and why:
 - Canon added while rewriting (keep to it): the story is set in October 2024 (Marisol born 1983, Eli born 1995, Eli was 17 when he drowned on October 19, 2012; the mayday came in at 11:40 p.m.); fourteen days from the boat to the harbor inquest; the ferry runs twice a week after October 15 and not in fog; Marisol is a lesbian, her grandparents came from the Azores, she knows Portuguese swear words and prayers; Ana Ruiz is Black and Puerto Rican, raised in the Bronx, Type 7; Cyrus Hale is Irish American, fourth generation, hard of hearing in his left ear, chairs the harbor commission, has given Marisol the chipped mug since she was a girl; the knife in the empty boat proves Eli was on it; Marisol's father taught her a flash code that brings the fleet home in the Chapter 3 storm; the Great Gale fifty years ago, when her father's lamp failed in his first year; Ana's line "You can't keep a light for people you won't let in."
 - Not yet: about twenty unit and end-to-end test files still use I Declare War, Kevin, Francine or Sabrina as fixture names. They are invisible to her; to move to the canon when there is time.
 - BUILT: the Research Room as decided at 12:37 p.m., with Trusted Sources as one library vault each book pins from (her yes). The walled-off browser runs only in the desktop program; it was built against Electron's types but could not be run from here.
+
+## 2026-12-06, 1:39 p.m.: "Is everything done?" Checked line by line, then built (hers: "just build it")
+
+BUILT, each with its guide section and tests:
+- The Practice Book (Library): The Keeper of Gull Point made as a real book (src/core/practice.ts); Start It Over moves the copy to Removed Novels.
+- A Welcome in Each Room (once; Show Me the Welcome Again), Looking for This? (four room changes in a minute; Not Today), and plain-words Help search with Looking for This? jobs.
+- My Pad for Every Book (library-wide Scratch Pad, setting key library_pad).
+- Research Room: right-click a picture to keep it on the Mood Board, with its page.
+- Your Book Is Yours in About (lives on your computer, standard files, no subscription lock, never training data) and in the guide.
+- Series: Planted for a Later Book, It Pays Off in This Book.
+- Plot Holes, Across Companion Novels: When, in This Book and Who Is There on each telling; The Two Books Disagree on When; Who Was There?
+- Every Story Brain record at a glance (a card face like the scene card's).
+- The Living Mosaic: Scene and Sequel, as They Form (by act and beat, Swain's three parts as gold marks), and new pieces that settle in since she last looked.
+- Deeper beat teaching (src/core/data/beat-depth.json): moment, section, snapshot or running thread; Snyder's page beside Brody's percentage; rules; how it fails; common shapes (Four Kinds of Catalyst, Four Shapes of a Debate, Two Slopes and Two Halves, Two Kinds of Midpoint, Where the Pressure Comes From, Five Steps of the Finale and more); the threads; Whose Beat Is It?. Organized from her STC Beats Teaching Guide v1.0 (chat of 2026-11-11), in our own words; her comedy material left out.
+
+Canon added for the Practice Book and examples (keep to it): Eli painted "Birdie" on his boat's stern; the boat's hull is blue; Eli's knife has a cork handle with an E he carved at fifteen; the beam turns every seven seconds and the lamp comes on at 4:52 p.m. in October; Cyrus keeps the kettle on in the harbor office above the fish house; the chipped mug has a gull on it and he gave it to her when she was nine; the harbor ledger is missing its October 2012 page; Cyrus all but raised Marisol alongside her father. Examples marked "Another way Gull Point could go" are not canon.
+
+Still not built: the phone app (later, hers), the five Café feels (her listen first), brand artwork (hers), the rights review (on hold), short how-to videos (need recording).

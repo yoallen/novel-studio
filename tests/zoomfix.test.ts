@@ -8,7 +8,7 @@ let env: ReturnType<typeof freshStore>;
 afterEach(() => env?.cleanup());
 function setup() {
   env = freshStore();
-  const pid = env.brain.createProject('I Declare War').id as string;
+  const pid = env.brain.createProject('The Keeper of Gull Point').id as string;
   const st = new Structure(env.store, env.brain, env.ms);
   const rp = new Ripple(env.store, env.brain, env.ms, st);
   const zoom = new Zoom(env.store, env.brain, env.ms, st, rp);
@@ -65,10 +65,10 @@ describe('Narrative Zoom, as a novelist reads it', () => {
 
   it('a beat page lists the cards she already has, so she can place one there', () => {
     const { pid, st, beat, zoom } = setup();
-    const free = st.addCard(pid, { title: 'Kevin waters the lawn' });
+    const free = st.addCard(pid, { title: 'Cyrus waters the lawn' });
     st.addCard(pid, { title: 'Already here', beatId: beat('setup') });
     const v = zoom.view(pid, { level: 'beat', id: beat('setup') }) as any;
-    expect(v.others.map((c: any) => c.label)).toEqual(['Kevin waters the lawn']);
+    expect(v.others.map((c: any) => c.label)).toEqual(['Cyrus waters the lawn']);
     expect(v.others[0]).toMatchObject({ id: free.id, placed: false });
   });
 });

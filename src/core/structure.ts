@@ -8,6 +8,7 @@ import { Manuscript } from './manuscript.js';
 import { settingsOf } from './settings.js';
 import sheet from './data/save-the-cat-yolanda.json' with { type: 'json' };
 import brody from './data/brody-beats.json' with { type: 'json' };
+import depth from './data/beat-depth.json' with { type: 'json' };
 import { SAVE_THE_CAT_MOMENTS, StructBeat, OTHER_STRUCTURES as BUILT_IN } from './structures.js';
 import { structureRegistry } from './methods.js';
 
@@ -22,10 +23,16 @@ export interface BeatDef {
   boardFields?: { field: string; label: string; options?: string[] }[];
   /** Jessica Brody's ideas about this beat, from Save the Cat! Writes a Novel, written in this program's own words. */
   brody?: BrodyBeat;
+  depth?: BeatDepth;
 }
 
 /** Brody's teaching for one beat: its size (single-scene or multi-scene), where it goes, what it does, the
  *  moves she teaches and her self-check questions. Sizes and ranges are hers; the wording is ours. */
+/** Deeper teaching for a beat: what kind of beat it is, where the sources differ, how it fails, its common shapes
+ *  with Gull Point examples, the threads under it, and whose beat it is with more than one viewpoint. */
+export interface BeatDepth { kind: 'moment' | 'section' | 'snapshot' | 'thread'; pov: 'frame' | 'shared' | 'choice' | 'carried'; screenplay: string; rules?: string[]; fails: string; threads: string; forms?: { title: string; items: { name: string; what: string; example: string; alt?: boolean }[] } }
+const DEPTH = depth as unknown as { source: string; kinds: Record<string, { name: string; what: string }>; threads: string; pov: Record<string, string>; beats: Record<string, BeatDepth> };
+export const DEPTH_SOURCE = DEPTH.source, DEPTH_KINDS = DEPTH.kinds, DEPTH_THREADS = DEPTH.threads, DEPTH_POV = DEPTH.pov;
 export interface BrodyBeat { size?: 'single' | 'multi'; goes: string; range?: [number, number]; does: string; teach: string[]; checklist: string[] }
 const BRODY = brody as unknown as { source: string; sizes: Record<'single' | 'multi', string>; pattern: string; beats: Record<string, BrodyBeat> };
 export const BRODY_SOURCE = BRODY.source, BRODY_SIZES = BRODY.sizes, BRODY_PATTERN = BRODY.pattern;
@@ -43,7 +50,7 @@ const fromSheet = (prefix: string) => RAW.beats.find((b) => b.source_name.starts
 
 const B = (key: string, number: number | null, name: string, sheetName: string, act: BeatDef['act'], kind: BeatDef['kind'], extra: Partial<BeatDef> = {}): BeatDef => {
   const row = fromSheet(sheetName);
-  return { key, number, name, act, kind, group: (row?.group ?? 'thesis') as BeatDef['group'], sceneType: row?.scene_type || undefined, description: row?.description, window: asWhere(row?.where), brody: BRODY.beats[key], example: RAW.examples[row?.source_name ?? ''] ?? undefined, exampleFrom: EXAMPLE_CREDITS[row?.source_name ?? ''], ...extra };
+  return { key, number, name, act, kind, group: (row?.group ?? 'thesis') as BeatDef['group'], sceneType: row?.scene_type || undefined, description: row?.description, window: asWhere(row?.where), brody: BRODY.beats[key], depth: DEPTH.beats[key], example: RAW.examples[row?.source_name ?? ''] ?? undefined, exampleFrom: EXAMPLE_CREDITS[row?.source_name ?? ''], ...extra };
 };
 
 /** Save the Cat as she uses it: her fifteen beats, her descriptions, her worlds, her sub-beats and board fields. */

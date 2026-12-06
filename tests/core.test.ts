@@ -11,11 +11,11 @@ afterEach(() => env?.cleanup());
 describe('storage and migrations', () => {
   it('reopens an existing database without re-running migrations', () => {
     env = freshStore();
-    const p = env.brain.createProject('I Declare War');
+    const p = env.brain.createProject('The Keeper of Gull Point');
     env.store.close();
     const again = new Store(env.store.path);
     expect(again.schemaVersion()).toBe(MIGRATIONS[MIGRATIONS.length - 1]!.version);
-    expect((again.get('projects', p.id as string) as { title: string }).title).toBe('I Declare War');
+    expect((again.get('projects', p.id as string) as { title: string }).title).toBe('The Keeper of Gull Point');
     again.close();
     env.store = new Store(env.store.path); // let cleanup close a live handle
   });
@@ -51,7 +51,7 @@ describe('projects (AC01, D6)', () => {
 describe('statements and author sovereignty', () => {
   function kevin() {
     const p = env.brain.createProject('IDW');
-    const k = env.brain.createElement(p.id as string, { kind: 'character', title: 'Kevin Wickley' });
+    const k = env.brain.createElement(p.id as string, { kind: 'character', title: 'Cyrus Wickley' });
     return { p, k };
   }
 
@@ -74,7 +74,7 @@ describe('statements and author sovereignty', () => {
   it('newest author statement is current, older ones stay as history', () => {
     env = freshStore();
     const p = env.brain.createProject('IDW');
-    const a = env.brain.createElement(p.id as string, { kind: 'character', title: 'Anthony Vernon' });
+    const a = env.brain.createElement(p.id as string, { kind: 'character', title: 'Eli Vernon' });
     const bible = env.brain.addStatement({ elementId: a.id, field: 'comic_register', value: 'Dry, unbothered, needling', status: 'established', speaker: { kind: 'source', name: 'Story Bible v5' }, madeAt: '2026-10-13T12:00:00Z' });
     const oct15 = env.brain.addStatement({ elementId: a.id, field: 'comic_register', value: 'Not dry: high-energy, physical, code-switching', status: 'developing', speaker: { kind: 'author' }, madeAt: '2026-10-15T18:52:00Z', supersedes: bible.id as string });
     const v = env.brain.field(a.id, 'comic_register');
@@ -88,7 +88,7 @@ describe('statements and author sovereignty', () => {
   it('competing possibilities coexist until the author chooses one', () => {
     env = freshStore();
     const p = env.brain.createProject('IDW');
-    const a = env.brain.createElement(p.id as string, { kind: 'character', title: 'Anthony' });
+    const a = env.brain.createElement(p.id as string, { kind: 'character', title: 'Eli' });
     const opts = ['If people stop listening to me, I stop mattering.', 'If I’m a capable man, I should be able to handle anything myself.']
       .map((v) => env.brain.addStatement({ elementId: a.id, field: 'lie', value: v, status: 'developing', speaker: { kind: 'author' } }));
     expect(env.brain.field(a.id, 'lie').possibilities).toHaveLength(2);
@@ -117,7 +117,7 @@ describe('statements and author sovereignty', () => {
   it('deleting an element removes its links and restoring brings both back (D14)', () => {
     env = freshStore();
     const p = env.brain.createProject('IDW');
-    const ledger = env.brain.createElement(p.id as string, { kind: 'object', title: 'Francine’s ledger' });
+    const ledger = env.brain.createElement(p.id as string, { kind: 'object', title: 'Ana’s ledger' });
     const ail = env.brain.createElement(p.id as string, { kind: 'beat', title: 'All Is Lost' });
     env.brain.link(p.id as string, { fromId: ledger.id, toId: ail.id, relation: 'reveals' });
     env.brain.deleteElement(ledger.id);
@@ -125,7 +125,7 @@ describe('statements and author sovereignty', () => {
     const del = env.store.history(p.id as string)[0]!;
     env.store.revert(del.id as string, 'author');
     expect(env.brain.links(p.id as string)).toHaveLength(1);
-    expect(env.brain.element(ledger.id).title).toBe('Francine’s ledger');
+    expect(env.brain.element(ledger.id).title).toBe('Ana’s ledger');
   });
 });
 
@@ -252,7 +252,7 @@ describe('manuscript (AC12)', () => {
   });
 
   it('counts words like a writer and extracts plain text from the editor document', () => {
-    expect(countWords('Kevin’s line: “First of all…” — don’t; well-known UN-reasonable')).toBe(8);
+    expect(countWords('Cyrus’s line: “First of all…” — don’t; well-known UN-reasonable')).toBe(8);
     expect(docToText({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'A' }] }, { type: 'paragraph', content: [{ type: 'text', text: 'B' }] }] })).toBe('A\n\nB');
   });
 });
@@ -261,7 +261,7 @@ describe('capture and search (AC03, AC14, D16)', () => {
   it('captures a thought instantly with no category and finds it by exact text later', () => {
     env = freshStore();
     const p = env.brain.createProject('IDW');
-    const t = env.brain.capture(p.id as string, 'Giving honor to God, and Miss Francine…');
+    const t = env.brain.capture(p.id as string, 'Giving honor to God, and Miss Ana…');
     expect(t.kind).toBe('thought');
     expect(env.brain.search(p.id as string, 'Giving honor to God').some((h) => h.id === t.id)).toBe(true);
     env.brain.refile(t.id, 'idea');

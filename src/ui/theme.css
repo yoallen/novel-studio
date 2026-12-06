@@ -1952,3 +1952,9 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .units-key .unit-tile { width: 26px; height: 26px; padding-bottom: 4px; gap: 3px; }
 .units-key .unit-tile i { width: 4px; height: 4px; }
 .series-note { display: block; color: var(--ink); }
+.beat-depth h3 { margin: 1.25rem 0 0.35rem; }
+.beat-forms { margin: 0; display: grid; gap: 0.9rem; }
+.beat-forms dt { font-weight: 700; color: var(--struct); }
+.beat-forms dd { margin: 0.15rem 0 0; line-height: 1.55; }
+.beat-forms-eg { display: block; margin-top: 0.2rem; font-family: var(--book); }
+.beat-threads-all summary { cursor: pointer; color: var(--struct); font-family: var(--book); font-style: italic; }

@@ -18,7 +18,7 @@ const groups = (pid: string, kind: string) => [...new Set(env.brain.fieldsFor(pi
 describe('the worldbuilding kit', () => {
   it('opens for fantasy and invented worlds, and stays out of a contemporary comedy', () => {
     const su = setup();
-    const comedy = su.createNovel('I Declare War').id as string;
+    const comedy = su.createNovel('The Keeper of Gull Point').id as string;
     su.update(comedy, { genres: [{ key: 'comedy', name: 'Comedy', role: 'primary' }], characteristics: ['contemporary_setting'] });
     expect(groups(comedy, 'location')).not.toContain('Settlement');
     expect(groups(comedy, 'character')).not.toContain('Beyond human');

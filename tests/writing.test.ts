@@ -27,7 +27,7 @@ describe('upgrading existing data', () => {
       const t = '2026-10-14T13:34:00.000Z';
       db.prepare("INSERT INTO projects(id,title,created_at,updated_at) VALUES('p1','Old Novel',?,?)").run(t, t);
       db.prepare("INSERT INTO chapters(id,project_id,title,position,created_at,updated_at) VALUES('c1','p1','One',1,?,?)").run(t, t);
-      db.prepare("INSERT INTO elements(id,project_id,kind,title,created_at,updated_at) VALUES('e1','p1','character','Kevin',?,?)").run(t, t);
+      db.prepare("INSERT INTO elements(id,project_id,kind,title,created_at,updated_at) VALUES('e1','p1','character','Cyrus',?,?)").run(t, t);
       db.prepare("INSERT INTO scenes(id,project_id,chapter_id,title,position,text,word_count,status,pov_element_id,created_at,updated_at) VALUES('s1','p1','c1','Driveway',1,'hello there',2,'drafting','e1',?,?)").run(t, t);
       db.prepare("INSERT INTO scene_revisions(id,scene_id,version,doc_json,text,word_count,reason,created_at) VALUES('r1','s1',1,'{}','hello there',2,'save',?)").run(t);
       db.close();
@@ -173,16 +173,16 @@ describe('writing desk (R-B-013 to R-B-019, R-B-030)', () => {
     expect(d.nextWritingAction(pid)).toMatchObject({ text: 'Draft "Driveway" in Chapter 1', sceneId: s2.id });
     env.ms.setWritingState(pid, { sceneId: s1.id as string, cursor: { from: 3, to: 3 } });
     expect(d.nextWritingAction(pid).text).toBe('Keep writing "Opening"');
-    env.brain.updateSettings(pid, { nextWritingAction: "Draft Kevin's opening scene in the driveway" });
-    expect(d.nextWritingAction(pid)).toMatchObject({ text: "Draft Kevin's opening scene in the driveway", source: 'author' });
+    env.brain.updateSettings(pid, { nextWritingAction: "Draft Cyrus's opening scene in the driveway" });
+    expect(d.nextWritingAction(pid)).toMatchObject({ text: "Draft Cyrus's opening scene in the driveway", source: 'author' });
   });
 
   it('where-was-I shows last place, decisions and open questions, and never counts days away', () => {
     env = freshStore();
     const pid = env.brain.createProject('Any Novel').id as string;
-    const s = env.ms.addScene(env.ms.addChapter(pid).id, { title: 'Opening', text: 'The smell hit Anthony before the sun did.' });
+    const s = env.ms.addScene(env.ms.addChapter(pid).id, { title: 'Opening', text: 'The smell hit Eli before the sun did.' });
     env.ms.setWritingState(pid, { sceneId: s.id as string });
-    const k = env.brain.createElement(pid, { kind: 'character', title: 'Kevin' });
+    const k = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus' });
     env.brain.addStatement({ elementId: k.id, field: 'lie', value: 'If I let my guard down, I could lose everything again.', status: 'established', speaker: { kind: 'author' } });
     env.brain.capture(pid, 'Whose notebook is it?', { kind: 'question' });
     const w = desk().whereWasI(pid);
@@ -268,12 +268,12 @@ describe('the Writing Room explains itself (usability findings)', () => {
     const beat = env.brain.createElement(pid, { kind: 'beat', title: 'Opening Image' });
     const card = env.brain.createElement(pid, { kind: 'scene_plan', title: 'Opening image scene' });
     env.brain.addStatement({ elementId: card.id as string, field: 'beat', value: beat.id, status: 'established', speaker: { kind: 'author' } });
-    env.brain.addStatement({ elementId: card.id as string, field: 'x_what_happens', value: 'Kevin wakes to the ledger on his porch.', status: 'developing', speaker: { kind: 'author' } });
+    env.brain.addStatement({ elementId: card.id as string, field: 'x_what_happens', value: 'Cyrus wakes to the ledger on his porch.', status: 'developing', speaker: { kind: 'author' } });
     const s = env.ms.addScene(env.ms.addChapter(pid).id, { title: 'Opening image scene' });
     env.ms.updateSceneMeta(s.id as string, { planElementId: card.id as string });
     const ctx = new WritingDesk(env.store, env.brain, env.ms).sceneContext(s.id as string);
     expect(ctx.card?.beat).toEqual({ id: beat.id, name: 'Opening Image' });
-    expect(ctx.card?.fields).toEqual([{ field: 'x_what_happens', label: 'what happens', value: 'Kevin wakes to the ledger on his porch.' }]);
+    expect(ctx.card?.fields).toEqual([{ field: 'x_what_happens', label: 'what happens', value: 'Cyrus wakes to the ledger on his porch.' }]);
   });
 
   it('a scene with no card says so: no card, nothing made by reading', () => {

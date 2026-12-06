@@ -16,7 +16,7 @@ function setup() {
 }
 
 describe('novel setup (R-B-088 to R-B-095)', () => {
-  it('AC01: a thriller with the Hero\'s Journey gets its own beats and nothing from Save the Cat or I Declare War', () => {
+  it('AC01: a thriller with the Hero\'s Journey gets its own beats and nothing from Save the Cat or The Keeper of Gull Point', () => {
     const { st, su } = setup();
     const p = su.createNovel('The Replacement');
     const pid = p.id as string;
@@ -28,7 +28,7 @@ describe('novel setup (R-B-088 to R-B-095)', () => {
     const lm = st.landmarks(pid);
     expect(lm.profiles.map((x) => x.key)).toEqual(['usual']);
     const all = JSON.stringify([env.brain.elements(pid), st.landmarks(pid)]);
-    for (const w of ['Kevin', 'ledger', 'Francine', 'Thesis World']) expect(all).not.toContain(w);
+    for (const w of ['Cyrus', 'ledger', 'Ana', 'Thesis World']) expect(all).not.toContain(w);
     const s = su.get(pid);
     expect(s.setup.genres.map((g) => [g.name, g.role])).toEqual([['Thriller', 'primary'], ['Psychological thriller', 'secondary']]);
     expect(s.asks.some((a) => a.question.includes('ticking clock'))).toBe(true);

@@ -10,15 +10,15 @@ let env: ReturnType<typeof freshStore>;
 afterEach(() => env?.cleanup());
 
 function buildNovel() {
-  const p = env.brain.createProject('I Declare War', { genres: [{ name: 'Comedy', role: 'primary' }] });
+  const p = env.brain.createProject('The Keeper of Gull Point', { genres: [{ name: 'Comedy', role: 'primary' }] });
   const pid = p.id as string;
-  const k = env.brain.createElement(pid, { kind: 'character', title: 'Kevin Wickley' });
-  const a = env.brain.createElement(pid, { kind: 'character', title: 'Anthony Vernon' });
+  const k = env.brain.createElement(pid, { kind: 'character', title: 'Cyrus Wickley' });
+  const a = env.brain.createElement(pid, { kind: 'character', title: 'Eli Vernon' });
   env.brain.addStatement({ elementId: k.id, field: 'lie', value: 'If I let my guard down, I could lose everything again.', status: 'developing', speaker: { kind: 'author' } });
   env.brain.link(pid, { fromId: k.id, toId: a.id, relation: 'relates_to' });
   const ch = env.ms.addChapter(pid, 'Chapter 1');
-  const s = env.ms.addScene(ch.id, { title: 'Fish guts', text: 'The smell hit Anthony before the sun did. “Yo.” — 😀' });
-  env.ms.saveScene(s.id as string, { doc: env.doc('The smell hit Anthony before the sun did. Revised.'), expectVersion: s.prose_version as number });
+  const s = env.ms.addScene(ch.id, { title: 'Fish guts', text: 'The smell hit Eli before the sun did. “Yo.” — 😀' });
+  env.ms.saveScene(s.id as string, { doc: env.doc('The smell hit Eli before the sun did. Revised.'), expectVersion: s.prose_version as number });
   return { pid, k, a, s };
 }
 
@@ -87,7 +87,7 @@ describe('database snapshots', () => {
     const snaps = listSnapshots(dir);
     expect(snaps).toHaveLength(3);
     const reopened = new Store(snaps[0]!.file);
-    expect(new Brain(reopened).project(pid).title).toBe('I Declare War');
+    expect(new Brain(reopened).project(pid).title).toBe('The Keeper of Gull Point');
     reopened.close();
   });
 

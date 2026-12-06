@@ -11,8 +11,8 @@ afterEach(() => env?.cleanup());
 
 describe('revision lenses point, never change', () => {
   it('echoes find a word family close together; names and small words are left alone', () => {
-    const t = 'Kevin walked to the window. He walked back. Kevin watched Anthony walk away. It was quiet. '.repeat(1);
-    const e = echoes(t, { ignore: ['Kevin', 'Anthony'] });
+    const t = 'Cyrus walked to the window. He walked back. Cyrus watched Eli walk away. It was quiet. '.repeat(1);
+    const e = echoes(t, { ignore: ['Cyrus', 'Eli'] });
     expect(e.map((x) => x.key)).toEqual(['walk']);
     expect(e[0]!.count).toBe(3);
     expect(t.slice(...e[0]!.ranges[1]!)).toBe('walked');
@@ -23,9 +23,9 @@ describe('revision lenses point, never change', () => {
   });
   it('a name spelled two ways is caught; titles do not end sentences', () => {
     expect(distance('fingleburger', 'fingleberger')).toBe(1);
-    const t = 'His wife said, "Do I need to call Dr. Fingleburger?" Later he told Fingleberger nothing. Then Kevin left.';
+    const t = 'His wife said, "Do I need to call Dr. Fingleburger?" Later he told Fingleberger nothing. Then Cyrus left.';
     const used = namesIn(t);
-    expect([...used.keys()].sort()).toEqual(['Fingleberger', 'Fingleburger', 'Kevin']);
+    expect([...used.keys()].sort()).toEqual(['Cyrus', 'Fingleberger', 'Fingleburger']);
     expect(nameVariants(used, ['Dr. Fingleburger'])).toEqual([{ name: 'Fingleberger', count: 1, likely: 'Fingleburger', knownName: true }]);
   });
 });

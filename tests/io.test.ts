@@ -28,7 +28,7 @@ function sampleBook(): Book {
     chapters: [1, 2, 3].map((n) => ({
       number: n, title: n === 2 ? 'In Which the Dogs Escape' : '', heading: n === 2 ? `Chapter ${n}: In Which the Dogs Escape` : `Chapter ${n}`,
       scenes: [
-        { title: 'One', blocks: [{ type: 'p', runs: [{ text: 'Kevin said it was ' }, { text: 'not', i: true }, { text: ` his fault. Chapter ${n}. “Curly” quotes, café.` }] }, P('Anthony did not answer.')] },
+        { title: 'One', blocks: [{ type: 'p', runs: [{ text: 'Cyrus said it was ' }, { text: 'not', i: true }, { text: ` his fault. Chapter ${n}. “Curly” quotes, café.` }] }, P('Eli did not answer.')] },
         { title: 'Two', blocks: [P(`The second scene of chapter ${n}.`), P('He was bold.', { b: true })] },
       ],
     })),
@@ -52,9 +52,9 @@ describe('manuscript import (R-B-071, R-B-072)', () => {
     expect(o.map((c) => c.title)).toEqual(['The Driveway', 'Chapter 2: In Which the Dogs Escape', 'Chapter 3']);
     expect(o[2]!.scenes).toHaveLength(1);
     const first = env.ms.scene(o[0]!.scenes[0]!.id as string);
-    expect(first.text).toContain('Kevin said it was not his fault. Chapter 1. “Curly” quotes, café.');
+    expect(first.text).toContain('Cyrus said it was not his fault. Chapter 1. “Curly” quotes, café.');
     const blocks = docToBlocks(JSON.parse(first.doc_json as string));
-    expect(blocks[0]).toMatchObject({ type: 'p', runs: [{ text: 'Kevin said it was ' }, { text: 'not', i: true }, { text: expect.stringContaining('his fault') }] });
+    expect(blocks[0]).toMatchObject({ type: 'p', runs: [{ text: 'Cyrus said it was ' }, { text: 'not', i: true }, { text: expect.stringContaining('his fault') }] });
     const joined = env.ms.scene(o[2]!.scenes[0]!.id as string);
     expect(joined.text).toContain('The second scene of chapter 3.');
     expect(() => im.apply(r.id)).toThrow(/already finished/);
@@ -176,11 +176,11 @@ describe('story bible import keeps her labels (R-B-069, R-B-070, R-B-075)', () =
   });
 
   const REAL = '/root/.claude/uploads/74daabb6-71d7-5b82-b6b8-3eee2147b1d0/ff80bc05-I_Declare_War_Story_Bible_v5_10-13-26.docx';
-  it.skipIf(!existsSync(REAL))('the I Declare War bible: Kevin\'s Bible Lie arrives as an example, never decided', async () => {
-    const { pid, im } = setup('I Declare War');
+  it.skipIf(!existsSync(REAL))('the The Keeper of Gull Point bible: Cyrus\'s Bible Lie arrives as an example, never decided', async () => {
+    const { pid, im } = setup('The Keeper of Gull Point');
     const r = await im.startDocument(pid, { name: 'I_Declare_War_Story_Bible_v5_10-13-26.docx', data: readFileSync(REAL) });
     im.apply(r.id);
-    const kevin = env.brain.elements(pid, { kind: 'character' }).find((e) => e.title === 'Kevin Wickley')!;
+    const kevin = env.brain.elements(pid, { kind: 'character' }).find((e) => e.title === 'Cyrus Wickley')!;
     const arc = env.brain.elements(pid, { kind: 'arc' }).find((e) => e.parent_id === kevin.id)!;
     const lie = env.brain.field(arc.id as string, 'lie');
     expect(lie.current).toBeNull();
@@ -220,10 +220,10 @@ describe('plotting spreadsheets (R-B-074)', () => {
 
 describe('export (R-B-076 to R-B-081)', () => {
   function novel() {
-    const s = setup('I Declare War');
-    const doc = (n: number) => ({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Kevin said it was ' }, { type: 'text', text: 'not', marks: [{ type: 'italic' }] }, { type: 'text', text: ` his fault, in chapter ${n}.` }] }, { type: 'horizontalRule' }, { type: 'paragraph', content: [{ type: 'text', text: `Anthony did not answer in chapter ${n}.` }] }] });
+    const s = setup('The Keeper of Gull Point');
+    const doc = (n: number) => ({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Cyrus said it was ' }, { type: 'text', text: 'not', marks: [{ type: 'italic' }] }, { type: 'text', text: ` his fault, in chapter ${n}.` }] }, { type: 'horizontalRule' }, { type: 'paragraph', content: [{ type: 'text', text: `Eli did not answer in chapter ${n}.` }] }] });
     const chapters = [1, 2, 3, 4, 5, 6].map((n) => { const c = env.ms.addChapter(s.pid, n === 2 ? 'In Which the Dogs Escape' : undefined); env.ms.addScene(c.id as string, { title: 'S', doc: doc(n) }); return c.id as string; });
-    const k = env.brain.createElement(s.pid, { kind: 'character', title: 'Kevin' });
+    const k = env.brain.createElement(s.pid, { kind: 'character', title: 'Cyrus' });
     env.brain.addStatement({ elementId: k.id, field: 'essence', value: 'Paranoid and self-important.', status: 'established', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: k.id, field: 'tuning_fork', value: 'PRIVATE CASTING NOTE', status: 'established', speaker: { kind: 'author' } });
     env.brain.addStatement({ elementId: k.id, field: 'last_page', value: 'He lets someone in.', status: 'illustrative', speaker: { kind: 'author' } });
