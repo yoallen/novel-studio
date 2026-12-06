@@ -483,4 +483,25 @@ CREATE INDEX reader_notes_scene ON reader_notes(scene_id);
 CREATE INDEX reader_notes_project ON reader_notes(project_id, created_at);
 `,
   },
+  {
+    version: 11,
+    name: 'the Scratch Pad: words made into a task with a due date, or given a label',
+    sql: `
+CREATE TABLE pad_marks (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  entry_id TEXT REFERENCES pad_entries(id),
+  kind TEXT NOT NULL CHECK (kind IN ('task','label')),
+  text TEXT NOT NULL,
+  label TEXT NOT NULL DEFAULT '',
+  due TEXT,
+  done_at TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  deleted_at TEXT,
+  version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX pad_marks_project ON pad_marks(project_id, kind);
+`,
+  },
 ];

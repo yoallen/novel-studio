@@ -42,7 +42,7 @@ test('contact sheet', async ({ page }) => {
   await page.getByRole('button', { name: 'Scratch Pad' }).click();
   await page.getByRole('button', { name: 'New Entry' }).click();
   await expect(page.locator('.pad-entry textarea').first()).toBeFocused();
-  await page.keyboard.type('Why does Cyrus lie about the boat? Maybe he owes its owner money.');
+  await page.keyboard.type('Why does Cyrus lie about the boat? Maybe he is protecting his son.');
   await shot(page, '09-scratch-pad');
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: /^Scene Ideas/ }).first().click();

@@ -1708,3 +1708,32 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .wall-close { position: absolute; right: 1.25rem; bottom: 1.25rem; opacity: 0; transition: opacity 200ms; }
 .wall:hover .wall-close, .wall-close:focus-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .wall-page { animation: none; } .wall-close { transition: none; } }
+
+/* Scratch Pad: tasks and labels. */
+.pad-tabs { display: flex; gap: 1.1rem; margin: 0.25rem 0 0.75rem; flex-wrap: wrap; }
+.pad-tabs [aria-current] { font-weight: 700; color: var(--struct); box-shadow: inset 0 -2px 0 var(--yours); }
+.pad-marks { list-style: none; margin: 0.6rem 0 0.2rem; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9375rem; }
+.pad-mark-text { font-family: var(--book); }
+.pad-mark.task .pad-mark-text, .pad-mark-text.task { background: rgba(30,79,156,.12); box-shadow: inset 0 -2px 0 var(--jewel-sapphire); }
+.pad-mark.label .pad-mark-text, .pad-mark-text.label { box-shadow: inset 0 -2px 0 var(--jewel-ruby); }
+.pad-mark.done .pad-mark-text { text-decoration: line-through; opacity: .7; }
+.pad-mark-what { display: block; font-size: 0.875rem; color: var(--muted); }
+.pad-menu { position: fixed; z-index: 45; width: 320px; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--held); padding: 0.5rem; font-family: var(--ui); }
+.pad-menu-words { margin: 0.35rem 0.6rem 0.5rem; font-family: var(--book); font-style: italic; font-size: 0.9375rem; color: var(--muted); overflow-wrap: anywhere; }
+.pad-menu-item { display: block; width: 100%; text-align: left; font: inherit; font-size: 1rem; padding: 0.6rem 0.75rem; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; }
+.pad-menu-item:hover, .pad-menu-item:focus-visible, .pad-menu-item[aria-expanded="true"] { background: var(--ground-deep); color: var(--struct); }
+.pad-menu-item[aria-expanded="true"] { font-weight: 700; }
+.pad-menu-item.quiet { font-size: 0.875rem; color: var(--muted); }
+.pad-menu-form { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; padding: 0.4rem 0.75rem 0.8rem; }
+.pad-menu-form label { font-size: 0.875rem; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; width: 100%; }
+.pad-menu-form input { font-weight: 400; }
+.pad-tasks h3, .pad-labels h3, .tasks-due h2 { margin: 0 0 0.6rem; font-family: var(--book); color: var(--struct); }
+.task-list { list-style: none; margin: 0 0 0.75rem; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.task-check { display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.45; }
+.task-check input { margin-top: 0.3rem; }
+.task-item.done .task-check span { text-decoration: line-through; color: var(--muted); }
+.task-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; align-items: center; margin: 0.2rem 0 0 1.7rem; }
+.task-late { color: var(--yours-text); }
+.task-due { display: flex; gap: 0.4rem; align-items: center; color: var(--muted); }
+.task-due input { width: auto; padding: 0.2rem 0.4rem; }
+.label-list { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }

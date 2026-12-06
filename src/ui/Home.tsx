@@ -6,6 +6,7 @@ import { CoachCard } from './Coach';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { WallDisplay } from './Wall';
+import { TasksDue } from './ScratchPad';
 import type { Ctx } from './App';
 import { DraftingProgress, BookMap } from './Progress';
 import { ShelfPage } from './Ink';
@@ -59,7 +60,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <h1>Where Was I?</h1>
         <p className="home-intro-sub">This is <em>{ctx.project?.title ?? 'your novel'}</em>'s home page.</p>
         <p className="home-intro-text">{BRAND.name} opens here every time you come back to this book. It picks up where you left off: the next thing to write, how your words are going, notes you left for later, questions still open, and what you decided most recently. Whenever you lose your place, come back here.</p>
-        <p className="small"><button className="btn link small" onClick={() => setWall(true)}>The Wall Display</button> <span className="muted">puts a few big numbers on the whole screen, to read from across the room.</span></p>
+        <p className="small"><button className="btn link small" style={{ padding: 0 }} onClick={() => setWall(true)}>The Wall Display</button> <span className="muted">puts a few big numbers on the whole screen, to read from across the room.</span></p>
         {wall && <WallDisplay ctx={ctx} onClose={() => setWall(false)} />}
       </header>
       <BookMap ctx={ctx} />
@@ -72,6 +73,7 @@ export function Home({ ctx }: { ctx: Ctx }) {
           {w.nextAction.detail && <span className="muted small">{w.nextAction.detail}</span>}
         </div>
       </section>
+      <TasksDue ctx={ctx} />
 
       {w.recoveries.length > 0 && (
         <div className="notice" role="status">

@@ -869,11 +869,20 @@ If the same scene is open in two Story Canon windows and you type in both, the s
 
 1. Click **Scratch Pad** above the page. It opens on the right, where the Scene Plan usually sits.
 2. Click **New Entry**. A page dated today opens; start typing. It saves itself as you go.
-3. To send something to the Story Brain, select the words, then right-click (or press **Ctrl+Shift+A**). **Add to Story Brain** offers a new character, a place or object, a field on a record you already have, or a question or an idea.
-4. **Lines Off** hides the ruled lines if you prefer a plain page; **Lines On** brings them back.
+3. Select some words, then right-click (or press **Ctrl+Shift+A**). A small menu, **With the Words You Chose**, offers:
+   - **Make It a Task**: choose a **Due** date, or leave it empty for no date, then **Add the Task**.
+   - **Give It a Label**: type a beat, such as *Theme Stated* (your beats are offered as you type), or your own words, then **Add the Label**.
+   - **Add to Story Brain as a Question** or **Add to Story Brain as an Idea**, in one click.
+   - **More Ways to Add to the Story Brain**: a new character, a place or object, or a field on a record you already have.
+4. Under the entry, its tasks and labels are listed with the words you chose: a task with a blue underline and its due date, a label with a pink one and its name.
+5. **Lines Off** hides the ruled lines if you prefer a plain page; **Lines On** brings them back.
+
+**My Tasks and Labels.** Across the top of the pad are **The Pad**, **My Tasks** and **Labels**, each with a count. **My Tasks** lists every open task, the soonest due first, with the day of the entry it came from. Tick a task's box when it is done; change its **Due** date in place; **Remove** takes it off. A task past its date says *Was due* in pink. **Done** folds out the tasks you have finished. **Labels** shows each label once, with how many notes carry it; click one to gather every note with that label, which is how you collect all your thinking about one beat. Tasks due today, or past due, also show on Where Was I?, under **Tasks Due Today**, where you can tick them done.
+
+**Why a task, and why a label.** Drafting throws off small jobs (check whether the compass comes back, decide who cut the ledger page) that you should not stop writing to do. A task with a date gets the job out of your head and puts it where you will see it on the right day. A label does the same for thinking: ten scattered notes about the Finale, labeled *Finale*, become one list when you sit down to write it.
 
 **Why it helps.** Drafting raises questions you need to think through without breaking into the story itself. The pad keeps that thinking close, and out of your word count.
 
 **The common mistake** is using Capture for long thinking. Capture is a slip for one quick thought, filed as a thought, question or idea. The pad is for working something out.
 
-**Example.** Mid-scene, you are not sure why Cyrus lies about the boat. You open the Scratch Pad and write it out for ten minutes. The answer arrives: he owes the boat's owner money. You select that line and add it to Cyrus's record, then go back to the page.
+**Example.** Mid-scene, you are not sure why Cyrus lies about the boat. You open the Scratch Pad and write it out for ten minutes. The answer arrives: he is protecting his son. You select that line and add it to Cyrus's record. Then you select "Check whether Eli's compass shows up again before the Finale," make it a task due Thursday, and go back to the page.

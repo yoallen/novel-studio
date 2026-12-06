@@ -486,6 +486,19 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
+  app.get('/api/projects/:id/pad/marks', async (req) => { const pid = params(req, P).id; brain.project(pid); return pad.marks(pid); });
+  app.post('/api/projects/:id/pad/marks', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const b = body(req, z.object({ entryId: id.nullable().optional(), kind: z.enum(['task', 'label']), text: z.string().max(2000), label: z.string().max(200).optional(), due: z.string().max(10).nullable().optional() }));
+    return pad.mark(pid, b);
+  });
+  app.patch('/api/pad/marks/:id', async (req) => pad.updateMark(params(req, P).id, body(req, z.object({ done: z.boolean().optional(), due: z.string().max(10).nullable().optional(), text: z.string().max(2000).optional() }))));
+  app.delete('/api/pad/marks/:id', async (req) => { pad.removeMark(params(req, P).id); return { ok: true }; });
+  app.get('/api/projects/:id/pad/due', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const q = z.object({ day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).parse(req.query ?? {});
+    return pad.dueBy(pid, q.day);
+  });
   app.get('/api/projects/:id/mosaic', async (req) => {
     const pid = params(req, P).id; brain.project(pid);
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;

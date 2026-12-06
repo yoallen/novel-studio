@@ -163,6 +163,14 @@ Your words now appear under **Next**. **Write** opens the scene you were last in
 
 **Example.** *The Keeper of Gull Point* has three half-finished scenes. The writer types *Finish the scene where Marisol finds Eli's knife in the boat* and saves. Every morning that week, Where Was I? opens on that sentence, and **Write** opens the scene she was in. On Friday the scene is done, so she empties the box, and Next goes back to suggesting the next scene on its own.
 
+## Where Was I? Tasks Due Today
+
+**What it is.** Under **Next**, when any task from your Scratch Pad is due today or past its date, a short list headed **Tasks Due Today** shows each one, with *Due today.* or *Was due* and the date. Tick a task's box and it is done and leaves the list. With no task due, the list does not appear at all. Tasks are made on the Scratch Pad (see [The Scratch Pad](#the-scratch-pad)).
+
+**Why it matters.** The small jobs you set yourself while drafting come back on the right day, without you having to remember them.
+
+**Example.** On Thursday, the list shows "Check whether Eli's compass shows up again before the Finale." You check, find it in chapter 14, and tick it done.
+
 ## Where Was I? Unsaved Typing Was Kept
 
 **What it is.** If Story Canon closed while you were typing (a power cut, a crash, a laptop lid shut at the wrong moment), your typing is not lost. The next time you open the book, Where Was I? shows a notice just under **Next** and **Write**, above the page tabs, so you cannot miss it: *Unsaved typing was kept for "(the scene's name)". Open the scene to choose which version to keep.* Under it is a button, **Open "(the scene's name)"**, for each scene that has kept typing.
