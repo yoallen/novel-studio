@@ -18,28 +18,28 @@
     "why": "This is your reference so the back door stays on the left in chapter three and chapter thirty. Without it, readers catch the contradictions and stop trusting the page.",
     "need": "core",
     "mistake": "Listing everything at once. Write the details you need to remember, then reveal them in the story only as characters notice them.",
-    "example": "Lands: \"A bakery in a former bank. The vault is the walk-in cooler, and the steel door still sticks.\" Fails: \"A nice cozy bakery with tables and a counter.\""
+    "example": "Lands: \"The Gull Point light: 112 iron stairs, a lamp room that sweats in fog, a hatch that sticks.\" Fails: \"A nice old lighthouse by the sea.\""
    },
    "atmosphere": {
     "what": "The mood the place gives off: the feeling a person has when they are there. Atmosphere is emotion attached to a location.",
     "why": "Atmosphere tells the reader how to feel before anyone speaks. It also lets you create contrast, such as a cheerful place where something terrible happens.",
     "need": "useful",
     "mistake": "Naming the mood with adjectives (\"eerie,\" \"cozy\") instead of the details that cause it. Write what produces the feeling.",
-    "example": "Lands: \"The flower shop is too quiet since the rival opened across the street. The bell over the door has not rung all morning.\" Fails: \"It feels sad.\""
+    "example": "Lands: \"The keeper's cottage is too quiet since Eli. The second chair has held oil cans for twelve years.\" Fails: \"It feels sad.\""
    },
    "season": {
     "what": "The time of year we usually see this place, or the season it is in during the story.",
     "why": "Season changes light, clothing, travel, food and mood. A harbor in January is a different place from the same harbor in July, and the reader feels that.",
     "need": "useful",
     "mistake": "Setting a season and then forgetting it, so characters stroll in shirtsleeves in a scene that should be freezing.",
-    "example": "Lands: \"Late October. The ferry stops running after the fifteenth, so anyone still on the island is staying all winter.\" The season creates a trap."
+    "example": "Lands: \"Late October. The ferry runs twice a week after the fifteenth, so anyone still on the island is staying for days.\" The season creates a trap."
    },
    "who_is_here": {
     "what": "The people, or kinds of people, you usually find in this place. Add one entry per person or group.",
     "why": "A place is partly its regulars. Knowing who is here tells you who might overhear, who might help, and who would notice a stranger.",
     "need": "useful",
     "mistake": "Leaving places empty except for the main characters, which makes the world feel staged.",
-    "example": "\"The diner at 6 a.m.: two retired cops at the counter, the night nurse in the corner booth, and the owner's son pretending to do homework.\""
+    "example": "\"The harbor office at 6 a.m.: Cyrus at the radio, two crewmen at the coffee, and the ferry pilot pretending to read the tide tables.\""
    },
    "governs": {
     "what": "Who holds authority in this settlement, and how they hold it: a mayor, a council, a lord, a gang, a church, or no one at all.",
@@ -53,89 +53,89 @@
     "why": "Money shapes daily life and pressure. A town that depends on one mill or one mine has a shared fear, and that fear can drive a plot.",
     "need": "situational",
     "mistake": "Inventing an economy that could not feed anyone, like a remote village that seems to live on selling crafts to no one.",
-    "example": "\"Everyone here works for the cannery or sells to the people who do. When the cannery talks about closing, the whole town holds its breath.\""
+    "example": "\"Everyone in Port Ellery works on the boats or sells to the people who do. When the fishing is bad, the whole harbor holds its breath.\""
    },
    "water_food": {
     "what": "Where the settlement gets its water and food, and how secure that supply is.",
     "why": "Water and food are the first things a real community solves. Knowing them gives you natural stakes, such as drought, a poisoned well or a blockade.",
     "need": "situational",
     "mistake": "Ignoring supply entirely in a story where siege, travel or survival matters. Readers notice when a besieged city never gets hungry.",
-    "example": "\"One spring feeds the whole village, and it sits on land owned by the family everyone hates.\" The supply becomes a source of conflict."
+    "example": "\"One cistern feeds the island, and it sits under the keeper's cottage.\" The supply gives Marisol power over anyone who stays."
    },
    "roads_power": {
     "what": "How people and goods move in and out, and what keeps the lights or fires burning: roads, rivers, rail, horses, power lines, firewood.",
     "why": "Travel time controls pacing and plot. If the only road washes out, nobody leaves. If the power fails, the story changes.",
     "need": "situational",
     "mistake": "Letting characters cross great distances instantly when the world says it should take days.",
-    "example": "Lands: \"One bridge connects the town to the highway. It closes at night for repairs.\" Fails: travel that takes as long as the plot needs it to, with no rule."
+    "example": "Lands: \"The ferry is the only way to Gull Point, and it does not run in fog.\" Fails: travel that takes as long as the plot needs it to, with no rule."
    },
    "defense": {
     "what": "How the settlement protects itself: walls, guards, police, a militia, the sea, or reputation.",
     "why": "Defenses tell you how hard it is to get in, get out, or cause trouble. They matter whenever your story has a threat from outside or a crime inside.",
     "need": "situational",
     "mistake": "Making defenses strong when the plot needs them strong and weak when it needs them weak. Decide them once and let the characters work around them.",
-    "example": "\"The town has one deputy, and he is also the school bus driver. Between seven and nine in the morning, there is no law here.\""
+    "example": "\"Port Ellery has one constable, and he is also the ferry's relief pilot. When he is at the wheel, there is no law in town.\""
    },
    "districts": {
     "what": "The neighborhoods or sections of the settlement, each with its own character. Add one entry per district.",
     "why": "Districts let one city hold many moods and classes. Moving a character from one to another can signal danger, ambition or exile.",
     "need": "situational",
     "mistake": "Naming districts that all feel the same. Each should differ in who lives there, what it sounds like, or what happens there.",
-    "example": "\"The Flats: the old mill houses by the river, cheap rent, flooded every spring. The Hill: where the mill owners lived, now lawyers and dentists.\""
+    "example": "\"The Wharf: fish houses and the harbor office, loud before dawn, empty by noon. Church Hill: where the captains lived, now the clinic and the retired.\""
    },
    "rich_poor": {
     "what": "Who has money and who does not, and where each group lives.",
     "why": "Class is a source of friction, envy and secrets. Knowing the line between rich and poor tells you who looks down on whom, and who is trying to cross.",
     "need": "situational",
     "mistake": "Making wealth purely decoration. Money should change what characters can do, what they fear, and how others treat them.",
-    "example": "\"The rival florist rents a storefront on Main Street. Our heroine sells from a van parked at the edge of the market, and everyone knows the difference.\""
+    "example": "\"The Hales have owned the harbor office building for three generations. Marisol's cottage belongs to the Coast Guard, and everyone knows the difference.\""
    },
    "population": {
     "what": "Who lives here and roughly how many: size, mix of peoples, ages, newcomers and old families.",
     "why": "Size controls how private life can be. In a village of three hundred, secrets do not last. In a city of millions, anyone can vanish.",
     "need": "situational",
     "mistake": "Choosing a size that contradicts the story, like a 'tiny town' where nobody knows anyone.",
-    "example": "\"About four hundred people, most of them related. A new face at church is news by lunch.\""
+    "example": "\"About four hundred people in Port Ellery, most of them related. A new doctor at the clinic is news by lunch.\""
    },
    "senses": {
     "what": "What the settlement sounds and smells like: the noises and odors a newcomer would notice and a local would stop hearing.",
     "why": "Sound and smell make a place real faster than sight does, and they trigger memory. One good smell detail can do the work of a paragraph.",
     "need": "useful",
     "mistake": "Using only sight. Readers already picture what things look like. Sound and smell surprise them.",
-    "example": "Lands: \"Low tide smells like rot and salt. The church bell is always four minutes late.\" Fails: \"It smells nice and is pretty quiet.\""
+    "example": "Lands: \"Low tide smells like rot and salt. The bell buoy off Gull Point is always half a beat behind the swell.\" Fails: \"It smells nice and is pretty quiet.\""
    },
    "which_world": {
     "what": "Which world this place belongs to: our ordinary world, a hidden world inside ours, or a separate world of its own.",
     "why": "In stories with more than one world, readers need to know where they are standing and which rules apply. This field keeps you from mixing them up.",
     "need": "situational",
     "mistake": "Letting the worlds blur so that the rules of one leak into the other without a reason.",
-    "example": "\"The bookshop is in our world. The reading room behind the third shelf is in the hidden one, and the clocks there run backward.\""
+    "example": "In a fantasy version of The Keeper of Gull Point: \"The lamp room is in our world. The stair below the hundredth step is in the drowned one, and the tide there runs backward.\""
    },
    "crossings": {
     "what": "The doors, gates, mirrors or thin places where someone can pass from one world to another. Add one entry per crossing.",
     "why": "Crossings are where plot happens: chases, escapes, arrivals, things that should not come through. Knowing them lets you plan who can reach whom.",
     "need": "situational",
     "mistake": "Adding a new crossing whenever a character is stuck. Too many doors make every danger escapable.",
-    "example": "\"The old well behind the chapel. It only opens on nights with no moon, and you must climb down, never jump.\""
+    "example": "In that fantasy version: \"The hundredth stair. It only opens on nights with no moon, and you must climb down, never jump.\""
    },
    "crossing_rules": {
     "what": "The rules for passing between worlds and what crossing costs: who can cross, when, and what they lose or risk.",
     "why": "A crossing with no cost has no tension. A cost (a memory, a year of life, a promise) makes every trip a real choice.",
     "need": "situational",
     "mistake": "Inventing the cost and then never charging it. If crossing costs a memory, show a character forgetting something they loved.",
-    "example": "Lands: \"Each crossing takes one name from your memory. She has already forgotten her sister's.\" Fails: \"You can cross whenever you want.\""
+    "example": "Lands: \"Each crossing takes one name from your memory. Marisol has already forgotten her mother's.\" Fails: \"You can cross whenever you want.\""
    },
    "details": {
     "what": "Small, concrete things about this place you can bring back: a cracked step, a smell, a sound at night.",
     "why": "A detail that returns makes a place feel lived in, and a detail that changes shows time passing without a word of explanation.",
     "need": "useful",
-    "example": "The porch light that buzzes before it comes on. By the last chapter someone has fixed it."
+    "example": "The lamp room hatch that sticks in wet weather. By the last chapter, Ana has oiled it."
    },
    "means": {
     "what": "Why the story happens here and not somewhere else: what this place stands for, to the people in it and to the book.",
     "why": "A place that means something does work in every scene set there. It can stand for safety, shame, or the life someone wants.",
     "need": "useful",
-    "example": "The garden is the one thing the widow next door still controls. Every scene there is about control."
+    "example": "The lamp room is the one place Marisol still controls. Every scene there is about who she lets in."
    }
   }
  },
@@ -145,7 +145,7 @@
    "why": "These are the decisions every scene leans on. Viewpoint and tense shape every sentence. The one-sentence and one-paragraph summaries, the moral premise and the controlling idea keep the book pointed at one meaning. When these are vague, chapters drift, and the ending feels like it belongs to a different book.",
    "when": "Fill what you can at the very start, even as guesses, and revise as the draft teaches you. Return here when a scene feels aimless or when you need to explain your book to someone in one breath.",
    "mistake": "The common mistake is treating this as paperwork to finish once. These answers change as you write. Keep older versions as Developing, and mark one Decided only when you are sure.",
-   "example": "A writer starts a novel about two rival florists with only a hunch: \"pride ruins them, generosity saves them.\" That hunch becomes the moral premise, and it tells her the ending: one florist gives the other her best customer."
+   "example": "A writer starts The Keeper of Gull Point with only a hunch: \"keeping watch alone ruins her, letting someone in saves her.\" That hunch becomes the moral premise, and it tells her the ending: Marisol opens the lighthouse door."
   },
   "groups": {
    "Time": "When the story happens and how long it lasts. These fields anchor the calendar so dates, seasons and ages stay consistent.",
@@ -161,42 +161,42 @@
     "why": "Era decides technology, manners, money, speech and what characters can know. A story set in 1985 has no cell phones, and that changes how secrets travel.",
     "need": "core",
     "mistake": "Choosing an era for flavor and then writing modern people with modern assumptions in it.",
-    "example": "Lands: \"Summer 1977. The blackout hits the city in the middle of the second act.\" The era supplies a real event that drives plot."
+    "example": "Lands: \"October 2024, twelve years after Eli drowned. The Coast Guard is automating the last keepers' lights.\" The era supplies a real pressure that drives plot."
    },
    "season": {
     "what": "The season the story mainly happens in, or the season it opens with.",
     "why": "Season sets weather, light, holidays and work rhythms, and it can mirror the story's mood. A story that runs from autumn to spring gives you a built-in arc of dark to light.",
     "need": "useful",
     "mistake": "Forgetting the season after chapter one, so weather never touches anyone.",
-    "example": "\"It opens in the first week of December. Every chapter moves closer to the holiday the family is dreading.\""
+    "example": "\"It opens in the third week of October. Every chapter moves closer to the anniversary of the night Eli drowned.\""
    },
    "atmosphere_now": {
     "what": "The overall mood of the story's world at the time the book opens: the social weather, what everyone is feeling or fearing.",
     "why": "Characters do not live in a vacuum. A town bracing for a layoff, a city during a heat wave, a kingdom after a war: the general mood colors every private scene.",
     "need": "useful",
     "mistake": "Describing a mood that never touches the characters. The atmosphere should press on someone's choices.",
-    "example": "\"The whole island is waiting to hear if the ferry company will cut service. Every conversation circles back to it.\""
+    "example": "\"The whole harbor is waiting to hear whether the inquest will reopen the night of October 2012. Every conversation circles back to it.\""
    },
    "duration": {
     "what": "How much story time passes from the first page to the last: a weekend, a season, a year, a lifetime.",
     "why": "Duration sets pace and pressure. A short span creates urgency. A long one allows slow change, but needs clear markers so readers do not lose track.",
     "need": "core",
     "mistake": "Never deciding, so the timeline stretches or shrinks to fit each scene and the reader cannot tell if a day or a month has passed.",
-    "example": "Lands: \"Eleven days, from the funeral to the reading of the will.\" Fails: \"A while.\""
+    "example": "Lands: \"Fourteen days, from the morning the boat comes in to the harbor inquest.\" Fails: \"A while.\""
    },
    "day_counter": {
     "what": "A name for your story's internal clock, used to label when each scene happens, such as \"day of the feud\" or \"days since the storm.\"",
     "why": "A story clock lets you place every scene on one timeline and spot problems, like two events on the same day that cannot both happen. It is a tool for you, not something the reader necessarily sees.",
     "need": "useful",
     "mistake": "Using real calendar dates when the story's own count would be clearer, or using no count and losing track of time.",
-    "example": "\"Day of the siege.\" Scene cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle."
+    "example": "\"Day of the empty boat.\" Scene cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle."
    },
    "pov_approach": {
     "what": "Your overall plan for viewpoint: whose eyes we see through, how many viewpoint characters you have, and how you move between them. Viewpoint (POV) means the character whose thoughts and senses the reader is given.",
     "why": "Viewpoint decides what the reader can know and feel. One narrator gives intimacy and limits. Several narrators give range and let the reader know more than any one character.",
     "need": "core",
     "mistake": "Adding viewpoint characters whenever you need information delivered, until no one voice holds the reader.",
-    "example": "Lands: \"Alternating first person between the two rival florists, one chapter each.\" Fails: \"Whoever is in the scene.\""
+    "example": "Lands: \"Close third person on Marisol, with three chapters from Cyrus Hale.\" Fails: \"Whoever is in the scene.\""
    },
    "pov_rule": {
     "what": "The rule for when viewpoint can change: once per scene, once per chapter, or freely.",
@@ -210,21 +210,21 @@
     "why": "First person feels close and confessional. Third person allows more range and can move closer or farther from a character. The choice sets the voice of every line.",
     "need": "core",
     "mistake": "Picking first person for intimacy but then needing to show scenes the narrator could never witness.",
-    "example": "A mystery told in first person by the detective keeps the reader as puzzled as she is. Told in third, you could show the killer's scenes too. Each choice makes a different book."
+    "example": "Told in first person by Marisol, the mystery keeps the reader as puzzled as she is. Told in third, you could show Cyrus cutting the mooring line too. Each choice makes a different book."
    },
    "pov_tense": {
     "what": "The default verb tense of the narration: past (\"she ran\") or present (\"she runs\").",
     "why": "Past tense is the familiar storytelling voice and feels invisible to most readers. Present tense feels immediate and breathless. Both work; consistency matters most.",
     "need": "core",
     "mistake": "Slipping between tenses without meaning to, especially during action scenes.",
-    "example": "\"Past tense throughout, except the prologue, which is present tense because it happens after the ending.\" A deliberate exception, written down."
+    "example": "\"Past tense throughout, except the prologue, the night of the mayday, which is present tense because Cyrus still lives in it.\" A deliberate exception, written down."
    },
    "hidden_truth": {
     "what": "Whether your book keeps a significant truth from the reader on purpose, to reveal later. Your answer reminds you<!--ai--> and the Sounding Board<!--/ai-->; the Who knows what view in Narrative Zoom, which tracks what the reader knows versus what is really happening, is always there for you to use.",
     "why": "Mysteries, thrillers and twist stories depend on managing what the reader knows. Tracking the gap keeps clues fair and the reveal satisfying instead of cheap.",
     "need": "situational",
     "mistake": "Hiding a truth by having a viewpoint character simply not think about it, which readers feel as a cheat.",
-    "example": "Lands: the baker's mentor is secretly her father, and three small clues are planted before the reveal. Fails: the truth appears from nowhere in the last chapter."
+    "example": "Lands: Cyrus heard Eli's mayday and did not launch the boat, and three small clues are planted before the logbook. Fails: the truth appears from nowhere in the last chapter."
    },
    "logline": {
     "what": "One sentence of about twenty-five words that captures the whole book. Randy Ingermanson's Snowflake Method starts here. Blake Snyder adds that a strong logline carries irony: a built-in contradiction that makes the premise intriguing.",
@@ -238,7 +238,7 @@
     "why": "Three disasters give the book a spine, so each act knows what it builds toward.",
     "need": "core",
     "mistake": "Disasters that are just bad luck. Each should force a harder choice.",
-    "example": "Setup: a baker opens on the same street as her old boss. Disaster one: he steals her recipe. Two: she copies his to retaliate and gets caught. Three: the street votes to close one shop. Ending: she wins by confessing."
+    "example": "Setup: an empty boat comes in on the morning tide at Gull Point. Disaster one: Cyrus tows it out of sight and says it was never logged. Two: the logbook shows he heard Eli's mayday. Three: Marisol bolts the door on Ana and keeps watch alone through the storm. Ending: she brings the fleet home and opens the door."
    },
    "ending": {
     "what": "Your best current guess at how the story ends: who wins, who loses, and what is true at the end that was not true at the start.",
@@ -252,28 +252,28 @@
     "why": "Naming the vice gives you a way to test every subplot: the characters who cling to it should suffer for it. It turns theme from a slogan into consequences.",
     "need": "useful",
     "mistake": "Choosing a vice that is a crime or a cartoon (\"murder\") instead of a temptation real people feel (\"control,\" \"pride,\" \"hiding\").",
-    "example": "Lands: \"Keeping score.\" Both rival florists track every slight, and it costs each of them something. Fails: \"Being evil.\""
+    "example": "Lands: \"Keeping watch alone.\" Marisol and Cyrus each guard a secret by themselves, and it costs each of them something. Fails: \"Being evil.\""
    },
    "virtue": {
     "what": "The virtue is the right value or behavior that leads to success, the second half of Williams's moral premise. It is usually the opposite of the vice.",
     "why": "The virtue is what your hero must learn or choose by the end. It shows you what the climax must test.",
     "need": "useful",
     "mistake": "Picking a virtue that does not truly oppose the vice, so the theme splits in two.",
-    "example": "Lands: vice \"keeping score,\" virtue \"giving without counting.\" The climax: one florist gives away her best arrangement with no hope of return. Fails: vice \"pride,\" virtue \"courage.\""
+    "example": "Lands: vice \"keeping watch alone,\" virtue \"letting someone in.\" The climax: Marisol opens the lamp room to Ana in the storm. Fails: vice \"pride,\" virtue \"courage.\""
    },
    "moral_premise": {
     "what": "The full moral premise in one sentence: \"[Vice] leads to [defeat], but [virtue] leads to [success].\" Stanley D. Williams argues that every successful story argues one such truth.",
     "why": "One sentence lets you check any scene: does it show the vice failing or the virtue working? Scenes that do neither may not belong.",
     "need": "useful",
     "mistake": "Writing a sermon. The premise guides you; the story should prove it through events, never announce it.",
-    "example": "\"Keeping score leads to loneliness, but giving without counting leads to belonging.\" The two florists then embody each half until one changes."
+    "example": "\"Keeping watch alone leads to loss, but letting someone in leads to rescue.\" Marisol and Cyrus then embody the first half until Marisol changes."
    },
    "controlling_idea": {
     "what": "Robert McKee's controlling idea: the meaning of the story in one sentence, naming the value at the end (love, justice, life) and the cause that brought it there. A value is something characters care about that can swing positive or negative.",
     "why": "It forces you to say both what happens to the value and why. That cause is your theme in action, and it keeps the climax honest.",
     "need": "useful",
     "mistake": "Naming only a topic (\"grief\") instead of a value and a cause.",
-    "example": "Lands: \"Love returns when we stop guarding our old wounds.\" Fails: \"This book is about love.\""
+    "example": "Lands: \"Trust returns when we stop guarding our old wounds alone.\" Fails: \"This book is about trust.\""
    },
    "blurb": {
     "what": "The words on the back cover, or on the book's page in a store: the hook, the trouble, what is at stake, and a question that makes a reader open the book. About 150 to 200 words, never the ending.",
@@ -290,7 +290,7 @@
    "why": "Music carries memory and emotion faster than description. A single title can bring back a first dance, a dead parent's car, a summer. Keeping songs in records lets you reuse them on purpose, so a song heard happily in chapter two can wound in chapter twenty.",
    "when": "Add songs whenever one shows up in a scene or in your head while drafting. Review them when planning echoes and callbacks.",
    "mistake": "The common mistake is quoting lyrics. Song lyrics are usually copyrighted and costly to license. Use titles and artists only, and describe the feeling.",
-   "example": "A widow hears the song from her wedding on a grocery store speaker and leaves her cart in the aisle. You never quote a line. The title and her reaction do all the work."
+   "example": "Marisol hears the song Eli played on the boat on a fisherman's radio at the harbor and leaves her coffee on the rail. You never quote a line. The title and her reaction do all the work."
   },
   "groups": {
    "The song": "The facts about the song and the job it does in your story. Titles and artists can be named freely; lyrics should not be quoted."
@@ -301,28 +301,28 @@
     "why": "The artist places the song in a time and a culture, and says something about the character who loves it.",
     "need": "useful",
     "mistake": "Getting a real artist or release detail wrong, which readers who love that music will catch.",
-    "example": "A teenager in 2026 who loves a band from 1972 tells us something about who raised her."
+    "example": "Ana, born in 1990, who loves a band from 1972, tells us something about the grandmother who raised her."
    },
    "year": {
     "what": "The year the song was released.",
     "why": "The year keeps your timeline honest. A character cannot hear a song before it existed, and the year can date a memory precisely.",
     "need": "useful",
     "mistake": "Anachronism: a song playing on the radio years before its release.",
-    "example": "Lands: a scene set in summer 1985 uses a song from 1984, still on the radio. Fails: the same scene uses a song released in 1987."
+    "example": "Lands: the October 2012 flashback uses a song from that summer, still on the radio. Fails: the same scene uses a song released in 2015."
    },
    "carries": {
     "what": "The feeling or memory this song holds in the story: what it means to the characters who hear it. Titles only, never lyrics.",
     "why": "This is why the song is in the book. Once a song carries a meaning, every later appearance can call it back without explanation.",
     "need": "core",
     "mistake": "Adding songs as background with no meaning, which makes them noise.",
-    "example": "Lands: \"The song her father whistled while fixing the boat. After he drowns, she cannot stand it.\" Fails: \"A popular song from that year.\""
+    "example": "Lands: \"The song Eli whistled while fixing the boat. After he drowns, Marisol cannot stand it.\" Fails: \"A popular song from that year.\""
    },
    "when_it_plays": {
     "what": "Where and when the song appears in the story: on a radio, in a memory, at the wedding, as a chapter title.",
     "why": "Placement turns a song into a structural echo. The same song early and late can show how much a character has changed.",
     "need": "useful",
     "mistake": "Playing a song once and never again, wasting its power to return.",
-    "example": "\"Chapter 2 at the county fair, happy. Chapter 19 at the hospital, on someone else's radio.\" The second time hits because of the first."
+    "example": "\"Chapter 2 in a memory of Eli on the boat, happy. Chapter 19 in the harbor office, on Cyrus's radio.\" The second time hits because of the first."
    }
   }
  },
@@ -332,7 +332,7 @@
    "why": "Readers need to understand a kind of being well enough to fear it, love it, or predict it. Clear abilities and, even more, clear limits let you build suspense and fair solutions. A being that can do anything removes all danger from a scene.",
    "when": "Create one when a non-human kind first enters your story. Fill limits before you write any scene where they face a problem.",
    "mistake": "The common mistake is listing powers and skipping weaknesses. Limits create plot; powers mostly end it.",
-   "example": "The river folk can breathe water and outswim any boat, but they cannot cross running water downstream of a bridge. A hunted child learns to run across bridges, and suddenly every chase has a rule."
+   "example": "In a fantasy version of The Keeper of Gull Point, the drowned can walk the tide line but cannot cross the beam of a lit lighthouse. A hunted Marisol learns to run in the light, and suddenly every chase has a rule."
   },
   "groups": {
    "The kind": "What this kind of being is: its nature, origin, body, lifespan, abilities and limits. These are the facts that control what they can do on the page.",
@@ -344,7 +344,7 @@
     "why": "This is your anchor, so every description stays consistent and readers form a clear picture.",
     "need": "core",
     "mistake": "Relying on a familiar label (\"vampires\") without saying how yours differ, so readers fill in someone else's rules.",
-    "example": "Lands: \"Shore-wraiths: the drowned, kept half alive by the tide. They look like the person they were, but wet and gray.\" Fails: \"Ghosts, basically.\""
+    "example": "Lands: \"Shore-wraiths: the drowned, kept half alive by the tide. They look like the person they were, but wet and gray.\" Eli might be one. Fails: \"Ghosts, basically.\""
    },
    "origin": {
     "what": "Where this kind came from: created, evolved, fallen, born of a curse, arrived from somewhere else.",
@@ -358,49 +358,49 @@
     "why": "Senses decide what they can notice and what can be hidden from them. That is the raw material of suspense and stealth.",
     "need": "useful",
     "mistake": "Giving them perfect senses, which makes hiding from them impossible and boring.",
-    "example": "Lands: \"They smell fear across a whole valley but cannot see anything that does not move.\" Fails: \"They sense everything.\""
+    "example": "Lands: \"They smell fear across the whole harbor but cannot see anything that does not move.\" Fails: \"They sense everything.\""
    },
    "lifespan": {
     "what": "How long they live, and how they age.",
     "why": "Lifespan shapes how they see time, love and loss. A being that lives a thousand years experiences a human friendship as a brief season.",
     "need": "useful",
     "mistake": "Forgetting the consequences, like long-lived beings who act as rushed and young as humans for no reason.",
-    "example": "\"They live about three hundred years and stop counting birthdays after fifty. A human friend's death is something they expect, and it still surprises them.\""
+    "example": "\"They last as long as someone remembers them. Marisol keeps Eli's compass, and he has lasted twelve years.\""
    },
    "abilities": {
     "what": "What they can do that others cannot. Add one entry per ability.",
     "why": "Abilities define their role in the story: threat, ally, tool. Clear abilities let readers anticipate and worry.",
     "need": "useful",
     "mistake": "Adding a new ability whenever the plot needs rescuing. Readers feel that as a cheat.",
-    "example": "\"Can hold their breath for an hour.\" \"Can hear a lie.\" Both established early, so when one hears the hero lie in chapter twelve, the reader already braced for it."
+    "example": "\"Can hold their breath for an hour.\" \"Can hear a lie.\" Both established early, so when one hears Cyrus lie in chapter twelve, the reader is already braced for it."
    },
    "limits": {
     "what": "What they can never do, and what weakens or harms them. Add one entry per limit.",
     "why": "Limits make better stories than powers. They give heroes a way to fight back and give beings inner struggle. A solution feels earned only if readers knew the limit beforehand.",
     "need": "core",
     "mistake": "Revealing a weakness at the exact moment the hero needs it. Plant it early.",
-    "example": "Lands: \"Cannot enter a home uninvited,\" shown in chapter three, used in chapter twenty. Fails: in the climax, they suddenly turn out to be allergic to copper."
+    "example": "Lands: \"Cannot enter a home uninvited,\" shown in chapter three, used when Marisol bolts the door. Fails: in the climax, they suddenly turn out to be allergic to brass."
    },
    "see_humans": {
     "what": "How this kind views humans: as prey, pets, children, threats, curiosities or equals.",
     "why": "Their view of humans drives how they act in scenes with people, and gives you misunderstandings and cultural friction.",
     "need": "useful",
     "mistake": "Making all of them think the same way, which flattens a people into a monster.",
-    "example": "\"Most think humans are loud and short-lived, like birds. A few have started to envy how fiercely humans love in so little time.\""
+    "example": "\"Most think the living are loud and short-lived, like gulls. A few have started to envy how fiercely the living love in so little time.\""
    },
    "seen_by_humans": {
     "what": "How humans in your story see this kind: feared, worshiped, denied, hunted, unknown.",
     "why": "The gap between what they are and how humans see them is a source of drama and irony.",
     "need": "useful",
     "mistake": "Making human views match the truth exactly, which wastes the chance for misunderstanding.",
-    "example": "\"The villagers think they steal children. In truth they return lost ones, and get blamed for the children who never come back.\""
+    "example": "\"The harbor thinks they drag sailors under. In truth they guide lost boats home, and get blamed for the boats that never come back.\""
    },
    "among_them": {
     "what": "How they live among their own: families, leaders, customs, conflicts within the kind.",
     "why": "A kind with its own internal life feels real and gives you characters, not just monsters. It also creates insiders and outcasts.",
     "need": "situational",
     "mistake": "Showing only how they treat humans, as if they have no lives when people are not looking.",
-    "example": "\"They live in pairs, never alone. One who loses a partner is considered dead by the others, even though she still walks.\""
+    "example": "\"They drift in pairs, never alone. One who loses a partner is called lost by the others, even though she still walks.\""
    }
   }
  },
@@ -410,7 +410,7 @@
    "why": "Magic that follows rules can solve problems satisfyingly, because readers understood the rules before the solution came. Magic without rules can create wonder or dread, but it cannot fairly rescue anyone. A real cost turns every use into a choice, which is where drama lives.",
    "when": "Create this before any scene where magic solves or causes a problem. Fill cost and limits first.",
    "mistake": "The common mistake is building elaborate mechanics and forgetting cost. A free power quietly removes the stakes from every scene it touches.",
-   "example": "A gardener can make anything grow, but each plant she forces takes a day off her own life. She keeps a tally on the shed wall. When her daughter's garden fails, the reader knows exactly what helping would cost."
+   "example": "In a fantasy version, Marisol's lamp can show any boat its way home, but each night she forces it past dawn takes a day off her own life. She keeps a tally on the lamp room wall. When Ana's boat is caught out, the reader knows exactly what helping would cost."
   },
   "groups": {
    "The power": "The rules of this magic or ability: source, users, cost, limits, misuse, how it shows, and who knows of it. Clear rules here let magic create tension and fair solutions."
@@ -421,42 +421,42 @@
     "why": "Source tells you what can threaten the magic (cut off the source) and what it means (power from a bargain feels different from power from love).",
     "need": "useful",
     "mistake": "Leaving the source vague when the plot later depends on it being taken away.",
-    "example": "\"It comes from the old wells. Wherever a well has been filled in, no one can work magic.\" Now a building project becomes a threat."
+    "example": "\"It comes from the old lights. Wherever a lighthouse has been automated, no one can work it.\" Now the Coast Guard's plan becomes a threat."
    },
    "who_can": {
     "what": "Who can use the power and how they learn it: born with it, trained, chosen, purchased.",
     "why": "This sets up who has power in society and who wants it. Training also gives you a structure: lessons, failures, mastery.",
     "need": "useful",
     "mistake": "Letting the hero master it instantly with no learning, which makes later victories feel unearned.",
-    "example": "\"Anyone can learn it, but only by apprenticing for seven years. The hero has had two.\" Her gaps become plot."
+    "example": "\"Only keepers can learn it, and only by apprenticing for seven years. Marisol had five before her father died.\" Her gaps become plot."
    },
    "cost": {
     "what": "What using the power takes from the person who uses it: energy, memory, health, years, relationships, sanity.",
     "why": "Cost is what makes magic dramatic. If it costs something, every use is a decision, and the reader feels the weight of it.",
     "need": "core",
     "mistake": "Naming a cost but never making it hurt. A cost has to land on something the character loves.",
-    "example": "Lands: \"Every spell erases a memory, chosen at random.\" She casts to save a friend and loses the day her mother died. Fails: \"It makes you a bit tired.\""
+    "example": "Lands: \"Every working erases a memory, chosen at random.\" She works it to save Ana and loses the last thing Eli said to her. Fails: \"It makes you a bit tired.\""
    },
    "never": {
     "what": "What the power can never do. Add one entry per limit.",
     "why": "A magic system's limits make better stories than its powers. Readers enjoy a magical solution only when they understood the rules before it. Limits also force heroes to find non-magical solutions.",
     "need": "core",
     "mistake": "Bending a limit at the climax to save the day. That breaks trust with the reader.",
-    "example": "Lands: \"It cannot bring back the dead,\" established early, so the hero must accept a loss instead of undoing it. Fails: \"It can do almost anything.\""
+    "example": "Lands: \"It cannot bring back the drowned,\" established early, so Marisol must accept Eli's loss instead of undoing it. Fails: \"It can do almost anything.\""
    },
    "misuse": {
     "what": "What happens when the power is used wrongly, too much, or for the wrong reasons.",
     "why": "Misuse gives you villains, warnings and temptations. It shows the danger of power before your hero feels tempted.",
     "need": "useful",
     "mistake": "Having no consequence for misuse, so the villain's choices cost nothing.",
-    "example": "\"Those who use it to harm slowly turn to salt from the fingertips up.\" The old woman at the market wears gloves in summer."
+    "example": "\"Keepers who use it to wreck a boat slowly turn to salt from the fingertips up.\" Cyrus's father wore gloves in summer."
    },
    "signs": {
     "what": "What the power looks, sounds, smells or feels like when it is used.",
     "why": "Signs let you show magic instead of announcing it, and let characters detect when someone else is using it.",
     "need": "useful",
     "mistake": "Using only light shows. Smell, temperature or a sound can be more unsettling and memorable.",
-    "example": "Lands: \"The air tastes like pennies, and every clock in the room stops.\" Fails: \"Blue light comes out of her hands.\""
+    "example": "Lands: \"The air tastes like brass, and every clock in the lamp room stops.\" Fails: \"Blue light comes out of her hands.\""
    },
    "known_by": {
     "what": "Who knows this power exists: everyone, a secret few, no one but the user.",
@@ -473,7 +473,7 @@
    "why": "Culture explains why characters act the way they do. Two characters from different cultures can disagree without either being wrong, and that kind of conflict is rich. Specific customs make a world feel lived in rather than painted.",
    "when": "Create one when a group's ways start to shape characters' choices. Fill values early, since everything else flows from them.",
    "mistake": "The common mistake is building a culture from surface details (clothes, food) with no values underneath, or making a whole people think alike. Real cultures argue with themselves.",
-   "example": "In one coastal town, refusing a second cup of tea is an insult. A newcomer baker refuses, and spends half the book wondering why no one will buy her bread."
+   "example": "In Port Ellery, refusing a second cup of coffee at the harbor office is an insult. Ana refuses, and spends half the book wondering why no one on the wharf will see her at the clinic."
   },
   "groups": {
    "The people": "The customs, values and daily textures of this culture. Values come first, because customs, taboos and celebrations usually grow from what a people care about most."
@@ -484,49 +484,49 @@
     "why": "Customs give texture and create easy friction for outsiders. Breaking one can start a scene's conflict without a single villain.",
     "need": "useful",
     "mistake": "Inventing customs that have no reason behind them. Tie each to a value or history.",
-    "example": "\"You never hand someone a knife; you set it on the table.\" Rooted in an old feud where a handed knife was a challenge."
+    "example": "\"You never whistle on a boat.\" Rooted in the old fear of whistling up a wind, and Eli whistled the night he drowned."
    },
    "values": {
     "what": "What this people care about most: honor, family, thrift, hospitality, independence, faith. Add one entry per value.",
     "why": "Values drive choices. When a character's personal want clashes with what their culture values, you have inner conflict.",
     "need": "core",
     "mistake": "Listing virtues everyone admires. Real values cost something and sometimes conflict with each other.",
-    "example": "Lands: \"Family first, even before truth.\" Now a daughter must choose between protecting her brother and telling the police. Fails: \"They value kindness.\""
+    "example": "Lands: \"The harbor looks after its own, even before the truth.\" Now Cyrus must choose between protecting his son and telling the inquest. Fails: \"They value kindness.\""
    },
    "taboos": {
     "what": "Things this people forbid or fear to do or speak of. Add one entry per taboo.",
     "why": "Taboos create tension immediately: a character who must break one faces shame, punishment or exile.",
     "need": "useful",
     "mistake": "Creating a taboo and never letting anyone come near it. A taboo matters when the story pushes someone toward it.",
-    "example": "\"No one speaks the name of the drowned.\" The heroine needs to ask about her mother, who drowned."
+    "example": "\"No one speaks the name of the drowned on the water.\" Marisol needs to ask the fleet about Eli."
    },
    "food": {
     "what": "What they eat and drink, and what food means to them: comfort, status, ritual, survival.",
     "why": "Food is one of the fastest ways to make a culture feel real, and meals are natural settings for conflict and closeness.",
     "need": "useful",
     "mistake": "Describing food only as decoration. Show who cooks, who eats first, what is offered to guests.",
-    "example": "\"The eldest woman serves the bread and decides who gets the heel. Getting the heel means you are favored.\""
+    "example": "\"The harbor master pours the first coffee and decides who gets the chipped mug. Getting it means you are one of them.\" Cyrus has given it to Marisol since she was a girl."
    },
    "dress": {
     "what": "How they dress, and what clothing signals: rank, marriage, mourning, belonging.",
     "why": "Dress lets readers recognize groups at a glance and lets characters signal or hide who they are.",
     "need": "situational",
     "mistake": "Long costume descriptions with no meaning. One meaningful detail beats a catalog.",
-    "example": "\"Widows wear a blue thread at the wrist for one year. When she cuts hers early, the whole village notices.\""
+    "example": "\"Widows of the fleet wear a blue thread at the wrist for one year. When one cuts hers early, the whole wharf notices.\""
    },
    "celebrations": {
     "what": "Holidays, festivals and rites of passage: births, coming of age, weddings, funerals. Add one entry per celebration.",
     "why": "Celebrations gather characters in one place with high emotion, which makes them natural set pieces for confrontations and reveals.",
     "need": "useful",
     "mistake": "Describing a festival as a tour. Put a character's want or fear at its center.",
-    "example": "\"The harvest dance, where you must dance with anyone who asks.\" The heroine's rival asks."
+    "example": "\"The Blessing of the Fleet, when you must dance with anyone who asks.\" Cyrus asks Marisol, the night after the logbook."
    },
    "outsiders": {
     "what": "How this people treat strangers and newcomers: welcome, suspicion, testing, exclusion.",
     "why": "If your hero or a viewpoint character is an outsider, this field tells you how hard every door will be to open.",
     "need": "useful",
     "mistake": "Making a culture hostile to outsiders with no reason. Show the history behind it.",
-    "example": "\"Strangers are fed well and watched closely. Last time they trusted one, he left with the church silver.\""
+    "example": "\"Strangers are fed well and watched closely. The last doctor left after one winter.\" Ana knows it."
    },
    "speech": {
     "what": "Their language and way of speaking: dialect, expressions, formality, what is said and what is left unsaid.",
@@ -543,7 +543,7 @@
    "why": "Groups create pressure that no single villain can. A faction keeps acting when its leader is offstage, has resources and rules, and can split or betray. Knowing what a faction wants tells you how it will react to anything your hero does.",
    "when": "Create one when a group starts to push on your characters. Fill what they want and their methods before writing a scene where they act.",
    "mistake": "The common mistake is making a faction purely evil or purely a backdrop. A strong faction believes it is right and has a goal that makes sense from inside.",
-   "example": "The town's garden club wants to keep Main Street pretty for tourists. That reasonable goal makes them the enemy of a florist who sells from a van, and they have the mayor's ear."
+   "example": "The harbor commission wants the inquest closed fast, before the Coast Guard looks hard at Port Ellery's safety record. That reasonable goal makes them Marisol's enemy, and Cyrus sits on it."
   },
   "groups": {
    "The group": "What the group wants, who leads it, what it controls, where it sits in the web of power, how it acts, and what it hides. These fields make a group a force with a will."
@@ -554,42 +554,42 @@
     "why": "Want drives action. Once you know what a faction wants, you can predict how it will help or block every character.",
     "need": "core",
     "mistake": "Vague wants like \"power.\" Name what power would get them, specifically.",
-    "example": "Lands: \"To buy every storefront on the block before the new highway exit opens.\" Fails: \"To rule the town.\""
+    "example": "Lands: \"To close the inquest before the Coast Guard reviews Port Ellery's safety record.\" Fails: \"To rule the town.\""
    },
    "leader": {
     "what": "Who leads the group, and how they hold that position.",
     "why": "A leader gives the group a face, and the way they lead (fear, charm, tradition) tells you how loyal members are.",
     "need": "useful",
     "mistake": "Making the leader the whole faction. Groups also have rivals within, doubters and successors.",
-    "example": "\"Mrs. Ferrante has run the garden club for thirty years. No one has dared to run against her since 1998.\""
+    "example": "\"Cyrus Hale has chaired the harbor commission for twenty years. No one has run against him since 2004.\""
    },
    "controls": {
     "what": "What resources, places or powers the group controls: money, land, information, law, supply.",
     "why": "Control is pressure waiting to be used. It tells you what the faction can withhold or grant, which is how it pressures characters.",
     "need": "useful",
     "mistake": "Listing control that never comes into play. Use it to squeeze someone.",
-    "example": "\"They own the only cold-storage warehouse within fifty miles.\" No warehouse, no flowers."
+    "example": "\"They control the only fuel dock within fifty miles.\" No fuel, no fleet."
    },
    "power_over": {
     "what": "Who this group holds power over, and who holds power over them.",
     "why": "No faction is at the top of everything. Knowing who can pressure them gives your hero a way to fight back.",
     "need": "useful",
     "mistake": "Making a faction all-powerful, which leaves your hero no path.",
-    "example": "\"They control the market permits, but the county health inspector can shut them down.\" The hero now knows whom to call."
+    "example": "\"They control the moorings and the inquest's calendar, but the Coast Guard can overrule them.\" Marisol now knows whom to call."
    },
    "methods": {
     "what": "How the group gets what it wants: bribery, law, violence, rumor, charity, patience.",
     "why": "Methods determine the kind of scenes the faction produces. A group that uses lawsuits gives you different scenes from one that uses fire.",
     "need": "useful",
     "mistake": "Giving the group methods that do not fit its character or resources.",
-    "example": "Lands: \"They never threaten. They file complaints, politely, every week.\" Fails: a polite garden club that suddenly hires hit men."
+    "example": "Lands: \"They never threaten. They delay the hearing, politely, every week.\" Fails: a polite commission that suddenly sinks a boat."
    },
    "secrets": {
     "what": "What the group hides from outsiders, or from its own members. Add one entry per secret.",
     "why": "Secrets give your hero something to discover and use. They also make the faction more human and vulnerable.",
     "need": "useful",
     "mistake": "Revealing secrets with no setup. Plant a hint before the reveal.",
-    "example": "\"The club's treasurer has been quietly paying off the leader's gambling debts from club funds.\""
+    "example": "\"The commission's minutes for October 2012 were never filed.\""
    }
   }
  },
@@ -617,35 +617,35 @@
     "why": "Core beliefs set what a believing character will die for and what would shake them. That is where inner conflict comes from.",
     "need": "core",
     "mistake": "Stating beliefs that never touch a decision anyone makes.",
-    "example": "Lands: \"A promise made at sea binds you after death.\" A sailor's deathbed promise now traps his son. Fails: \"They believe in goodness.\""
+    "example": "Lands: \"A promise made at sea binds you after death.\" Marisol's father's deathbed promise to keep the light now traps her. Fails: \"They believe in goodness.\""
    },
    "rituals": {
     "what": "The practices believers perform: prayers, offerings, feasts, fasts, rites. Add one entry per ritual.",
     "why": "Rituals are visible and dramatic. They gather people, mark change, and give characters something to keep or break.",
     "need": "useful",
     "mistake": "Describing rituals with no meaning to the people doing them.",
-    "example": "\"Before a voyage, you pour a cup of fresh water into the sea.\" The day she refuses, her crew will not sail."
+    "example": "\"Before the fleet goes out, you pour a cup of fresh water into the sea.\" The morning Cyrus refuses, the crews will not sail."
    },
    "speaks_for": {
     "what": "Who has authority to interpret the faith: priests, elders, a book, a council, every believer alone.",
     "why": "Authority means power. Whoever speaks for the faith can bless, condemn or exclude, which makes them a force in your plot.",
     "need": "useful",
     "mistake": "Ignoring that leaders can be wrong, corrupt or divided.",
-    "example": "\"The oldest fisherman's widow reads the tides for everyone. When she dies, two families claim her role.\""
+    "example": "\"The oldest fisherman's widow reads the tides for the harbor. When she dies, two families claim her role.\""
    },
    "heresies": {
     "what": "Beliefs the faith rejects, and doubts its believers carry quietly. Add one entry per heresy or doubt. A heresy is a belief the faith's authorities call false.",
     "why": "Heresies and doubts are where faith becomes drama. A believing character who starts to doubt has an arc built in.",
     "need": "useful",
     "mistake": "Making the heretics automatically right. Let both sides have reasons.",
-    "example": "\"Some whisper that the drowned are not kept by the sea at all, that they are simply gone.\" The heroine half believes it after her brother drowns."
+    "example": "\"Some whisper that the drowned are not kept by the sea at all, that they are simply gone.\" Marisol half believes it after Eli."
    },
    "daily_life": {
     "what": "How the faith shapes ordinary days: food, work, dress, speech, what people avoid, what they say at meals.",
     "why": "Daily habits show faith without sermons. They make the belief part of the world rather than a lecture.",
     "need": "useful",
     "mistake": "Showing faith only in temple scenes, as if it vanished the rest of the week.",
-    "example": "\"No one whistles on a boat. Children learn it before they learn to swim.\""
+    "example": "\"No one whistles on a boat. Port Ellery children learn it before they learn to swim.\""
    }
   }
  },
@@ -655,7 +655,7 @@
    "why": "A consistent language makes names feel like they belong to one people, and a few chosen words add texture without slowing the reader. Knowing who speaks it and how well creates moments of misunderstanding, secrecy and belonging.",
    "when": "Create one when you start naming people and places from a culture, so names stay consistent. Add words as you invent them.",
    "mistake": "The common mistake is loading pages with invented words the reader must decode. Use few, and make each one clear from context.",
-   "example": "A family switches to their grandmother's language whenever they argue, so the new son-in-law knows a fight is happening without knowing what it is about. Three words are all the reader needs."
+   "example": "Marisol's grandparents switched to Portuguese whenever they argued, so the children knew a fight was happening without knowing what it was about. Marisol still swears in it. Three words are all the reader needs."
   },
   "groups": {
    "The language": "The sound, naming patterns, vocabulary and speakers of this language. These keep invented names and words consistent across the whole book."
@@ -666,28 +666,28 @@
     "why": "A consistent sound makes names from one culture feel related, and different from another culture's. Readers sense that even if they cannot say why.",
     "need": "useful",
     "mistake": "Mixing sounds randomly so names from the same people seem to come from different worlds.",
-    "example": "Lands: \"Lots of l, m and long vowels; no hard k sounds.\" Names: Lumia, Elomar, Seyla. Fails: Lumia, Krax and Zyth as siblings."
+    "example": "In a fantasy version of the book, the drowned's speech: \"Lots of l, m and long vowels; no hard k sounds.\" Names: Lumia, Elomar, Seyla. Fails: Lumia, Krax and Zyth as siblings."
    },
    "names": {
     "what": "How people and places are named: family names, given names, titles, prefixes, what a name says about status or birth.",
     "why": "Naming patterns make naming easy for you and meaningful for readers. A name can carry family, place or rank.",
     "need": "useful",
     "mistake": "Inventing every name from scratch with no pattern.",
-    "example": "\"Daughters take their mother's name with -ra added. Seyla's daughter is Seylara.\" Readers start reading family ties in the names themselves."
+    "example": "In that fantasy version: \"Daughters take their mother's name with -ra added. Seyla's daughter is Seylara.\" Readers start reading family ties in the names themselves."
    },
    "words": {
     "what": "Words in this language and what they mean. Add one entry per word: the word, then its meaning.",
     "why": "A short list keeps spellings and meanings consistent across drafts. A few words, used well, add more flavor than many.",
     "need": "useful",
     "mistake": "Using invented words where a plain English word would do, or never defining them through context.",
-    "example": "Lands: \"maren: the hush just before a storm.\" Used once in a scene where everyone stops talking. Fails: a sentence with four invented words in a row."
+    "example": "Lands: \"maren: the hush just before a storm,\" the fleet's word, used once when the whole harbor office stops talking. Fails: a sentence with four invented words in a row."
    },
    "who_speaks": {
     "what": "Who speaks the language, and how fluently: natives, scholars, children of immigrants, no one living.",
     "why": "Fluency differences create secrets, power and humor. Who understands and who is left out can drive a scene.",
     "need": "situational",
     "mistake": "Letting every character understand everything when the plot is easier that way.",
-    "example": "\"The grandmother is fluent; her son understands but will not speak it; her granddaughter knows only the swear words.\""
+    "example": "\"Marisol's grandmother was fluent in Portuguese; her father understood but would not speak it; Marisol knows only the swear words and the prayers.\""
    }
   }
  },
@@ -697,7 +697,7 @@
    "why": "A retelling succeeds by its changes. Readers who know the original enjoy watching you keep, bend and break it. Writing down exactly what you keep and change keeps your version purposeful. It also helps you check whether the source is free to use and how to treat a living tradition with respect.",
    "when": "Create this at the start of any retelling, before plotting. Return to it whenever you are tempted to follow the original out of habit.",
    "mistake": "The common mistake is retelling scene by scene with new names. If nothing meaningful changes, readers wonder why they should not read the original.",
-   "example": "A retelling of a selkie legend keeps the stolen sealskin but changes who holds it: the wife hides it herself, so the story becomes about why she chose to stay."
+   "example": "A retelling of the selkie legend set on Gull Point keeps the stolen sealskin but changes who holds it: the keeper hides it herself, so the story becomes about why she chose to stay."
   },
   "groups": {
    "The original": "The facts about the source: where it comes from, what happens in it, and whether it is free to use. Accuracy here protects you legally and creatively.",
@@ -723,21 +723,21 @@
     "why": "Retelling a copyrighted work can cause legal trouble. Myths and very old works are usually free, but a particular modern translation or film version may not be.",
     "need": "core",
     "mistake": "Assuming a story is free because it feels old, or borrowing details that only appear in a modern copyrighted version.",
-    "example": "An old fairy tale is free to retell. A recent film's added sidekick and new ending are not."
+    "example": "An old sea legend is free to retell. A recent film's added sidekick and new ending are not."
    },
    "keeps": {
     "what": "The elements of the original you keep. Add one entry per element: a character, an object, a turning point, an image.",
     "why": "What you keep is what lets readers recognize the source. Kept elements become promises: readers expect them to matter.",
     "need": "useful",
     "mistake": "Keeping so much that your version feels like a copy, or so little that no one sees the connection.",
-    "example": "\"The sealskin. The seven years. The children who find it.\" Three anchors, and everything else can change."
+    "example": "\"The sealskin. The seven years. The child who finds it.\" Three anchors, and everything else can change."
    },
    "changes": {
     "what": "What you change, and why. Add one entry per change, with its reason.",
     "why": "Changes are where your book's meaning lives. Writing down the why keeps each change doing work for your theme rather than being random.",
     "need": "core",
     "mistake": "Changing things for novelty with no reason. Readers feel arbitrary changes.",
-    "example": "Lands: \"She hides the skin herself, because I want the story to be about choosing a life, not being trapped in one.\" Fails: \"Moved it to Ohio.\""
+    "example": "Lands: \"The keeper hides the skin herself, because I want the story to be about choosing a life, not being trapped in one.\" Fails: \"Moved it to Maine.\""
    },
    "honoring": {
     "what": "How you show respect to the source, especially a living tradition or a culture not your own. A living tradition is one people still practice and hold sacred today.",
@@ -754,7 +754,7 @@
    "why": "Documents let you bring in another voice, another time, or a piece of evidence without a viewpoint character explaining it. They can deliver clues, contradict a narrator, or reveal what a character could never say aloud. Tracking who wrote them and whether they can be trusted keeps clues fair.",
    "when": "Create one when you plan a document as a clue, a reveal or a structural device (like chapter-opening letters).",
    "mistake": "The common mistake is using a document as a convenient info dump. A good document has a writer with a motive and a voice.",
-   "example": "A baker finds her late mother's recipe card with one ingredient crossed out and another written in a stranger's hand. One card raises the question that drives the whole book."
+   "example": "Marisol finds her father's keeper's logbook with one night's entry crossed out and another written in a stranger's hand. One page raises the question that drives the whole book."
   },
   "groups": {
    "The document": "The facts about this piece of in-world writing: its form, author, date, contents, reliability, and where it appears in your book."
@@ -765,7 +765,7 @@
     "why": "Form shapes voice and credibility. A police report sounds cold and official; a diary is private and may lie to itself.",
     "need": "useful",
     "mistake": "Choosing a form that does not fit what it says, like a formal report full of private feelings.",
-    "example": "\"A grocery list on the back of a funeral program.\" The form itself tells a story."
+    "example": "\"A tide table with a phone number written in the margin.\" The form itself tells a story."
    },
    "written_by": {
     "what": "Who wrote the document, real or claimed.",
@@ -779,28 +779,28 @@
     "why": "Date places the document on your timeline and decides what its writer could know. A letter written before a death cannot mention it.",
     "need": "useful",
     "mistake": "Including information the writer could not have had at that date.",
-    "example": "\"Three days before the shipwreck.\" So when it mentions the storm, the reader realizes the writer saw it coming."
+    "example": "\"The night of October 19, 2012.\" So when it mentions the wind backing west, the reader realizes the writer saw the storm coming."
    },
    "reveals": {
     "what": "What the document tells the reader or characters: the information, clue or emotion it delivers.",
     "why": "This is the document's job in the story. Without a clear purpose, a document becomes filler.",
     "need": "core",
     "mistake": "Revealing everything at once, which kills mystery.",
-    "example": "Lands: \"It reveals that the bakery was promised to someone else first.\" Fails: \"Background on the family.\""
+    "example": "Lands: \"It reveals that a mayday came in at 11:40 p.m., and that the harbor answered it.\" Fails: \"Background on the family.\""
    },
    "reliable": {
     "what": "Whether the document tells the truth: accurate, mistaken, partial, or a deliberate lie.",
     "why": "An unreliable document can mislead readers fairly and set up a twist. Tracking it keeps you from contradicting yourself later.",
     "need": "useful",
     "mistake": "Forgetting a document was a lie and later treating its contents as true.",
-    "example": "\"Partly reliable: the dates are real, but he lies about who was with him.\" The reader can catch the lie with an earlier clue."
+    "example": "\"Partly reliable: the times are real, but Cyrus lies about who was on the radio with him.\" The reader can catch the lie with an earlier clue."
    },
    "placement": {
     "what": "Where the document appears in the book: which chapter, scene or beat, and whether it is shown in full or summarized.",
     "why": "Placement controls when the reader learns. The same letter can be a setup in chapter two or a twist in chapter thirty.",
     "need": "useful",
     "mistake": "Placing documents wherever there is room rather than where the information does the most work.",
-    "example": "\"Opens Part Three, right after the midpoint, so readers hold it in mind while the hero walks into the trap.\""
+    "example": "\"Opens Part Three, right after the Midpoint, so readers hold it in mind while Marisol walks into the inquest.\""
    }
   }
  },
@@ -810,7 +810,7 @@
    "why": "History is why the present is the way it is. Old wars explain current grudges; a lost golden age explains a people's pride or grief. When you know your world's past, characters carry it in their habits, fears and loyalties, and the world feels older than the first page.",
    "when": "Create eras when a character's attitude or a place's condition needs an explanation, or when backstory affects your plot.",
    "mistake": "The common mistake is writing long history the story never uses, or opening the book with a history lesson. Let the past show up through what it left behind.",
-   "example": "Fifty years ago, the bridge collapsed with a school bus on it. Today the town has no bridge, a ferry, and a memorial no one looks at. Every character's route to work carries that day."
+   "example": "Fifty years ago, a storm took nine boats from Port Ellery in one night. Today the harbor has a memorial no one looks at, and a rule that the harbor master launches for every mayday. Every character's fear of the water carries that night."
   },
   "groups": {
    "The era": "When the period was, what happened, what it left behind, and who remembers it. These fields connect your world's past to the present of your story."
@@ -821,28 +821,28 @@
     "why": "Span places the era on your timeline and tells you how many generations have passed. That decides whether people remember it firsthand or as legend.",
     "need": "useful",
     "mistake": "Leaving dates so vague that characters' ages and memories contradict them.",
-    "example": "\"Forty years before the story opens.\" So the town's oldest residents lived through it, and the younger ones have only heard."
+    "example": "\"Fifty years before the story opens.\" So the harbor's oldest residents lived through it, and the younger ones have only heard."
    },
    "what_happened": {
     "what": "A summary of the era's main events.",
     "why": "This is your reference for history, keeping every character's version comparable to the truth.",
     "need": "core",
     "mistake": "Writing more history than the story will ever touch. Focus on what still matters.",
-    "example": "\"A fever swept the valley; one family's well stayed clean, and they refused to share it.\" That one fact can carry a feud for decades."
+    "example": "\"The Great Gale: nine boats lost, and the keeper that night was Marisol's father, in his first year on the light, and his lamp failed.\" That one fact can carry a debt for decades."
    },
    "legacy": {
     "what": "What the era left behind that your story still feels: grudges, ruins, laws, traditions, fears, wealth.",
     "why": "Legacy is the reason history belongs in the book. It turns the past into pressure on the present.",
     "need": "core",
     "mistake": "Inventing an era with no legacy. If nothing remains of it, the reader does not need it.",
-    "example": "Lands: \"Nobody from the Hill marries anyone from the Flats, and no one under sixty can say why.\" Fails: \"It was a sad time.\""
+    "example": "Lands: \"No Hale has ever married a Vega, and no one under sixty can say why.\" Fails: \"It was a sad time.\""
    },
    "who_remembers": {
     "what": "Who remembers the era, and how: firsthand, through family stories, in official records, as a legend, or not at all. Add one entry per group or person.",
     "why": "Different memories of the same events create conflict and mystery. The official version and the family version rarely match.",
     "need": "useful",
     "mistake": "Having everyone remember the past the same way. Memory bends toward each group's interest.",
-    "example": "\"The well family remembers protecting their children. The other families remember being turned away. The town history says nothing.\""
+    "example": "\"The Vegas remember a lamp that failed in a storm no lamp could beat. The fleet families remember the boats. The town history says nothing.\""
    }
   }
  }

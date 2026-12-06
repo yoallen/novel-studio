@@ -201,7 +201,7 @@ The new record's page opens right away, ready for you.
 5. Read any line that starts with **Already here:**. It means this novel already has a record of the same kind with the same name. Nothing is merged. If you tick it anyway, you will have two, and you can keep the one you like.
 6. Click the button at the bottom. It counts for you: **Bring 2 characters**.
 
-The window closes, and the list page says what happened, such as *Brought 2 characters from I Declare War.*, followed by each new name as a link. Nothing opens by itself. Click a name when you are ready to look.
+The window closes, and the list page says what happened, such as *Brought 2 characters from The Harbor Master.*, followed by each new name as a link. Nothing opens by itself. Click a name when you are ready to look.
 
 **How you can tell a record was brought.** On its page, a chip beside **Kept for You** says *Brought from* the other novel's name and the date. In each fact's margin, the slanted line reads *From* the other novel's name. Click **Where Did This Come From?** on any fact to see the day it was brought, and any note it had in the other novel.
 
@@ -320,7 +320,7 @@ Some records show a small rounded label (a **chip**) on the same line:
 - **Written by you, kept by you, placement open** on a kept line you saved from a conversation. It says who wrote the line, that you chose to keep it, and that it is not placed in a scene yet. If the Sounding Board wrote it, the chip names the Sounding Board instead of you. <!--ai-line-->
 - **Suggested by** *a name*, such as **Suggested by ChatGPT**, on a record an AI suggested. It reminds you that the whole record started as someone else's idea. <!--ai-line-->
 - **Began on the page in** *a scene's title*, on a record you added from the page. It says where the record was born. See [Writing Room: Add to Story Brain](#writing-room-add-to-story-brain).
-- **Brought from** *a novel's name* and a date, such as **Brought from I Declare War on October 21, 2026**, on a record you brought from another novel. See [Bringing a Record From Another Novel](#bringing-a-record-from-another-novel).
+- **Brought from** *a novel's name* and a date, such as **Brought from The Harbor Master on October 21, 2026**, on a record you brought from another novel. See [Bringing a Record From Another Novel](#bringing-a-record-from-another-novel).
 
 <!--ai-->
 ### Ask About This on a Record
@@ -597,7 +597,7 @@ Click **Where Did This Come From?** in a fact's margin, and a window titled **Wh
 
 - **From a document:** the document's name and, after a comma, the row or place in it. Two dates, explained in plain words: when the fact was settled in your planning, and when the document that carried it in was made. Then the document's own entry, laid out in rows when it has them: **About**, **What It Says**, **Status in Your Planning** (shown in Story Canon's status words), **Where Your Planning Got It**, and **How It Changed**. When the entry points to passages of your planning documents, those passages follow under a heading of their own.
 - **From a conversation:** under **In the Conversation**, the conversation's title, which message it was, who said it (you, the Sounding Board, or another AI), when, and the message itself, word for word. <!--ai-line-->
-- **From another novel:** a line such as *Brought from I Declare War on October 21, 2026.*, and, if the fact had a note in that novel, the note itself.
+- **From another novel:** a line such as *Brought from The Harbor Master on October 21, 2026.*, and, if the fact had a note in that novel, the note itself.
 - **Typed by you:** *This was entered directly, not from a conversation or a document.* <!--ai-line-->
 - **Typed by you:** *This was entered directly, not from a document.* <!--noai-line-->
 
@@ -1370,7 +1370,7 @@ Five questions that are really about how they talk: how they say hello to someon
 
 **The common mistake** is answering for them all in your own voice. Read each answer aloud before you move to the next: if you could swap two names and nothing changed, one of them is not themselves yet.
 
-**Example.** For a book with five versions of one woman, you ask all five Sabrinas "What do you lie about most often?" Nina lies about money, Bria about her age, Nicole about nothing at all, and that last answer tells you who she is.
+**Example.** You ask Marisol, Ana and Cyrus "What do you lie about most often?" Marisol says that she is fine, Ana how long she will stay, and Cyrus nothing at all, and that last answer tells you who he is.
 
 ## Questions for Places, Relationships and More
 

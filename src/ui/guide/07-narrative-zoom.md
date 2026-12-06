@@ -430,7 +430,7 @@ Stasis = Death has no size of its own: it is a moment inside the Setup. The five
 
 The question shows on the beat's **About This Beat** page, in pencil with a dashed line beside it, and in **Continuity Checks** > **Story Review**, where you can answer it: dealt with, intentional (with your reason), or not now.
 
-**Example.** Lands: Kevin's Catalyst is one scene, the dog wrecking the garden and the war declared, and his Fun and Games runs many chapters of escalating pranks. Fails: the Catalyst unfolds across three chapters of Kevin slowly getting annoyed, and Fun and Games is a single prank.
+**Example.** Lands: Marisol's Catalyst is one scene, the empty boat on the morning tide, and her Fun and Games runs many chapters as she works the harbor for answers. Fails: the boat dawns on Marisol over three chapters, and Fun and Games is one conversation.
 
 #### Beat Page: Questions for This Beat
 

@@ -5,7 +5,7 @@
    "why": "Objects carry meaning the reader can see and touch. A thing that keeps coming back (and changes hands, breaks, or is finally used) can show a change in a character without a word of explanation.",
    "when": "Make one when a thing shows up twice, or when you know it will matter later.",
    "mistake": "Making a record for every prop. Only objects that do work in the story need one.",
-   "example": "A baker keeps her late mother's chipped measuring cup. In chapter one she won't let anyone touch it. In the last chapter she hands it to her apprentice. The cup says what the baker has learned."
+   "example": "Eli's brass compass. In chapter one Marisol won't let anyone touch it. In the last chapter she puts it in Ana's hand. The compass says what Marisol has learned."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -24,7 +24,7 @@
    "why": "Theme is what the reader carries away. When you name it, you can test scenes against it and give your characters opposing answers to the same question, which is where theme becomes drama instead of a lecture.",
    "when": "Name a theme when you notice what keeps coming up as you plan or draft. Many writers only see their theme after a first draft; that's normal.",
    "mistake": "Stating the theme as a moral and making characters preach it. A theme is a question the story argues with itself, not an answer it announces.",
-   "example": "Lands: \"Can you protect people without controlling them?\" Each character answers differently. Fails: \"Friendship is important,\" said aloud in the last chapter."
+   "example": "Lands: \"Can you keep people safe without keeping them shut in?\" Marisol, Cyrus and Ana each answer differently. Fails: \"Trust is important,\" said aloud in the last chapter."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -43,7 +43,7 @@
    "why": "Robert McKee's idea is that every scene turns a value from positive to negative or the reverse. Naming the values lets you see what is at stake in each scene and whether it changed.",
    "when": "Name values when you plan scenes or when a scene feels flat and you can't see why.",
    "mistake": "Picking values too general to measure. \"Love\" is hard to track; \"trust between two sisters\" can go up and down scene by scene.",
-   "example": "A ferry captain values safety above all. A scene where she refuses to sail turns safety positive and her income negative. Both can be tracked."
+   "example": "Marisol values the light above all. A scene where she leaves it dark to reach Ana turns safety negative and trust positive. Both can be tracked."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -82,7 +82,7 @@
    "why": "Research is easy to lose and hard to find again. Keeping it with the novel means the detail you need in November is one search away, with where you found it.",
    "when": "Add research as you find it, and during drafting leave a note for later instead of stopping to look things up.",
    "mistake": "Researching instead of writing. Collect enough to write the scene, mark the rest as a note for later.",
-   "example": "How long a sourdough starter keeps in a fridge, with the bakery website it came from, saved before you write the scene where it's forgotten."
+   "example": "How long a keeper's log was kept before going to the Coast Guard archive, with the archive's page it came from, saved before you write the logbook scene."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -101,7 +101,7 @@
    "why": "Guardrails protect the decisions you care about most from drift<!--ai-->, your own and the Sounding Board's<!--/ai-->. They are how you say: whatever else changes, not this.",
    "when": "Add one when you catch yourself<!--ai-->, or the Sounding Board,<!--/ai--> pulling a character somewhere they would never go.",
    "mistake": "Writing guardrails as plot points. A guardrail is a boundary (\"she never lies to her daughter\"), not an event.",
-   "example": "\"The baker never sells her mother's recipe, whatever it costs her.\" Any suggestion that has her sell it is flagged.",
+   "example": "\"Marisol never leaves the light untended without a reason the reader understands, whatever it costs her.\" Any suggestion that has her leave it on a whim is flagged.",
    "differs": "A guardrail protects one character. A story rule is a law of the whole story world."
   },
   "groups": {
@@ -140,7 +140,7 @@
    "why": "Not everything is a character or a beat. Notes keep the leftovers inside the novel, where search can find them.",
    "when": "Use a note when no other kind fits.",
    "mistake": "Using notes for everything. A note can't be checked or placed the way a character or a scene card can.",
-   "example": "A list of names you might use for the town's bakeries."
+   "example": "A list of names you might use for the boats in the Port Ellery fleet."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -159,7 +159,7 @@
    "why": "Acts give you the big shape: the world before, the upside-down middle, and the change at the end. Knowing which act a scene is in tells you what job it has.",
    "when": "Acts come with your beat sheet. You rarely edit them directly.",
    "mistake": "Treating acts as fixed page counts. They are movements, and their length follows the story.",
-   "example": "Act One ends when the baker signs the lease on the second shop: there's no going back."
+   "example": "Act One ends when Marisol tells the harbor she will find out who sent the boat: there's no going back."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."
@@ -178,7 +178,7 @@
    "why": "Some stories think best in sequences of eight or so, each with its own rise and turn. Naming them helps pacing in long books.",
    "when": "Use sequences if your method uses them. Otherwise you can ignore them.",
    "mistake": "Forcing every book into sequences. They help some stories and not others.",
-   "example": "The sabotage sequence: four scenes in which the rival florists ruin each other's weddings, each worse than the last."
+   "example": "The storm sequence: four scenes in which the fleet is caught out, the radio dies, the flash code brings them home, and the last boat does not answer, each worse than the last."
   },
   "groups": {
    "Notes": "Everything about this record, in your own words."

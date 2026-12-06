@@ -14,7 +14,7 @@ A Character record holds everything you know about one person (or being) in your
 
 **The common mistake.** Filling every field before writing a word, or treating a full record as a finished character. Depth is judged against the character's importance, and a minor character with three good fields is complete.
 
-**Example.** Rosa, a baker who feeds the whole street and never lets anyone feed her. Her goal is to win the county pie contest and keep the shop open. Her wound is watching the bank turn her mother away. By the last page she lets her neighbors carry the ovens in.
+**Example.** Marisol Vega, forty-one, keeper of the Gull Point light, who has never left the island. Her goal is to learn who sent the empty boat. Her wound is the night in October 2012 when she told her brother Eli to go, and he drowned. By the last page she opens the lighthouse door and lets someone in.
 
 ### Characters: Role in the Story
 
@@ -24,19 +24,19 @@ A Character record holds everything you know about one person (or being) in your
 
 The common mistake: Confusing role with personality. "The funny one" is a trait. "B-story lead who shows the hero a gentler way to grieve" is a role.
 
-Example: Lands: Hattie, the night nurse, is the B-story lead; through her the hero learns to ask for help. Fails: Hattie is "supporting" and has nothing she must do.
+Example: Lands: Ana Ruiz, the new doctor in Port Ellery, leads the B story; through her Marisol learns that keeping watch is not the same as living. Fails: Ana is "supporting" and has nothing she must do.
 
 **Who they are.** A sentence or two that says who this person is at heart, the way you would describe them to a friend who will meet them tomorrow. Most books need this. It is your anchor. Deep in chapter twenty, unsure how they would react, this line answers. Without it, a character drifts and readers meet a different person each time.
 
 The common mistake: Listing facts instead of a person. Age, job and hair color are not an essence. Aim for the contradiction or hunger that makes them who they are.
 
-Example: Lands: "A baker who feeds the whole street and never lets anyone feed her." Fails: "Rosa, 42, a baker with brown hair who lives in Ohio."
+Example: Lands: "A keeper who guards everyone's light but her own." Fails: "Marisol, 41, a lighthouse keeper with dark hair who lives on an island."
 
 **Narrative importance.** How central this person is to the book: main, supporting or minor. It is a measure of weight, not of worth. Most books need this. It sets how deep you need to go. A main character needs an inner life, a wound and an arc; a minor one may need only a name, a want and a voice. Story Canon judges depth against this, never against how many fields are filled.
 
 The common mistake: Feeling you must fill every field for everyone. A walk-on with a backstory the book never uses wastes your time and the reader's.
 
-Example: Lands: the ferry captain is minor, with a gruff voice and a wish to retire. Fails: he gets four pages of childhood and the reader waits for him to matter.
+Example: Lands: the ferry pilot is minor, with a gruff voice and a wish to retire. Fails: he gets four pages of childhood and the reader waits for him to matter.
 
 **Narrates?.** Whether this character tells part of the story, and how: first person ("I") or close third ("she," from inside her head). Viewpoint means the character whose eyes and thoughts the reader is inside. Most books need this. Viewpoint controls what the reader can know and feel. A narrator's blind spots become the reader's. Without tracking it, voices blur and a narrator thinks something they couldn't know.
 
@@ -48,13 +48,13 @@ Example: Lands: only the lighthouse keeper narrates, in first person, so his lat
 
 The common mistake: Only for books with a secret-keeper, twist or mystery. The common slip is one stray early thought that later reads as a lie.
 
-Example: Lands: we never hear the sister's thoughts until the Midpoint, when she admits she sold the farm. Fails: in chapter two she thinks, "I miss the old place."
+Example: Lands: we never hear Cyrus Hale's thoughts until the harbor inquest, when he admits to himself that he heard the mayday. Fails: in chapter two he thinks, "If she ever finds out about that night."
 
 **What they stand to lose.** What this character loses for good if they fail. Stakes are the cost of losing, not the reward for winning. Most books need this. Readers worry only when something real can be lost. Clear stakes turn every obstacle into tension. Without them, the character can lose a scene and the reader just shrugs.
 
 The common mistake: Making stakes vague or too big to feel ("the world will end") or forgetting the personal layer. The best stakes are specific and land on this one person.
 
-Example: Lands: if the florist loses the contest, she loses the shop her mother built, and her mother's name comes off the sign. Fails: "She could lose everything."
+Example: Lands: if Marisol cannot prove who sent the boat, the Coast Guard automates the light, and the last Vega leaves the island her father kept. Fails: "She could lose everything."
 
 **Last page, in one line.** One line that says who this character is on the last page of the book. Write it even if you don't know the ending yet; you can change it. Most books need this. Knowing the destination shapes every step. It tells you what the character must learn, lose or refuse on the way. Without it, arcs wander and endings feel tacked on.
 
@@ -72,19 +72,19 @@ How it differs: Goal is the concrete thing they chase in this plot. What they th
 
 The common mistake: Stating a feeling instead of a target. "To be happy" is not a goal; nobody can see it happen.
 
-Example: Lands: "Win the county pie contest and keep the bakery open past spring." Fails: "To feel successful."
+Example: Lands: "Find out who sent the empty boat before the harbor inquest closes the case." Fails: "To find the truth."
 
 **Ambition.** From Randy Ingermanson: the abstract hunger underneath the goal. The goal is what they chase; the ambition is why it matters to them. Most books need this. The gap between goal and ambition is where the truest choices come from. When winning the goal would betray the ambition, the character has to choose, and that choice reveals them. Without an ambition, a win is just a trophy.
 
 The common mistake: Making the ambition the same as the goal, only bigger. "Win the contest" and "win every contest" are both goals.
 
-Example: Lands: goal, win the pie contest; ambition, to be respected by the town that laughed at her father. Fails: goal, win the contest; ambition, be the best baker.
+Example: Lands: goal, learn who sent the boat; ambition, to be forgiven for the night she told Eli to go. Fails: goal, learn who sent the boat; ambition, be a good keeper.
 
 **Values.** From Randy Ingermanson: the things this character holds most dear. Finish "Nothing is more important than ___" as many ways as you can. Most books need this. Values are the engine of hard choices. When two collide, the character can't have both, and the reader leans in to see which wins.
 
 The common mistake: Listing nice virtues that never compete. Honesty, family and kindness only matter on the page when the story makes them fight.
 
-Example: Lands: "Nothing is more important than loyalty to my brother" and "Nothing is more important than the truth," then her brother lies to the police. Fails: a list of five values that never meet.
+Example: Lands: "Nothing is more important than the light" and "Nothing is more important than the truth," then the truth means leaving the light dark for a night. Fails: a list of five values that never meet.
 
 **Conflict.** From Randy Ingermanson: what stands between the character and the goal. It can be a person, a force, a circumstance or something inside them. Most books need this. Conflict is what makes a goal hard, and hard is what makes it interesting. It creates scenes, because every attempt meets resistance. Without it, the character gets what they want on page ten.
 
@@ -92,7 +92,7 @@ How it differs: What blocks the goal, in a line. What Works Against Them (McKee)
 
 The common mistake: Choosing conflict that can be solved with one phone call. If one honest conversation would end the problem, the reader gets impatient.
 
-Example: Lands: the contest judge is the rival florist's husband, and the florist owes him money. Fails: the contest is hard because the florist is nervous.
+Example: Lands: the man running the harbor inquest is Cyrus Hale, the one person Marisol trusts, and the one who heard the mayday. Fails: the case is hard because Marisol is tired.
 
 **Epiphany.** From Randy Ingermanson: what the character learns by the end, the realization that changes how they see themselves or the world. Most books need this. The epiphany gives the story its meaning. It is the reason the events mattered. Without one, the plot resolves but the character is untouched, and the ending feels hollow.
 
@@ -108,7 +108,7 @@ Example: Lands: the keeper hands the light's keys to his apprentice and walks to
 
 The common mistake: Picking a value that is too broad to test. "Goodness" is hard to push on. "Loyalty" or "self-respect" can be attacked in specific ways.
 
-Example: Lands: the baker's value is independence; the bank, her own pride and her sister all push on it. Fails: the value is "happiness" and nothing in particular threatens it.
+Example: Lands: Marisol's value is trust; Cyrus, her own guilt and the inquest all push on it. Fails: the value is "happiness" and nothing in particular threatens it.
 
 **Inner force.** From Robert McKee: what inside the character works against them. A fear, a habit, a flaw, a belief. Most books need this. Inner forces make a character complicit in their own trouble, which makes them human. Readers forgive outer obstacles but stay up late for a person fighting herself. Without an inner force, the conflict is all weather and no climate.
 
@@ -116,7 +116,7 @@ How it differs: One of three layers of opposition. Conflict, under Goal and Moti
 
 The common mistake: Naming an inner force that never actually costs them a scene. It has to make them do the wrong thing at least once.
 
-Example: Lands: the florist's pride stops her from asking her rival for the wholesaler's number, and she loses the order. Fails: "She has self-doubt," and nothing happens because of it.
+Example: Lands: Marisol's guilt over Eli stops her from asking Ana what the boat's owner died of, and she misses the clue. Fails: "She has self-doubt," and nothing happens because of it.
 
 **Personal force.** From Robert McKee: someone close to the character who works against them, a friend, partner, parent or child. Not always a villain; often someone who loves them. Most books need this. Opposition from someone close cuts deeper than opposition from a stranger, because the character cannot simply walk away. It brings conflict into kitchens and bedrooms where readers live.
 
@@ -134,7 +134,7 @@ Example: Lands: the county decides to automate the lighthouse, with a date on th
 
 The common mistake: Writing it as a bigger opposite: higher stakes, more people harmed. Bigger is still the opposite. Ask what would be worse in kind, not in size. Another common mistake is borrowing someone else's example instead of finding your own story's worst form.
 
-Example: Lands: the baker's independence twists into cutting off everyone who ever helped her, and calling it strength. Fails: she becomes dependent, which stops at an opposite.
+Example: Lands: Marisol's trust twists into trusting no one, not even herself, and calling it keeping watch. Fails: she is betrayed again, which stops at the opposite.
 
 ### Characters: Identity
 
@@ -144,43 +144,43 @@ Example: Lands: the baker's independence twists into cutting off everyone who ev
 
 The common mistake: Leaving it out and letting the program, or a reader, assume. Or treating it as a plot twist rather than part of a whole person.
 
-Example: Lands: "Woman." "Nonbinary, out to friends, not at work." Fails: blank, and the program counts a character named Sam as whatever it guesses.
+Example: Lands: "Woman." "Nonbinary, out to Ana, not to the harbor crew." Fails: blank, and the program counts a character named Sam as whatever it guesses.
 
 **Pronouns.** The pronouns this character uses (she, he, they, or others), and any that change by setting or over time. Most books need this. Pronouns are on nearly every page. Recording them keeps the prose consistent, especially in long drafts and for characters whose pronouns shift with the story.
 
 The common mistake: Not recording a change in time. If a character's pronouns change partway through, note when, so earlier and later chapters stay true to their moment.
 
-Example: Lands: "They/them. Their grandmother still says she, and they let it go." That one line gives you a scene. Fails: switching between he and they in drafts with no record of which is right.
+Example: Lands: the ferry pilot's grandchild: "They/them. Their grandfather still says she, and they let it go." That one line gives you a scene. Fails: switching between he and they in drafts with no record of which is right.
 
 **Sexual orientation.** Who this character is sexually attracted to, if it matters to who they are or to the story. Only for some books. When it shapes their desires, risks or community, recording it keeps the character consistent and specific. Leaving it unsaid is a choice too, and a fine one when it has no bearing on the book.
 
 The common mistake: Matters most in romance, coming-of-age and stories about community. The mistake is mentioning it once as a reveal and never letting it touch their life again.
 
-Example: Lands: "Bisexual; her ex-husband knows, her church doesn't," and that shapes the wedding chapter. Fails: a single line in chapter forty that changes nothing.
+Example: Lands: Marisol, "Lesbian; Ana knows before Marisol says it, Port Ellery never asks," and that shapes the clinic chapter. Fails: a single line in chapter forty that changes nothing.
 
 **Romantic orientation, if it differs.** Who this character is romantically drawn to, if it differs from their sexual orientation. Some people feel attraction one way and fall in love another way, or not at all. Only for some books. For some characters this difference is the heart of their story. Naming it keeps their relationships true and avoids flattening them into a single label.
 
 The common mistake: Only needed when it differs and matters, often in romance or literary fiction. The mistake is filling it in by default when it simply matches.
 
-Example: Lands: "Asexual, but very much falls in love," and the romance is built around it. Fails: repeating the orientation field word for word.
+Example: Lands: a Port Ellery fisherman, "Asexual, but very much in love with his wife of thirty years," and his scene with Marisol turns on it. Fails: repeating the orientation field word for word.
 
 **Intersex or sex characteristics, if it matters.** Intersex traits or sex characteristics, where they matter to the character or the story. Intersex means being born with sex traits that don't fit typical definitions of male or female. Only for some books. When it shapes the character's body, history, medical life or identity, writing it down keeps those details true across the book.
 
 The common mistake: Only when it matters to this person's story. The mistake is using it as a shock reveal rather than as part of a whole life.
 
-Example: Lands: "Intersex; learned at fourteen from a doctor's chart left open, and has distrusted doctors since." Fails: a body detail dropped in only to surprise the reader.
+Example: Lands: a harbor crewman, "Intersex; learned at fourteen from a chart left open at the clinic, and has distrusted doctors since," which is why he will not talk to Ana. Fails: a body detail dropped in only to surprise the reader.
 
 **Race or ethnicity.** This character's race or ethnicity, in your own words. Useful for many books. It shapes how others see them, what they carry from family and history, and how they move through their world. Writing it down keeps their appearance and experience consistent, and helps you see the cast as a whole.
 
 The common mistake: Assuming a default, so only some characters get an ethnicity named. Readers notice when one group is marked and another is treated as normal.
 
-Example: Lands: "Black American, Mississippi roots, raised in Chicago." "Irish American, second generation." Fails: only the character of color has the field filled.
+Example: Lands: Ana Ruiz, "Black and Puerto Rican, raised in the Bronx." Cyrus Hale, "Irish American, fourth generation on this coast." Fails: only the characters of color have the field filled.
 
 **Heritage, nationality and roots.** Where this character's people come from, where they were raised, and what they call home. Nationality, roots, and the places that shaped them. Useful for many books. Heritage gives a character a past that existed before page one: food, holidays, expressions, family stories. It is a quiet source of texture and conflict, especially when home and roots are not the same place.
 
 The common mistake: Listing a country and stopping. The rich part is how they feel about it.
 
-Example: Lands: "Grandparents from Oaxaca, raised in Tucson, calls neither place home and both places home." Fails: "Mexican."
+Example: Lands: Marisol, "Grandparents from the Azores, raised on Gull Point, calls the island home and the mainland abroad." Fails: "Portuguese."
 
 **Age.** How old this character is when the story starts, or in a given part. Most books need this. Age shapes what they can do, what they know, how others treat them, and what is at stake. A wrong age in a later chapter breaks a reader's trust.
 
@@ -192,19 +192,19 @@ Example: Lands: "Sixty-eight; old enough to remember the last keeper." Fails: sh
 
 The common mistake: Doing the math in your head and getting it wrong in one chapter. Or entering a birth year that clashes with an event they remember.
 
-Example: Lands: born 1951, so the program shows she is seventeen in the 1968 chapter and seventy-two in the frame story. Fails: she says she was ten when the mill closed, but the program shows she was four.
+Example: Lands: Marisol born 1983, so the program shows she is twenty-nine in the October 2012 chapter and forty-one in 2024. Fails: she says she was twenty-five the night Eli drowned, but the program shows twenty-nine.
 
 **Age, if it never changes.** An age that never changes: for a ghost, an immortal, a remembered younger self, or anyone outside of time. Only for some books. It tells the program not to age this character from their birth year. It also reminds you, as the writer, that this person is frozen, which is often the point of their story.
 
 The common mistake: Only for characters outside normal time, often in fantasy, ghost stories and memory-driven literary fiction. The mistake is forgetting, so a ghost child ages in the timeline.
 
-Example: Lands: the drowned brother stays eight in every chapter, while his sister grows old. Fails: the program shows him as forty-one in the present-day scenes.
+Example: Lands: in Marisol's memory, Eli stays seventeen in every scene, while she grows older. Fails: the program shows him as twenty-nine in the present-day scenes.
 
 **Faith or religion.** This character's faith or religion, including no faith, lapsed faith, or a complicated one. Useful for many books. Faith shapes values, rituals, community, guilt and hope. It gives scenes texture (a prayer before meals, a holiday) and can drive conflict when belief and want collide.
 
 The common mistake: Naming a religion and never letting it touch a choice. Or treating every believer of a faith as the same.
 
-Example: Lands: "Raised Baptist, stopped going after her mother's funeral, still hums the hymns when she bakes." Fails: "Christian."
+Example: Lands: "Raised Catholic, stopped going after Eli's funeral, still lights a candle in the lamp room every October." Fails: "Catholic."
 
 **Culture and community.** The culture and community this character belongs to: the people whose customs, food, jokes and expectations they carry. It can link to a Culture record in your world. Useful for many books. Community gives a character a place to belong or push against. It shapes what is normal to them and what shames them. It gives you scenes: church suppers, festivals, family gatherings.
 
@@ -216,19 +216,19 @@ Example: Lands: "A fishing town where you never ask for help and always give it,
 
 The common mistake: Using it only as a plot device: a tragedy to overcome, a cure at the end, a twist. Default to a whole person who has this, not a story about it.
 
-Example: Lands: "Type 1 diabetic; checks her sugar before every delivery and keeps juice boxes in the glove box." Fails: an illness that only appears when the plot needs a hospital scene.
+Example: Lands: Cyrus, "Hard of hearing in his left ear from forty years of engines; turns his right side to the radio." That detail matters the night of the mayday. Fails: a condition that only appears when the plot needs it.
 
-**Work.** What this character does for work, paid or not: a job, a trade, caregiving, school. Most books need this. Work fills most of a person's days. It gives them skills, a vocabulary, coworkers, and a way of seeing problems. A baker sees the world in timing and heat; a lawyer in evidence.
+**Work.** What this character does for work, paid or not: a job, a trade, caregiving, school. Most books need this. Work fills most of a person's days. It gives them skills, a vocabulary, coworkers, and a way of seeing problems. A keeper sees the world in weather and hours; a doctor in symptoms.
 
 The common mistake: Giving them a job they never seem to do. If she is a nurse, she should think like one sometimes.
 
-Example: Lands: "Tow-truck driver; reads people by how they act when they are stranded." Fails: "Works in marketing," and nothing in the book shows it.
+Example: Lands: Cyrus, "Harbor master; reads people by how they tie up a boat." Fails: "Works at the harbor," and nothing in the book shows it.
 
 **Family.** Who this character's family is: parents, siblings, partners, children, chosen family, and where things stand with each. Most books need this. Family is where most wounds and loyalties start. It gives you ready-made conflict, history and stakes. Writing it down also keeps names and ages straight.
 
 The common mistake: Listing names without the relationships. Who calls whom? Who isn't speaking?
 
-Example: Lands: "Two brothers; she talks to the younger every Sunday and hasn't spoken to the older since the will." Fails: "Two brothers."
+Example: Lands: Cyrus, "One son; they talk every Sunday, and he would do anything to keep that son out of the inquest." Fails: "One son."
 
 ### Characters: Beyond Human
 
@@ -238,13 +238,13 @@ Example: Lands: "Two brothers; she talks to the younger every Sunday and hasn't 
 
 The common mistake: Only for fantasy, science fiction, paranormal and similar books. The mistake is repeating the whole kind's rules on every character, then changing them in one place and not the other.
 
-Example: Lands: Wren "is a" selkie; the selkie record says they cannot stay ashore past a year. Fails: Wren's own record says six months, a different selkie's says a year.
+Example: Lands: in a fantasy retelling of the book, the drowned keeper "is a" selkie; the selkie record says no selkie stays ashore past a year. Fails: his own record says six months, another selkie's says a year.
 
 **Their own powers or abilities.** This character's own abilities, beyond what their kind shares. A gift, a skill, a magic they alone have. Only for some books. Powers shape what the character can do and what the plot must work around. Listing them keeps you from forgetting one in a crisis, when the reader will ask why she didn't just use it.
 
 The common mistake: Only for books with special abilities. The mistake is adding a power when the plot needs it. Readers enjoy a solution only when they knew about the power before it.
 
-Example: Lands: "Can hear lies as a ringing in her teeth," shown in chapter two, used in chapter thirty. Fails: in the climax she suddenly can stop time.
+Example: Lands: in that retelling, "Marisol hears lies as a ringing in her teeth," shown in chapter two, used at the inquest. Fails: in the climax she suddenly can calm the storm.
 
 **Their own limits and weaknesses.** What this character can't do, and what weakens them. Their personal cost or limit, beyond their kind's. Only for some books. Limits make better stories than powers. A limit forces creative choices and creates real danger. A character with powers and no limits has no tension.
 
@@ -260,49 +260,49 @@ Example: Lands: "Hearing lies gives her a migraine that lasts a day; she rations
 
 The common mistake: Starting with a head-to-toe inventory. A first impression is one or two things, not a list.
 
-Example: Lands: "She looks like she is about to leave, even sitting down." Fails: "Medium height, brown eyes, brown hair, jeans."
+Example: Lands: Marisol, "She looks like she is listening for weather, even sitting down." Fails: "Medium height, brown eyes, dark hair, jeans."
 
 **Skin tone.** This character's skin tone, in your own words: its depth, its undertone (the warm, cool or olive cast beneath the surface), and how light finds it. Useful for many books. Specific, respectful description helps readers see the character and keeps the description consistent. It also lets you describe every character's skin, not only some.
 
 The common mistake: Using food words (coffee, chocolate, caramel) for darker skin. It is a tired habit that many readers find objectifying. Or describing only non-white characters' skin.
 
-Example: Lands: "Deep brown with a red undertone that glows copper in lamp light." Fails: "Mocha skin."
+Example: Lands: Ana, "Deep brown with a red undertone that glows copper under the clinic's lamp." Fails: "Mocha skin."
 
 **Hair.** Color, texture, length and how they wear it. Hair can change over the story, so note when. Useful for many books. Hair is one of the quickest ways to show time passing, mood, culture and care. A cut, a style or a wig can be a scene. Tracking it prevents a braid from turning into a bob without explanation.
 
 The common mistake: Forgetting that hair changes. If she cuts it in chapter twelve, mark the version so later chapters stay right.
 
-Example: Lands: "4C, kept in twists; she cuts it short after the funeral," with the change dated. Fails: long in chapter twenty, after she cut it in chapter twelve.
+Example: Lands: Ana, "4C, kept in twists; she cuts it short the week she decides to stay," with the change dated. Fails: long in chapter twenty, after she cut it in chapter twelve.
 
 **Eyes.** Eye color, shape, and anything about how they use their eyes: a steady stare, a squint, glasses. Useful for many books. Eyes are where many readers look first. What the eyes do (avoid, hold, narrow) often matters more than color.
 
 The common mistake: Over-describing. Eye color matters to the reader less than writers think. One clear note is enough.
 
-Example: Lands: "Gray, and he never looks at you while he is lying." Fails: "Piercing emerald orbs."
+Example: Lands: Cyrus, "Gray, and he never looks at you while he is lying." Fails: "Piercing steel orbs."
 
 **Height.** How tall this character is, plainly or compared to others. Useful for many books. Height affects how a character moves through rooms, how they fight, how others treat them, and how scenes are staged. It is also a common continuity slip.
 
 The common mistake: Not recording it, then having a short character reach the top shelf easily.
 
-Example: Lands: "Six-four; ducks under every doorway in the old house." Fails: he is short in chapter three and towers over his brother in chapter nine.
+Example: Lands: Cyrus, "Six-four; ducks under every doorway in the lighthouse." Fails: he is short in chapter three and towers over Marisol in chapter nine.
 
 **Build and body.** The shape and strength of this character's body: how they carry their weight, their size, their fitness. Useful for many books. Build shapes action and how others react. It tells the reader how this person fills a room or a doorway.
 
 The common mistake: Using build as shorthand for character (the heavy one is lazy, the thin one is nervous). Readers notice the stereotype.
 
-Example: Lands: "Broad, strong shoulders from hauling flour sacks; soft in the middle and comfortable in it." Fails: "Fat," as if it were a personality.
+Example: Lands: Marisol, "Lean and strong in the legs from the stairs; carries the lamp's oil cans two at a time." Fails: "Skinny," as if it were a personality.
 
 **Distinctive features.** Distinctive marks that set this character apart: scars, tattoos, birthmarks, glasses, a gap in the teeth. Useful for many books. One distinct feature lets readers find a character in a crowded scene. A feature with a story behind it can also reveal history.
 
 The common mistake: Giving a feature with no story or using a scar as shorthand for villainy.
 
-Example: Lands: "A burn scar on her left wrist from her first oven; she rubs it when she lies." Fails: "A scar," with nothing behind it.
+Example: Lands: Marisol, "A rope burn across her left palm from the night of the storm; she rubs it when she lies." Fails: "A scar," with nothing behind it.
 
 **How they dress.** How this character dresses: style, care, what they wear for work and for themselves. Useful for many books. Clothes show class, taste, mood, money and how they want to be seen. A change in dress can mark a change in the character.
 
 The common mistake: Describing every outfit. Choose the clothes that say something.
 
-Example: Lands: "Her father's old flannel shirts over everything, even to church." Fails: a paragraph on brand names that tells us nothing about her.
+Example: Lands: Marisol, "Her father's old keeper's coat over everything, even into town." Fails: a paragraph on brand names that tells us nothing about her.
 
 ### Characters: Language and Voice
 
@@ -312,7 +312,7 @@ Example: Lands: "Her father's old flannel shirts over everything, even to church
 
 The common mistake: Letting a character suddenly understand a language they couldn't before, or making every bilingual line a translated echo.
 
-Example: Lands: "Spanish at home, English at school, and her grandmother's Zapotec only in songs." Fails: she understands a radio broadcast in Russian with no explanation.
+Example: Lands: Ana, "Spanish at home, English at work, and her grandmother's prayers only when a patient is dying." Fails: she understands a Portuguese radio call with no explanation.
 
 **Accent and how they sound.** How this character sounds: accent, rhythm, pitch, and the words they choose. Useful for many books. Rhythm and word choice carry a voice better than spelled-out dialect. Readers hear the character without tripping over apostrophes.
 
@@ -320,13 +320,13 @@ How it differs: The sound of their speech. Voice, under Depth Lenses, is the who
 
 The common mistake: Writing dialect phonetically ("Ah'm gwine"). It's hard to read and often turns into caricature.
 
-Example: Lands: "Slow and low, drops the ends of questions so they sound like statements." Fails: dropping every g with an apostrophe.
+Example: Lands: Cyrus, "Slow and low; drops the ends of questions so they sound like orders." Fails: dropping every g with an apostrophe.
 
 **Sayings and verbal habits.** Sayings, phrases and verbal habits this character repeats: a pet phrase, a way of swearing, a habit of answering with a question. Useful for many books. A small verbal habit makes a character instantly recognizable in dialogue, even without a tag. Used well, a repeated phrase can grow in meaning.
 
 The common mistake: Overusing it until it becomes a tic. Or giving two characters the same saying by accident.
 
-Example: Lands: "Says "we'll see" when she means no." Readers learn it, then feel it when she says it to her son. Fails: three characters all say "for real though."
+Example: Lands: Cyrus calls her "Birdie" when he wants something, and readers learn it, then feel it at the inquest. Fails: three characters all say "I hear you."
 
 ### Characters: Physical
 
@@ -336,7 +336,7 @@ Example: Lands: "Says "we'll see" when she means no." Readers learn it, then fee
 
 The common mistake: Forgetting to carry a physical condition through. If her knee hurts in chapter one, it hurts on the stairs later.
 
-Example: Lands: "Bad left knee; takes stairs one at a time, and hates when people notice." Fails: a bad knee that disappears the moment she needs to run.
+Example: Lands: Marisol, "Bad left knee from the rocks; takes the stairs one at a time on cold mornings, and hates when people notice." Fails: a bad knee that disappears the moment she needs to run.
 
 ### Characters: Personality
 
@@ -346,13 +346,13 @@ Example: Lands: "Bad left knee; takes stairs one at a time, and hates when peopl
 
 The common mistake: Confusing temperament with a single mood. A steady person can still break, and that break matters because it is rare.
 
-Example: Lands: "Slow to anger, slow to forgive." Fails: "Moody," which tells you nothing about which way they go.
+Example: Lands: Marisol, "Slow to anger, slower to forgive." Fails: "Moody," which tells you nothing about which way she goes.
 
 **Humor.** What makes this character funny, and what they find funny. Useful for many books. Humor is one of the fastest ways to make readers like someone. What a character laughs at also shows their values and wounds.
 
 The common mistake: Giving every character the same humor, usually the author's. Each funny person should be funny in their own way.
 
-Example: Lands: "Dry, deadpan, laughs only at her own disasters." Fails: "Funny."
+Example: Lands: Marisol, "Dry, deadpan, laughs only at the weather." Fails: "Funny."
 
 **Habits and props.** Small repeated actions and the objects that go with them: cracking knuckles, a lucky pen, always carrying a thermos. Useful for many books. Habits and props make a character visible and give their hands something to do in a scene. A habit can also show a feeling the character won't say.
 
@@ -364,13 +364,13 @@ Example: Lands: the keeper winds his dead wife's watch every night. Fails: two c
 
 The common mistake: Listing strengths that never show. If she is brave, there should be a scene where she is brave and it costs her.
 
-Example: Lands: "Can calm a crying child or a drunk customer in under a minute." Fails: "Kind, smart, brave."
+Example: Lands: Ana, "Can calm a panicked fisherman or a crying child in under a minute." Fails: "Kind, smart, brave."
 
 **Weaknesses.** What this character is bad at or struggles with: skills, temptations, blind spots. Useful for many books. Weaknesses create obstacles and make success harder, which makes it sweeter. They also make a character relatable.
 
 The common mistake: Choosing cute weaknesses (clumsy, too caring) that never cost anything.
 
-Example: Lands: "Can't keep money; gives it away the day she gets it." That weakness can end the bakery. Fails: "Too much of a perfectionist."
+Example: Lands: Ana, "Packs a bag the moment anyone asks her to stay." That weakness can end the B story. Fails: "Too much of a perfectionist."
 
 ### Characters: Environmental
 
@@ -380,7 +380,7 @@ Example: Lands: "Can't keep money; gives it away the day she gets it." That weak
 
 The common mistake: Describing the home but never showing how the character lives in it.
 
-Example: Lands: "A rented upstairs apartment over the laundromat; always smells of dryer sheets, never quiet." Fails: "A nice apartment downtown."
+Example: Lands: Marisol, "The keeper's cottage at the foot of the tower; always smells of lamp oil and salt, never quiet in wind." Fails: "A nice house by the sea."
 
 **History.** Key events in this character's past, one per entry: what happened before the story begins. Useful for many books. History explains why a character is who they are now. It gives you material for memories, secrets and reveals. Tracking it keeps your backstory consistent.
 
@@ -388,7 +388,7 @@ How it differs: Past events of any kind, hurtful or not. Wounds are the hurts; t
 
 The common mistake: Putting all of it on the page. History is for you; the reader needs only the pieces that change a scene.
 
-Example: Lands: "At nineteen, left nursing school when her father got sick." Fails: three pages of her history before the story starts.
+Example: Lands: Marisol, "At twenty, stayed on the island to work under her father when he fell ill." Fails: three pages of her history before the story starts.
 
 ### Characters: Psychological
 
@@ -398,7 +398,7 @@ Example: Lands: "At nineteen, left nursing school when her father got sick." Fai
 
 The common mistake: Giving a fear the story never tests.
 
-Example: Lands: "Afraid of being needed and failing," and the story puts a sick child in her care. Fails: "Afraid of spiders," and there are no spiders.
+Example: Lands: Marisol, "Afraid of being needed and failing," and the storm puts a boat in trouble in her sight. Fails: "Afraid of spiders," and there are no spiders.
 
 **Wounds.** Old hurts this character still carries: losses, betrayals, humiliations. For the single defining one, use the Wound and Its Fallout group. Useful for many books. Wounds explain behavior that would otherwise seem odd. They make readers patient with a character's flaws. Angela Ackerman and Becca Puglisi's Emotional Wound Thesaurus is a strong guide to how wounds shape a person.
 
@@ -406,7 +406,7 @@ How it differs: Every old hurt they carry. The arc's Ghost is the single event b
 
 The common mistake: Making every wound tragic, or adding wounds that never shape a choice.
 
-Example: Lands: "Her best friend took credit for her design in college." She now signs every sketch. Fails: a list of five tragedies that never come up.
+Example: Lands: Marisol, "She told Eli to go out that night if he wanted to." She has not let anyone leave her sight since. Fails: a list of five tragedies that never come up.
 
 **Desires.** What this character longs for: small cravings and big dreams, spoken and secret. Useful for many books. Desire is what moves a character forward. Knowing what someone wants, beyond the plot goal, makes them feel alive and gives scenes pull.
 
@@ -414,13 +414,13 @@ How it differs: Longings of every size, spoken or secret. Goal is the one concre
 
 The common mistake: Listing desires that are all for the plot. People also want naps, peace and a good tomato.
 
-Example: Lands: "Wants one day with no one asking her for anything." Fails: "Wants to win."
+Example: Lands: Marisol, "Wants one night when no one needs the light." Fails: "Wants to be happy."
 
 **Beliefs.** What this character holds true about the world, people, God, love or themselves. Useful for many books. Beliefs are the lens a character sees through. Beliefs that are wrong, or that the story challenges, become the material of change.
 
 The common mistake: Listing beliefs that never meet a challenge.
 
-Example: Lands: "Believes family is the only people you can trust," and her brother betrays her. Fails: "Believes in hard work."
+Example: Lands: Marisol, "Believes the people who taught you are the only ones you can trust," and Cyrus heard the mayday. Fails: "Believes in hard work."
 
 ### Characters: Wound and Its Fallout (Ackerman and Puglisi)
 
@@ -432,37 +432,37 @@ How it differs: Weiland calls this the Ghost. If it is already on the arc, there
 
 The common mistake: Making it vague or too big. It doesn't have to be tragic, but it must be personal and convincing.
 
-Example: Lands: "At nine, she watched her mother beg the bank for an extension and get turned away." Fails: "She had a hard childhood."
+Example: Lands: "In October 2012, she told Eli to take the boat out if he wanted to, and he drowned." Fails: "She had a hard past."
 
 **What they came to believe because of it.** What this character came to believe because of the wound. Usually a false belief that once felt protective. Most books need this. This belief is the bridge between the past and the present. It explains why the character acts against their own good. In K.M. Weiland's terms, this is close to the Lie.
 
 The common mistake: Writing a belief that is plainly false and silly. It must have felt true and kept them safe.
 
-Example: Lands: "If you ask for help, people will see you as weak and leave." Fails: "She believes nothing good ever happens."
+Example: Lands: "If I let anyone out of my sight, I lose them." Fails: "She believes nothing good ever happens."
 
 **What they fear will happen again.** What this character fears will happen again because of the wound. Most books need this. This fear explains their guarded behavior and their choices under pressure. It gives you the scene where the fear comes true, or seems to.
 
 The common mistake: Choosing a fear that doesn't link to the wound.
 
-Example: Lands: "That she will lose everything again because she depended on someone." Fails: "Afraid of heights."
+Example: Lands: "That someone will drown because she looked away again." Fails: "Afraid of heights."
 
 **What they avoid or guard against now.** What this character avoids or guards against now, to make sure the wound doesn't happen again. Useful for many books. Guards are visible in behavior. They show the reader the wound without telling. They are also what the story must strip away.
 
 The common mistake: Listing guards the character never shows in a scene.
 
-Example: Lands: "Pays cash for everything; never signs a loan." Fails: "She protects herself."
+Example: Lands: "Keeps the light herself every night; has not taken a day off in twelve years." Fails: "She protects herself."
 
 **How it shows in what they do.** How the wound shows in what this character does: habits, reactions, avoidances. Useful for many books. These behaviors are the wound made visible. They let readers feel the hurt without being told, and set up the moment when behavior changes.
 
 The common mistake: Telling instead of showing. A behavior is something a camera could see.
 
-Example: Lands: "Rereads every contract three times; leaves when someone offers to pay." Fails: "She is distrustful."
+Example: Lands: "Logs every boat that passes, twice; walks away when Ana says the word 'tomorrow.'" Fails: "She is distrustful."
 
 **What sets it off.** What sets the wound off: situations, words or people that make the old pain rise. Useful for many books. Triggers give you scenes where the past surges into the present. They make a character's sudden reactions understandable.
 
 The common mistake: Using triggers only for drama, without consequences.
 
-Example: Lands: "A man in a suit saying "I'm sorry, there's nothing I can do."" Fails: "Banks," which is too broad to stage.
+Example: Lands: "A mayday crackling on the harbor radio." Fails: "Storms," which is too broad to stage.
 
 ### Characters: Traits and Flaws (Ackerman and Puglisi)
 
@@ -472,13 +472,13 @@ Example: Lands: "A man in a suit saying "I'm sorry, there's nothing I can do."" 
 
 The common mistake: Naming the trait on the page ("She was generous") instead of showing it.
 
-Example: Lands: "Generous: grew up with nothing and swore no one at her table would go hungry. Shows in the extra loaf in every bag." Fails: "Generous."
+Example: Lands: "Watchful: grew up reading weather for a living. Shows in the boats she warns off before they know they are in danger." Fails: "Watchful."
 
 **Flaws.** This character's flaws, each with what it protects them from and what it costs. Angela Ackerman and Becca Puglisi explore flaws this way in their thesaurus books. Most books need this. Flaws make characters human and create trouble. Knowing what a flaw protects shows you why they keep it, and what the story must take away.
 
 The common mistake: Choosing flaws that are actually strengths in disguise, or that cost nothing.
 
-Example: Lands: "Stubborn: protects her from being talked out of what she knows. Costs her the bank loan and her sister's trust." Fails: "Stubborn," with no cost.
+Example: Lands: "Stubborn: keeps her from being talked off the case. Costs her Ana's trust and nearly the light." Fails: "Stubborn," with no cost.
 
 ### Characters: Depth Lenses
 
@@ -490,25 +490,25 @@ How it differs: The wish they would admit to. Goal is the concrete target in thi
 
 The common mistake: Repeating the plot goal. Ask what they want as a person, not as a piece of the story.
 
-Example: Lands: "Wants her mother to finally say she's proud." Fails: "Wants to solve the case."
+Example: Lands: "Wants to prove the empty boat is tied to the night Eli drowned." Fails: "Wants to solve the case."
 
 **What drives them underneath.** What drives this character underneath, the need they don't see in themselves. Useful for many books. Hidden motives create surprising but believable behavior. Readers often spot it before the character does, which builds tension and sympathy.
 
 The common mistake: Making the hidden motive too obvious, or announcing it in narration.
 
-Example: Lands: she thinks she wants her mother's pride, but she wants to stop needing it. Fails: "Deep down she just wants love."
+Example: Lands: she thinks she wants to find who sent the boat, but she wants someone other than herself to blame for Eli. Fails: "Deep down she just wants love."
 
 **Under pressure.** How this character behaves under pressure, uncertainty, success and failure. Useful for many books. Pressure reveals true character. Knowing how they react lets you build scenes that test them and shows the reader who they really are.
 
 The common mistake: Giving the same reaction in every situation. People act differently when winning than when losing.
 
-Example: Lands: "Under pressure she gets quiet and efficient; after a win she gets reckless." Fails: "She handles it well."
+Example: Lands: Marisol, "Under pressure she gets quiet and exact; after a win she takes risks on the rocks." Fails: "She handles it well."
 
 **Comic engine.** What reliably makes this character funny on the page: the flaw, habit or contradiction that keeps producing laughs. Only for some books. A comic engine is a source, not a single joke. It gives you comedy in any scene. Without it, humor comes and goes at random.
 
 The common mistake: Most useful in comedies and romantic comedies, or for a comic-relief role. The mistake is relying on jokes rather than a trait that creates them.
 
-Example: Lands: "Treats every small problem like a military campaign." Fails: "She makes witty remarks."
+Example: Lands: the ferry pilot, "Treats every passenger's question like a weather report." Fails: "He makes witty remarks."
 
 **Voice.** How this character sounds in thought and speech: vocabulary, rhythm, what they notice, how they joke. Most books need this. Voice makes a character recognizable without a dialogue tag. It also shows their education, mood and mind.
 
@@ -516,19 +516,19 @@ How it differs: How they sound as a whole. Language and Voice holds the pieces: 
 
 The common mistake: Using dialect as a shortcut. Voice lives in word choice, sentence length and attention, not spelling.
 
-Example: Lands: "Short sentences. Notices exits and prices. Jokes only about herself." Fails: "Southern."
+Example: Lands: Marisol, "Short sentences. Notices wind and tide before faces. Jokes only about herself." Fails: "New England."
 
 **With different people.** How this character acts with different people: a rival, an ally, family, a stranger. Useful for many books. People change with their company. Showing this makes a character feel real and helps you plan how scenes will play.
 
 The common mistake: Making them act the same with everyone.
 
-Example: Lands: "With her sister: bossy. With her rival: overly polite. With strangers: warm." Fails: "She's nice to everyone."
+Example: Lands: Marisol, "With Cyrus: a girl again. With Ana: guarded, then too honest. With strangers: polite and gone." Fails: "She's nice to everyone."
 
 **Agency.** What this character makes happen, rather than reacts to. Agency means the power to act and cause change. Most books need this. Readers follow characters who drive the story. A character with agency makes choices that cause events. Without it, things just happen to them, and readers lose interest.
 
 The common mistake: Mistaking activity for agency. Running from danger is a reaction; deciding to confront it is agency.
 
-Example: Lands: "She calls the newspaper herself and exposes the bank." Fails: "A reporter happens to find the documents."
+Example: Lands: Marisol takes the harbor ledger to the inquest herself and reads the missing date aloud. Fails: a reporter happens to find the ledger.
 
 ### Characters: Contradiction Layers
 
@@ -538,25 +538,25 @@ Example: Lands: "She calls the newspaper herself and exposes the bank." Fails: "
 
 The common mistake: Making public and private the same, which wastes the layer.
 
-Example: Lands: "The cheerful baker who knows everyone's name." Fails: a public face no one ever looks behind.
+Example: Lands: Cyrus, "The harbor master who knows every boat by its engine." Fails: a public face no one ever looks behind.
 
 **Private identity.** Who this character is in private: when no one is watching. Useful for many books. The private self is the truth the public face hides. Showing it creates intimacy with the reader.
 
 The common mistake: Making the private self only darker. It might be softer or more frightened.
 
-Example: Lands: "Cries in the walk-in freezer where no one can hear." Fails: "She's secretly evil."
+Example: Lands: Cyrus, "A man terrified his son will be found out." Fails: "He's secretly evil."
 
 **What they do.** What this character actually does, especially when it seems to contradict who they claim to be. Useful for many books. Readers judge by actions. Showing what a character does, especially when it surprises, makes them complex.
 
 The common mistake: Listing behavior that matches what they say, which wastes the contrast.
 
-Example: Lands: "Says she hates her rival, but sends her customers when her own shop is full." Fails: "She's mean to her rival."
+Example: Lands: Cyrus says he wants the inquest closed fast, but he brings Marisol coffee every morning of it. Fails: "He's cold to her."
 
 **Why they really do it.** Why this character really does what they do, especially when the behavior seems odd. Useful for many books. The reason behind a contradiction makes it believable. It turns inconsistency into depth.
 
 The common mistake: Leaving it unexplained to yourself. You don't have to tell the reader, but you should know.
 
-Example: Lands: "She sends customers to her rival because they apprenticed together and she still loves her." Fails: "No reason."
+Example: Lands: he brings the coffee because he taught her to read the tide tables when she was a girl, and he cannot stand what he is doing to her. Fails: "No reason."
 
 ### Characters: Comparisons
 
@@ -566,7 +566,7 @@ Example: Lands: "She sends customers to her rival because they apprenticed toget
 
 The common mistake: Useful when it helps you hold a character. The mistake is borrowing too much, until the character is a copy.
 
-Example: Lands: "Like my aunt Dee: the way she laughs at funerals." Fails: "Like Sherlock Holmes," and the character becomes a detective with a violin.
+Example: Lands: Cyrus, "Like my uncle on the docks: the way he laughs at funerals." Fails: "Like Captain Ahab," and the character starts chasing a whale.
 
 ### Characters: Writing Aids (Private)
 
@@ -576,7 +576,7 @@ Example: Lands: "Like my aunt Dee: the way she laughs at funerals." Fails: "Like
 
 The common mistake: Helpful for writers who hear dialogue. The mistake is describing the actor's face as the character's.
 
-Example: Lands: "The pace of a weary newscaster." Fails: the character ends up with the actor's famous face.
+Example: Lands: for Cyrus, "The pace of a weary radio dispatcher." Fails: the character ends up with the actor's famous face.
 
 **Theme music.** A song or piece of music that captures this character's mood or essence for you. Private, for you only. Only for some books. Music can put you back in a character's head fast, especially after a break. It holds a feeling better than notes can.
 
@@ -584,13 +584,13 @@ How it differs: A private mood note for you. To put a song in the book, add it t
 
 The common mistake: Helpful if music moves you. The mistake is quoting lyrics in the book; keep it to titles only.
 
-Example: Lands: an old blues song you play before every chapter from her point of view. Fails: printing the lyrics in the epigraph.
+Example: Lands: an old sea shanty you play before every chapter from Cyrus's point of view. Fails: printing the lyrics in the epigraph.
 
 **Playlist.** A list of songs for this character: one for each mood, phase or relationship. Private, for you only. Only for some books. A playlist tracks a character's changes and helps you write scenes in the right mood.
 
 The common mistake: Helpful if music moves you. The mistake is spending more time on the playlist than on the pages.
 
-Example: Lands: three songs, one for before, during and after her loss. Fails: sixty songs and no chapters.
+Example: Lands: three songs for Marisol: before the boat comes in, during the storm, after the inquest. Fails: sixty songs and no chapters.
 
 ### Characters: Other Facts
 
@@ -602,7 +602,7 @@ How it differs: A catch-all. A fact that has its own place on this page is easie
 
 The common mistake: Letting it become the whole character. If a fact shapes who they are, such as a fear or a wound, give it its proper field so the program can connect it.
 
-Example: Lands: "Drives a 1994 pickup with no working radio. Allergic to shellfish. Left-handed." Fails: "Afraid of water since her brother drowned," which belongs in Wounds.
+Example: Lands: "Climbs the 112 stairs twice a day. Keeps Eli's brass compass in her coat pocket. Left-handed." Fails: "Afraid of the water since her brother drowned," which belongs in Wounds.
 
 ## Arcs: Every Field
 
@@ -628,25 +628,25 @@ Example: Lands: the keeper's arc is about letting others in. Fails: the keeper's
 
 The common mistake: Assuming every arc must be Positive. Flat arcs drive many great stories, and Negative arcs make tragedies.
 
-Example: Lands: Positive, the baker learns to accept help. Flat, the new pastor already believes in mercy and changes a hard town. Fails: a Flat arc where the character is just unchanged and also changes nothing.
+Example: Lands: Positive, Marisol learns to let someone in. Flat, Ana already believes a life can begin anywhere, and her belief changes Marisol. Fails: a Flat arc where the character is unchanged and also changes nothing.
 
 **Key tests and turns.** The moments that test and turn this arc: where the character chooses between the Lie and the Truth, fails, and tries again. One entry per test. Most books need this. Change has to happen in steps the reader can see. Each test shows how far the character has come and how far they still have to go. Without them, the change at the end feels sudden.
 
 The common mistake: Making every test a success. A character should fail some tests, or the change feels easy.
 
-Example: Lands: she refuses help from her sister (fails), then accepts a loan from her rival (passes), then backslides when the oven breaks. Fails: one scene where she suddenly understands.
+Example: Lands: she refuses Ana's help at the clinic (fails), then lets Ana climb the 112 stairs with her (passes), then bolts the door after the logbook. Fails: one scene where she suddenly understands.
 
 **Who They Are at the end.** Who this character is at the end of this arc. Most books need this. It names the destination. Every test should point toward it, or away from it if the arc is Negative.
 
 The common mistake: Writing the plot outcome instead of the inner state.
 
-Example: Lands: "Lets people in, even when it is inconvenient." Fails: "She wins the contest."
+Example: Lands: "Opens the lighthouse door, even when it is inconvenient." Fails: "She solves the case."
 
 **Still unresolved.** What is still unresolved in this arc: open questions, threads you haven't tied, or things the character never fully fixes. Useful for many books. Tracking loose ends keeps you from forgetting them. Some should be tied off; others may stay open on purpose, which can make an ending feel true.
 
 The common mistake: Leaving loose ends by accident. Decide which ones you mean.
 
-Example: Lands: "She still hasn't forgiven her mother. That stays open on purpose." Fails: a subplot about her mother that simply disappears.
+Example: Lands: "She still hasn't forgiven Cyrus. That stays open on purpose." Fails: a subplot about Cyrus that simply disappears.
 
 ### Arcs: Lie and Truth (Weiland)
 
@@ -658,13 +658,13 @@ How it differs: The Ghost is the one past event behind this arc's Lie. Wounds, o
 
 The common mistake: Making it melodramatic for its own sake, or leaving it so vague that it explains nothing.
 
-Example: Lands: "At twelve, she trusted a friend with her diary and found it read aloud at school." Fails: "Something bad happened to her once."
+Example: Lands: "The night in October 2012 when she told Eli to go." Fails: "Something bad happened to her once."
 
 **Lie.** K.M. Weiland's Lie: the false belief the character holds about themselves or the world. It once felt protective, and it is what the arc must overcome. Most books need this. The Lie is the engine of a change arc. It explains why the character keeps making the wrong choice, and its defeat is what the ending means. Without a Lie, a Positive Change arc has nothing to change.
 
 The common mistake: Writing a Lie that is just a mistake about facts. It must be a belief about how life works that feels true to them.
 
-Example: Lands: "If people really knew me, they would leave." Fails: "She thinks the bank is closed on Tuesdays."
+Example: Lands: "If I keep watch, no one else is lost." Fails: "She thinks the ferry runs on Sundays."
 
 **Want.** K.M. Weiland's Want: what the Lie makes the character chase. Usually an outer goal they believe will fix things. Most books need this. The Want drives the plot and gives the reader something to root for. Its gap from the Need is what makes the story mean something.
 
@@ -672,19 +672,19 @@ How it differs: The Want belongs to this arc and is driven by the Lie. The chara
 
 The common mistake: Making the Want and Need the same. If getting what they want also heals them, there is no inner conflict.
 
-Example: Lands: she wants to win the contest alone, proving she needs no one. Fails: she wants to make friends, and she needs to make friends.
+Example: Lands: she wants to prove who sent the boat, alone, proving she needs no one. Fails: she wants to make friends, and she needs to make friends.
 
 **Need.** K.M. Weiland's Need: what would truly heal the character. Usually the opposite of the Want, and tied to the Truth. Most books need this. The Need is the arc's destination. When the character reaches for it at the cost of the Want, the change becomes visible.
 
 The common mistake: Stating the Need as a lesson. A Need is a change in what they reach for, not a moral.
 
-Example: Lands: she needs to let her neighbors help, even if it costs her the win. Fails: "She needs to learn a lesson."
+Example: Lands: she needs to let Ana in, even if it means leaving the light dark for a night. Fails: "She needs to learn a lesson."
 
 **Truth.** K.M. Weiland's Truth: the true belief that replaces the Lie. It is what the character finally understands. Most books need this. The Truth is the theme made personal. It gives the story its meaning and the ending its weight.
 
 The common mistake: Making the Truth a slogan. It should be the exact answer to this character's Lie.
 
-Example: Lands: Lie, "If people knew me, they would leave." Truth, "The people who stay are the ones who know me." Fails: "Love conquers all."
+Example: Lands: Lie, "If I keep watch, no one else is lost." Truth, "You cannot keep a light for people you won't let in." Fails: "Love conquers all."
 
 ## Relationships: Every Field
 
@@ -694,7 +694,7 @@ A Relationship record tracks what is between two characters: where they stand, w
 
 **The common mistake.** Describing a relationship once and never tracking how it moves.
 
-**Example.** Two rival florists, June and Marisol, both want the cathedral contract. Underneath, they both want their mothers' shops to survive. June secretly sends Marisol customers. By the end they share a storefront.
+**Example.** Marisol and Ana. Marisol wants Ana to stay and will not say so; Ana wants to leave before anyone asks her to stay. Underneath, they both want a place they cannot lose. Ana secretly asks the ferry pilot to hold her ticket. By the end they climb the 112 stairs together.
 
 ### Relationships: Where They Stand
 
@@ -704,43 +704,43 @@ A Relationship record tracks what is between two characters: where they stand, w
 
 The common mistake: Letting trust change offstage. Every shift should happen in a scene the reader sees.
 
-Example: Lands: "Low. She checks every receipt he hands her." Then a scene where he covers for her and it rises. Fails: they distrust each other in chapter five and share secrets in chapter six with nothing between.
+Example: Lands: Marisol and Cyrus, "High. She has trusted him since he taught her the tide tables." Then the logbook, and it falls. Fails: they distrust each other in chapter five and share secrets in chapter six with nothing between.
 
 **Respect.** How highly each regards the other: their skill, judgment or character. It can be one-sided. Useful for many books. Respect and liking are different. Two rivals can respect each other deeply, and two friends can quietly look down on each other. That gap gives scenes texture.
 
 The common mistake: Assuming respect matches affection.
 
-Example: Lands: "The rival florists can't stand each other, but each secretly studies the other's window." Fails: "They respect each other," with no sign of it.
+Example: Lands: "Marisol and Ana can't agree on anything, but each watches how the other works." Fails: "They respect each other," with no sign of it.
 
 **Closeness.** How close these two are: how much they share, how well they know each other, how they behave when alone. Not only romantic. Useful for many books. Closeness sets what is natural between them, from silences to touches to inside jokes. Tracking it lets you show growing or fading intimacy in steps.
 
 The common mistake: Equating closeness with romance, or skipping the steps.
 
-Example: Lands: "Close enough to sit in silence in the truck for an hour." Fails: strangers in chapter one who finish each other's sentences in chapter three.
+Example: Lands: Marisol and Ana, "Close enough to sit in the lamp room in silence for an hour." Fails: strangers in chapter one who finish each other's sentences in chapter three.
 
 **Resentment.** Old or growing grudges between them: what one holds against the other. Useful for many books. Resentment is buried fuel. It explains sharp words and sudden coldness, and it can explode at the worst moment.
 
 The common mistake: Naming resentment that never leaks into a scene.
 
-Example: Lands: "She resents that he got their father's watch." He wears it to the funeral. Fails: "Some resentment," with no source.
+Example: Lands: "Marisol resents that Cyrus kept the harbor radio log of that night." He keeps it in his desk. Fails: "Some resentment," with no source.
 
 **Dependence.** How much one needs the other, for money, care, safety, love, or skill. It can be mutual or lopsided. Useful for many books. Dependence creates tension: a person who needs another can't simply leave. It also shapes power.
 
 The common mistake: Forgetting it cuts both ways. The person depended on may need to be needed.
 
-Example: Lands: "He needs her to drive him to dialysis; she needs a reason to leave her own house." Fails: "He depends on her."
+Example: Lands: "Cyrus needs Marisol to say the boat drifted; she needs him to be the man who taught her." Fails: "He depends on her."
 
 **Rivalry.** Competition between them: for a prize, a person, attention, or being right. Useful for many books. Rivalry drives scenes and can turn into respect, love or hate. It gives each a reason to watch the other.
 
 The common mistake: Rivalry with no stakes. What does winning cost?
 
-Example: Lands: "Both florists want the cathedral contract; the winner gets the wedding season." Fails: "They compete."
+Example: Lands: "Marisol and Cyrus both want to be the one who tells the inquest what happened." Fails: "They compete."
 
 **Balance of power.** Who holds more power in this relationship, and what kind: money, status, knowledge, love, age, secrets. Most books need this. Power shapes what each can say and do. When power shifts, the relationship changes, and that shift is often a turning point.
 
 The common mistake: Treating power as fixed. The best relationship stories move it.
 
-Example: Lands: "The landlord has the lease; the tenant knows about his second family." Fails: "He's in charge."
+Example: Lands: "Cyrus runs the inquest; Marisol has the logbook." Fails: "He's in charge."
 
 ### Relationships: Underneath
 
@@ -750,37 +750,37 @@ Example: Lands: "The landlord has the lease; the tenant knows about his second f
 
 The common mistake: Making it too obvious, or never letting the characters see it.
 
-Example: Lands: "Both rival florists want their mothers' shops to outlive them." Fails: "They both want to be happy."
+Example: Lands: "Marisol and Cyrus both need the night Eli drowned to have been nobody's fault." Fails: "They both want to be happy."
 
 **Opposition on the surface.** What sets these two against each other on the surface: the visible conflict, the thing they argue about. Most books need this. Surface conflict gives scenes energy. Paired with the shared need, it creates the push and pull of a strong relationship.
 
 The common mistake: Making it so trivial it could be solved in one honest talk.
 
-Example: Lands: "Both bid on the same storefront." Fails: "They don't get along."
+Example: Lands: "The Coast Guard wants to automate the light, and Ana's clinic needs the keeper's cottage for a satellite office." Fails: "They don't get along."
 
 **Where the relationship is really going.** Where this relationship is really going: toward love, rupture, friendship, revenge, or something else. The emotional destination, not the plot. Most books need this. Knowing the destination keeps each scene between them moving. In romance, readers expect the trajectory; your job is to make the steps surprising.
 
 The common mistake: Losing track of it, so the relationship circles without moving.
 
-Example: Lands: "From rivals to business partners who never admit they're friends." Fails: "It develops."
+Example: Lands: Marisol and Ana, "From strangers on the dock to the one person each lets stay." Fails: "It develops."
 
 **Hidden influence.** How one shapes the other without the other knowing: a secret kindness, a manipulation, a quiet push. Only for some books. Hidden influence gives the relationship a layer the reader may discover before the characters do. It sets up reveals.
 
 The common mistake: Useful in mysteries, thrillers, family sagas and slow romances. The mistake is revealing it too soon.
 
-Example: Lands: "He has been paying her shop's rent through the landlord for a year." Fails: a secret that never comes out.
+Example: Lands: "Cyrus has been paying the lighthouse's oil bill through the harbor office for years." Fails: a secret that never comes out.
 
 **False assumptions.** What each wrongly believes about the other. One entry per assumption. Useful for many books. False assumptions create misunderstanding, which creates scenes. Correcting them can be a turning point.
 
 The common mistake: Assumptions so flimsy that one question would clear them up.
 
-Example: Lands: "She thinks he left town for money; he left to care for his dying father." Fails: "She thinks he doesn't like cake."
+Example: Lands: "Ana thinks Marisol stays on the island out of fear; Marisol stays because Eli's boat was never found." Fails: "Ana thinks Marisol doesn't like coffee."
 
 **Who Knows What the other does not.** Who knows something the other doesn't. One entry per secret or gap. Useful for many books. Unequal information creates dramatic irony (the reader knows more than a character) and suspense. It shapes every scene between them.
 
 The common mistake: Losing track of who knows what, so a character reacts to news they never heard.
 
-Example: Lands: "She knows the bakery is closing; her son doesn't." Fails: he mentions the closing in a scene before anyone tells him.
+Example: Lands: "Cyrus knows he heard the mayday; Marisol doesn't." Fails: she mentions the mayday in a scene before anyone tells her.
 
 ### Relationships: Between Them
 
@@ -790,13 +790,13 @@ Example: Lands: "She knows the bakery is closing; her son doesn't." Fails: he me
 
 The common mistake: Using the nickname inconsistently, or letting other characters use it.
 
-Example: Lands: "She calls him Captain only when she's mad." Fails: three characters call him Captain.
+Example: Lands: "Cyrus calls her Birdie, and only Cyrus." Fails: three characters call her Birdie.
 
 **Words only they share.** Words or phrases only these two share, and what they mean to them. Only for some books. A private language shows a deep, lived-in bond. Readers feel included when they learn it.
 
 The common mistake: Most useful for close relationships: siblings, longtime couples, best friends. The mistake is explaining it every time.
 
-Example: Lands: "Biscuit means 'I'm not okay but don't ask.'" Fails: a private word explained in narration every time it appears.
+Example: Lands: Marisol and Eli's "Fair winds" meant "Come home." She says it once, at the end. Fails: a private word explained in narration every time it appears.
 
 ## Interviews: Every Field
 
@@ -816,13 +816,13 @@ An Interview record holds one question you ask a character and their answer in t
 
 The common mistake: Answering as the author, explaining the character instead of speaking as them.
 
-Example: Lands: "What do you fear? Being the one who stays when everyone else leaves. Don't tell my sister." Fails: "She fears abandonment because of her childhood."
+Example: Lands: "What do you fear? Being the one who stays when everyone else leaves. Don't tell Ana." Fails: "She fears abandonment because of her past."
 
 **Said out loud without looking?.** Whether you said the answer out loud, without looking, and whether it held up. Useful for many books. Speaking a character's answer from memory tests whether their voice is truly in your head. If it falls apart, you know where to work.
 
 The common mistake: Skipping the test. Many writers find their character's voice only when they say it aloud.
 
-Example: Lands: "Yes, it held," and you heard her clearly. Fails: "It fell apart," which tells you to spend more time in her voice before drafting.
+Example: Lands: "Yes, it held," and you heard Marisol clearly. Fails: "It fell apart," which tells you to spend more time in her voice before drafting.
 
 ## Beats: Every Field
 
@@ -842,13 +842,13 @@ A beat is one of the turning points in a story structure, such as the Save the C
 
 The common mistake: Writing the generic definition ("the hero commits to the new world") instead of what this beat does in this book.
 
-Example: Lands: "The baker loses her lease and has to choose between her mother's recipes and the chain's offer." Fails: "Catalyst happens here."
+Example: Lands: "The empty boat comes in, and Marisol has to choose between reporting it and keeping it to herself." Fails: "Catalyst happens here."
 
 **What it is (your plan).** Your plan: what actually happens on the page at this beat in this novel. Most books need this. This is where the abstract job becomes a scene a reader can see. Keeping it separate from the function means you can swap the event later without losing what it has to do.
 
 The common mistake: Filling in an event and never checking it against the function. An exciting event that doesn't deliver the turn is still a missing beat.
 
-Example: Function: the florist sees her rival isn't the enemy. Lands: in a blackout he lends her his generator, and she sees his books are as broke as hers. Fails: a pleasant chat at the market.
+Example: Function: Marisol sees Ana isn't leaving. Lands: in the storm Ana stays the night at the lighthouse to tend a hurt fisherman, and Marisol watches her choose to. Fails: a pleasant chat on the dock.
 
 **How it could happen.** Possible ways the event could happen, kept side by side until you choose. Execution means the staging: who is there, where it happens, and how the turn arrives. Useful for many books. Most beats have several workable executions. Writing a few out lets you compare them instead of settling for the first idea, which is usually the most familiar one.
 
@@ -860,7 +860,7 @@ Example: Beat: the keeper learns the missing sailor is alive. Options: a letter 
 
 The common mistake: Copying the example's event instead of learning its move. Ask why it turns, then find your own version.
 
-Example: For All Is Lost: in a heist, the safe is empty and the crew turns on each other. The move: plan and team break at once. Your version might be a bakery fire that ends a partnership.
+Example: For All Is Lost: in a heist, the safe is empty and the crew turns on each other. The move: plan and team break at once. Your version might be the logbook, where Marisol's case and her trust in Cyrus break together.
 
 **Disaster, discovery or win.** Disaster: a reversal that leaves the hero worse off against her goal. Discovery: she learns something that changes the picture. Win: she gets what she was after, for now. Useful for many books. Stories move by alternating these. Labels show patterns, like five wins in a row, that drain tension. Finding is not winning: knowing where the treasure is isn't having it.
 
@@ -872,13 +872,13 @@ Example: Lands: the beekeeper finds the poisoned hives (discovery), then the co-
 
 The common mistake: Treating it as a rule for every beat. The Catalyst often happens to the hero. The check matters most where she has to act.
 
-Example: Lands: the ferry captain takes her own boat into the storm to reach the island. Fails: the coast guard saves everyone while she waits on the dock.
+Example: Lands: Marisol takes her own skiff into the storm to reach the stranded fisherman. Fails: the Coast Guard saves everyone while she waits on the dock.
 
 **Scene type.** How much room this beat takes in your book. Jessica Brody names two sizes. A single-scene beat is one scene or one chapter, carrying one turn. A multi-scene beat spans several scenes or chapters. Brody gives each Save the Cat beat its size; this is where you record yours. Useful for many books. Single-scene beats are where something happens and the story turns; multi-scene beats are the stretches where the character copes with it. Knowing which is which tells you how many scene cards a beat should hold before you write it.
 
 The common mistake: Getting the size wrong in either direction. A hinge stretched across chapters loses its punch; a stretch squeezed into one scene breaks its promise.
 
-Example: Lands: the Catalyst is one scene (the dog wrecks the garden and the war is on), and Fun and Games runs many chapters of escalating pranks. Fails: the Catalyst dawns on Kevin over three chapters, and Fun and Games is one prank.
+Example: Lands: the Catalyst is one scene (the empty boat on the morning tide), and Fun and Games runs many chapters as Marisol works the harbor for answers. Fails: the boat dawns on Marisol over three chapters, and Fun and Games is one conversation.
 
 ### Beats: Save the Cat's Questions for This Beat (Save the Cat)
 
@@ -894,13 +894,13 @@ Example: Lands: the old keeper says, "A light's no use if no boat comes close," 
 
 The common mistake: Describing the house instead of the life. The reader needs the problem, not the floor plan.
 
-Example: Lands: the baker eats dinner standing at the counter, and her daughter has stopped asking her to sit down. Fails: "She lives in a two-bedroom flat above the shop."
+Example: Lands: Marisol eats supper standing in the lamp room, and the second chair in the cottage has held oil cans since 2012. Fails: "She lives in the keeper's cottage."
 
 **Work.** For the Setup beat: what the hero's working life is like, and what isn't working in it. Useful for many books. Work shows what she does all day, how good she is at it and what she puts up with. Those problems become things the story can fix or break, part of Snyder and Brody's six things that need fixing.
 
 The common mistake: Using work only as a backdrop. If nothing at work needs fixing, it takes page space without doing a job.
 
-Example: Lands: the florist designs every arrangement while her boss signs the cards and takes the credit. Fails: she works at a flower shop and likes flowers.
+Example: Lands: Marisol logs every passing boat by hand while the Coast Guard's automated buoy blinks offshore, waiting to replace her. Fails: she keeps a lighthouse and likes the sea.
 
 **Play.** For the Setup beat: what the hero does for joy or release, or the fact that she has stopped. Useful for many books. Play shows who she is when no one is asking anything of her. Losing it is often the clearest sign of what needs fixing, and getting it back can be a quiet sign of change at the end.
 
@@ -912,25 +912,25 @@ Example: Lands: the keeper used to sing on the gallery at night, and now she sle
 
 The common mistake: A question with an obvious answer, or a debate that runs so long the story stalls.
 
-Example: Lands: "If I take the chain's money, am I saving my mother's shop or selling it?" Fails: "Will she go to the meeting?"
+Example: Lands: "If I report the boat, am I finding out the truth about Eli, or handing his death to strangers?" Fails: "Will she go to the harbor office?"
 
 **The hero's WANT.** For Break into Two: the hero's Want, the outward goal she consciously chases into Act Two. K.M. Weiland notes the Want is usually shaped by the Lie the character believes about herself or the world. Most books need this. The Want drives the plot. Snyder and Brody pair it with the Need: she chases what she wants and only later learns what she needs. Without a clear Want, the middle has no engine.
 
 The common mistake: Making it vague ("to be happy") or the same as the Need. The gap between them is the arc.
 
-Example: Lands: the florist wants to win the town's wedding contract and put her rival out of business. Fails: she wants things to work out.
+Example: Lands: Marisol wants to prove who sent the empty boat, by herself. Fails: she wants things to work out.
 
 **The hero's NEED.** For Break into Three: the hero's Need, the inner change she must make to truly succeed. In K.M. Weiland's terms it is usually the Truth that answers her Lie. Snyder and Brody place her grasp of it at Break into Three. Most books need this. The Need gives the ending its meaning: she solves the problem because she has changed. Without it, the Finale is only a plot win.
 
 The common mistake: Writing it as another goal ("she needs to win the contract") instead of an inner truth.
 
-Example: Lands: she needs to stop treating every person near her as competition. Fails: she needs more customers.
+Example: Lands: she needs to stop keeping watch alone. Fails: she needs more evidence.
 
 **False victory or false defeat.** For the Midpoint and All Is Lost: whether the Midpoint is a false victory or a false defeat. False doesn't mean fake. It means it isn't the end, and stakes are about to rise. Useful for many books. Snyder notes the two beats mirror each other: a false victory at the Midpoint sets up a real low at All Is Lost, and a false defeat sets up the reverse. Choosing one shapes the whole second half.
 
 The common mistake: Making both beats point the same way, so the second half has no swing.
 
-Example: Lands: the baker wins the city fair (false victory); the chain notices, and at All Is Lost she loses the lease. Fails: she wins, then wins again.
+Example: Lands: at the Midpoint Marisol finds the boat's cut mooring line (false victory); Cyrus closes ranks, and at All Is Lost the logbook breaks her. Fails: she wins, then wins again.
 
 **Whiff of death.** For All Is Lost: something dies or ends, literally or symbolically: a mentor, a dream, a relationship, an old version of the hero. Useful for many books. Snyder calls this the whiff of death. It marks the bottom and clears the way for the old self to die so a new one can rise. Without it, the low point reads like a bad day instead of a bottom.
 
@@ -942,7 +942,7 @@ Example: Lands: her father's logbook, the reason she stayed on the rock, is lost
 
 The common mistake: Ending on plot resolution with no picture of change, or showing a change the story never earned.
 
-Example: Lands: the book opens with the baker eating alone at the counter and closes with three generations at one table. Fails: the last page is the lease signing.
+Example: Lands: the book opens with Marisol lighting the lamp alone at dusk and closes with her and Ana climbing the 112 stairs together. Fails: the last page is the inquest's verdict.
 
 ## Scene Cards: Every Field
 
@@ -952,7 +952,7 @@ A scene card is your plan for one scene: what it must do, whose goal drives it, 
 
 **The common mistake.** Filling every group on every card. Most scenes need The scene group and little else. The other groups are for scenes where timing, atmosphere, viewpoint tricks, timelines or heat matter.
 
-**Example.** Two rival florists set up for the same wedding. Her goal: finish the arch before he arrives. He arrives early, charms the planner and takes the best corner. Value: confident (+) to humiliated (-). Every line of the scene serves that turn.
+**Example.** Cyrus at the harbor office. Marisol's goal: get him to log the empty boat. He says it was never logged and tows it out of sight; she has seen the cut rope. Value: trust in Cyrus (+) to doubt (-). Every line of the scene serves that turn.
 
 ### Scene Cards: The Scene
 
@@ -968,31 +968,31 @@ Example: Lands: "The keeper must realize the stranger knew her father." Fails: "
 
 The common mistake: Giving a life wish ("to be loved") instead of something she can win or lose in this scene.
 
-Example: Lands: the baker wants the health inspector gone before he opens the back fridge. Fails: the baker wants her shop to succeed.
+Example: Lands: Marisol wants to see the harbor ledger before Cyrus closes it. Fails: Marisol wants the truth.
 
 **The conflict.** The opposition: who the players are, what each wants, what's in the way, and who wins. The >< mark is shorthand for two forces pushing against each other. Most books need this. Conflict is what turns a goal into a scene. If nothing resists the goal, the character simply gets it, and the reader has no reason to lean in.
 
 The common mistake: Thinking conflict means arguing. It can be quiet: a locked door, a polite refusal, the character's own fear.
 
-Example: Lands: she wants the arch done first >< he wants the same corner and has the planner's ear; he wins. Fails: they bicker about ribbon and nothing is at stake.
+Example: Lands: she wants the ledger >< he wants the boat written off as a drift; he wins. Fails: they bicker about the weather and nothing is at stake.
 
 **Intended outcome or change.** How the scene ends: what changes, and whether she got what she wanted. In Swain's scene the ending is usually a disaster: no, yes but, or no and worse. Most books need this. The outcome pays off the goal and the conflict. It decides what she feels next and what she has to do. Without one, the scene ends on a shrug.
 
 The common mistake: Letting her get the goal cleanly with nothing complicated. A clean yes stops momentum unless it's a deliberate win.
 
-Example: Lands: the inspector leaves without opening the fridge, but he's written down her supplier's name. Fails: he leaves and everything is fine.
+Example: Lands: Cyrus closes the ledger without showing her, but she sees a page has been cut close to the spine. Fails: he shows her and everything is fine.
 
 **Value at the start.** The charge of the scene's key value at the start: positive (+) or negative (-). A value is something the character cares about that can flip, such as trust and betrayal, safety and danger, hope and despair. Most books need this. Robert McKee teaches that a scene works when it turns a value. Marking the starting charge makes the turn easy to see, and easy to miss if it isn't there.
 
 The common mistake: Naming a mood with no opposite. Pick a value that can actually flip.
 
-Example: Lands: trust between two sisters (+), planning the reunion together. Fails: "a nice afternoon."
+Example: Lands: Marisol's trust in Cyrus (+), as he pours her coffee the way he has for twenty years. Fails: "a nice morning."
 
 **Value at the end.** The charge of the same value at the end. If it matches the start, the scene hasn't turned. Most books need this. McKee's test: a scene that ends where it began is filler, and readers feel it even if they can't name it. A string of turns, scene after scene, is what builds an arc.
 
 The common mistake: Turning the value by announcing it ("now she felt hopeless") instead of through something that happens.
 
-Example: Lands: trust (-), when one sister finds the other's letter to a lawyer. Fails: they finish planning, as close as when they started.
+Example: Lands: trust (-), when she sees the cut page in the ledger. Fails: they finish their coffee, as close as when they started.
 
 ### Scene Cards: The Turn (McKee)
 
@@ -1030,13 +1030,13 @@ Example: Lands: The board votes to automate the light at once, and Cyrus casts t
 
 The common mistake: Summarizing the previous chapter instead of naming the specific cause.
 
-Example: Lands: because she found the poisoned hive, she has come to the co-op meeting to accuse someone. Fails: "After chapter 7."
+Example: Lands: because the empty boat's mooring line was cut, not frayed, she has come to the harbor office to ask Cyrus. Fails: "After chapter 7."
 
 **What must follow.** What this scene forces next: a reaction, a decision or a consequence the story now owes. Useful for many books. If a scene changes things, the story has to answer. Noting the debt keeps you from dropping consequences, which readers always notice.
 
 The common mistake: Leaving it blank on a big scene, then forgetting the fallout.
 
-Example: Lands: after the public accusation, her neighbor must either threaten to sue or confess. Fails: the accusation is never mentioned again.
+Example: Lands: after she sees the cut page, Cyrus must either explain it or start avoiding her. Fails: the page is never mentioned again.
 
 **When (story time).** When the scene happens in the story world, in whatever terms you track. Useful for many books. Placing scenes in time catches errors: two events on the same morning, a broken wrist that heals in three days.
 
@@ -1048,13 +1048,13 @@ Example: "Evening of the second storm, three days after the boat washed up."
 
 The common mistake: Defaulting to the kitchen or the car for every hard conversation.
 
-Example: Lands: she tries to apologize in the bakery during the lunch rush, with customers listening. Fails: her apartment, again.
+Example: Lands: she confronts Cyrus in the harbor office during the morning radio check, with the crew listening. Fails: the cottage kitchen, again.
 
 **Disaster, discovery or win.** Whether the scene lands as a disaster (she ends up worse off), a discovery (she learns something that changes the picture) or a win (she gets what she wanted, for now). Useful for many books. Seeing the pattern across scenes shows pacing problems, like a run of easy wins or nothing but blows.
 
 The common mistake: Calling a discovery a win. Learning who poisoned the hives isn't stopping them.
 
-Example: Lands: a discovery, then a disaster in the next scene. Fails: four wins in a row before the Midpoint.
+Example: Lands: a discovery (the cut rope), then a disaster in the next scene (the ledger). Fails: four wins in a row before the Midpoint.
 
 ### Scene Cards: Story Time
 
@@ -1064,13 +1064,13 @@ Example: Lands: a discovery, then a disaster in the next scene. Fails: four wins
 
 The common mistake: Forgetting to update the count after a time skip.
 
-Example: "Day 6 of 14 before the auction."
+Example: "Day 6 of 14 before the harbor inquest."
 
 **Date.** The calendar date of the scene. Only for some books. Dates matter when holidays, real events or the day of the week touch the story. Situational: historical fiction and books set around real dates or seasons.
 
 The common mistake: Picking a date without checking what day of the week it was, or what was happening then.
 
-Example: Lands: December 23, so the post office line is out the door and the shop is open late. Fails: a quiet Sunday that was really a Tuesday.
+Example: Lands: October 19, the anniversary of the night Eli drowned, so the harbor is quiet and everyone watches her. Fails: a quiet Sunday that was really a Tuesday.
 
 **Year.** The year the scene happens. With birth years on character records, the program can work out everyone's age here. Only for some books. Ages drift in books that span years or generations. Situational: family sagas, long spans, historical fiction and flashbacks.
 
@@ -1082,13 +1082,13 @@ Example: Lands: 1987, so the keeper is nine and her father is still alive. Fails
 
 The common mistake: Leaving every scene at an undefined "then."
 
-Example: Lands: a confession at 4 a.m. in the bakery, when no one else is awake to interrupt. Fails: the same talk "at some point."
+Example: Lands: a confession at 4 a.m. in the lamp room, when no one else is awake to interrupt. Fails: the same talk "at some point."
 
 **Time since the previous scene.** How much time has passed since the previous scene. Useful for many books. Gaps change what characters feel and know. A fight two hours ago is raw. Two weeks later it has hardened into silence.
 
 The common mistake: Skipping time without telling the reader, or letting feelings stay frozen across a long gap.
 
-Example: Lands: "Two weeks later," and she has stopped calling. Fails: a month has passed and she's still crying in the same way.
+Example: Lands: "Two weeks later," and Ana has stopped coming to the dock. Fails: a month has passed and Marisol is still crying in the same way.
 
 ### Scene Cards: Atmosphere
 
@@ -1098,37 +1098,37 @@ Example: Lands: "Two weeks later," and she has stopped calling. Fails: a month h
 
 The common mistake: A story that covers months but never changes season.
 
-Example: Lands: late autumn, the bees are clustered, so she can't open the hives to check them, and the delay matters. Fails: "It was fall."
+Example: Lands: late October, the ferry runs twice a week, so Ana cannot leave the island the night she tries. Fails: "It was fall."
 
 **Weather.** The weather during the scene. Useful for many books. Weather can press on the plot as well as the mood. Used well, it's another obstacle or a quiet contrast.
 
 The common mistake: Using weather only to match a feeling, like rain whenever someone is sad.
 
-Example: Lands: fog grounds the ferry, so she's stuck on the island with the man she accused. Fails: it rains because she's sad.
+Example: Lands: fog grounds the ferry, so Marisol is stuck on the dock with the man she accused. Fails: it rains because she's sad.
 
 **Physical atmosphere.** The physical feel of the space: light, sound, temperature, crowding, smell. Useful for many books. It gives the reader a body in the room. A reader who can feel the cold will believe the scene.
 
 The common mistake: Listing objects instead of how the place feels to be in.
 
-Example: Lands: the cold room hums, her breath fogs, the door seal sticks when she pulls. Fails: "There was a fridge, a table and a chair."
+Example: Lands: the lamp room hums, her breath fogs the glass, the hatch sticks when she pulls. Fails: "There was a lamp, a table and a chair."
 
 **Emotional atmosphere.** The mood of the scene as a whole: tense, tender, festive, dreadful. It isn't the same as the viewpoint character's own emotion. Useful for many books. Mood tells the reader how the room feels. A gap between the room's mood and the character's feeling can be powerful.
 
 The common mistake: Blending it with the character's emotion, so you lose the chance for contrast.
 
-Example: Lands: a cheerful reception where only she knows the groom's secret. Fails: a sad scene where everything is also sad.
+Example: Lands: a cheerful harbor supper where only Marisol knows about the cut rope. Fails: a sad scene where everything is also sad.
 
 **Sensory details.** Specific details of sight, sound, smell, taste and touch you want on the page. Useful for many books. Concrete detail makes a reader believe in a place. One sharp detail does more than five general ones.
 
 The common mistake: Leaning only on sight. Smell and touch often carry memory better.
 
-Example: Lands: burnt sugar on the oven floor, flour caught in the cuffs of her sleeves. Fails: "The bakery smelled nice."
+Example: Lands: lamp oil on her fingers, salt dried white in the seams of her coat. Fails: "The lighthouse smelled of the sea."
 
 **What the setting does to the plot.** How the setting changes what can happen: mud after rain, heat that sharpens a smell, darkness that limits who can see. Useful for many books. When the setting acts on the plot, it stops being backdrop and becomes a force the characters must deal with.
 
 The common mistake: Describing a setting at length that never affects anything.
 
-Example: Lands: the power is out, the walk-in is warming, and she has four hours to save the order. Fails: a storm described for a page while everyone stays dry.
+Example: Lands: the power is out, the backup lamp is failing, and she has four hours before the fishing fleet comes home in the dark. Fails: a storm described for a page while everyone stays dry.
 
 ### Scene Cards: What the Reader Knows
 
@@ -1138,13 +1138,13 @@ Example: Lands: the power is out, the walk-in is warming, and she has four hours
 
 The common mistake: Assuming readers know only what characters say. Readers infer from everything on the page.
 
-Example: Lands: the reader suspects the neighbor because he knew about the hives. Fails: you meant them to, but nothing in the scene points his way.
+Example: Lands: the reader suspects Cyrus because he knew the boat by its engine before he saw it. Fails: you meant them to, but nothing in the scene points his way.
 
 **Visible or hidden story.** Whether this scene shows the visible story (what the viewpoint characters believe is happening) or the hidden story (what is actually happening). Only for some books. A book with a secret runs two stories at once. Labeling scenes shows whether the hidden story keeps moving. Situational: mysteries, thrillers and books built on a secret or twist.
 
 The common mistake: Letting the hidden story stall for long stretches, so the reveal feels bolted on.
 
-Example: Visible: the sisters plan the reunion at the family house. Hidden: the older sister has already sold it.
+Example: Visible: Cyrus helps Marisol search the shore for the boat's owner. Hidden: he cut its mooring line himself.
 
 ### Scene Cards: Scene and Sequel (Swain)
 
@@ -1154,25 +1154,25 @@ Example: Visible: the sisters plan the reunion at the family house. Hidden: the 
 
 The common mistake: Thinking a sequel is slow summary. It's where the character absorbs the blow and chooses, which can be tense.
 
-Example: Scene: she confronts the neighbor and he slams the door. Sequel: she shakes in her car, weighs the police against the co-op, and decides on the co-op.
+Example: Scene: she confronts Cyrus about the ledger and he walks out. Sequel: she shakes on the dock, weighs going to the inquest against going to Ana, and decides on Ana.
 
 **Reaction.** In a sequel, the character's immediate emotional response to the disaster that just happened. Useful for many books. Swain starts the sequel with feeling, because the reader needs to see the blow land before the character can think. Skip it and she seems unhurt, so the reader isn't either.
 
 The common mistake: Jumping straight to planning, as if nothing hurt.
 
-Example: Lands: she sits on the curb and can't make her hands stop shaking. Fails: "Well," she thought, "time for plan B."
+Example: Lands: she sits on the bottom stair and can't make her hands stop shaking. Fails: "Well," she thought, "time for plan B."
 
 **Dilemma.** The choice she faces once the first feeling passes: the options in front of her, none of them good. Useful for many books. The dilemma lets the reader weigh the options with her, which raises the stakes of whatever she decides.
 
 The common mistake: Giving one obvious option. A real dilemma costs something either way.
 
-Example: Lands: tell the co-op and lose her oldest neighbor, or keep quiet and risk more hives. Fails: whether to go home or stay out.
+Example: Lands: take the ledger to the inquest and lose Cyrus, or keep quiet and let Eli's death stay an accident. Fails: whether to go home or stay out.
 
 **Decision.** What she chooses to do. It becomes the goal of the next scene. Useful for many books. The decision links one scene to the next, so the plot runs on choices instead of coincidence. It also keeps the hero active.
 
 The common mistake: A decision the next scene ignores.
 
-Example: Lands: she'll go to the co-op tonight, so the next scene is the meeting. Fails: she decides, and the next chapter follows another thread with no follow-up.
+Example: Lands: she'll go to Ana tonight, so the next scene is "The clinic at night." Fails: she decides, and the next chapter follows another thread with no follow-up.
 
 ### Scene Cards: Emotion on the Page (Ackerman and Puglisi)
 
@@ -1182,31 +1182,31 @@ Example: Lands: she'll go to the co-op tonight, so the next scene is the meeting
 
 The common mistake: Settling for a broad word like "upset" when you mean humiliation, dread or jealousy.
 
-Example: Lands: shame, not anger, because she knows he's partly right. Fails: "bad."
+Example: Lands: shame, not anger, because she knows Cyrus is partly right about her. Fails: "bad."
 
 **What the body shows.** The visible signs of the emotion: gestures, posture, voice, actions. Ackerman and Puglisi call these physical signals. Useful for many books. Showing emotion through the body lets the reader feel it instead of being told. Other characters can also notice these, which creates plot.
 
 The common mistake: Using the same few signals for everything, like sighs and clenched jaws.
 
-Example: Lands: she straightens the cake boxes that are already straight. Fails: "She sighed angrily."
+Example: Lands: she straightens the logbooks that are already straight. Fails: "She sighed angrily."
 
 **What they feel inside.** What she feels inside her body that others can't see: a tight chest, heat in the face, a hollow stomach. Ackerman and Puglisi call these internal sensations. Useful for many books. These give the reader access only the viewpoint can offer, and they make the emotion physical.
 
 The common mistake: Overusing the pounding heart until the reader stops noticing it.
 
-Example: Lands: her ears ring and the floor seems a little too far away. Fails: her heart pounded, for the fifth time this chapter.
+Example: Lands: her ears ring and the stairs seem a little too far down. Fails: her heart pounded, for the fifth time this chapter.
 
 **What their thoughts do.** What the emotion does to her thinking: racing thoughts, fixation, denial, sudden clarity. Ackerman and Puglisi call these mental responses. Useful for many books. Emotion bends thought. Showing the bend is how readers come to know a character from inside.
 
 The common mistake: Writing calm, logical thoughts while her body is in a panic.
 
-Example: Lands: she keeps recounting the trays, as if the number might change. Fails: she calmly reviewed her options.
+Example: Lands: she keeps recounting the boats in the log, as if the number might change. Fails: she calmly reviewed her options.
 
 **What they try to hide, and what leaks out.** The emotion she is trying to hide, and the signs that leak out anyway. Ackerman and Puglisi treat suppression as its own set of signals. Useful for many books. Hidden feeling creates subtext: the reader sees what other characters miss. It's one of the strongest tools for tension in a quiet scene.
 
 The common mistake: Hiding it so well the reader misses it too, or so poorly it isn't hidden.
 
-Example: Lands: she laughs at his joke a beat too loud, and her hand stays clamped on the counter. Fails: "She hid her jealousy perfectly," and the reader never sees a crack.
+Example: Lands: Marisol laughs at Ana's joke a beat too loud, and her hand stays clamped on the rail. Fails: "She hid her fear perfectly," and the reader never sees a crack.
 
 ### Scene Cards: Narrator and Truth
 
@@ -1216,13 +1216,13 @@ Example: Lands: she laughs at his joke a beat too loud, and her hand stays clamp
 
 The common mistake: Letting the narrator's belief shift between scenes for no reason.
 
-Example: "She believes her brother left town because of the gambling debt."
+Example: "Marisol believes Eli took the boat out on his own that night."
 
 **What is actually true.** What is actually true here, whatever the narrator believes. The gap between the two is what the reader may or may not catch. Only for some books. Writing the truth beside the belief lets you plant fair hints a careful reader can spot, especially on a second read.
 
 The common mistake: Hiding the truth with no clues at all, so the twist feels like a cheat.
 
-Example: Lands: he left to protect her from the man he owed, and the scene shows him checking the window twice. Fails: no sign of it until the last chapter.
+Example: Lands: Eli radioed a mayday and Cyrus heard it, and the scene shows Cyrus turning his good ear from the radio. Fails: no sign of it until the last chapter.
 
 ### Scene Cards: Who Tells It
 
@@ -1238,7 +1238,7 @@ Example: The chapter seems to be the keeper remembering her father.
 
 The common mistake: Choosing a true narrator who couldn't have known what's in the chapter.
 
-Example: Lands: it's really the sailor's account of her father, which explains details she could never have known. Fails: the true narrator was never in the room.
+Example: Lands: it's really Cyrus's account of that night, which explains details Marisol could never have known. Fails: the true narrator was never in the room.
 
 **Where the reader finds out.** Where in the book the reader finds out who is really telling. Only for some books. Timing decides whether it lands as a shock, a slow dawning or a final turn.
 
@@ -1264,7 +1264,7 @@ Example: "1962: the lighthouse" and "Now: the sale." Each strand turns on the sa
 
 The common mistake: Repeating the gag exactly, so it wears out.
 
-Example: Lands: his shop sign falls; next time he nails it up; at the wedding it falls on him. Fails: the sign falls the same way four times.
+Example: Lands: the lamp room hatch sticks; next time Marisol oils it; in the storm it sticks again and Ana is the one who frees it. Fails: the hatch sticks the same way four times.
 
 ### Scene Cards: Reader Response
 
@@ -1274,7 +1274,7 @@ Example: Lands: his shop sign falls; next time he nails it up; at the wedding it
 
 The common mistake: Aiming for every response at once, or for none.
 
-Example: Lands: Funny for the collapsing cake, Shocking for the letter at the end. Fails: a chapter that only moves people between rooms.
+Example: Lands: Relatable for the coffee Cyrus pours, Shocking for the cut page at the end. Fails: a chapter that only moves people between rooms.
 
 ### Scene Cards: Heat
 
@@ -1284,7 +1284,7 @@ Example: Lands: Funny for the collapsing cake, Shocking for the letter at the en
 
 The common mistake: Changing the level without meaning to, which breaks the promise.
 
-Example: Lands: every intimate scene closes the door after the first kiss. Fails: two closed-door scenes, then one fully explicit in chapter 20.
+Example: Lands: every intimate scene between Marisol and Ana closes the door after the first kiss. Fails: two closed-door scenes, then one fully explicit in chapter 20.
 
 **What the intimacy changes between them.** What the intimacy changes between the two characters: more trust, a new fear, a shift in power. Only for some books. Every intimate scene should move the relationship, not only the temperature. If nothing changes, it reads as an interruption.
 
@@ -1300,7 +1300,7 @@ An event is something that happens in the story world, on the page or offstage, 
 
 **The common mistake.** Recording what happens but never what it's for. Events without a job pile up and bloat the plot.
 
-**Example.** The bakery fire. Job: force the baker to accept her sister's help. Possible executions: a faulty oven, or arson. Truth: the sister's husband set it. Who knows: only him, until late in the book. Reader: suspects the chain.
+**Example.** The night Eli drowned. Job: give Marisol her wound and Cyrus his debt. Possible executions: a sudden squall, or an engine failure. Truth: Eli radioed a mayday and Cyrus did not launch the boat. Who knows: only Cyrus, until the logbook. Reader: suspects the weather.
 
 ### Events: What It Does
 
@@ -1310,7 +1310,7 @@ An event is something that happens in the story world, on the page or offstage, 
 
 The common mistake: Describing the event instead of its job.
 
-Example: Lands: "Separates the sisters just when they most need each other." Fails: "A fire."
+Example: Lands: "Ties Marisol to the island and Cyrus to her, for twelve years." Fails: "A drowning."
 
 ### Events: How It Happens
 
@@ -1330,7 +1330,7 @@ Example: Job: the keeper is cut off from the mainland. Options: the radio dies, 
 
 The common mistake: Leaving backstory events undated, then contradicting yourself about ages or order.
 
-Example: "Spring 1987, two months before the father's death."
+Example: "October 2012, twelve years before the boat comes in."
 
 ### Events: Truth and Knowledge
 
@@ -1340,25 +1340,25 @@ Example: "Spring 1987, two months before the father's death."
 
 The common mistake: Leaving the truth vague and planning to work it out later, so the clues you plant don't fit.
 
-Example: Lands: "Her husband set the fire to collect the insurance and pay his debt." Fails: "Something suspicious happened."
+Example: Lands: "Cyrus heard Eli's mayday and did not launch the boat." Fails: "Something suspicious happened."
 
 **Who knows, and when.** Each character who knows the truth, and when each learns it. Useful for many books. This stops characters from acting on knowledge they don't have yet, one of the most common continuity slips. It also shows who could reveal the secret, and when.
 
 The common mistake: Forgetting that people talk. If two characters know, consider who else they'd tell.
 
-Example: Lands: "Her husband: from the start. The insurance agent: chapter 12. The baker: the Finale." Fails: the baker hints at it in chapter 5, before she could know.
+Example: Lands: "Cyrus: from the start. Ana: the clinic at night. Marisol: the logbook." Fails: Marisol hints at it in chapter 5, before she could know.
 
 **What the reader knows or suspects.** What the reader knows or suspects about the event, and from when. Useful for many books. When the reader knows more than the characters, you get suspense (dramatic irony: the reader sees danger the character can't). When the reader knows less, you get mystery. Deciding which you want shapes every scene around it.
 
 The common mistake: Not deciding, so the reader is half-told and neither tense nor curious.
 
-Example: Lands: the reader sees the husband buy the fuel, so every kind word he says to the baker is unbearable. Fails: a hint so faint that no reader catches it.
+Example: Lands: the reader sees Cyrus cut the empty boat's mooring line, so every kindness he shows Marisol is unbearable. Fails: a hint so faint that no reader catches it.
 
 **Visible or hidden story.** Whether the event belongs to the visible story (what the viewpoint characters believe is happening) or the hidden story (what is actually happening). Only for some books. Labeling layers shows whether the hidden story keeps moving underneath. Situational: mysteries, thrillers and books built on a secret.
 
 The common mistake: Hidden events that never leave a trace in the visible story, so the reveal feels unearned.
 
-Example: Visible: an accidental fire. Hidden: arson. The visible story shows a gas can missing from the shed.
+Example: Visible: a boat that drifted in on the tide. Hidden: Cyrus cut its line. The visible story shows a clean cut where the rope should be frayed.
 
 ## Reveals: Every Field
 
@@ -1368,7 +1368,7 @@ A reveal is the moment a hidden truth comes out, to a character, to the reader, 
 
 **The common mistake.** Revealing a truth the reader had no way to see coming. Surprise without setup reads as a cheat, not a twist.
 
-**Example.** The baker learns her sister's husband set the fire. Lands: the reader remembers his singed sleeve in chapter 4 and his talk of debt, and everything clicks. Fails: he confesses out of nowhere, and nothing earlier supports it.
+**Example.** Marisol learns Cyrus heard the mayday. Lands: the reader remembers him turning his good ear from the radio in chapter 4, and his cut page in the ledger, and everything clicks. Fails: he confesses out of nowhere, and nothing earlier supports it.
 
 ### Reveals: What It Does
 
@@ -1378,7 +1378,7 @@ A reveal is the moment a hidden truth comes out, to a character, to the reader, 
 
 The common mistake: Treating the reveal as the payoff itself, with nothing changing after it.
 
-Example: Lands: "Turns the baker against the one person she was learning to trust." Fails: "We find out who started the fire."
+Example: Lands: "Turns Marisol against the one person she trusted most." Fails: "We find out what happened to Eli."
 
 ### Reveals: How It Happens
 
@@ -1388,7 +1388,7 @@ Example: Lands: "Turns the baker against the one person she was learning to trus
 
 The common mistake: Defaulting to someone explaining everything in a long speech.
 
-Example: Options: the husband confesses; she finds the receipt for the fuel; their child repeats something he said. The child's slip hurts the most and costs him the most.
+Example: Options: Cyrus confesses; Marisol finds the night's entry in the logbook; Cyrus's son repeats something his father said. The logbook costs her the most, because her father kept it.
 
 ### Reveals: When
 
@@ -1398,7 +1398,7 @@ Example: Options: the husband confesses; she finds the receipt for the fuel; the
 
 The common mistake: Holding it so long the reader has guessed it and grown impatient.
 
-Example: "Day 40, the night before the reopening."
+Example: "Day 13, the night before the harbor inquest."
 
 ### Reveals: Truth and Knowledge
 
@@ -1408,25 +1408,25 @@ Example: "Day 40, the night before the reopening."
 
 The common mistake: Revealing a vaguer or different truth than the one you planted clues for.
 
-Example: Lands: "He set the fire, and her sister knew within a week." Fails: "He was involved somehow."
+Example: Lands: "Cyrus heard the mayday and did not launch the boat, and he has protected his son ever since." Fails: "He was involved somehow."
 
 **Who knows, and when.** Who learns the truth at this reveal, and who already knew. Useful for many books. A reveal often lands hardest on the character who learns that someone close already knew. Tracking this also shows what each character can do next.
 
 The common mistake: Forgetting the characters who knew all along, who now have to react too.
 
-Example: Lands: the baker learns it here, and also learns her sister knew. Fails: only the baker is listed, and the sister's guilt never comes up.
+Example: Lands: Marisol learns it here, and also learns Ana suspected it. Fails: only Marisol is listed, and Ana's silence never comes up.
 
 **What the reader knows or suspects.** What the reader knew or suspected before this reveal. Useful for many books. If the reader already knew, the reveal is about the character finding out, and the payoff is her reaction. If the reader didn't, it's about surprise, and the clues must be fair.
 
 The common mistake: Not knowing which kind of reveal you're writing, so it's neither a shock nor a satisfying confirmation.
 
-Example: Lands: the reader has watched him for twenty chapters, so the scene is about her face. Fails: the scene plays as a surprise to a reader who knew all along.
+Example: Lands: the reader watched Cyrus cut the mooring line in chapter 3, so the logbook scene is about Marisol's face. Fails: the scene plays as a surprise to a reader who knew all along.
 
 **Visible or hidden story.** Whether this reveal brings the hidden story up into the visible one. Only for some books. Reveals are where the two layers meet. Marking them shows where the hidden story surfaces and what stays buried. Situational: books with a secret or twist.
 
 The common mistake: Surfacing the whole hidden story at once, leaving nothing for later turns.
 
-Example: This reveal surfaces the arson. The insurance fraud stays hidden until the Finale.
+Example: This reveal surfaces the mayday. Why Cyrus sent the boat stays hidden until the harbor inquest.
 
 ## Clues: Every Field
 
@@ -1436,7 +1436,7 @@ A clue is a detail you plant that points toward a hidden truth. The record holds
 
 **The common mistake.** Planting a clue so plainly every reader solves it at once, or so faintly no one could. A good clue is visible but easy to read another way.
 
-**Example.** The husband's singed sleeve in chapter 4. Lands: the baker assumes he burned it at the grill, and so does the reader. Fails: the narrator says, "Strange, a burn, the same week as the fire."
+**Example.** The clean cut on the empty boat's mooring line in chapter 1. Lands: Marisol assumes the rope chafed through on the rocks, and so does the reader. Fails: the narrator says, "Strange, a clean cut, the same week Cyrus went quiet."
 
 ### Clues: Clue
 
@@ -1446,13 +1446,13 @@ A clue is a detail you plant that points toward a hidden truth. The record holds
 
 The common mistake: Planting a striking detail without deciding what it means, then forcing a meaning later.
 
-Example: Lands: "The singed sleeve means he was near the oven the night of the fire." Fails: "Something about his sleeve."
+Example: Lands: "The clean cut means someone set the boat adrift on purpose." Fails: "Something about the rope."
 
 **Significant enough that it must pay off?.** Whether this detail matters enough that it must pay off. Not every detail needs to. Useful for many books. Readers notice details the story lingers on and expect them to matter. Marking the ones that must pay off lets you check none are dropped.
 
 The common mistake: Lingering on a detail that never pays off, which feels like a broken promise.
 
-Example: Lands: the missing gas can is marked significant and pays off at the reveal. Fails: the camera lingers on a locked drawer that's never opened.
+Example: Lands: the knife found in the empty boat is marked significant and pays off when it proves Eli was on the boat that night. Fails: the camera lingers on a locked sea chest that's never opened.
 
 **Where it is planted.** Each place the clue appears before the reveal. A clue planted more than once is easier for a reader to recall later. Most books need this. Tracking plantings lets you confirm each one comes before the reveal and that the clue gets enough weight.
 
@@ -1460,7 +1460,7 @@ How it differs: Write it in your words: the Setups and Payoffs check reads it an
 
 The common mistake: Planting it only once, in a busy scene, so no reader remembers it.
 
-Example: Lands: the sleeve in chapter 4, the smell of fuel on his jacket in chapter 9. Fails: one mention, buried in a crowd scene.
+Example: Lands: the cut rope in chapter 1, the knife under the thwart in chapter 6. Fails: one mention, buried in a crowd scene.
 
 **Where it pays off.** Where the clue pays off: where its meaning becomes clear. Most books need this. A clue that never pays off frustrates readers. Pairing plant and payoff makes gaps easy to find.
 
@@ -1468,13 +1468,13 @@ How it differs: Write it in your words: the Setups and Payoffs check reads it an
 
 The common mistake: Paying it off in narration nobody notices, so the reader never feels the click.
 
-Example: Lands: at the reveal the baker remembers the sleeve, and the reader does too. Fails: the reveal never mentions the sleeve, so the planting was wasted.
+Example: Lands: at the logbook, Marisol remembers the clean cut, and the reader does too. Fails: the reveal never mentions the rope, so the planting was wasted.
 
 **What it is mistaken for.** What characters and readers are likely to take the clue for at first. Useful for many books. A clue works when it has an innocent reading. That cover story is what lets you plant it in plain sight.
 
 The common mistake: Giving no cover, so the clue shouts its meaning.
 
-Example: Lands: everyone assumes he burned the sleeve at the barbecue. Fails: there's no other reason a sleeve would be burned.
+Example: Lands: everyone assumes the rope chafed on the rocks. Fails: there's no other reason a rope would be cut.
 
 ### Clues: Red Herring
 
@@ -1484,13 +1484,13 @@ Example: Lands: everyone assumes he burned the sleeve at the barbecue. Fails: th
 
 The common mistake: A false trail that's never explained, which feels like the author lied.
 
-Example: Lands: the chain's manager is seen near the bakery that night, and later we learn he was trying to make an offer. Fails: he's there, and no one ever says why.
+Example: Lands: a stranger's skiff is seen near Gull Point that night, and later we learn he was poaching lobster. Fails: he's there, and no one ever says why.
 
 **What it draws attention away from.** What the red herring draws attention away from. Only for some books. A red herring works best when it pulls the eye from the real clue at the same moment. Naming the target keeps the misdirection purposeful.
 
 The common mistake: A herring that distracts from nothing in particular, so it only adds noise.
 
-Example: Lands: the manager's visit happens in the same scene as the husband's singed sleeve, so the reader watches the manager. Fails: the herring and the real clue are fifty pages apart.
+Example: Lands: the stranger's skiff appears in the same scene as the cut rope, so the reader watches the skiff. Fails: the herring and the real clue are fifty pages apart.
 
 ## Payoffs: Every Field
 
@@ -1510,25 +1510,25 @@ A payoff is the later moment that rewards something set up earlier: a skill, an 
 
 The common mistake: Planting something for flavor, then trying to make it matter at the end.
 
-Example: Lands: "The signal code is how she saves the ferry and how she finally honors her father." Fails: "The code is a nice detail."
+Example: Lands: "The flash code her father taught her is how Marisol brings the fleet home in the storm, and how she finally honors him." Fails: "The code is a nice detail."
 
 **Significant enough that it must pay off?.** Whether this setup matters enough that it must pay off. Not every detail does. Useful for many books. Marking the ones that must pay off lets you check none are forgotten as the draft grows.
 
 The common mistake: Treating every detail as a setup, which clutters the book and confuses readers about what matters.
 
-Example: Lands: the code is marked significant. The father's pipe is just texture. Fails: the pipe gets three loving paragraphs and never returns.
+Example: Lands: the flash code is marked significant. Her father's pipe on the lamp room shelf is just texture. Fails: the pipe gets three loving paragraphs and never returns.
 
 **Where it is planted.** Each place the setup appears before the payoff. Most books need this. One mention is easy to forget. Two or three, each light, keep it alive in the reader's mind without giving away its use.
 
 The common mistake: Planting it once, long before the payoff, so it feels new when it returns.
 
-Example: Lands: the lesson in chapter 2, a scene where she taps the code idly in chapter 10. Fails: one line in chapter 2, then nothing until the end.
+Example: Lands: the lesson in a chapter 2 memory, a scene where she taps the code on the rail in chapter 10. Fails: one line in chapter 2, then nothing until the end.
 
 **Where it pays off.** Where the setup pays off. Most books need this. The payoff lands hardest where it does the most work, often at a turning point like the Finale.
 
 The common mistake: Paying it off in a minor scene, wasting its force.
 
-Example: Lands: she signals the ferry during the Finale storm. Fails: she uses the code once to order supplies.
+Example: Lands: she flashes the code to the fleet in the Chapter 3 storm. Fails: she uses the code once to say good night.
 
 **What it is mistaken for.** What readers first take the setup to be, before its real purpose is clear. Useful for many books. A setup that reads as character or texture slips past unnoticed, so the payoff surprises and satisfies at once.
 
@@ -1544,13 +1544,13 @@ Example: Lands: the lesson reads as a tender memory of her father. Fails: "Somed
 
 The common mistake: A false setup the story never acknowledges, which reads as a dropped thread, not a trick.
 
-Example: Lands: everyone expects the flare gun to save the ferry, it's wet and useless, and the code does it. Fails: the flare gun is shown, then simply forgotten.
+Example: Lands: everyone expects the radio to bring the fleet in, it's dead in the storm, and the code does it. Fails: the radio is shown, then simply forgotten.
 
 **What it draws attention away from.** What the false setup draws attention away from. Only for some books. Misdirection works when the reader's eye is busy elsewhere while the real setup is planted.
 
 The common mistake: Misdirection that points nowhere useful, so it only adds noise.
 
-Example: Lands: the flare gun gets the attention while she taps the code in the background. Fails: the flare gun and the code never appear near each other.
+Example: Lands: the radio gets the attention while she taps the code on the rail in the background. Fails: the radio and the code never appear near each other.
 
 ## Storylines: Every Field
 
@@ -1638,7 +1638,7 @@ A set piece is a big, memorable sequence, the scene readers describe to friends:
 
 **The common mistake.** Building a spectacular sequence that changes nothing. If the story would be the same without it, it's decoration.
 
-**Example.** The wedding where both rival florists' arrangements collapse during the vows. Lands: they have to work together in front of everyone, which turns the B story. Fails: it's funny, and the next chapter they're exactly as they were.
+**Example.** The storm in Chapter 3, when the fleet is caught out and the radio dies. Lands: Marisol and Ana have to bring the boats in together, which turns the B story. Fails: it's thrilling, and the next chapter they're exactly as they were.
 
 ### Set Pieces: Set Piece
 
@@ -1648,19 +1648,19 @@ A set piece is a big, memorable sequence, the scene readers describe to friends:
 
 The common mistake: Describing what the reader sees instead of what changes.
 
-Example: Lands: "Forces the rivals to rescue the wedding together, the first time they cooperate." Fails: "A big, funny wedding disaster."
+Example: Lands: "Forces Marisol to let Ana into the lamp room, the first time she lets anyone help." Fails: "A big, exciting storm."
 
 **Storylines it moves.** The storylines this set piece moves forward. Useful for many books. The best set pieces move several threads at once, which is part of why they feel big.
 
 The common mistake: A set piece that moves only one thread while the others stand still.
 
-Example: Lands: the wedding moves the A story (the contract) and the B story (the rivals' truce) at once. Fails: it moves only the contract, and the romance just watches.
+Example: Lands: the storm moves the A story (the knife washes loose from the empty boat) and the B story (Ana stays) at once. Fails: it moves only the mystery, and Ana just watches.
 
 **One card or a sequence.** Whether the set piece is one card (a single scene) or a sequence of cards across several scenes or chapters. Useful for many books. Knowing the shape helps you plan pacing and whether to break the sequence with other threads.
 
 The common mistake: Cramming a sequence into one scene so it feels rushed, or stretching a single moment across chapters.
 
-Example: Lands: the storm rescue is a sequence: the warning, the launch, the search, the return. Fails: all four in two pages.
+Example: Lands: the storm is a sequence: the warning, the dead radio, the flash code, the last boat home. Fails: all four in two pages.
 
 ## Secret Operations: Every Field
 
@@ -1670,7 +1670,7 @@ A hidden move is something a character does in secret, offstage, that drives the
 
 **The common mistake.** Inventing the hidden moves after the reveal to explain it. Readers can tell when the secret plan doesn't match what they saw.
 
-**Example.** The sister's husband secretly takes out a loan against the shop. Others see him working late and think he's helping. Lands: at the reveal, every late night makes sense. Fails: the loan appears only in the confession.
+**Example.** Cyrus secretly cuts the empty boat's mooring line and lets the tide carry it to Gull Point. Others see him on the dock late and think he's checking the moorings. Lands: at the reveal, every late night makes sense. Fails: the cut line appears only in the confession.
 
 ### Secret Operations: The Move
 
@@ -1680,25 +1680,25 @@ A hidden move is something a character does in secret, offstage, that drives the
 
 The common mistake: Leaving it unplaced, so the visible story's effects show up before their hidden cause.
 
-Example: "Just before the Midpoint, the week of the city fair."
+Example: "The night before the boat comes in, on the ebb tide."
 
 **The hidden move.** What the character actually does in secret. Most books need this. Writing it plainly lets you check that it's possible, motivated and consistent with what others later learn.
 
 The common mistake: Keeping it vague, so you can't plant fair signs of it.
 
-Example: Lands: "He forges her signature on the loan papers." Fails: "He's up to something."
+Example: Lands: "He cuts a page from the harbor ledger, the one for October 19, 2012." Fails: "He's up to something."
 
 **What the others see, and how they misread it.** What the other characters see of the move, and how they misread it. Most books need this. This is the visible trace of the hidden story: the part you can put on the page. It's also where fair clues come from.
 
 The common mistake: Leaving no visible trace, so the reveal has nothing to stand on.
 
-Example: Lands: they see him at the bank and assume he's paying the mortgage. Fails: no one ever sees anything.
+Example: Lands: the crew sees him alone in the office with the ledger and assumes he's doing the books. Fails: no one ever sees anything.
 
 **Who takes the blame.** Who takes the blame for the move's effects, if anyone, until the truth comes out. Useful for many books. Misplaced blame creates conflict in the visible story and raises the cost of the reveal.
 
 The common mistake: Blaming a character with no reason to be suspected, so the misdirection feels forced.
 
-Example: Lands: the baker blames the chain for the debt and refuses their help. Fails: she blames a stranger introduced that chapter.
+Example: Lands: Marisol blames the stranger's skiff for the boat and stops looking at Cyrus. Fails: she blames someone introduced that chapter.
 
 ## Kept Lines: Every Field
 
@@ -1708,7 +1708,7 @@ A kept line is a line of dialogue or prose you want to use somewhere in the book
 
 **The common mistake.** Forcing a kept line into a scene where it doesn't fit, because you love it. A line that fits nowhere can wait for another book.
 
-**Example.** "You can't fix a recipe by shouting at the oven." Lands: the baker's mother says it in a flashback, and the baker says it to her daughter in the last chapter. Fails: it's dropped into an argument where it reads as a joke.
+**Example.** "You can't keep a light for people you won't let in." Lands: Ana says it at the clinic, and Marisol says it to herself on the last page as she opens the door. Fails: it's dropped into an argument where it reads as a jab.
 
 ### Kept Lines: The Line
 
@@ -1724,7 +1724,7 @@ Example: Lands: the gruff old keeper says the tender line, which surprises the r
 
 The common mistake: Stacking adverbs ("she said bitterly") instead of showing delivery through action and timing.
 
-Example: Lands: she says it without looking up, still wiping the counter. Fails: "she said, sadly and angrily."
+Example: Lands: Ana says it without looking up, still wrapping a fisherman's hand. Fails: "she said, sadly and angrily."
 
 ### Kept Lines: Where It Goes
 
@@ -1746,7 +1746,7 @@ A motif is a recurring image, object, sound or phrase that gathers meaning each 
 
 **The common mistake.** Repeating the image without letting its meaning change. Then it's decoration, and readers start to notice the repetition instead of the meaning.
 
-**Example.** The baker's mother's cracked mixing bowl. Lands: at first a reminder of loss, then something she's afraid to use, and finally the bowl her daughter mixes in. Fails: it sits on the shelf in five chapters and means the same thing each time.
+**Example.** Eli's brass compass. Lands: at first a reminder of loss, then something Marisol is afraid to look at, and finally what she gives Ana before the ferry. Fails: it sits in her pocket in five chapters and means the same thing each time.
 
 ### Motifs: Motif
 
@@ -1766,7 +1766,7 @@ A Theme record holds an idea your story explores: what it is about underneath wh
 
 **The common mistake.** Stating the theme as a moral and making characters preach it. A theme is a question the story argues with itself, not an answer it announces.
 
-**Example.** Lands: "Can you protect people without controlling them?" Each character answers differently. Fails: "Friendship is important," said aloud in the last chapter.
+**Example.** Lands: "Can you keep people safe without keeping them shut in?" Marisol, Cyrus and Ana each answer differently. Fails: "Trust is important," said aloud in the last chapter.
 
 **Description.** The theme in a sentence or a question, and how the story explores it. So you can check scenes against it and keep the argument alive on both sides.
 
@@ -1778,7 +1778,7 @@ A Value record names something a character or the story treats as precious: free
 
 **The common mistake.** Picking values too general to measure. "Love" is hard to track; "trust between two sisters" can go up and down scene by scene.
 
-**Example.** A ferry captain values safety above all. A scene where she refuses to sail turns safety positive and her income negative. Both can be tracked.
+**Example.** Marisol values the light above all. A scene where she leaves it dark to reach Ana turns safety negative and trust positive. Both can be tracked.
 
 **Description.** The value in a few words and how it is tested in the story. So you can see what each scene puts at risk.
 
@@ -1800,13 +1800,13 @@ A question is something about your story you haven't answered yet: why a charact
 
 The common mistake: Writing only one candidate, which isn't really choosing.
 
-Example: Question: why does the rival lend her the generator? Candidates: guilt, attraction, a plan to sabotage her. Lands: the third opens a later reveal. Fails: "Because he's nice."
+Example: Question: why did Cyrus send the boat to Gull Point? Candidates: guilt, a warning, a way to make Marisol look. Lands: the third opens a later reveal. Fails: "Because he's a bad man."
 
 **Assumptions behind it.** The assumptions hidden in the question: things you're taking for granted that might not be true. Useful for many books. Many stuck questions are stuck because of an assumption. Naming it often shows a way out.
 
 The common mistake: Treating the assumption as a fact of the story.
 
-Example: Question: how does she pay the rent? Assumption: she has to pay it. Lands: what if her mother owned the building, and the lease was always a lie?
+Example: Question: how did Eli's boat sink? Assumption: it sank. Lands: what if it never sank, and the empty boat is Eli's own?
 
 **Answer.** The answer, once you know it. When you mark it Decided, the question moves to Answered. Useful for many books. A decided answer becomes something the rest of the story can rely on. Mark it decided when you're sure, and update the records it affects.
 
@@ -1832,7 +1832,7 @@ An idea is a possibility you're thinking about but haven't committed to: a twist
 
 The common mistake: Seeing only the exciting part and missing what it would undo.
 
-Example: Lands: "If they're siblings, the romantic subplot has to go, and the father becomes a liar." Fails: "It would be a great twist."
+Example: Lands: "If the empty boat is Eli's own, Cyrus kept it hidden for twelve years, and the logbook has to say where." Fails: "It would be a great twist."
 
 **Where it might fit.** Where the idea might go: which beat, storyline or scene. Candidates can sit side by side. Useful for many books. The right placement can make a good idea great. Noting a few options lets you choose with the whole book in view.
 
@@ -1860,7 +1860,7 @@ A Note is a free-form record for anything that doesn't fit another kind. Not eve
 
 **The common mistake.** Using notes for everything. A note can't be checked or placed the way a character or a scene card can.
 
-**Example.** A list of names you might use for the town's bakeries.
+**Example.** A list of names you might use for the boats in the Port Ellery fleet.
 
 **Description.** Anything you want to keep. So it's with the novel and searchable.
 
@@ -1872,7 +1872,7 @@ An Object record holds one thing in your story that matters: a ring, a letter, a
 
 **The common mistake.** Making a record for every prop. Only objects that do work in the story need one.
 
-**Example.** A baker keeps her late mother's chipped measuring cup. In chapter one she won't let anyone touch it. In the last chapter she hands it to her apprentice. The cup says what the baker has learned.
+**Example.** Eli's brass compass. In chapter one Marisol won't let anyone touch it. In the last chapter she puts it in Ana's hand. The compass says what Marisol has learned.
 
 **Description.** What the object is, what it looks like, who has it, and what it means. So it stays consistent, and so you can track where it is and what it means each time it appears.
 
@@ -1894,33 +1894,33 @@ A Place record holds one location in your story: a kitchen, a harbor town, a who
 
 The common mistake: Listing everything at once. Write the details you need to remember, then reveal them in the story only as characters notice them.
 
-Example: Lands: "A bakery in a former bank. The vault is the walk-in cooler, and the steel door still sticks." Fails: "A nice cozy bakery with tables and a counter."
+Example: Lands: "The Gull Point light: 112 iron stairs, a lamp room that sweats in fog, a hatch that sticks." Fails: "A nice old lighthouse by the sea."
 
 **Atmosphere.** The mood the place gives off: the feeling a person has when they are there. Atmosphere is emotion attached to a location. Useful for many books. Atmosphere tells the reader how to feel before anyone speaks. It also lets you create contrast, such as a cheerful place where something terrible happens.
 
 The common mistake: Naming the mood with adjectives ("eerie," "cozy") instead of the details that cause it. Write what produces the feeling.
 
-Example: Lands: "The flower shop is too quiet since the rival opened across the street. The bell over the door has not rung all morning." Fails: "It feels sad."
+Example: Lands: "The keeper's cottage is too quiet since Eli. The second chair has held oil cans for twelve years." Fails: "It feels sad."
 
 **Season.** The time of year we usually see this place, or the season it is in during the story. Useful for many books. Season changes light, clothing, travel, food and mood. A harbor in January is a different place from the same harbor in July, and the reader feels that.
 
 The common mistake: Setting a season and then forgetting it, so characters stroll in shirtsleeves in a scene that should be freezing.
 
-Example: Lands: "Late October. The ferry stops running after the fifteenth, so anyone still on the island is staying all winter." The season creates a trap.
+Example: Lands: "Late October. The ferry runs twice a week after the fifteenth, so anyone still on the island is staying for days." The season creates a trap.
 
 **Who is usually here.** The people, or kinds of people, you usually find in this place. Add one entry per person or group. Useful for many books. A place is partly its regulars. Knowing who is here tells you who might overhear, who might help, and who would notice a stranger.
 
 The common mistake: Leaving places empty except for the main characters, which makes the world feel staged.
 
-Example: "The diner at 6 a.m.: two retired cops at the counter, the night nurse in the corner booth, and the owner's son pretending to do homework."
+Example: "The harbor office at 6 a.m.: Cyrus at the radio, two crewmen at the coffee, and the ferry pilot pretending to read the tide tables."
 
 **Details to reuse.** Small, concrete things about this place you can bring back: a cracked step, a smell, a sound at night. Useful for many books. A detail that returns makes a place feel lived in, and a detail that changes shows time passing without a word of explanation.
 
-Example: The porch light that buzzes before it comes on. By the last chapter someone has fixed it.
+Example: The lamp room hatch that sticks in wet weather. By the last chapter, Ana has oiled it.
 
 **What It Means to the story.** Why the story happens here and not somewhere else: what this place stands for, to the people in it and to the book. Useful for many books. A place that means something does work in every scene set there. It can stand for safety, shame, or the life someone wants.
 
-Example: The garden is the one thing the widow next door still controls. Every scene there is about control.
+Example: The lamp room is the one place Marisol still controls. Every scene there is about who she lets in.
 
 ### Places: Settlement
 
@@ -1936,49 +1936,49 @@ Example: Lands: "The harbor master answers to no one on land. Every ship pays hi
 
 The common mistake: Inventing an economy that could not feed anyone, like a remote village that seems to live on selling crafts to no one.
 
-Example: "Everyone here works for the cannery or sells to the people who do. When the cannery talks about closing, the whole town holds its breath."
+Example: "Everyone in Port Ellery works on the boats or sells to the people who do. When the fishing is bad, the whole harbor holds its breath."
 
 **Water and food.** Where the settlement gets its water and food, and how secure that supply is. Only for some books. Water and food are the first things a real community solves. Knowing them gives you natural stakes, such as drought, a poisoned well or a blockade.
 
 The common mistake: Ignoring supply entirely in a story where siege, travel or survival matters. Readers notice when a besieged city never gets hungry.
 
-Example: "One spring feeds the whole village, and it sits on land owned by the family everyone hates." The supply becomes a source of conflict.
+Example: "One cistern feeds the island, and it sits under the keeper's cottage." The supply gives Marisol power over anyone who stays.
 
 **Roads, travel and power.** How people and goods move in and out, and what keeps the lights or fires burning: roads, rivers, rail, horses, power lines, firewood. Only for some books. Travel time controls pacing and plot. If the only road washes out, nobody leaves. If the power fails, the story changes.
 
 The common mistake: Letting characters cross great distances instantly when the world says it should take days.
 
-Example: Lands: "One bridge connects the town to the highway. It closes at night for repairs." Fails: travel that takes as long as the plot needs it to, with no rule.
+Example: Lands: "The ferry is the only way to Gull Point, and it does not run in fog." Fails: travel that takes as long as the plot needs it to, with no rule.
 
 **Defenses.** How the settlement protects itself: walls, guards, police, a militia, the sea, or reputation. Only for some books. Defenses tell you how hard it is to get in, get out, or cause trouble. They matter whenever your story has a threat from outside or a crime inside.
 
 The common mistake: Making defenses strong when the plot needs them strong and weak when it needs them weak. Decide them once and let the characters work around them.
 
-Example: "The town has one deputy, and he is also the school bus driver. Between seven and nine in the morning, there is no law here."
+Example: "Port Ellery has one constable, and he is also the ferry's relief pilot. When he is at the wheel, there is no law in town."
 
 **Neighborhoods and districts.** The neighborhoods or sections of the settlement, each with its own character. Add one entry per district. Only for some books. Districts let one city hold many moods and classes. Moving a character from one to another can signal danger, ambition or exile.
 
 The common mistake: Naming districts that all feel the same. Each should differ in who lives there, what it sounds like, or what happens there.
 
-Example: "The Flats: the old mill houses by the river, cheap rent, flooded every spring. The Hill: where the mill owners lived, now lawyers and dentists."
+Example: "The Wharf: fish houses and the harbor office, loud before dawn, empty by noon. Church Hill: where the captains lived, now the clinic and the retired."
 
 **Who is rich and who is poor, and where each lives.** Who has money and who does not, and where each group lives. Only for some books. Class is a source of friction, envy and secrets. Knowing the line between rich and poor tells you who looks down on whom, and who is trying to cross.
 
 The common mistake: Making wealth purely decoration. Money should change what characters can do, what they fear, and how others treat them.
 
-Example: "The rival florist rents a storefront on Main Street. Our heroine sells from a van parked at the edge of the market, and everyone knows the difference."
+Example: "The Hales have owned the harbor office building for three generations. Marisol's cottage belongs to the Coast Guard, and everyone knows the difference."
 
 **Who lives here, and how many.** Who lives here and roughly how many: size, mix of peoples, ages, newcomers and old families. Only for some books. Size controls how private life can be. In a village of three hundred, secrets do not last. In a city of millions, anyone can vanish.
 
 The common mistake: Choosing a size that contradicts the story, like a 'tiny town' where nobody knows anyone.
 
-Example: "About four hundred people, most of them related. A new face at church is news by lunch."
+Example: "About four hundred people in Port Ellery, most of them related. A new doctor at the clinic is news by lunch."
 
 **What it sounds and smells like.** What the settlement sounds and smells like: the noises and odors a newcomer would notice and a local would stop hearing. Useful for many books. Sound and smell make a place real faster than sight does, and they trigger memory. One good smell detail can do the work of a paragraph.
 
 The common mistake: Using only sight. Readers already picture what things look like. Sound and smell surprise them.
 
-Example: Lands: "Low tide smells like rot and salt. The church bell is always four minutes late." Fails: "It smells nice and is pretty quiet."
+Example: Lands: "Low tide smells like rot and salt. The bell buoy off Gull Point is always half a beat behind the swell." Fails: "It smells nice and is pretty quiet."
 
 ### Places: Between Worlds
 
@@ -1988,19 +1988,19 @@ Example: Lands: "Low tide smells like rot and salt. The church bell is always fo
 
 The common mistake: Letting the worlds blur so that the rules of one leak into the other without a reason.
 
-Example: "The bookshop is in our world. The reading room behind the third shelf is in the hidden one, and the clocks there run backward."
+Example: In a fantasy version of The Keeper of Gull Point: "The lamp room is in our world. The stair below the hundredth step is in the drowned one, and the tide there runs backward."
 
 **Doorways and crossing points.** The doors, gates, mirrors or thin places where someone can pass from one world to another. Add one entry per crossing. Only for some books. Crossings are where plot happens: chases, escapes, arrivals, things that should not come through. Knowing them lets you plan who can reach whom.
 
 The common mistake: Adding a new crossing whenever a character is stuck. Too many doors make every danger escapable.
 
-Example: "The old well behind the chapel. It only opens on nights with no moon, and you must climb down, never jump."
+Example: In that fantasy version: "The hundredth stair. It only opens on nights with no moon, and you must climb down, never jump."
 
 **The rules for crossing, and what it costs.** The rules for passing between worlds and what crossing costs: who can cross, when, and what they lose or risk. Only for some books. A crossing with no cost has no tension. A cost (a memory, a year of life, a promise) makes every trip a real choice.
 
 The common mistake: Inventing the cost and then never charging it. If crossing costs a memory, show a character forgetting something they loved.
 
-Example: Lands: "Each crossing takes one name from your memory. She has already forgotten her sister's." Fails: "You can cross whenever you want."
+Example: Lands: "Each crossing takes one name from your memory. Marisol has already forgotten her mother's." Fails: "You can cross whenever you want."
 
 ## Story World: Every Field
 
@@ -2010,7 +2010,7 @@ The Story World record holds the facts that cover the whole book: when it happen
 
 **The common mistake.** Treating this as paperwork to finish once. These answers change as you write. Keep older versions as Developing, and mark one Decided only when you are sure.
 
-**Example.** A writer starts a novel about two rival florists with only a hunch: "pride ruins them, generosity saves them." That hunch becomes the moral premise, and it tells her the ending: one florist gives the other her best customer.
+**Example.** A writer starts The Keeper of Gull Point with only a hunch: "keeping watch alone ruins her, letting someone in saves her." That hunch becomes the moral premise, and it tells her the ending: Marisol opens the lighthouse door.
 
 ### Story World: The Heart of the Book (Ingermanson, the Snowflake)
 
@@ -2026,7 +2026,7 @@ Example: Lands: "A lighthouse keeper who has never saved anyone must keep a ship
 
 The common mistake: Disasters that are just bad luck. Each should force a harder choice.
 
-Example: Setup: a baker opens on the same street as her old boss. Disaster one: he steals her recipe. Two: she copies his to retaliate and gets caught. Three: the street votes to close one shop. Ending: she wins by confessing.
+Example: Setup: an empty boat comes in on the morning tide at Gull Point. Disaster one: Cyrus tows it out of sight and says it was never logged. Two: the logbook shows he heard Eli's mayday. Three: Marisol bolts the door on Ana and keeps watch alone through the storm. Ending: she brings the fleet home and opens the door.
 
 **How it might end.** Your best current guess at how the story ends: who wins, who loses, and what is true at the end that was not true at the start. Most books need this. An ending found early gives the middle somewhere to go. Every scene can then build toward it, and the setup can plant what the ending needs.
 
@@ -2042,19 +2042,19 @@ Example: "She keeps the lighthouse but loses the man." Even as a guess (marked D
 
 The common mistake: Choosing a vice that is a crime or a cartoon ("murder") instead of a temptation real people feel ("control," "pride," "hiding").
 
-Example: Lands: "Keeping score." Both rival florists track every slight, and it costs each of them something. Fails: "Being evil."
+Example: Lands: "Keeping watch alone." Marisol and Cyrus each guard a secret by themselves, and it costs each of them something. Fails: "Being evil."
 
 **The virtue.** The virtue is the right value or behavior that leads to success, the second half of Williams's moral premise. It is usually the opposite of the vice. Useful for many books. The virtue is what your hero must learn or choose by the end. It shows you what the climax must test.
 
 The common mistake: Picking a virtue that does not truly oppose the vice, so the theme splits in two.
 
-Example: Lands: vice "keeping score," virtue "giving without counting." The climax: one florist gives away her best arrangement with no hope of return. Fails: vice "pride," virtue "courage."
+Example: Lands: vice "keeping watch alone," virtue "letting someone in." The climax: Marisol opens the lamp room to Ana in the storm. Fails: vice "pride," virtue "courage."
 
 **The moral premise, as one sentence.** The full moral premise in one sentence: "[Vice] leads to [defeat], but [virtue] leads to [success]." Stanley D. Williams argues that every successful story argues one such truth. Useful for many books. One sentence lets you check any scene: does it show the vice failing or the virtue working? Scenes that do neither may not belong.
 
 The common mistake: Writing a sermon. The premise guides you; the story should prove it through events, never announce it.
 
-Example: "Keeping score leads to loneliness, but giving without counting leads to belonging." The two florists then embody each half until one changes.
+Example: "Keeping watch alone leads to loss, but letting someone in leads to rescue." Marisol and Cyrus then embody the first half until Marisol changes.
 
 ### Story World: Controlling Idea (McKee)
 
@@ -2064,7 +2064,7 @@ Example: "Keeping score leads to loneliness, but giving without counting leads t
 
 The common mistake: Naming only a topic ("grief") instead of a value and a cause.
 
-Example: Lands: "Love returns when we stop guarding our old wounds." Fails: "This book is about love."
+Example: Lands: "Trust returns when we stop guarding our old wounds alone." Fails: "This book is about trust."
 
 ### Story World: Time
 
@@ -2074,31 +2074,31 @@ Example: Lands: "Love returns when we stop guarding our old wounds." Fails: "Thi
 
 The common mistake: Choosing an era for flavor and then writing modern people with modern assumptions in it.
 
-Example: Lands: "Summer 1977. The blackout hits the city in the middle of the second act." The era supplies a real event that drives plot.
+Example: Lands: "October 2024, twelve years after Eli drowned. The Coast Guard is automating the last keepers' lights." The era supplies a real pressure that drives plot.
 
 **Season.** The season the story mainly happens in, or the season it opens with. Useful for many books. Season sets weather, light, holidays and work rhythms, and it can mirror the story's mood. A story that runs from autumn to spring gives you a built-in arc of dark to light.
 
 The common mistake: Forgetting the season after chapter one, so weather never touches anyone.
 
-Example: "It opens in the first week of December. Every chapter moves closer to the holiday the family is dreading."
+Example: "It opens in the third week of October. Every chapter moves closer to the anniversary of the night Eli drowned."
 
 **The atmosphere now.** The overall mood of the story's world at the time the book opens: the social weather, what everyone is feeling or fearing. Useful for many books. Characters do not live in a vacuum. A town bracing for a layoff, a city during a heat wave, a kingdom after a war: the general mood colors every private scene.
 
 The common mistake: Describing a mood that never touches the characters. The atmosphere should press on someone's choices.
 
-Example: "The whole island is waiting to hear if the ferry company will cut service. Every conversation circles back to it."
+Example: "The whole harbor is waiting to hear whether the inquest will reopen the night of October 2012. Every conversation circles back to it."
 
 **How Long the story lasts.** How much story time passes from the first page to the last: a weekend, a season, a year, a lifetime. Most books need this. Duration sets pace and pressure. A short span creates urgency. A long one allows slow change, but needs clear markers so readers do not lose track.
 
 The common mistake: Never deciding, so the timeline stretches or shrinks to fit each scene and the reader cannot tell if a day or a month has passed.
 
-Example: Lands: "Eleven days, from the funeral to the reading of the will." Fails: "A while."
+Example: Lands: "Fourteen days, from the morning the boat comes in to the harbor inquest." Fails: "A while."
 
 **Name of your story clock.** A name for your story's internal clock, used to label when each scene happens, such as "day of the feud" or "days since the storm." Useful for many books. A story clock lets you place every scene on one timeline and spot problems, like two events on the same day that cannot both happen. It is a tool for you, not something the reader necessarily sees.
 
 The common mistake: Using real calendar dates when the story's own count would be clearer, or using no count and losing track of time.
 
-Example: "Day of the siege." Scene Cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle.
+Example: "Day of the empty boat." Scene Cards then read Day 1, Day 4, Day 9, and you can see at a glance that nothing happens for five days in the middle.
 
 ### Story World: Viewpoint
 
@@ -2108,7 +2108,7 @@ Example: "Day of the siege." Scene Cards then read Day 1, Day 4, Day 9, and you 
 
 The common mistake: Adding viewpoint characters whenever you need information delivered, until no one voice holds the reader.
 
-Example: Lands: "Alternating first person between the two rival florists, one chapter each." Fails: "Whoever is in the scene."
+Example: Lands: "Close third person on Marisol, with three chapters from Cyrus Hale." Fails: "Whoever is in the scene."
 
 **Viewpoint rule.** The rule for when viewpoint can change: once per scene, once per chapter, or freely. Most books need this. A clear rule keeps readers oriented. Breaking your own rule mid-scene (called head-hopping, jumping from one mind to another without a break) confuses them about whose feelings they are reading.
 
@@ -2120,13 +2120,13 @@ Example: "One viewpoint per scene, marked by a scene break." Then if the lightho
 
 The common mistake: Picking first person for intimacy but then needing to show scenes the narrator could never witness.
 
-Example: A mystery told in first person by the detective keeps the reader as puzzled as she is. Told in third, you could show the killer's scenes too. Each choice makes a different book.
+Example: Told in first person by Marisol, the mystery keeps the reader as puzzled as she is. Told in third, you could show Cyrus cutting the mooring line too. Each choice makes a different book.
 
 **Default tense.** The default verb tense of the narration: past ("she ran") or present ("she runs"). Most books need this. Past tense is the familiar storytelling voice and feels invisible to most readers. Present tense feels immediate and breathless. Both work; consistency matters most.
 
 The common mistake: Slipping between tenses without meaning to, especially during action scenes.
 
-Example: "Past tense throughout, except the prologue, which is present tense because it happens after the ending." A deliberate exception, written down.
+Example: "Past tense throughout, except the prologue, the night of the mayday, which is present tense because Cyrus still lives in it." A deliberate exception, written down.
 
 ### Story World: Knowledge
 
@@ -2136,7 +2136,7 @@ Example: "Past tense throughout, except the prologue, which is present tense bec
 
 The common mistake: Hiding a truth by having a viewpoint character simply not think about it, which readers feel as a cheat.
 
-Example: Lands: the baker's mentor is secretly her father, and three small clues are planted before the reveal. Fails: the truth appears from nowhere in the last chapter.
+Example: Lands: Cyrus heard Eli's mayday and did not launch the boat, and three small clues are planted before the logbook. Fails: the truth appears from nowhere in the last chapter.
 
 ## Story Rules: Every Field
 
@@ -2158,7 +2158,7 @@ A Research record holds something you looked up: a fact, a source, a detail of a
 
 **The common mistake.** Researching instead of writing. Collect enough to write the scene, mark the rest as a note for later.
 
-**Example.** How long a sourdough starter keeps in a fridge, with the bakery website it came from, saved before you write the scene where it's forgotten.
+**Example.** How long a keeper's log was kept before going to the Coast Guard archive, with the archive's page it came from, saved before you write the logbook scene.
 
 **Description.** What you found, and where you found it. So you can trust it later and check the source again.
 
@@ -2170,7 +2170,7 @@ A Guardrail is something that must stay true about a character or the story.<!--
 
 **The common mistake.** Writing guardrails as plot points. A guardrail is a boundary ("she never lies to her daughter"), not an event.
 
-**Example.** "The baker never sells her mother's recipe, whatever it costs her." Any suggestion that has her sell it is flagged.
+**Example.** "Marisol never leaves the light untended without a reason the reader understands, whatever it costs her." Any suggestion that has her leave it on a whim is flagged.
 
 **Description.** The thing that must stay true, in one sentence. So nothing quietly breaks it.
 
@@ -2182,7 +2182,7 @@ A Song record holds one piece of music that matters in your story: a song a char
 
 **The common mistake.** Quoting lyrics. Song lyrics are usually copyrighted and costly to license. Use titles and artists only, and describe the feeling.
 
-**Example.** A widow hears the song from her wedding on a grocery store speaker and leaves her cart in the aisle. You never quote a line. The title and her reaction do all the work.
+**Example.** Marisol hears the song Eli played on the boat on a fisherman's radio at the harbor and leaves her coffee on the rail. You never quote a line. The title and her reaction do all the work.
 
 ### Soundtrack: The Song
 
@@ -2192,25 +2192,25 @@ A Song record holds one piece of music that matters in your story: a song a char
 
 The common mistake: Getting a real artist or release detail wrong, which readers who love that music will catch.
 
-Example: A teenager in 2026 who loves a band from 1972 tells us something about who raised her.
+Example: Ana, born in 1990, who loves a band from 1972, tells us something about the grandmother who raised her.
 
 **Year it came out.** The year the song was released. Useful for many books. The year keeps your timeline honest. A character cannot hear a song before it existed, and the year can date a memory precisely.
 
 The common mistake: Anachronism: a song playing on the radio years before its release.
 
-Example: Lands: a scene set in summer 1985 uses a song from 1984, still on the radio. Fails: the same scene uses a song released in 1987.
+Example: Lands: the October 2012 flashback uses a song from that summer, still on the radio. Fails: the same scene uses a song released in 2015.
 
 **What it carries.** The feeling or memory this song holds in the story: what it means to the characters who hear it. Titles only, never lyrics. Most books need this. This is why the song is in the book. Once a song carries a meaning, every later appearance can call it back without explanation.
 
 The common mistake: Adding songs as background with no meaning, which makes them noise.
 
-Example: Lands: "The song her father whistled while fixing the boat. After he drowns, she cannot stand it." Fails: "A popular song from that year."
+Example: Lands: "The song Eli whistled while fixing the boat. After he drowns, Marisol cannot stand it." Fails: "A popular song from that year."
 
 **When it plays.** Where and when the song appears in the story: on a radio, in a memory, at the wedding, as a chapter title. Useful for many books. Placement turns a song into a structural echo. The same song early and late can show how much a character has changed.
 
 The common mistake: Playing a song once and never again, wasting its power to return.
 
-Example: "Chapter 2 at the county fair, happy. Chapter 19 at the hospital, on someone else's radio." The second time hits because of the first.
+Example: "Chapter 2 in a memory of Eli on the boat, happy. Chapter 19 in the harbor office, on Cyrus's radio." The second time hits because of the first.
 
 ## Acts: Every Field
 
@@ -2220,7 +2220,7 @@ An Act is one of the large movements of your story. Most beat sheets use three a
 
 **The common mistake.** Treating acts as fixed page counts. They are movements, and their length follows the story.
 
-**Example.** Act One ends when the baker signs the lease on the second shop: there's no going back.
+**Example.** Act One ends when Marisol tells the harbor she will find out who sent the boat: there's no going back.
 
 **Description.** Notes about this act. So you can see its job at a glance.
 
@@ -2232,7 +2232,7 @@ A Sequence is a run of scenes that together make one movement, such as a chase, 
 
 **The common mistake.** Forcing every book into sequences. They help some stories and not others.
 
-**Example.** The sabotage sequence: four scenes in which the rival florists ruin each other's weddings, each worse than the last.
+**Example.** The storm sequence: four scenes in which the fleet is caught out, the radio dies, the flash code brings them home, and the last boat does not answer, each worse than the last.
 
 **Description.** Notes about this sequence. So you can see where it starts, turns and ends.
 
@@ -2244,7 +2244,7 @@ A Kind of being record describes one non-human kind in your story: a species, a 
 
 **The common mistake.** Listing powers and skipping weaknesses. Limits create plot; powers mostly end it.
 
-**Example.** The river folk can breathe water and outswim any boat, but they cannot cross running water downstream of a bridge. A hunted child learns to run across bridges, and suddenly every chase has a rule.
+**Example.** In a fantasy version of The Keeper of Gull Point, the drowned can walk the tide line but cannot cross the beam of a lit lighthouse. A hunted Marisol learns to run in the light, and suddenly every chase has a rule.
 
 ### Kinds of Beings: The Kind
 
@@ -2254,7 +2254,7 @@ A Kind of being record describes one non-human kind in your story: a species, a 
 
 The common mistake: Relying on a familiar label ("vampires") without saying how yours differ, so readers fill in someone else's rules.
 
-Example: Lands: "Shore-wraiths: the drowned, kept half alive by the tide. They look like the person they were, but wet and gray." Fails: "Ghosts, basically."
+Example: Lands: "Shore-wraiths: the drowned, kept half alive by the tide. They look like the person they were, but wet and gray." Eli might be one. Fails: "Ghosts, basically."
 
 **Where they come from.** Where this kind came from: created, evolved, fallen, born of a curse, arrived from somewhere else. Useful for many books. Origin often explains behavior and sets up history or a secret. It can also matter to how others treat them.
 
@@ -2266,25 +2266,25 @@ Example: "They were the lighthouse keepers who failed. The sea took them and kep
 
 The common mistake: Giving them perfect senses, which makes hiding from them impossible and boring.
 
-Example: Lands: "They smell fear across a whole valley but cannot see anything that does not move." Fails: "They sense everything."
+Example: Lands: "They smell fear across the whole harbor but cannot see anything that does not move." Fails: "They sense everything."
 
 **Lifespan.** How long they live, and how they age. Useful for many books. Lifespan shapes how they see time, love and loss. A being that lives a thousand years experiences a human friendship as a brief season.
 
 The common mistake: Forgetting the consequences, like long-lived beings who act as rushed and young as humans for no reason.
 
-Example: "They live about three hundred years and stop counting birthdays after fifty. A human friend's death is something they expect, and it still surprises them."
+Example: "They last as long as someone remembers them. Marisol keeps Eli's compass, and he has lasted twelve years."
 
 **Abilities.** What they can do that others cannot. Add one entry per ability. Useful for many books. Abilities define their role in the story: threat, ally, tool. Clear abilities let readers anticipate and worry.
 
 The common mistake: Adding a new ability whenever the plot needs rescuing. Readers feel that as a cheat.
 
-Example: "Can hold their breath for an hour." "Can hear a lie." Both established early, so when one hears the hero lie in chapter twelve, the reader already braced for it.
+Example: "Can hold their breath for an hour." "Can hear a lie." Both established early, so when one hears Cyrus lie in chapter twelve, the reader is already braced for it.
 
 **Limits and weaknesses.** What they can never do, and what weakens or harms them. Add one entry per limit. Most books need this. Limits make better stories than powers. They give heroes a way to fight back and give beings inner struggle. A solution feels earned only if readers knew the limit beforehand.
 
 The common mistake: Revealing a weakness at the exact moment the hero needs it. Plant it early.
 
-Example: Lands: "Cannot enter a home uninvited," shown in chapter three, used in chapter twenty. Fails: in the climax, they suddenly turn out to be allergic to copper.
+Example: Lands: "Cannot enter a home uninvited," shown in chapter three, used when Marisol bolts the door. Fails: in the climax, they suddenly turn out to be allergic to brass.
 
 ### Kinds of Beings: Among Others
 
@@ -2294,19 +2294,19 @@ Example: Lands: "Cannot enter a home uninvited," shown in chapter three, used in
 
 The common mistake: Making all of them think the same way, which flattens a people into a monster.
 
-Example: "Most think humans are loud and short-lived, like birds. A few have started to envy how fiercely humans love in so little time."
+Example: "Most think the living are loud and short-lived, like gulls. A few have started to envy how fiercely the living love in so little time."
 
 **How humans see them.** How humans in your story see this kind: feared, worshiped, denied, hunted, unknown. Useful for many books. The gap between what they are and how humans see them is a source of drama and irony.
 
 The common mistake: Making human views match the truth exactly, which wastes the chance for misunderstanding.
 
-Example: "The villagers think they steal children. In truth they return lost ones, and get blamed for the children who never come back."
+Example: "The harbor thinks they drag sailors under. In truth they guide lost boats home, and get blamed for the boats that never come back."
 
 **How they live among their own.** How they live among their own: families, leaders, customs, conflicts within the kind. Only for some books. A kind with its own internal life feels real and gives you characters, not just monsters. It also creates insiders and outcasts.
 
 The common mistake: Showing only how they treat humans, as if they have no lives when people are not looking.
 
-Example: "They live in pairs, never alone. One who loses a partner is considered dead by the others, even though she still walks."
+Example: "They drift in pairs, never alone. One who loses a partner is called lost by the others, even though she still walks."
 
 ## Magic and Powers: Every Field
 
@@ -2316,7 +2316,7 @@ A Magic or power record describes one system of magic, power, or extraordinary a
 
 **The common mistake.** Building elaborate mechanics and forgetting cost. A free power quietly removes the stakes from every scene it touches.
 
-**Example.** A gardener can make anything grow, but each plant she forces takes a day off her own life. She keeps a tally on the shed wall. When her daughter's garden fails, the reader knows exactly what helping would cost.
+**Example.** In a fantasy version, Marisol's lamp can show any boat its way home, but each night she forces it past dawn takes a day off her own life. She keeps a tally on the lamp room wall. When Ana's boat is caught out, the reader knows exactly what helping would cost.
 
 ### Magic and Powers: The Power
 
@@ -2326,37 +2326,37 @@ A Magic or power record describes one system of magic, power, or extraordinary a
 
 The common mistake: Leaving the source vague when the plot later depends on it being taken away.
 
-Example: "It comes from the old wells. Wherever a well has been filled in, no one can work magic." Now a building project becomes a threat.
+Example: "It comes from the old lights. Wherever a lighthouse has been automated, no one can work it." Now the Coast Guard's plan becomes a threat.
 
 **Who can use it, and how they learn.** Who can use the power and how they learn it: born with it, trained, chosen, purchased. Useful for many books. This sets up who has power in society and who wants it. Training also gives you a structure: lessons, failures, mastery.
 
 The common mistake: Letting the hero master it instantly with no learning, which makes later victories feel unearned.
 
-Example: "Anyone can learn it, but only by apprenticing for seven years. The hero has had two." Her gaps become plot.
+Example: "Only keepers can learn it, and only by apprenticing for seven years. Marisol had five before her father died." Her gaps become plot.
 
 **What it costs the one who uses it.** What using the power takes from the person who uses it: energy, memory, health, years, relationships, sanity. Most books need this. Cost is what makes magic dramatic. If it costs something, every use is a decision, and the reader feels the weight of it.
 
 The common mistake: Naming a cost but never making it hurt. A cost has to land on something the character loves.
 
-Example: Lands: "Every spell erases a memory, chosen at random." She casts to save a friend and loses the day her mother died. Fails: "It makes you a bit tired."
+Example: Lands: "Every working erases a memory, chosen at random." She works it to save Ana and loses the last thing Eli said to her. Fails: "It makes you a bit tired."
 
 **What it can never do.** What the power can never do. Add one entry per limit. Most books need this. A magic system's limits make better stories than its powers. Readers enjoy a magical solution only when they understood the rules before it. Limits also force heroes to find non-magical solutions.
 
 The common mistake: Bending a limit at the climax to save the day. That breaks trust with the reader.
 
-Example: Lands: "It cannot bring back the dead," established early, so the hero must accept a loss instead of undoing it. Fails: "It can do almost anything."
+Example: Lands: "It cannot bring back the drowned," established early, so Marisol must accept Eli's loss instead of undoing it. Fails: "It can do almost anything."
 
 **What Happens when it is misused.** What happens when the power is used wrongly, too much, or for the wrong reasons. Useful for many books. Misuse gives you villains, warnings and temptations. It shows the danger of power before your hero feels tempted.
 
 The common mistake: Having no consequence for misuse, so the villain's choices cost nothing.
 
-Example: "Those who use it to harm slowly turn to salt from the fingertips up." The old woman at the market wears gloves in summer.
+Example: "Keepers who use it to wreck a boat slowly turn to salt from the fingertips up." Cyrus's father wore gloves in summer.
 
 **What it looks, sounds or feels like.** What the power looks, sounds, smells or feels like when it is used. Useful for many books. Signs let you show magic instead of announcing it, and let characters detect when someone else is using it.
 
 The common mistake: Using only light shows. Smell, temperature or a sound can be more unsettling and memorable.
 
-Example: Lands: "The air tastes like pennies, and every clock in the room stops." Fails: "Blue light comes out of her hands."
+Example: Lands: "The air tastes like brass, and every clock in the lamp room stops." Fails: "Blue light comes out of her hands."
 
 **Who knows it exists.** Who knows this power exists: everyone, a secret few, no one but the user. Useful for many books. Secrecy shapes how characters hide, reveal and fear. A known power creates rules and law. A secret one creates paranoia and discovery.
 
@@ -2372,7 +2372,7 @@ A Culture record describes one people or community in your story: their customs,
 
 **The common mistake.** Building a culture from surface details (clothes, food) with no values underneath, or making a whole people think alike. Real cultures argue with themselves.
 
-**Example.** In one coastal town, refusing a second cup of tea is an insult. A newcomer baker refuses, and spends half the book wondering why no one will buy her bread.
+**Example.** In Port Ellery, refusing a second cup of coffee at the harbor office is an insult. Ana refuses, and spends half the book wondering why no one on the wharf will see her at the clinic.
 
 ### Cultures and Peoples: The People
 
@@ -2382,43 +2382,43 @@ A Culture record describes one people or community in your story: their customs,
 
 The common mistake: Inventing customs that have no reason behind them. Tie each to a value or history.
 
-Example: "You never hand someone a knife; you set it on the table." Rooted in an old feud where a handed knife was a challenge.
+Example: "You never whistle on a boat." Rooted in the old fear of whistling up a wind, and Eli whistled the night he drowned.
 
 **What they value most.** What this people care about most: honor, family, thrift, hospitality, independence, faith. Add one entry per value. Most books need this. Values drive choices. When a character's personal want clashes with what their culture values, you have inner conflict.
 
 The common mistake: Listing virtues everyone admires. Real values cost something and sometimes conflict with each other.
 
-Example: Lands: "Family first, even before truth." Now a daughter must choose between protecting her brother and telling the police. Fails: "They value kindness."
+Example: Lands: "The harbor looks after its own, even before the truth." Now Cyrus must choose between protecting his son and telling the inquest. Fails: "They value kindness."
 
 **Taboos.** Things this people forbid or fear to do or speak of. Add one entry per taboo. Useful for many books. Taboos create tension immediately: a character who must break one faces shame, punishment or exile.
 
 The common mistake: Creating a taboo and never letting anyone come near it. A taboo matters when the story pushes someone toward it.
 
-Example: "No one speaks the name of the drowned." The heroine needs to ask about her mother, who drowned.
+Example: "No one speaks the name of the drowned on the water." Marisol needs to ask the fleet about Eli.
 
 **Food and drink.** What they eat and drink, and what food means to them: comfort, status, ritual, survival. Useful for many books. Food is one of the fastest ways to make a culture feel real, and meals are natural settings for conflict and closeness.
 
 The common mistake: Describing food only as decoration. Show who cooks, who eats first, what is offered to guests.
 
-Example: "The eldest woman serves the bread and decides who gets the heel. Getting the heel means you are favored."
+Example: "The harbor master pours the first coffee and decides who gets the chipped mug. Getting it means you are one of them." Cyrus has given it to Marisol since she was a girl.
 
 **Dress.** How they dress, and what clothing signals: rank, marriage, mourning, belonging. Only for some books. Dress lets readers recognize groups at a glance and lets characters signal or hide who they are.
 
 The common mistake: Long costume descriptions with no meaning. One meaningful detail beats a catalog.
 
-Example: "Widows wear a blue thread at the wrist for one year. When she cuts hers early, the whole village notices."
+Example: "Widows of the fleet wear a blue thread at the wrist for one year. When one cuts hers early, the whole wharf notices."
 
 **Celebrations and rites.** Holidays, festivals and rites of passage: births, coming of age, weddings, funerals. Add one entry per celebration. Useful for many books. Celebrations gather characters in one place with high emotion, which makes them natural set pieces for confrontations and reveals.
 
 The common mistake: Describing a festival as a tour. Put a character's want or fear at its center.
 
-Example: "The harvest dance, where you must dance with anyone who asks." The heroine's rival asks.
+Example: "The Blessing of the Fleet, when you must dance with anyone who asks." Cyrus asks Marisol, the night after the logbook.
 
 **How they treat outsiders.** How this people treat strangers and newcomers: welcome, suspicion, testing, exclusion. Useful for many books. If your hero or a viewpoint character is an outsider, this field tells you how hard every door will be to open.
 
 The common mistake: Making a culture hostile to outsiders with no reason. Show the history behind it.
 
-Example: "Strangers are fed well and watched closely. Last time they trusted one, he left with the church silver."
+Example: "Strangers are fed well and watched closely. The last doctor left after one winter." Ana knows it.
 
 **Their language and way of speaking.** Their language and way of speaking: dialect, expressions, formality, what is said and what is left unsaid. Useful for many books. Speech patterns let readers hear who is from where. They make dialogue distinct without tags.
 
@@ -2434,7 +2434,7 @@ A Faction record describes one organized group in your story: a gang, a church, 
 
 **The common mistake.** Making a faction purely evil or purely a backdrop. A strong faction believes it is right and has a goal that makes sense from inside.
 
-**Example.** The town's garden club wants to keep Main Street pretty for tourists. That reasonable goal makes them the enemy of a florist who sells from a van, and they have the mayor's ear.
+**Example.** The harbor commission wants the inquest closed fast, before the Coast Guard looks hard at Port Ellery's safety record. That reasonable goal makes them Marisol's enemy, and Cyrus sits on it.
 
 ### Factions and Institutions: The Group
 
@@ -2444,37 +2444,37 @@ A Faction record describes one organized group in your story: a gang, a church, 
 
 The common mistake: Vague wants like "power." Name what power would get them, specifically.
 
-Example: Lands: "To buy every storefront on the block before the new highway exit opens." Fails: "To rule the town."
+Example: Lands: "To close the inquest before the Coast Guard reviews Port Ellery's safety record." Fails: "To rule the town."
 
 **Who leads them.** Who leads the group, and how they hold that position. Useful for many books. A leader gives the group a face, and the way they lead (fear, charm, tradition) tells you how loyal members are.
 
 The common mistake: Making the leader the whole faction. Groups also have rivals within, doubters and successors.
 
-Example: "Mrs. Ferrante has run the garden club for thirty years. No one has dared to run against her since 1998."
+Example: "Cyrus Hale has chaired the harbor commission for twenty years. No one has run against him since 2004."
 
 **What they control.** What resources, places or powers the group controls: money, land, information, law, supply. Useful for many books. Control is pressure waiting to be used. It tells you what the faction can withhold or grant, which is how it pressures characters.
 
 The common mistake: Listing control that never comes into play. Use it to squeeze someone.
 
-Example: "They own the only cold-storage warehouse within fifty miles." No warehouse, no flowers.
+Example: "They control the only fuel dock within fifty miles." No fuel, no fleet.
 
 **Who they hold power over, and who holds power over them.** Who this group holds power over, and who holds power over them. Useful for many books. No faction is at the top of everything. Knowing who can pressure them gives your hero a way to fight back.
 
 The common mistake: Making a faction all-powerful, which leaves your hero no path.
 
-Example: "They control the market permits, but the county health inspector can shut them down." The hero now knows whom to call.
+Example: "They control the moorings and the inquest's calendar, but the Coast Guard can overrule them." Marisol now knows whom to call.
 
 **How they get what they want.** How the group gets what it wants: bribery, law, violence, rumor, charity, patience. Useful for many books. Methods determine the kind of scenes the faction produces. A group that uses lawsuits gives you different scenes from one that uses fire.
 
 The common mistake: Giving the group methods that do not fit its character or resources.
 
-Example: Lands: "They never threaten. They file complaints, politely, every week." Fails: a polite garden club that suddenly hires hit men.
+Example: Lands: "They never threaten. They delay the hearing, politely, every week." Fails: a polite commission that suddenly sinks a boat.
 
 **What they hide.** What the group hides from outsiders, or from its own members. Add one entry per secret. Useful for many books. Secrets give your hero something to discover and use. They also make the faction more human and vulnerable.
 
 The common mistake: Revealing secrets with no setup. Plant a hint before the reveal.
 
-Example: "The club's treasurer has been quietly paying off the leader's gambling debts from club funds."
+Example: "The commission's minutes for October 2012 were never filed."
 
 ## Beliefs and Faiths: Every Field
 
@@ -2500,31 +2500,31 @@ Example: "One god of the harbor, who is fair but never forgives. Fishermen apolo
 
 The common mistake: Stating beliefs that never touch a decision anyone makes.
 
-Example: Lands: "A promise made at sea binds you after death." A sailor's deathbed promise now traps his son. Fails: "They believe in goodness."
+Example: Lands: "A promise made at sea binds you after death." Marisol's father's deathbed promise to keep the light now traps her. Fails: "They believe in goodness."
 
 **Rituals.** The practices believers perform: prayers, offerings, feasts, fasts, rites. Add one entry per ritual. Useful for many books. Rituals are visible and dramatic. They gather people, mark change, and give characters something to keep or break.
 
 The common mistake: Describing rituals with no meaning to the people doing them.
 
-Example: "Before a voyage, you pour a cup of fresh water into the sea." The day she refuses, her crew will not sail.
+Example: "Before the fleet goes out, you pour a cup of fresh water into the sea." The morning Cyrus refuses, the crews will not sail.
 
 **Who speaks for it.** Who has authority to interpret the faith: priests, elders, a book, a council, every believer alone. Useful for many books. Authority means power. Whoever speaks for the faith can bless, condemn or exclude, which makes them a force in your plot.
 
 The common mistake: Ignoring that leaders can be wrong, corrupt or divided.
 
-Example: "The oldest fisherman's widow reads the tides for everyone. When she dies, two families claim her role."
+Example: "The oldest fisherman's widow reads the tides for the harbor. When she dies, two families claim her role."
 
 **Heresies and doubts.** Beliefs the faith rejects, and doubts its believers carry quietly. Add one entry per heresy or doubt. A heresy is a belief the faith's authorities call false. Useful for many books. Heresies and doubts are where faith becomes drama. A believing character who starts to doubt has an arc built in.
 
 The common mistake: Making the heretics automatically right. Let both sides have reasons.
 
-Example: "Some whisper that the drowned are not kept by the sea at all, that they are simply gone." The heroine half believes it after her brother drowns.
+Example: "Some whisper that the drowned are not kept by the sea at all, that they are simply gone." Marisol half believes it after Eli.
 
 **How it shapes daily life.** How the faith shapes ordinary days: food, work, dress, speech, what people avoid, what they say at meals. Useful for many books. Daily habits show faith without sermons. They make the belief part of the world rather than a lecture.
 
 The common mistake: Showing faith only in temple scenes, as if it vanished the rest of the week.
 
-Example: "No one whistles on a boat. Children learn it before they learn to swim."
+Example: "No one whistles on a boat. Port Ellery children learn it before they learn to swim."
 
 ## Languages: Every Field
 
@@ -2534,7 +2534,7 @@ A Language record describes one language or dialect in your story, real or inven
 
 **The common mistake.** Loading pages with invented words the reader must decode. Use few, and make each one clear from context.
 
-**Example.** A family switches to their grandmother's language whenever they argue, so the new son-in-law knows a fight is happening without knowing what it is about. Three words are all the reader needs.
+**Example.** Marisol's grandparents switched to Portuguese whenever they argued, so the children knew a fight was happening without knowing what it was about. Marisol still swears in it. Three words are all the reader needs.
 
 ### Languages: The Language
 
@@ -2544,25 +2544,25 @@ A Language record describes one language or dialect in your story, real or inven
 
 The common mistake: Mixing sounds randomly so names from the same people seem to come from different worlds.
 
-Example: Lands: "Lots of l, m and long vowels; no hard k sounds." Names: Lumia, Elomar, Seyla. Fails: Lumia, Krax and Zyth as siblings.
+Example: In a fantasy version of the book, the drowned's speech: "Lots of l, m and long vowels; no hard k sounds." Names: Lumia, Elomar, Seyla. Fails: Lumia, Krax and Zyth as siblings.
 
 **Naming patterns.** How people and places are named: family names, given names, titles, prefixes, what a name says about status or birth. Useful for many books. Naming patterns make naming easy for you and meaningful for readers. A name can carry family, place or rank.
 
 The common mistake: Inventing every name from scratch with no pattern.
 
-Example: "Daughters take their mother's name with -ra added. Seyla's daughter is Seylara." Readers start reading family ties in the names themselves.
+Example: In that fantasy version: "Daughters take their mother's name with -ra added. Seyla's daughter is Seylara." Readers start reading family ties in the names themselves.
 
 **Words and their meanings.** Words in this language and what they mean. Add one entry per word: the word, then its meaning. Useful for many books. A short list keeps spellings and meanings consistent across drafts. A few words, used well, add more flavor than many.
 
 The common mistake: Using invented words where a plain English word would do, or never defining them through context.
 
-Example: Lands: "maren: the hush just before a storm." Used once in a scene where everyone stops talking. Fails: a sentence with four invented words in a row.
+Example: Lands: "maren: the hush just before a storm," the fleet's word, used once when the whole harbor office stops talking. Fails: a sentence with four invented words in a row.
 
 **Who speaks it, and how well.** Who speaks the language, and how fluently: natives, scholars, children of immigrants, no one living. Only for some books. Fluency differences create secrets, power and humor. Who understands and who is left out can drive a scene.
 
 The common mistake: Letting every character understand everything when the plot is easier that way.
 
-Example: "The grandmother is fluent; her son understands but will not speak it; her granddaughter knows only the swear words."
+Example: "Marisol's grandmother was fluent in Portuguese; her father understood but would not speak it; Marisol knows only the swear words and the prayers."
 
 ## Sources and Retellings: Every Field
 
@@ -2572,7 +2572,7 @@ A Source record holds the original story your book retells or draws from: a myth
 
 **The common mistake.** Retelling scene by scene with new names. If nothing meaningful changes, readers wonder why they should not read the original.
 
-**Example.** A retelling of a selkie legend keeps the stolen sealskin but changes who holds it: the wife hides it herself, so the story becomes about why she chose to stay.
+**Example.** A retelling of the selkie legend set on Gull Point keeps the stolen sealskin but changes who holds it: the keeper hides it herself, so the story becomes about why she chose to stay.
 
 ### Sources and Retellings: The Original
 
@@ -2594,7 +2594,7 @@ Example: Write the main turns in a few plain sentences: who wants what, what goe
 
 The common mistake: Assuming a story is free because it feels old, or borrowing details that only appear in a modern copyrighted version.
 
-Example: An old fairy tale is free to retell. A recent film's added sidekick and new ending are not.
+Example: An old sea legend is free to retell. A recent film's added sidekick and new ending are not.
 
 ### Sources and Retellings: Your Version
 
@@ -2604,13 +2604,13 @@ Example: An old fairy tale is free to retell. A recent film's added sidekick and
 
 The common mistake: Keeping so much that your version feels like a copy, or so little that no one sees the connection.
 
-Example: "The sealskin. The seven years. The children who find it." Three anchors, and everything else can change.
+Example: "The sealskin. The seven years. The child who finds it." Three anchors, and everything else can change.
 
 **What you change, and why.** What you change, and why. Add one entry per change, with its reason. Most books need this. Changes are where your book's meaning lives. Writing down the why keeps each change doing work for your theme rather than being random.
 
 The common mistake: Changing things for novelty with no reason. Readers feel arbitrary changes.
 
-Example: Lands: "She hides the skin herself, because I want the story to be about choosing a life, not being trapped in one." Fails: "Moved it to Ohio."
+Example: Lands: "The keeper hides the skin herself, because I want the story to be about choosing a life, not being trapped in one." Fails: "Moved it to Maine."
 
 **How you honor the source.** How you show respect to the source, especially a living tradition or a culture not your own. A living tradition is one people still practice and hold sacred today. Only for some books. Retelling someone else's sacred or cultural story carries responsibility. Getting it wrong can hurt real communities and lose readers' trust.
 
@@ -2626,7 +2626,7 @@ An In-world document record holds one piece of writing that exists inside your s
 
 **The common mistake.** Using a document as a convenient info dump. A good document has a writer with a motive and a voice.
 
-**Example.** A baker finds her late mother's recipe card with one ingredient crossed out and another written in a stranger's hand. One card raises the question that drives the whole book.
+**Example.** Marisol finds her father's keeper's logbook with one night's entry crossed out and another written in a stranger's hand. One page raises the question that drives the whole book.
 
 ### In-World Documents: The Document
 
@@ -2636,7 +2636,7 @@ An In-world document record holds one piece of writing that exists inside your s
 
 The common mistake: Choosing a form that does not fit what it says, like a formal report full of private feelings.
 
-Example: "A grocery list on the back of a funeral program." The form itself tells a story.
+Example: "A tide table with a phone number written in the margin." The form itself tells a story.
 
 **Who wrote it.** Who wrote the document, real or claimed. Most books need this. The writer's motive colors everything it says. Knowing the author tells you what they would include, leave out, or distort.
 
@@ -2648,25 +2648,25 @@ Example: "Written by the lighthouse keeper's predecessor, who was proud and hate
 
 The common mistake: Including information the writer could not have had at that date.
 
-Example: "Three days before the shipwreck." So when it mentions the storm, the reader realizes the writer saw it coming.
+Example: "The night of October 19, 2012." So when it mentions the wind backing west, the reader realizes the writer saw the storm coming.
 
 **What it reveals.** What the document tells the reader or characters: the information, clue or emotion it delivers. Most books need this. This is the document's job in the story. Without a clear purpose, a document becomes filler.
 
 The common mistake: Revealing everything at once, which kills mystery.
 
-Example: Lands: "It reveals that the bakery was promised to someone else first." Fails: "Background on the family."
+Example: Lands: "It reveals that a mayday came in at 11:40 p.m., and that the harbor answered it." Fails: "Background on the family."
 
 **Can it be trusted?.** Whether the document tells the truth: accurate, mistaken, partial, or a deliberate lie. Useful for many books. An unreliable document can mislead readers fairly and set up a twist. Tracking it keeps you from contradicting yourself later.
 
 The common mistake: Forgetting a document was a lie and later treating its contents as true.
 
-Example: "Partly reliable: the dates are real, but he lies about who was with him." The reader can catch the lie with an earlier clue.
+Example: "Partly reliable: the times are real, but Cyrus lies about who was on the radio with him." The reader can catch the lie with an earlier clue.
 
 **Where It Appears in the book.** Where the document appears in the book: which chapter, scene or beat, and whether it is shown in full or summarized. Useful for many books. Placement controls when the reader learns. The same letter can be a setup in chapter two or a twist in chapter thirty.
 
 The common mistake: Placing documents wherever there is room rather than where the information does the most work.
 
-Example: "Opens Part Three, right after the midpoint, so readers hold it in mind while the hero walks into the trap."
+Example: "Opens Part Three, right after the Midpoint, so readers hold it in mind while Marisol walks into the inquest."
 
 ## World History: Every Field
 
@@ -2676,7 +2676,7 @@ An Era record holds one period of your world's history: a war, a golden age, a p
 
 **The common mistake.** Writing long history the story never uses, or opening the book with a history lesson. Let the past show up through what it left behind.
 
-**Example.** Fifty years ago, the bridge collapsed with a school bus on it. Today the town has no bridge, a ferry, and a memorial no one looks at. Every character's route to work carries that day.
+**Example.** Fifty years ago, a storm took nine boats from Port Ellery in one night. Today the harbor has a memorial no one looks at, and a rule that the harbor master launches for every mayday. Every character's fear of the water carries that night.
 
 ### World History: The Era
 
@@ -2686,22 +2686,22 @@ An Era record holds one period of your world's history: a war, a golden age, a p
 
 The common mistake: Leaving dates so vague that characters' ages and memories contradict them.
 
-Example: "Forty years before the story opens." So the town's oldest residents lived through it, and the younger ones have only heard.
+Example: "Fifty years before the story opens." So the harbor's oldest residents lived through it, and the younger ones have only heard.
 
 **What happened.** A summary of the era's main events. Most books need this. This is your reference for history, keeping every character's version comparable to the truth.
 
 The common mistake: Writing more history than the story will ever touch. Focus on what still matters.
 
-Example: "A fever swept the valley; one family's well stayed clean, and they refused to share it." That one fact can carry a feud for decades.
+Example: "The Great Gale: nine boats lost, and the keeper that night was Marisol's father, in his first year on the light, and his lamp failed." That one fact can carry a debt for decades.
 
 **What it left that the story still feels.** What the era left behind that your story still feels: grudges, ruins, laws, traditions, fears, wealth. Most books need this. Legacy is the reason history belongs in the book. It turns the past into pressure on the present.
 
 The common mistake: Inventing an era with no legacy. If nothing remains of it, the reader does not need it.
 
-Example: Lands: "Nobody from the Hill marries anyone from the Flats, and no one under sixty can say why." Fails: "It was a sad time."
+Example: Lands: "No Hale has ever married a Vega, and no one under sixty can say why." Fails: "It was a sad time."
 
 **Who remembers it, and how.** Who remembers the era, and how: firsthand, through family stories, in official records, as a legend, or not at all. Add one entry per group or person. Useful for many books. Different memories of the same events create conflict and mystery. The official version and the family version rarely match.
 
 The common mistake: Having everyone remember the past the same way. Memory bends toward each group's interest.
 
-Example: "The well family remembers protecting their children. The other families remember being turned away. The town history says nothing."
+Example: "The Vegas remember a lamp that failed in a storm no lamp could beat. The fleet families remember the boats. The town history says nothing."
