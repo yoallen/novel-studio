@@ -275,7 +275,7 @@ The version also shows at the foot of the Library, under everything else, as the
 
 ### Common Things You Can Do Here
 
-**What it is.** In the Writing Room (under **New Chapter**, in the Binder), on Where Was I?, in the Story Brain and in Narrative Zoom is one quiet line: **Common Things You Can Do Here**. Click it, and it folds open into a short list of jobs in a writer's words, such as *Move a scene* or *Bring back something I deleted*. Click it again to fold it away.
+**What it is.** In the Writing Room (under **New Chapter**, in the Binder), on Where Was I?, in the Story Brain and in Narrative Zoom is one quiet line: **Common Things You Can Do Here**. Click it, and it folds open into a short list of jobs in a writer's words, such as **Move a Scene** or **Bring Back Something I Deleted**. Click it again to fold it away.
 
 Click a job, and the **How To** view opens, apart from the room so the room stays uncluttered. It shows the job, why you might want it, and the steps, numbered. Down the left are all the jobs, room by room; click any to read it. **Back to** (the room) returns you.
 
@@ -283,7 +283,7 @@ Click a job, and the **How To** view opens, apart from the room so the room stay
 
 **Why it matters.** Most writers start without reading the guide. When you know what you want to do but not where it is, the list says it in your words, and Show Me points at it on your own book.
 
-**Example.** You want a new chapter. In the Binder you open **Common Things You Can Do Here**, click *Start a new chapter*, read the two ways, and click **Show Me in the Room**. The pen points at **New Chapter**.
+**Example.** You want a new chapter. In the Binder you open **Common Things You Can Do Here**, click **Start a New Chapter**, read the ways to do it, and click **Show Me in the Room**. The pen points at **New Chapter**.
 
 ### Teaching Beside Your Work
 

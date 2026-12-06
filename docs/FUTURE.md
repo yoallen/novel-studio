@@ -395,3 +395,11 @@ Not built in this push, and why:
 - Dictionary and Thesaurus beside the page (WordNet, offline), and the research pane (sandboxed web view with clips): mocked up 12-05, not built yet.
 - Plot Holes comparing companion books' tellings for contradictions (the mockup's "Plot Holes asks"): needs a rule she can trust; not built.
 - Still unanswered: Remind Me on the room lists; Common Things You Can Do in This Room. Brand artwork: not started (the About band waits for the Muses mosaic).
+
+## 2026-12-06, late morning: her answers, and what they built
+
+- Read It Back is the name; As a Book and Down the Page are ways it reads (hers). Done everywhere.
+- Dictionary and Thesaurus (hers: no ads; the writer chooses her tools). BUILT: WordNet 3.1 built in (offline, no ads) with WordNet 3.0's irregular forms; Wiktionary optional, read by the program and shown in its own pages with credit; any site she adds opens in her own browser. Look Up on the page's right-click menu, Shift+F7, Tip of My Tongue, Let Me Try First. Before Mosaic & Ink sells: price a licensed dictionary (Merriam-Webster or Oxford) for the best long-term answer.
+- Remind Me in every room (hers: decide as a bestselling author would, for new and established, mainstream and African American authors). BUILT: Where Was I? (storylines, next, promises), Story Brain (characters, who goes by what name, decided), Narrative Zoom (beat, knows, storylines, when). New questions: Who Goes by What Name? and When Is This?. Every answer says where it comes from; Hide Where Answers Come From puts those lines away.
+- Common Things You Can Do Here (hers: a list that points to a separate view). BUILT: a folding line in each room; the How To view; Show Me in the Room with the coach's pen.
+- Noticed, not yet fixed: the field teaching in 90-every-field.md still uses generic examples (a baker named Rosa and others) instead of The Keeper of Gull Point. It shows in the teaching folds on records.

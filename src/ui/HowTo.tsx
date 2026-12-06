@@ -40,7 +40,7 @@ export function HowToView({ ctx }: { ctx: Ctx }) {
         </nav>
         <article className="howto-lesson" aria-label={l.job}>
           <p className="howto-kicker">How To, in {ROOM_NAMES[l.room]}</p>
-          <h1>{l.job[0]!.toUpperCase() + l.job.slice(1)}</h1>
+          <h1>{l.job}</h1>
           <p className="howto-why">{l.why}</p>
           <ol className="howto-steps">{l.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <div className="row howto-actions">

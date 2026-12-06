@@ -31,8 +31,8 @@ test('look up a word beside the page; Remind Me answers in the Story Brain; a Ho
   await expect(words.getByRole('region', { name: 'Meanings of tide' })).toBeVisible();
   // Common Things in the Writing Room, a lesson, and Show Me.
   await page.locator('.common-things summary').first().click();
-  await page.getByRole('button', { name: 'Start a new chapter' }).click();
-  await expect(page.getByRole('heading', { name: 'Start a new chapter', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'Start a New Chapter' }).click();
+  await expect(page.getByRole('heading', { name: 'Start a New Chapter', level: 1 })).toBeVisible();
   await shot(page, 'howto');
   await page.getByRole('button', { name: 'Show Me in the Room' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Here it is.' })).toBeVisible();
