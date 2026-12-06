@@ -71,7 +71,7 @@ describe('ages, selves, reader response and the soundtrack', () => {
     expect(t.addInterview(villain, { question: 'What would you do to keep your secret?' }).added).toBe(1);
     const qs = env.brain.elements(pid, { kind: 'interview' }).filter((e) => e.parent_id === villain);
     expect(qs).toHaveLength(6);
-    expect(() => t.addInterview(qs[0]!.id as string, { set: 'know' })).toThrow(/belong to characters/);
+    expect(() => t.addInterview(qs[0]!.id as string, { set: 'know' })).toThrow(/no question sets/);
   });
 
   it('reads years the way she writes them', () => {

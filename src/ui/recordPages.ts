@@ -2,6 +2,8 @@
 // A page lists field groups (by their stored name) and a few special sections (names starting "@").
 // Nothing is ever hidden: a group no page names lands on the last page, and "All pages" shows everything.
 
+import { QUESTION_KINDS } from '../core/questionsets';
+
 export interface PagePlan { title: string; items: string[] }
 
 /** Special sections a page can hold. */
@@ -66,7 +68,7 @@ export function planFor(kind: string, groups: string[], kindLabel = 'record'): P
   const own = PAGE_PLANS[kind];
   if (own) return own;
   const named = new Set(NOTES_PAGE.items);
-  return [{ title: `The ${kindLabel}`, items: groups.filter((g) => !named.has(g)) }, { title: 'Questions', items: [SPECIAL.interview] }, NOTES_PAGE];
+  return [{ title: `The ${kindLabel}`, items: groups.filter((g) => !named.has(g)) }, ...(QUESTION_KINDS.includes(kind) ? [{ title: 'Questions', items: [SPECIAL.interview] }] : []), NOTES_PAGE];
 }
 
 /** The pages this record actually has: empty pages dropped, any group no page names added to the last page. */
