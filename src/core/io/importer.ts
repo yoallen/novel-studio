@@ -183,7 +183,7 @@ export class Importer {
         const ch = this.ms.addChapter(pid, c.title || undefined);
         if (c.note) this.store.db.prepare('UPDATE chapters SET notes=? WHERE id=?').run(c.note, ch.id);
         const sceneIds: string[] = [];
-        for (const s of c.scenes) sceneIds.push(this.ms.addScene(ch.id as string, { title: s.title, doc: blocksToDoc(s.blocks) }).id as string);
+        for (const s of c.scenes) sceneIds.push(this.ms.addScene(ch.id as string, { title: s.title, doc: blocksToDoc(s.blocks), reason: `import: ${String(r.name).slice(0, 180)}` }).id as string);
         made.push({ chapterId: ch.id as string, sceneIds });
       }
     });

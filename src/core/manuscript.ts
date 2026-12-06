@@ -228,7 +228,7 @@ export class Manuscript {
   }
 
   // ---------- scenes ----------
-  addScene(chapterId: string, input: { title?: string; text?: string; doc?: unknown; afterSceneId?: string | null; status?: string } = {}, actor = 'author') {
+  addScene(chapterId: string, input: { title?: string; text?: string; doc?: unknown; afterSceneId?: string | null; status?: string; reason?: string } = {}, actor = 'author') {
     const c = this.projectOf('chapters', chapterId);
     const count = (this.store.db.prepare('SELECT COUNT(*) AS n FROM scenes WHERE chapter_id=? AND deleted_at IS NULL').get(chapterId) as { n: number }).n;
     const title = (input.title ?? '').trim() || `Scene ${count + 1}`;
@@ -250,7 +250,7 @@ export class Manuscript {
       if (text) {
         const revId = newId();
         this.store.db.prepare('INSERT INTO scene_revisions(id,scene_id,version,doc_json,text,word_count,reason,created_at) VALUES (?,?,?,?,?,?,?,?)')
-          .run(revId, s.id, 1, s.doc_json, text, s.word_count, 'create', nowIso());
+          .run(revId, s.id, 1, s.doc_json, text, s.word_count, input.reason ?? 'create', nowIso());
         w.note('scenes', s.id, 'revision', null, revId);
       }
       return this.scene(s.id);

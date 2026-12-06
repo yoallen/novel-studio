@@ -154,7 +154,7 @@ Thoughts you save with **Capture** (taught in [Writing Room: Capture While Writi
 
 **Do you need it?** Most writers open it rarely, and are very glad it is there when they do. You never have to do anything to keep it: Story Canon records every change by itself.
 
-**Where it is.** **Story Trail** is in the list of views on the right edge, in the smaller names below the main rooms. Under its heading is the line "How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after." On a brand-new novel it says "Nothing has changed yet."
+**Where it is.** **Story Trail** is in the list of views on the right edge, in the smaller names below the main rooms. Under its heading is the line "How your story evolved: every idea, decision and revision, newest first. Undo any one of them without losing what came after." On a brand-new novel it says "Nothing has changed yet." Beside the heading, **The Authorship Record** opens the record of how your book was written (see [The Authorship Record](#the-authorship-record)), and **Deleted Things** opens what you deleted.
 
 ### Reading a Story Trail Entry
 

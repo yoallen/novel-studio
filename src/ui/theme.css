@@ -1523,3 +1523,35 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .face-beat-pick { display: inline-flex; gap: 0.5rem; align-items: center; flex-basis: 100%; }
 /* The scene's name can be renamed in place: it says so when the cursor passes over it. */
 .scene-title:hover:not(:focus):not(:disabled) { text-decoration: underline dotted var(--line); text-underline-offset: 6px; cursor: text; }
+
+/* The Authorship Record: four quiet counts, what it holds beside the way to share it, then the pieces and the days. */
+.auth { max-width: 1120px; }
+.auth h1 { margin-bottom: 0.3rem; }
+.auth-lede { margin: 0 0 1.6rem; font-family: var(--book); font-style: italic; font-size: 1.1875rem; color: var(--muted); }
+.auth-stats { display: grid; gap: 1rem; margin-bottom: 1.6rem; }
+.auth-stat { background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.1rem 1.25rem; min-width: 0; }
+.auth-num { margin: 0; font-family: var(--book); font-size: 2.125rem; font-weight: 700; line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
+.auth-label { margin: 0.3rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.auth-more { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.auth-two { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+.auth-card { flex: 2 1 480px; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.4rem 1.6rem; }
+.auth-card ul { margin: 0; padding-left: 1.25rem; line-height: 1.65; }
+.auth-card li + li { margin-top: 0.35rem; }
+.auth-share { flex: 1 1 280px; background: var(--ground-deep); border-radius: var(--r-md); padding: 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+.auth-share p { margin: 0; line-height: 1.5; }
+.auth h2 { margin: 0 0 0.6rem; font-family: var(--book); font-size: 1.375rem; color: var(--cloth); }
+.auth-section { margin-bottom: 2rem; }
+.auth-pieces { list-style: none; margin: 0; padding: 0; }
+.auth-piece { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(12rem, 18rem); gap: 0.5rem 1.25rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.auth-scene { font-family: var(--book); }
+.auth-piece-how { display: block; margin-top: 0.2rem; }
+.auth-mine { white-space: nowrap; }
+.auth-note { margin: 0; }
+.auth-note > span { margin-bottom: 0.2em; }
+.auth-days { list-style: none; margin: 0 0 0.5rem; padding: 0; max-width: 34rem; }
+.auth-days li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.auth-days-n { font-variant-numeric: tabular-nums lining-nums; color: var(--muted); }
+@media (max-width: 760px) {
+  .auth-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .auth-piece { grid-template-columns: minmax(0, 1fr); }
+}

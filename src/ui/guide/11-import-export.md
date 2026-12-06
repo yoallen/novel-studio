@@ -23,6 +23,8 @@ Across the top are three smaller tabs. The one you are on is darker; the others 
 
 While the program stays open, Story Canon remembers which tab you were on, so the view opens there next time.
 
+To the right of the tabs, **The Authorship Record** opens the record of how your book was written (see [The Authorship Record](#the-authorship-record)).
+
 Moving a whole novel to another computer is not done here. That uses an archive, made in Settings (see [Backups and Archives](#backups-and-archives)).
 
 ## Bring Something In: The Four Kinds of File
@@ -442,3 +444,36 @@ If you are writing a novel and are unsure, choose **Novel Percentages (Brody)**.
 The sheet needs a beat sheet. On a novel without one, Story Canon says "Choose a beat sheet for this novel first."
 
 **Example.** You set **Target Length in Words** to 80,000 for *The Keeper of Gull Point*, choose **Novel Percentages (Brody)**, and click **Export the Sheet (.xlsx)**. The sheet shows the Catalyst (the empty boat on the rocks) at about word 8,000, and that you have two scene cards placed there.
+
+
+## The Authorship Record
+
+**What it is.** **The Authorship Record** shows how this book was written: the words you typed, the words that arrived by pasting or importing, the days you wrote, and how each scene grew version by version<!--ai-->, and what the Sounding Board did<!--/ai-->. Open it from **Import and Export** (to the right of the three tabs) or from **Story Trail** (beside **Deleted Things**). It is kept on your computer and shared only if you choose.
+
+**Why it matters.** Publishers, agents and contests have started asking writers how a book was written. The record answers from what actually happened, read from the versions Story Canon saves of every scene as you write, so you never have to reconstruct it from memory. It is also simply good to see: the days add up.
+
+**What is on the page, from the top.**
+
+- **Four counts**: **words written by you**, **words pasted or brought in**, **days of writing**<!--ai-->, and **words written by the Sounding Board**, which is always 0, because it has no way to write in your pages<!--/ai-->. Typed words are counted after cuts, so the number is what stays on the page.
+- **What It Holds**, a short list of what the record keeps.
+- **Share It, If You Choose**, with **Make the Report**.
+- **Pasted and Brought In**: every piece of text that arrived by pasting or by importing a file, oldest first, with its word count, its scene, how it came in (for an import, the file's name) and when.
+- **Your Writing Days**: each day you wrote and how many words, newest first. The last two weeks show; **Show All** shows every day.
+
+**This Was Mine.** Pasted text is not counted as writing, because it may not be yours: a quotation, a passage from research<!--ai-->, something the Sounding Board said<!--/ai-->. But often it is yours, from your notes, an earlier draft, or a document you wrote somewhere else. Tick **This Was Mine** beside it and those words count as your writing: in the record, and in your daily words and your writing push, on the day they came in. Untick it to take that back. **Where It Came From** is a short note in your own words, such as "my notes from the ferry" or "first draft, 2023," and it goes in the report.
+
+**Make the Report.** Click **Make the Report** to save a PDF: the summary, how the numbers are made, every pasted or imported piece and where it came from, your words typed day by day, and every scene with how many versions it has and when it was first and last saved. Your words themselves are never in it, only counts, dates and titles. Nothing leaves your computer unless you send the file yourself.
+
+**What counts as what.**
+
+| How the words arrived | How the record counts them |
+| --- | --- |
+| Typed in the Writing Room | Your writing, after cuts |
+| Pasted | Pasted, until you tick **This Was Mine** |
+| A manuscript brought in through **Bring Something In** | Imported, with the file's name, until you tick **This Was Mine** |
+| An editor's changes from a marked-up file | Not anyone's writing; listed in the report as an editor's changes |
+| Restoring an earlier version, splitting a scene | Not writing; the words were already there |
+
+**The common mistake** is ticking **This Was Mine** for everything at once. The record is worth exactly as much as its honesty. Tick the pieces that really were yours to begin with, and add where they came from.
+
+**Example.** You started *The Keeper of Gull Point* in a notes app on your phone, then pasted those 3,200 words into the first chapter. The record lists *3,200 words in The Stair, Pasted*. You tick **This Was Mine** and type "my phone notes, summer 2025" under **Where It Came From**. The 3,200 words now count as yours, and the report says where they came from.

@@ -14,10 +14,13 @@ export function FilesView({ ctx }: { ctx: Ctx }) {
   useEffect(() => { try { sessionStorage.setItem('ns-files-tab', tab); } catch { /* ignore */ } }, [tab]);
   return (
     <div className="scroll"><div className="content" style={{ maxWidth: 1040 }}>
-      <div className="row" role="tablist" aria-label="Import and Export" style={{ marginBottom: '1rem' }}>
+      <div className="row" style={{ marginBottom: '1rem' }}>
+      <div className="row grow" role="tablist" aria-label="Import and Export">
         {([['in', 'Bring Something In'], ['out', 'Send Something Out'], ['documents', 'Your Documents']] as [Tab, string][]).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={'btn small' + (tab === k ? '' : ' link')} onClick={() => setTab(k)}>{l}</button>
         ))}
+      </div>
+        <button className="btn link small" onClick={() => ctx.go('authorship')}>The Authorship Record</button>
       </div>
       {tab === 'in' && <ImportPanel ctx={ctx} onOpenDocument={(sourceId) => { try { sessionStorage.setItem('ns-doc-open', sourceId); } catch { /* ignore */ } setTab('documents'); }} />}
       {tab === 'out' && <ExportPanel ctx={ctx} />}

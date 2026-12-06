@@ -35,6 +35,7 @@ import { snapshot } from '../core/backup.js';
 import { Sync } from '../core/sync.js';
 import { RoadNotes } from '../core/roadnotes.js';
 import { OnlineVoices, type VoiceKeys } from '../core/voices.js';
+import { Authorship } from '../core/authorship.js';
 
 export interface AppOptions {
   dataPath: string;          // SQLite file
@@ -80,6 +81,7 @@ export interface Services {
   continuity: Continuity;
   ai: Collaborator;
   voices: OnlineVoices;
+  authorship: Authorship;
   importer: Importer;
   exporter: Exporter;
   setup: Setup;
@@ -116,7 +118,7 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   const store = new Store(opts.dataPath);
   const brain = new Brain(store), ms = new Manuscript(store);
   const structure = new Structure(store, brain, ms), ripple = new Ripple(store, brain, ms, structure);
-  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, voices: new OnlineVoices(opts.voiceKeys, opts.onVoiceKeysChange, opts.voiceFetch), importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, cafe: null as unknown as Cafe, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
+  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, voices: new OnlineVoices(opts.voiceKeys, opts.onVoiceKeysChange, opts.voiceFetch), authorship: new Authorship(store, brain), importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, cafe: null as unknown as Cafe, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
   services.backupDir = () => {
     const r = store.db.prepare("SELECT value_json FROM settings WHERE key='backup_dir'").get() as { value_json: string } | undefined;
     const chosen = r ? (JSON.parse(r.value_json) as string) : '';

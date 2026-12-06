@@ -660,6 +660,22 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.status(params(req, P).id));
   app.patch(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));
   app.put(onlyAi('/api/ai/key'), async (req) => { const b = body(req, z.object({ key: z.string().max(400).nullable() })); svc.ai.setKey(b.key); const kept = svc.opts.onKeyChange ? svc.opts.onKeyChange(b.key?.trim() || null) : true; return { keySet: svc.ai.hasKey(), kept }; });
+  // ----- the Authorship Record: how the book was written, from the saved versions. Counts, dates and titles only. -----
+  const tzOf = (req: { query: unknown }) => z.object({ tz: z.string().max(80).optional() }).parse(req.query).tz;
+  app.get('/api/projects/:id/authorship', async (req) => svc.authorship.record(params(req, P).id, tzOf(req)));
+  app.put('/api/projects/:id/authorship/pieces/:rev', async (req) => {
+    const q = z.object({ id, rev: id }).parse(req.params);
+    return svc.authorship.mark(q.id, q.rev, body(req, z.object({ mine: z.boolean().optional(), note: z.string().max(300).optional() })));
+  });
+  app.post('/api/projects/:id/authorship/report', async (req) => {
+    const pid = params(req, P).id;
+    const r = svc.authorship.record(pid, tzOf(req));
+    const { authorshipPdf } = await import('../core/io/authorshipReport.js');
+    const data = await authorshipPdf(r, { showBoard: HAS_AI || r.board.conversations > 0 });
+    const safe = r.title.replace(/[\\/:*?"<>|]+/g, '').trim() || 'Novel';
+    return { filename: `${safe} - Authorship Record - ${new Date().toISOString().slice(0, 10)}.pdf`, mime: 'application/pdf', data: data.toString('base64'), bytes: data.length };
+  });
+
   // ----- online voices for Read Aloud (both editions; the writer's own keys) -----
   app.get('/api/voices/online', async () => svc.voices.all());
   app.put('/api/voices/keys', async (req) => {

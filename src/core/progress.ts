@@ -40,10 +40,18 @@ export function pushInView(push: WritingPush | null, today: string): boolean {
  * chapter brought over) are not words written: a save that pasted words counts what changed less what she
  * pasted. Anything else (a scene made from an import, a restore) is not writing at all.
  */
-export function written(reason: string, change: number): number | null {
+export function written(reason: string, change: number, mine = false): number | null {
   if (reason === 'save') return change;
+  // Words she marked as her own in the Authorship Record count in full, on the day they came in.
+  if (mine && (/^save, pasted \d+ words$/.test(reason) || reason === 'create' || reason.startsWith('import: '))) return change;
   const m = /^save, pasted (\d+) words$/.exec(reason);
   return m ? change - Number(m[1]) : null;
+}
+
+/** Pieces of pasted or brought-in text she marked as her own, by the saved version that brought them in. */
+export function minePieces(store: Store, projectId: string): Set<string> {
+  const p = store.get('projects', projectId);
+  try { const a = (JSON.parse((p?.profile_json as string) || '{}') as { authorship?: { mine?: string[] } }).authorship; return new Set(a?.mine ?? []); } catch { return new Set(); }
 }
 
 export class Progress {
@@ -57,14 +65,15 @@ export class Progress {
 
   dailyWords(projectId: string, tz?: string, from?: string, to?: string): Map<string, number> {
     const rows = this.store.db.prepare(
-      `SELECT r.scene_id, r.word_count, r.reason, r.created_at FROM scene_revisions r JOIN scenes s ON s.id = r.scene_id
+      `SELECT r.id, r.scene_id, r.word_count, r.reason, r.created_at FROM scene_revisions r JOIN scenes s ON s.id = r.scene_id
        WHERE s.project_id = ? ORDER BY r.scene_id, r.created_at, r.version`,
-    ).all(projectId) as { scene_id: string; word_count: number; reason: string; created_at: string }[];
+    ).all(projectId) as { id: string; scene_id: string; word_count: number; reason: string; created_at: string }[];
+    const mine = minePieces(this.store, projectId);
     const byDay = new Map<string, number>();
     let scene = '', prev = 0;
     for (const r of rows) {
       if (r.scene_id !== scene) { scene = r.scene_id; prev = 0; }
-      const w = written(r.reason, r.word_count - prev);
+      const w = written(r.reason, r.word_count - prev, mine.has(r.id));
       if (w != null && (!from || r.created_at >= from) && (!to || r.created_at < to)) {
         const day = dayIn(tz, new Date(r.created_at));
         byDay.set(day, (byDay.get(day) ?? 0) + w);
@@ -77,13 +86,14 @@ export class Progress {
   /** Net words typed since an instant, across every scene: what a sprint wrote, even past midnight. */
   wordsSince(projectId: string, at: string): number {
     const rows = this.store.db.prepare(
-      `SELECT r.scene_id, r.word_count, r.reason, r.created_at FROM scene_revisions r JOIN scenes s ON s.id = r.scene_id
+      `SELECT r.id, r.scene_id, r.word_count, r.reason, r.created_at FROM scene_revisions r JOIN scenes s ON s.id = r.scene_id
        WHERE s.project_id = ? ORDER BY r.scene_id, r.created_at, r.version`,
-    ).all(projectId) as { scene_id: string; word_count: number; reason: string; created_at: string }[];
+    ).all(projectId) as { id: string; scene_id: string; word_count: number; reason: string; created_at: string }[];
+    const mine = minePieces(this.store, projectId);
     let scene = '', prev = 0, n = 0;
     for (const r of rows) {
       if (r.scene_id !== scene) { scene = r.scene_id; prev = 0; }
-      const w = written(r.reason, r.word_count - prev);
+      const w = written(r.reason, r.word_count - prev, mine.has(r.id));
       if (w != null && r.created_at >= at) n += w;
       prev = r.word_count;
     }
