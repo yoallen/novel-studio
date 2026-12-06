@@ -1500,3 +1500,11 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .lens-row { display: flex; flex-direction: column; gap: 0.1rem; }
 .lens-arc { margin: 0.3rem 0 0; max-width: 46rem; }
 .lens-pair h3 { font-family: var(--book); font-style: italic; font-weight: 400; color: var(--struct); margin: 1rem 0 0.3rem; }
+
+/* Ask Them All */
+.ask-all-open { margin: 0.6rem 0 1rem; }
+.ask-all { padding: 1rem 1.2rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); margin: 0.6rem 0 1.4rem; }
+.ask-all-who { border: 0; padding: 0; margin: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.ask-all-q { grid-column: 1 / -1; font-family: var(--book); font-style: italic; font-size: 1.15rem; color: var(--struct); margin: 0 0 0.4rem; }
+.ask-all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem 1rem; margin-top: 1rem; }
+.ask-all-answer textarea { font-family: var(--book); }

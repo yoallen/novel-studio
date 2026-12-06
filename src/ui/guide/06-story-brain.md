@@ -1346,6 +1346,50 @@ A villain exercise taught by the writer Dara Resnik. Five questions about childh
 
 Type a question in **A Question of your own** and click **Ask**. It joins the page under **Your Own Questions**, with its own answer box.
 
+### Interview Set: Under Pressure
+
+Seven questions about how they act when it counts: what they do first when frightened, who they call when everything goes wrong (and who they refuse to call), what would make them break a promise, when they were a coward, what they do with anger, what they would lie to protect, and the line they will not cross. Plot is what happens; character is what they do about it.
+
+### Interview Set: In Their Own Words
+
+Five questions that are really about how they talk: how they say hello to someone they love, what they say when they are caught, the word they use too much, their mother in three sentences, and what they call the place they grew up. Write the answers fast, the way they would say them.
+
+### Ask Them All: One Question, Many Voices
+
+**What it is.** On the **Characters** list, once you have two or more characters, **Ask Them All** puts one question to several characters at once, with their answers side by side.
+
+**Why it works.** Characters who sound alike blur together for a reader. Side by side, one question shows you at once whether five people really answer five different ways.
+
+**How to do it.**
+
+1. Click **Ask Them All**.
+2. Type **The Question**, or choose one: the box offers every question from the character sets.
+3. Under **Who Answers**, untick anyone you want to leave out. Everyone starts ticked.
+4. Click **Ask Them**. A writing box appears for each character, under the question.
+5. Answer in each box as that character. Click outside a box and the answer is kept in pencil, on that character's **Interview** page under **Your Own Questions**.
+
+**The common mistake** is answering for them all in your own voice. Read each answer aloud before you move to the next: if you could swap two names and nothing changed, one of them is not themselves yet.
+
+**Example.** For a book with five versions of one woman, you ask all five Sabrinas "What do you lie about most often?" Nina lies about money, Bria about her age, Nicole about nothing at all, and that last answer tells you who she is.
+
+## Questions for Places, Relationships and More
+
+Characters are not the only records with question sets. **Places**, **Relationships**, **Storylines**, the **Story World**, **Events** and **Set Pieces** each have a **Questions** page, headed **Questions About** and the record's name. Every set is optional: answer any question, skip any, and the answers stay in pencil. Each kind also takes questions of your own, as a character's interview does.
+
+| Record | Question set | What it asks about |
+| --- | --- | --- |
+| Place | **A Place Through the Senses** | Its smell in the morning, the sound only a stranger notices, the light at day's end, what is underfoot, the one object every visitor remembers. |
+| Place | **What the Place Remembers** | What happened there that people still talk about, and what no one talks about; who owned it before; what has changed; who is welcome. |
+| Relationship | **Two People** | How they met, what each wants from the other but would never ask, what their fights are really about, what would end it, what they call each other in private. |
+| Storyline | **The Thread's Pressure Points** | The question it makes the reader ask, the worst that could happen, who wants which ending, where it crosses the main story, what it says about the theme. |
+| Story World | **The World's Rules** | What everyone believes that is not true, what is forbidden, what it costs to be poor, what an outsider notices first, what the world has forgotten. |
+| Event | **What Happened** | Who saw it, the minute before, who benefits and who pays, how it will be told in ten years, what it changes for good. |
+| Set Piece | **The Big Moment** | The image readers will remember, what goes wrong, whose choice turns it, what pays off, how the world is different after. |
+
+**Why they help.** A question you would never think to ask yourself can open a place or a relationship in a minute. They are a starting point, never a form to fill in: a record with no answers is not unfinished.
+
+**Example.** On *Gull Point Light*, **What the Place Remembers** asks "What happened here that no one talks about?" Your answer, the night the lamp went dark, becomes the secret at the center of book 2.
+
 ## Fill In One Line on a Low-Energy Day
 
 **What it is.** A small line on every character, just above the page tabs: *Low-energy day? One line counts.* with a **Fill In One Line** button.

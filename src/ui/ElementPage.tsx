@@ -4,6 +4,7 @@ import { FieldTeach, GroupTeach, KindTeach } from './Teach';
 import { slug } from './Help';
 import { aiName } from '../core/io/chat-exports';
 import { KIND_LABELS } from '../core/templates';
+import { QUESTION_KINDS } from '../core/questionsets';
 import { askAbout } from './askAbout';
 import { HAS_AI, EDITION_ID } from '../edition';
 
@@ -125,7 +126,8 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
   const interviews = page.children.filter((c: any) => c.element.kind === 'interview');
   const has = (item: string) => {
     if (!item.startsWith('@')) return !!groupOf[item];
-    if (item === SPECIAL.arcs || item === SPECIAL.guardrails || item === SPECIAL.acrossTime || item === SPECIAL.interview) return isChar;
+    if (item === SPECIAL.interview) return QUESTION_KINDS.includes(el.kind);
+    if (item === SPECIAL.arcs || item === SPECIAL.guardrails || item === SPECIAL.acrossTime) return isChar;
     return true;
   };
   const pages = [...leadPages.map((lp, i) => ({ title: lp.title, items: [`@lead:${i}`] })), ...pagesFor(el.kind, Object.keys(groups), has, kindLabel(el.kind))];
@@ -546,7 +548,8 @@ function AcrossTime({ elId, tick, onOpen }: { elId: string; tick: unknown; onOpe
 function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; act: (p: Promise<unknown>) => Promise<unknown> }) {
   const [sets, setSets] = useState<any[]>([]);
   const [own, setOwn] = useState('');
-  useEffect(() => { api.get('/api/interview-sets').then(setSets).catch(() => {}); }, []);
+  const isChar = el.kind === 'character';
+  useEffect(() => { api.get(`/api/interview-sets?kind=${encodeURIComponent(el.kind)}`).then(setSets).catch(() => {}); }, [el.kind]);
   const latest = (it: any, k: string) => { const v = it.fields.find((f: any) => f.def.field === k)?.view; return v?.current ?? v?.latest ?? v?.possibilities?.[0] ?? null; };
   const save = (it: any, k: string, value: string) => {
     const cur = latest(it, k);
@@ -557,9 +560,9 @@ function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; a
   const bySet = (key: string) => items.filter((it) => setOf(it) === key);
   const groups = [...sets.map((x) => ({ key: x.key, name: x.name, about: x.about })), { key: '', name: 'Your Own Questions', about: '' }].filter((g) => bySet(g.key).length);
   return (
-    <section className="section record-section" id="sec-interview" aria-label="Interview">
-      <div className="row"><h2 className="grow">Interview {el.title}</h2></div>
-      {items.length === 0 && <p className="muted small">Ask {el.title} questions and answer in their own voice. Answers stay in pencil.</p>}
+    <section className="section record-section" id="sec-interview" aria-label={isChar ? 'Interview' : 'Questions'}>
+      <div className="row"><h2 className="grow">{isChar ? `Interview ${el.title}` : `Questions About ${el.title}`}</h2></div>
+      {items.length === 0 && <p className="muted small">{isChar ? `Ask ${el.title} questions and answer in their own voice.` : `Optional questions that help you know ${el.title} better. Answer any, skip any.`} Answers stay in pencil.</p>}
       {groups.map((g) => (
         <div key={g.key} style={{ marginBottom: '1rem' }}>
           <h3 className="small">{g.name}</h3>
@@ -567,7 +570,7 @@ function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; a
           {bySet(g.key).map((it) => (
             <div key={it.element.id} className="interview-q">
               <label className="field"><span>{it.element.title}</span>
-                <textarea rows={2} defaultValue={String(latest(it, 'answer')?.value ?? '').replace(/^\(no answer\)$/, '')} onBlur={(e) => save(it, 'answer', e.target.value)} placeholder={`As ${el.title}…`} />
+                <textarea rows={2} defaultValue={String(latest(it, 'answer')?.value ?? '').replace(/^\(no answer\)$/, '')} onBlur={(e) => save(it, 'answer', e.target.value)} placeholder={isChar ? `As ${el.title}…` : 'Your answer…'} />
               </label>
             </div>
           ))}
@@ -580,7 +583,7 @@ function Interview({ ctx, el, items, act }: { ctx: Ctx; el: any; items: any[]; a
         </div>
       ))}
       <form className="row" style={{ marginTop: '0.5rem' }} onSubmit={(e) => { e.preventDefault(); if (own.trim()) void act(api.post(`/api/elements/${el.id}/interview`, { question: own })).then(() => setOwn('')); }}>
-        <input type="text" value={own} onChange={(e) => setOwn(e.target.value)} placeholder="A question of your own" aria-label="Your Own Interview Question" style={{ maxWidth: 360 }} />
+        <input type="text" value={own} onChange={(e) => setOwn(e.target.value)} placeholder="A question of your own"  aria-label={isChar ? 'Your Own Interview Question' : 'Your Own Question'} style={{ maxWidth: 360 }} />
         <button className="btn small" type="submit" disabled={!own.trim()}>Ask</button>
       </form>
     </section>

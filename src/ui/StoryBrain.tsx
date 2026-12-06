@@ -167,6 +167,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
               return subs.length > 0 ? <p className="kind-note">{all.length - subs.length} beats, plus {subs.length} smaller step{subs.length === 1 ? '' : 's'} inside them (the steps of {[...new Set(subs.map((x) => els.find((p) => p.id === x.parent_id)?.title))].join(' and ')}). The count beside Beats includes both; the Board shows the {all.length - subs.length} beats.</p> : null;
             })()}
             <KindTeach kind={sel.key} label={kindLabel(sel.key)?.plural ?? sel.key} helpAnchor={slug(`${kindLabel(sel.key)?.plural ?? sel.key}: every field`)} />
+            {sel.key === 'character' && els.filter((e) => e.kind === 'character').length > 1 && <AskThemAll ctx={ctx} people={els.filter((e) => e.kind === 'character')} />}
             {sel.key === 'scene_idea' ? <SceneIdeas ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} /> : <KindList els={els.filter((e) => e.kind === sel.key)} all={els} summaries={summaries} onOpen={(id) => setSel({ kind: 'element', id })} />}
             {!(sel.key === 'storyworld' && count('storyworld') > 0) && sel.key !== 'scene_idea' && (
             <form className="row" onSubmit={addElement} style={{ marginTop: '1.5rem' }}>
@@ -205,6 +206,48 @@ function byKind(rows: any[]): [string, any[]][] {
   const m = new Map<string, any[]>();
   for (const r of rows) { const k = (r.element_kind && KIND_LABELS[r.element_kind]?.plural) || (r.kind_label ? r.kind_label[0].toUpperCase() + r.kind_label.slice(1) : 'Other'); m.set(k, [...(m.get(k) ?? []), r]); }
   return [...m.entries()];
+}
+
+/** Ask Them All: one question put to several characters, the answers side by side, each in its own voice. */
+function AskThemAll({ ctx, people }: { ctx: Ctx; people: any[] }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState('');
+  const [ids, setIds] = useState<Set<string>>(() => new Set(people.map((p) => p.id)));
+  const [grid, setGrid] = useState<any>(null);
+  const [error, setError] = useState('');
+  const [sets, setSets] = useState<any[]>([]);
+  useEffect(() => { if (open && !sets.length) api.get('/api/interview-sets?kind=character').then(setSets).catch(() => {}); }, [open, sets.length]);
+  async function ask() {
+    setError('');
+    try { setGrid(await api.post(`/api/projects/${ctx.projectId}/ask-all`, { question: q, ids: [...ids] })); } catch (e) { setError((e as Error).message); }
+  }
+  async function save(a: any, value: string) {
+    if ((a.answer ?? '') === value.trim()) return;
+    try { await api.post(`/api/elements/${a.interviewId}/statements`, { field: 'answer', value: value.trim() || '(no answer)', status: 'developing', supersedes: a.statementId }); setGrid(await api.post(`/api/projects/${ctx.projectId}/ask-all`, { question: grid.question, ids: [] })); } catch (e) { setError((e as Error).message); }
+  }
+  const toggle = (id: string) => setIds((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  if (!open) return <p className="ask-all-open"><button className="btn small" onClick={() => setOpen(true)}>Ask Them All</button> <span className="small muted">One question to several characters, with their answers side by side.</span></p>;
+  return (
+    <section className="section ask-all" aria-label="Ask Them All">
+      <div className="row"><h2 className="grow">Ask Them All</h2><button className="btn link small" onClick={() => { setOpen(false); setGrid(null); }}>Close</button></div>
+      <p className="small muted">Put one question to several characters and answer as each, in their own voice. Side by side, it shows whether they truly sound different. Each answer is kept on that character's Interview page, in pencil.</p>
+      <label className="field"><span>The Question</span><input type="text" list="ask-all-qs" value={q} onChange={(e) => setQ(e.target.value)} placeholder="What do you lie about most often?" /></label>
+      <datalist id="ask-all-qs">{sets.flatMap((x: any) => x.questions).map((x: string) => <option key={x} value={x} />)}</datalist>
+      <fieldset className="ask-all-who"><legend className="small">Who Answers</legend>
+        {people.map((p) => <label key={p.id} className="check"><input type="checkbox" checked={ids.has(p.id)} onChange={() => toggle(p.id)} /> {p.title}</label>)}
+      </fieldset>
+      <button className="btn write small" disabled={!q.trim() || !ids.size} onClick={() => void ask()}>Ask Them</button>
+      {error && <div className="notice error" role="alert">{error}</div>}
+      {grid && (
+        <div className="ask-all-grid" aria-label="Their Answers">
+          <p className="ask-all-q">{grid.question}</p>
+          {grid.answers.map((a: any) => (
+            <label key={a.interviewId} className="field ask-all-answer"><span>{a.title}</span><textarea rows={4} defaultValue={a.answer} placeholder={`As ${a.title}…`} onBlur={(e) => void save(a, e.target.value)} /></label>
+          ))}
+        </div>
+      )}
+    </section>
+  );
 }
 
 /** Archetypes: every character through three lenses, and questions for characters who meet. */

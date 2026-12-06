@@ -7,7 +7,7 @@ import { createReadStream } from 'node:fs';
 
 import { BRAND } from '../brand.js';
 import { HAS_AI, HAS_CONVERSATIONS, SOUNDING_BOARD_SWITCH, setSoundingBoard } from '../edition.js';
-import { INTERVIEW_SETS } from '../core/storytime.js';
+import { QUESTION_SETS } from '../core/storytime.js';
 import { existsSync, readdirSync, readFileSync, mkdirSync, accessSync, constants as fsConstants } from 'node:fs';
 import { join, isAbsolute } from 'node:path';
 import { AppError } from '../core/store.js';
@@ -407,7 +407,8 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/elements/:id/across-time', async (req) => svc.storytime.character(params(req, P).id));
   app.get('/api/projects/:id/reader-map', async (req) => { const pid = params(req, P).id; brain.project(pid); return svc.storytime.readerMap(pid); });
   app.get('/api/projects/:id/soundtrack', async (req) => { const pid = params(req, P).id; brain.project(pid); return svc.storytime.soundtrack(pid); });
-  app.get('/api/interview-sets', async () => INTERVIEW_SETS);
+  app.post('/api/projects/:id/ask-all', async (req) => { const pid = params(req, P).id; brain.project(pid); const b = body(req, z.object({ question: z.string().min(1).max(300), ids: z.array(id).max(200).default([]) })); return svc.storytime.askAll(pid, b.question, b.ids); });
+  app.get('/api/interview-sets', async (req) => QUESTION_SETS[query(req, z.object({ kind: z.string().max(60).optional() })).kind ?? 'character'] ?? []);
   app.post('/api/elements/:id/interview', async (req) => svc.storytime.addInterview(params(req, P).id, body(req, z.object({ set: z.string().max(40).optional(), question: z.string().max(300).optional() }))));
   app.post('/api/projects/:id/seed', async (req) => {
     const t = z.string().max(2000).optional();

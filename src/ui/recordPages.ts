@@ -44,11 +44,13 @@ export const PAGE_PLANS: Record<string, PagePlan[]> = {
     { title: 'The Heart of the Book', items: ['The core'] },
     { title: 'What It Means', items: ['Moral premise', 'Controlling idea'] },
     { title: 'Time, Viewpoint and Knowledge', items: ['Time', 'Viewpoint', 'Knowledge'] },
+    { title: 'Questions', items: [SPECIAL.interview] },
     NOTES_PAGE,
   ],
   event: [
     { title: 'What Happens', items: ['What it does', 'How it happens'] },
     { title: 'When, and Who Knows', items: ['When', 'Truth and knowledge'] },
+    { title: 'Questions', items: [SPECIAL.interview] },
     NOTES_PAGE,
   ],
 };
@@ -64,7 +66,7 @@ export function planFor(kind: string, groups: string[], kindLabel = 'record'): P
   const own = PAGE_PLANS[kind];
   if (own) return own;
   const named = new Set(NOTES_PAGE.items);
-  return [{ title: `The ${kindLabel}`, items: groups.filter((g) => !named.has(g)) }, NOTES_PAGE];
+  return [{ title: `The ${kindLabel}`, items: groups.filter((g) => !named.has(g)) }, { title: 'Questions', items: [SPECIAL.interview] }, NOTES_PAGE];
 }
 
 /** The pages this record actually has: empty pages dropped, any group no page names added to the last page. */

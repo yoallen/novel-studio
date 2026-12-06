@@ -19,27 +19,8 @@ export function parseYear(text: unknown, allowSmall = false): number | null {
   return null;
 }
 
-/** Question sets for interviewing a character. She answers in the character's own voice. */
-export const INTERVIEW_SETS: { key: string; name: string; about: string; questions: string[] }[] = [
-  {
-    key: 'know', name: 'Getting to Know Them',
-    about: 'Ten questions that get under the surface. Answer as the character, in their words, not yours.',
-    questions: [
-      'What is the first thing you remember?', 'Who taught you how to love, and how did they teach it?',
-      'What do you want people to think when you walk into a room?', 'What do you lie about most often?',
-      'What would you never forgive?', 'What are you most ashamed of?', 'What does a perfect ordinary day look like for you?',
-      'What are you afraid someone will find out?', 'Who do you miss?', 'What would you do with one more day?',
-    ],
-  },
-  {
-    key: 'villain', name: 'The Villain Interview',
-    about: 'A villain exercise taught by the writer Dara Resnik. Answer as the villain, who believes they are right, helping, or saving someone, and that the cost is worth it. Then say the answers out loud without looking. If the villain cannot answer as honestly as your hero, you have written an obstacle, not a person.',
-    questions: [
-      'What is your happiest childhood memory?', 'Who was your first friend, and where are they now?',
-      'What was your biggest fear when you were small?', 'What makes you cry?', 'Who hurt you most as a child, and what happened?',
-    ],
-  },
-];
+import { QUESTION_SETS, QUESTION_KINDS } from './questionsets.js';
+export { QUESTION_SETS, QUESTION_KINDS, INTERVIEW_SETS } from './questionsets.js';
 
 export class StoryTime {
   constructor(private store: Store, private brain: Brain, private ms: Manuscript) {}
@@ -140,14 +121,33 @@ export class StoryTime {
   /** Add a set of interview questions to a character, or one question of her own. Questions already asked are not repeated. */
   addInterview(characterId: string, input: { set?: string; question?: string }) {
     const el = this.brain.element(characterId);
-    if (el.kind !== 'character') throw new ValidationError('Interviews belong to characters.');
+    if (!QUESTION_KINDS.includes(el.kind as string)) throw new ValidationError('This kind of record has no question sets.');
     const pid = el.project_id as string;
-    const set = INTERVIEW_SETS.find((x) => x.key === input.set);
+    const set = (QUESTION_SETS[el.kind as string] ?? []).find((x) => x.key === input.set);
     const questions = set ? set.questions : input.question?.trim() ? [input.question.trim().slice(0, 300)] : [];
     const asked = new Set((this.brain.elements(pid, { kind: 'interview' }) as Row[]).filter((e) => e.parent_id === characterId).map((e) => String(e.title)));
     const made: string[] = [];
     const base = Date.now();
     questions.filter((q) => !asked.has(q)).forEach((q, i) => made.push(this.brain.createElement(pid, { kind: 'interview', title: q, parentId: characterId, sortKey: base + i, attrs: set ? { set: set.key } : {} }).id as string));
     return { added: made.length };
+  }
+
+  /** Ask Them All: one question put to several characters, so their answers can sit side by side. */
+  askAll(projectId: string, question: string, ids: string[] = []) {
+    const q = question.trim().slice(0, 300);
+    if (!q) throw new ValidationError('Write the question first.');
+    for (const id of ids) this.addInterview(id, { question: q });
+    const people = this.brain.elements(projectId, { kind: 'character' });
+    const asked = (this.brain.elements(projectId, { kind: 'interview' }) as Row[]).filter((e) => String(e.title) === q);
+    return {
+      question: q,
+      answers: people.flatMap((c) => {
+        const it = asked.find((e) => e.parent_id === c.id);
+        if (!it) return [];
+        const v = this.brain.field(it.id as string, 'answer'); const cur = v.current ?? v.latest ?? v.possibilities[0] ?? null;
+        const answer = typeof cur?.value === 'string' && cur.value !== '(no answer)' ? cur.value : '';
+        return [{ characterId: c.id as string, title: c.title as string, interviewId: it.id as string, answer, statementId: (cur?.id as string | undefined) ?? null }];
+      }),
+    };
   }
 }
