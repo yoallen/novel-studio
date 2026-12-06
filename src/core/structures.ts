@@ -28,15 +28,16 @@ export const HEROS_JOURNEY: StructBeat[] = [
   s('return_with_elixir', 12, 'Return with the Elixir', 'III', 'point', [0.95, 1], 'Home again, changed, carrying something that heals the ordinary world.', { moment: 'ending' }),
 ];
 
+/** The Story Circle: Dan Harmon's eight steps, taught in this program's own words. */
 export const STORY_CIRCLE: StructBeat[] = [
-  s('you', 1, 'You', 'I', 'span', [0, 0.1], 'A character in a zone of comfort.', { moment: 'opening' }),
-  s('need', 2, 'Need', 'I', 'point', [0.1, 0.15], 'But they want something.', { moment: 'inciting' }),
-  s('go', 3, 'Go', 'IIA', 'point', [0.2, 0.25], 'They enter an unfamiliar situation.', { moment: 'threshold' }),
-  s('search', 4, 'Search', 'IIA', 'span', [0.25, 0.5], 'They adapt to it.', { moment: 'fun' }),
-  s('find', 5, 'Find', 'IIB', 'point', [0.5, 0.5], 'They get what they wanted.', { moment: 'midpoint' }),
-  s('take', 6, 'Take', 'IIB', 'span', [0.5, 0.75], 'They pay a heavy price for it.', { moment: 'lowest' }),
-  s('return', 7, 'Return', 'III', 'span', [0.75, 0.9], 'They return to their familiar situation.', { moment: 'third' }),
-  s('change', 8, 'Change', 'III', 'point', [0.9, 1], 'Having changed.', { moment: 'ending' }),
+  s('you', 1, 'You', 'I', 'span', [0, 0.1], 'The character where they are comfortable, in a life they know.', { moment: 'opening' }),
+  s('need', 2, 'Need', 'I', 'point', [0.1, 0.15], 'Something is missing, and they begin to want it.', { moment: 'inciting' }),
+  s('go', 3, 'Go', 'IIA', 'point', [0.2, 0.25], 'They cross into a place or situation they do not know.', { moment: 'threshold' }),
+  s('search', 4, 'Search', 'IIA', 'span', [0.25, 0.5], 'They learn its ways, by trial and by trouble.', { moment: 'fun' }),
+  s('find', 5, 'Find', 'IIB', 'point', [0.5, 0.5], 'They reach what they were after.', { moment: 'midpoint' }),
+  s('take', 6, 'Take', 'IIB', 'span', [0.5, 0.75], 'Having it costs more than they expected.', { moment: 'lowest' }),
+  s('return', 7, 'Return', 'III', 'span', [0.75, 0.9], 'They go back to where they started.', { moment: 'third' }),
+  s('change', 8, 'Change', 'III', 'point', [0.9, 1], 'And they are not the same person who left.', { moment: 'ending' }),
 ];
 
 export const SEVEN_POINT: StructBeat[] = [
@@ -62,10 +63,10 @@ export const THREE_ACT: StructBeat[] = [
 
 /** Robert McKee's five-part design, from Story. The same five parts shape a scene, a sequence, an act and the whole book. */
 export const MCKEE_FIVE: StructBeat[] = [
-  s('inciting_incident', 1, 'Inciting Incident', 'I', 'point', [0.1, 0.25], "The event that radically upsets the balance of the hero's life, for better or worse, and wakes a conscious desire to set it right. McKee places it within the first quarter of the story. It raises the question the climax will answer.", { moment: 'inciting', test: "It upsets the balance of the hero's life, and the hero must respond." }),
+  s('inciting_incident', 1, 'Inciting Incident', 'I', 'point', [0.1, 0.25], "The event that throws the hero's life out of balance, for good or ill, and makes them want to put it right. McKee places it within the first quarter of the story. It raises the question the climax will answer.", { moment: 'inciting', test: "It upsets the balance of the hero's life, and the hero must respond." }),
   s('progressive_complications', 2, 'Progressive Complications', 'IIA', 'span', [0.25, 0.75], "Scene by scene it gets harder. The hero acts, the world answers in ways they did not expect (McKee's gap), and the forces against them grow. Each complication costs more than the last, until there is no going back.", { moment: 'fun', test: 'No step backward: each turn costs more than the one before.' }),
   s('crisis', 3, 'Crisis', 'IIB', 'point', [0.75, 0.85], 'At the moment of greatest pressure the hero faces a true dilemma: the best of two bad choices, or two goods that cannot both be kept. The choice they make shows who they really are.', { moment: 'third', test: 'A real dilemma, decided by the hero, not by luck.' }),
-  s('climax', 4, 'Climax', 'III', 'point', [0.85, 0.95], 'The action the hero takes on that choice, and the turn it causes: absolute and irreversible change. The values of the story reach their final charge.', { moment: 'climax', test: 'Absolute and irreversible: nothing can go back to how it was.' }),
+  s('climax', 4, 'Climax', 'III', 'point', [0.85, 0.95], 'The action the hero takes on that choice, and the turn it causes: a change so complete it cannot be undone. The values of the story reach their final charge.', { moment: 'climax', test: 'Nothing can go back to how it was.' }),
   s('resolution', 5, 'Resolution', 'III', 'span', [0.95, 1], 'Whatever follows the climax: the change spreading through the hero\'s world, and a moment for the reader to feel it.', { moment: 'ending' }),
 ];
 

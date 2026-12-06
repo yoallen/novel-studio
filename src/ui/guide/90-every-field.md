@@ -130,9 +130,9 @@ The common mistake: Leaving the wider world as backdrop. If the institution neve
 
 Example: Lands: the county decides to automate the lighthouse, with a date on the letter. Fails: "Times are changing," with no letter, no date and no one doing the changing.
 
-**The worst form of their value.** From Robert McKee: the character's value pushed past its opposite to the limit, where things turn worse in kind, not only in degree. What that looks like is yours to find for your story. McKee's own examples: for justice, tyranny, might makes right; for love, hatred masquerading as love. Some take a mask, some rule openly, some turn inward. These are illustrations, not the only answers. Useful for many books. It shows how far down the story can go. Only a force this strong makes the positive side rise to its full strength. Set its depth to fit this book's tone.
+**The worst form of their value.** From Robert McKee: the character's value pushed past its opposite to the limit, where things turn worse in kind, not only in degree. What that looks like is yours to find for your story. For example: past injustice lies a world where the powerful simply decide what is right; past hate lies cruelty that calls itself love. Some take a mask, some rule openly, some turn inward. These are illustrations, not the only answers. Useful for many books. It shows how far down the story can go. Only a force this strong makes the positive side rise to its full strength. Set its depth to fit this book's tone.
 
-The common mistake: Stopping at the opposite. In one story love against hate is a fight, while love against a smothering control that calls itself love is a tragedy. Another common mistake is copying McKee's examples instead of finding your own story's worst form.
+The common mistake: Stopping at the opposite. In one story love against hate is a fight, while love against a smothering control that calls itself love is a tragedy. Another common mistake is borrowing someone else's example instead of finding your own story's worst form.
 
 Example: Lands: the baker's independence twists into cutting off everyone who ever helped her, and calling it strength. Fails: she becomes dependent, which stops at an opposite.
 
@@ -874,7 +874,7 @@ The common mistake: Treating it as a rule for every beat. The Catalyst often hap
 
 Example: Lands: the ferry captain takes her own boat into the storm to reach the island. Fails: the coast guard saves everyone while she waits on the dock.
 
-**Scene type.** How much room this beat takes in your book. Jessica Brody names two sizes. A single-scene beat is one scene or one chapter, one piece of information. A multi-scene beat spans several scenes or chapters. Brody gives each Save the Cat beat its size; this is where you record yours. Useful for many books. Single-scene beats are actions, the hinges the story turns on; multi-scene beats are the stretches where the hero lives with what just happened. Knowing which is which tells you how many scene cards a beat should hold before you write it.
+**Scene type.** How much room this beat takes in your book. Jessica Brody names two sizes. A single-scene beat is one scene or one chapter, carrying one turn. A multi-scene beat spans several scenes or chapters. Brody gives each Save the Cat beat its size; this is where you record yours. Useful for many books. Single-scene beats are where something happens and the story turns; multi-scene beats are the stretches where the character copes with it. Knowing which is which tells you how many scene cards a beat should hold before you write it.
 
 The common mistake: Getting the size wrong in either direction. A hinge stretched across chapters loses its punch; a stretch squeezed into one scene breaks its promise.
 

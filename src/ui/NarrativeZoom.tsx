@@ -695,8 +695,8 @@ function BeatRoom({ b, room }: { b: any; room: any }) {
         <section className="beat-room">
           <h2>How Much Room It Takes</h2>
           {b.size === 'single'
-            ? <p><strong>A single-scene beat.</strong> One scene or one chapter: one piece of information. It is an action, a hinge the story turns on.</p>
-            : <p><strong>A multi-scene beat.</strong> It spans several scenes or chapters{b.range ? `, from ${pct(b.range[0])} to ${pct(b.range[1])} of the book` : ''}: a stretch where the hero lives with what just happened.{room?.words ? ` At your target of ${n(room.target)} words, that is about ${n(room.words)} words${room.scenes ? `: roughly ${room.scenes} scenes at your usual length of ${n(room.usual)} words` : ''}.` : ''}</p>}
+            ? <p><strong>A single-scene beat.</strong> One scene or one chapter, carrying one turn: something happens, and the story changes direction.</p>
+            : <p><strong>A multi-scene beat.</strong> It spans several scenes or chapters{b.range ? `, from ${pct(b.range[0])} to ${pct(b.range[1])} of the book` : ''}: a stretch where the character copes with what just happened.{room?.words ? ` At your target of ${n(room.target)} words, that is about ${n(room.words)} words${room.scenes ? `: roughly ${room.scenes} scenes at your usual length of ${n(room.usual)} words` : ''}.` : ''}</p>}
           {b.size === 'multi' && room?.words && !room.scenes && <p className="small muted">Once you have written a few scenes, {BRAND.name} also says how many scenes that comes to at your usual length.</p>}
           {b.size === 'multi' && room && !room.words && <p className="small muted">Set a target length in Settings, and {BRAND.name} works out how many words this stretch comes to, and roughly how many scenes.</p>}
           {room && (

@@ -20,7 +20,7 @@ export interface BeatDef {
   /** The published work her sheet's example is drawn from, so it is credited and never read as her book. */
   exampleFrom?: { title: string; author: string };
   boardFields?: { field: string; label: string; options?: string[] }[];
-  /** What Jessica Brody teaches about this beat in Save the Cat! Writes a Novel, in Story Canon's words. */
+  /** Jessica Brody's ideas about this beat, from Save the Cat! Writes a Novel, written in this program's own words. */
   brody?: BrodyBeat;
 }
 
@@ -96,8 +96,8 @@ export const PROFILES: Profile[] = [
     windows: {
       theme_stated: { max: 0.10, text: 'Or somewhere within the first 10% of the novel.' },
       catalyst: { max: 0.10, text: '10% or earlier.' },
-      break_into_two: { max: 0.25, text: 'Before you get one-quarter of the way through your novel.' },
-      b_story: { max: 0.25, text: 'Make sure it happens in the first 25% of the novel.' },
+      break_into_two: { max: 0.25, text: 'Within the first quarter of the novel.' },
+      b_story: { max: 0.25, text: 'Within the first 25% of the novel.' },
     },
   },
   {
@@ -110,8 +110,8 @@ export const PROFILES: Profile[] = [
     windows: {
       theme_stated: { max: 0.10, text: 'Or somewhere within the first 10% of the novel.' },
       catalyst: { max: 0.11, text: '10% or earlier.' },
-      break_into_two: { max: 0.25, text: 'Before you get one-quarter of the way through your novel.' },
-      b_story: { max: 0.25, text: 'Make sure it happens in the first 25% of the novel.' },
+      break_into_two: { max: 0.25, text: 'Within the first quarter of the novel.' },
+      b_story: { max: 0.25, text: 'Within the first 25% of the novel.' },
     },
   },
 ];

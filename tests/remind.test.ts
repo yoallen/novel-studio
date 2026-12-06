@@ -96,7 +96,7 @@ describe('Remind me', () => {
     const b = rm.beat(pid, beat('dark_night'));
     expect(b.name).toBe('Dark Night of the Soul');
     expect(b.brody?.size).toBe('multi');
-    expect(b.brody?.checklist).toContain('Is the hero reflecting on something here?');
+    expect(b.brody?.checklist).toContain('Is the character taking stock?');
     expect(rm.menu(s1).beat?.name).toBe('Catalyst');
   });
 

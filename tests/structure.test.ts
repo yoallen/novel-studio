@@ -39,7 +39,7 @@ describe('beat sheet as she uses it (R-C-007 to R-C-019)', () => {
     expect(beats.length).toBe(SAVE_THE_CAT.length);
     const setupId = beats.find((b) => b.attrs.template_key === 'setup')!.element.id;
     expect(beats.find((b) => b.attrs.template_key === 'stasis_death')!.element.parent_id).toBe(setupId);
-    expect(SAVE_THE_CAT.find((b) => b.key === 'catalyst')!.description).toContain('With the catlyst, we knock it all down.');
+    expect(SAVE_THE_CAT.find((b) => b.key === 'catalyst')!.description).toContain('the Catalyst knocks it over');
     expect(SAVE_THE_CAT.find((b) => b.key === 'fun_and_games')!.sceneType).toBe('Multi Scene or Multi Chapters');
   });
 

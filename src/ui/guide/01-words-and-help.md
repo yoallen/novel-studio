@@ -279,3 +279,38 @@ These folds sit right where you need them, and none opens on its own.
 **Example.** You wonder whether Ana needs anything in *What they stand to lose*. You click **Why It Matters** under the field and see **Most books need this**: without stakes, a reader has no reason to be afraid for her.
 
 The last chapter of this guide, [Every Kind and Every Field](#every-kind-and-every-field), gathers all the field teaching in one place, one section per kind, so you can read a kind straight through before you start one.
+
+## Credits and Trademarks
+
+**What it is.** Story Canon teaches storytelling methods created by other writers and teachers. Each one is credited by name wherever it appears: on a beat's page, beside a field it adds, and in **My Storytelling Toolkit** in Novel Setup. This section gathers the credits in one place.
+
+**What Story Canon borrows, and what it does not.** The ideas are borrowed: a beat sheet's order, where its beats fall, the names its creator gave them. The wording is not. Every explanation, example and checklist is written in Story Canon's own words. If you want a method in its creator's own voice, read their book; the teaching here is a guide to it, not a copy of it.
+
+**Not affiliated.** Story Canon is not affiliated with, endorsed by or sponsored by any of the authors, publishers or companies named below. Their names appear only to say where an idea comes from.
+
+| In Story Canon | Comes from |
+| --- | --- |
+| Save the Cat (Brody for Novels), its fifteen beats, the board and the Story Types | Blake Snyder, *Save the Cat!* (2005), and Jessica Brody, *Save the Cat! Writes a Novel* (2018). Save the Cat! is a registered trademark of Blake Snyder Enterprises, LLC. |
+| The Hero's Journey and the story roles (Mentor, Herald, Shapeshifter and the rest) | Joseph Campbell, *The Hero with a Thousand Faces*, and Christopher Vogler, *The Writer's Journey* |
+| Story Circle | Dan Harmon |
+| Seven-Point Structure | Dan Wells |
+| McKee's Five Parts, the turn, the gap, the controlling idea and the value ladder | Robert McKee, *Story* |
+| Character arcs: the Lie, the Ghost, the Want, the Need and the Truth | K.M. Weiland, *Creating Character Arcs* |
+| Grow Your Story and the Snowflake fields | Randy Ingermanson, *How to Write a Novel Using the Snowflake Method* |
+| Scene and Sequel | Dwight V. Swain, *Techniques of the Selling Writer* |
+| The Moral Premise | Stanley D. Williams, *The Moral Premise* |
+| Romancing the Beat | Gwen Hayes, *Romancing the Beat* |
+| The wound, flaw and emotion fields | Angela Ackerman and Becca Puglisi, the *Writers Helping Writers* thesauri |
+| The twelve archetypes | After Carl Jung and Carol S. Pearson |
+| The Enneagram | A personality model with many teachers and no single owner |
+| Freytag's Pyramid and Kishōtenketsu | Gustav Freytag (1863), and the classical Chinese and Japanese four-part form |
+| Online voices in Read It Back | Microsoft Azure (Microsoft) and ElevenLabs, connected with your own account |
+<!--ai-->| The Sounding Board | Claude, made by Anthropic, used with your own key |
+<!--/ai-->
+The coach's notes quote and credit writers such as Stephen King, Anne Lamott, Julia Cameron and Natalie Goldberg, always briefly and always by name. Other names of methods, books and services may be trademarks of their owners.
+
+**Why it matters.** A method is easier to trust, and easier to study further, when you know whose it is. Crediting by name also keeps the line clear between teaching an idea, which anyone may do, and copying someone's words, which no one should.
+
+**The common mistake** is reading the explanation here as the method's official version. When a method matters to your book, read its creator's own book too.
+
+**Example.** On the Catalyst's page in Narrative Zoom, **Going Deeper** ends with a line saying where the teaching is drawn from and that Story Canon is not affiliated. To read the method in full, find *Save the Cat! Writes a Novel* at your library.

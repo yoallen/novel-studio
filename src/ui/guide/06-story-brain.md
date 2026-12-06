@@ -2028,15 +2028,15 @@ This belongs to the character's **What Opposes Them** page (see [Character Page:
 **What it is.** Robert McKee shows that a value (something characters care about that can swing positive or negative) doesn't just have an opposite. The forces against it come in degrees, and a story that goes the full distance moves through all of them. McKee names four positions (*Story*, pages 319 to 323):
 
 1. **The positive**: the value itself.
-2. **The contrary**: somewhat negative, but not fully the opposite. McKee's example: for justice, unfairness, which may break no law but is neither just nor fair.
-3. **The contradictory**: the direct opposite. For justice, injustice; laws have been broken.
-4. **The negation of the negation**: a compound negative, where life turns worse in kind, not only in degree, at the limit of the dark powers of human nature. For justice, tyranny: might makes right.
+2. **The contrary**: somewhat negative, but not fully the opposite. For justice, something unfair that breaks no law: a promotion that goes to the boss's nephew.
+3. **The contradictory**: the direct opposite. For justice, plain injustice: the law itself is broken, and the wrong person pays.
+4. **The negation of the negation**: a double negative, where things turn worse in kind, not only in degree. For justice, a world where the powerful decide what is right and call it the law.
 
-**Every example is one possibility, not the answer.** McKee shows a second variation for love: indifference as the contrary, hate as the contradictory, and hatred masquerading as love as the negation of the negation. Those words are his illustrations. Hate is not the only opposite of love, and a mask is not the only shape the fourth position takes: some forces rule openly, and some turn inward, as when a character comes to loathe himself. Your story decides what each position means for its own value.
+**Every example is one possibility, not the answer.** For love, the ladder might run from indifference, to hate, to cruelty that calls itself love. Those are illustrations. Hate is not the only opposite of love, and a mask is not the only shape the fourth position takes: some forces rule openly, and some turn inward, as when a character comes to loathe himself. Your story decides what each position means for its own value.
 
 **Why it matters.** Most stories stop at the contradictory. Strong ones push all the way to the negation of the negation before the end, so the positive side has to rise to its full strength and the climb back means something.
 
-**How it fails.** Two ways. Stopping at the contradictory because the fourth position feels too dark for your book; set its depth for your book's tone instead, since a cozy mystery's darkest point is different from a tragedy's, but both books need one. Or copying McKee's words into your own story instead of finding what your value's positions really are.
+**How it fails.** Two ways. Stopping at the contradictory because the fourth position feels too dark for your book; set its depth for your book's tone instead, since a cozy mystery's darkest point is different from a tragedy's, but both books need one. Or borrowing someone else's examples instead of finding what your own value's positions really are.
 
 **Example.** For Marisol, whose value is trust: trust (she trusts the light, and Cyrus); doubt, the contrary (the empty boat makes her wonder what Cyrus knows); betrayal, the contradictory (she learns he sent it); trusting no one, not even herself, and calling it keeping watch, the negation of the negation. Another writer with the same value might choose suspicion, abandonment and a cruelty that calls itself honesty. That last position is Marisol's **The Worst Form of Their Value**.
 

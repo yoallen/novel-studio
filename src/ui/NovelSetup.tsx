@@ -1,4 +1,5 @@
 import { Pages } from './Pages';
+import { BRAND } from '../brand';
 import { clockTime } from './clock';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
@@ -204,6 +205,7 @@ export function NovelSetup({ ctx }: { ctx: Ctx }) {
             <label className="row small"><input type="checkbox" checked={carry} onChange={(e) => setCarry(e.target.checked)} />Offer my placed scenes on the matching beats</label>
           </div>
         )}
+        <p className="small faint" style={{ marginTop: '1rem' }}>Each method belongs to the teacher who created it and is credited by name. {BRAND.name} teaches the ideas in its own words and is not affiliated with or endorsed by any of these authors or their publishers. Help has the full list under <strong>Credits and Trademarks</strong>.</p>
       </section>
 
         </>) },

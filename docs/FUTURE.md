@@ -360,3 +360,7 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 ## 2026-12-06: online voices built
 
 Read Aloud can use Microsoft Azure and ElevenLabs voices with the writer's own key (hers: the cost goes with the writer). Keys are tried before they are kept, kept by the desktop shell in secure storage (voice-keys.bin), never in the novel or backups, and never sent back to the window. Only the passage being read is sent. Computer voices and online voices mix in one reading; Follow Along marks the whole passage for online voices. Not yet tried against the real services from here (the network is closed): she plans a free Azure account to test.
+
+## 2026-12-06: the legal pass
+
+Hers: "walk that fine line; rewrite whatever needs to be rewritten; say we aren't associated with the brands." Done: Brody's beat teaching (brody-beats.json) and her BS2 Breakdown descriptions (save-the-cat-yolanda.json, which held passages close to Snyder's book and the Save the Cat! site) rewritten in our own words; ideas, beat names, placements and her example kept and credited. Story Circle, McKee's wording and McKee's own examples rewritten. Help has a new section, Credits and Trademarks (every method, its author, the Save the Cat! trademark, not affiliated). Novel Setup's toolkit says the same in one line and points there. tests/ownwords.test.ts keeps the close phrases out. Not legal advice: before Mosaic & Ink sells, a short review by an intellectual property lawyer is worth it.

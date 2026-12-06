@@ -1,191 +1,279 @@
 {
-  "source": "Jessica Brody, Save the Cat! Writes a Novel, chapter 2, The Save the Cat! Beat Sheet",
-  "sizes": {
-    "single": "A single-scene beat. One scene or one chapter: one piece of information.",
-    "multi": "A multi-scene beat. It spans several scenes or chapters."
+ "source": "Ideas from Jessica Brody's Save the Cat! Writes a Novel (2018), which adapts Blake Snyder's beat sheet for novels. Rewritten throughout in this program's own words on 2026-12-06; the ideas, beat names and placements are credited to their authors. Not affiliated with or endorsed by Jessica Brody, Blake Snyder Enterprises or Save the Cat!",
+ "sizes": {
+  "single": "One scene or one chapter, carrying one turn.",
+  "multi": "A stretch of several scenes or chapters."
+ },
+ "pattern": "Short beats and long beats take turns. A short beat is something that happens; the long beat after it is the character coping with it. The Catalyst lands, and the Debate is the coping. All Is Lost lands, and the Dark Night of the Soul is the coping. In the Finale the same pair turns up once more: the Hightower Surprise lands, and Dig Deep Down answers it.",
+ "beats": {
+  "opening_image": {
+   "size": "single",
+   "goes": "1%: the first scene or chapter.",
+   "does": "A picture of the main character's life before the story changes it.",
+   "teach": [
+    "Show the character in motion, in a moment where the trouble in their life is plain to see. Readers learn more from one telling action than from a page of backstory or thought.",
+    "This first picture also sets expectations: how the book will feel, how fast it will move, what kind of voice is talking.",
+    "Plan it with the Final Image in mind. The two are a pair, a before and an after, and the change between them is the story's whole argument."
+   ],
+   "checklist": [
+    "Does the opening fit in a single scene or chapter?",
+    "Could a reader picture it, rather than being told about it?",
+    "Can the reader see what is wrong in this character's life?"
+   ]
   },
-  "pattern": "The beats come in pairs of action and reaction. A single-scene beat is an action, a hinge the story turns on. The multi-scene beat after it is the reaction, the stretch where the hero lives with what just happened. The Catalyst is followed by the Debate; the All Is Lost is another Catalyst, and the Dark Night of the Soul is another Debate. Inside the Finale, the High Tower Surprise and Dig Deep Down repeat the pair once more.",
-  "beats": {
-    "opening_image": {
-      "size": "single",
-      "goes": "1%: the first scene or chapter.",
-      "does": "A quick before snapshot of the hero and the hero's world.",
-      "teach": [
-        "It is an image, so show it. Open on the hero doing something, with one or two of their flaws visibly making a mess of their life. It is not an opening inner monologue, and it is not an info dump.",
-        "It also tells the reader what kind of book this is: its tone, its style, the ride they are about to take.",
-        "It is a mirror beat. The Final Image is its opposite, the after picture. The further apart the two pictures are, the more the journey was worth taking."
-      ],
-      "checklist": ["Is it one scene or one chapter?", "Is it visual: are you showing, not telling?", "Is at least one of the hero's flaws on display?"]
-    },
-    "theme_stated": {
-      "size": "single",
-      "goes": "Around 5%, and within the first 10%.",
-      "does": "Someone hints at what the hero will learn by the end: their life lesson, their need.",
-      "teach": [
-        "Usually a secondary character says it, often in passing, and the story moves on. It is planted, not preached: no billboards, no five pages on it.",
-        "The hero ignores it. At the start the hero resists change, so they dismiss the person who says it. That is why it works best coming from someone the hero would believably wave off.",
-        "It does not have to be spoken by a person. A sign, a book, a line on a screen can carry it, as long as it points at the hero's need."
-      ],
-      "checklist": ["Does the theme relate directly to the hero's need, their life lesson?", "Is it stated by someone, or something, other than the hero?", "Can the hero easily and believably dismiss it?"]
-    },
-    "setup": {
-      "size": "multi",
-      "goes": "1% to 10%: the first tenth of the book.",
-      "range": [0.01, 0.1],
-      "does": "Shows the hero's world before everything changes: who they are, what they want, and what is wrong.",
-      "teach": [
-        "Set up the hero and a goal they are actively chasing. That goal is their want, not their need, so it will not really fix their life.",
-        "Introduce the A Story characters, the people of the status quo world.",
-        "Show the hero's flaws in more than one part of life: at home, at work, at play. A flaw that shows up everywhere is a flaw the reader believes.",
-        "List the things that need fixing. They come back later as checkpoints: if none of them change as the book goes on, the hero is not being transformed enough.",
-        "Somewhere in the Setup, the stasis = death moment makes it clear that staying put is not an option. Something has to happen."
-      ],
-      "checklist": ["Have you shown at least one thing that needs fixing?", "Have you introduced at least one A Story character?", "Is the hero's want, their external goal, clear?", "Is the hero shown in more than one area of life?", "Is there a sense that change is urgent (stasis = death)?"]
-    },
-    "stasis_death": {
-      "goes": "Inside the Setup, just before the Catalyst.",
-      "does": "The moment that shows the hero cannot stay as they are.",
-      "teach": ["This is a moment inside the Setup, not a beat of its own, so it has no size of its own. It takes its room from the Setup."],
-      "checklist": []
-    },
-    "catalyst": {
-      "size": "single",
-      "goes": "10%.",
-      "does": "Something happens to the hero that sends their life in a new direction.",
-      "teach": [
-        "It happens to the hero. It is an action, something that busts through the status quo, not a quiet realization.",
-        "It often arrives as bad news, because people rarely change until something bad makes them.",
-        "Make it big. The test: could the hero easily go back to their normal life tomorrow? If yes, the Catalyst is not big enough. The reader should think: how will they ever recover from that?"
-      ],
-      "checklist": ["Does the Catalyst happen to the hero?", "Is it an action beat, with no revelations?", "Is it big enough to break the status quo?", "Is it impossible for the hero to go back to their normal life?"]
-    },
-    "debate": {
-      "size": "multi",
-      "goes": "10% to 20%: from the Catalyst to the end of Act 1.",
-      "range": [0.1, 0.2],
-      "does": "Shows how resistant the hero is to change, or prepares them for the break into Act 2.",
-      "teach": [
-        "It is a reaction beat, and it usually takes the shape of a question: what do I do now? Nobody accepts change right away, and a hero who does loses credibility.",
-        "Show the hero struggling with it in more than one part of life: home, work, play.",
-        "Sometimes the decision is obvious, and the Debate is preparation instead: training, packing, steeling themselves. Then the question becomes: I know I am going, but am I ready?"
-      ],
-      "checklist": ["Can you sum up the Debate as a question, or, for a preparation Debate, say what the hero is preparing for and why?", "Is there a real sense of hesitation?", "Is the hero shown debating in more than one area of life?"]
-    },
-    "break_into_two": {
-      "size": "single",
-      "goes": "20%.",
-      "does": "The hero leaves the old world and old way of thinking and steps into a new one.",
-      "teach": [
-        "Act 2 is the upside-down version of Act 1, so the break should be clear: we are not in Kansas anymore. The journey can be literal or a new way of living.",
-        "The hero chooses it. Someone may offer the door, but the hero walks through it. This is where every hero proves there is something in them worth rooting for.",
-        "They are still chasing their want, so this is fixing things the wrong way: a bandage over the wound, not real healing. Break into Three is its mirror, where they fix things the right way."
-      ],
-      "checklist": ["Is the hero leaving an old world and entering a new one, or trying something new?", "Is Act 2 the opposite of Act 1?", "Is the break clear and distinct?", "Does the hero make a proactive choice?", "Is the choice driven by the want, and can you say why it is the wrong way to change?"]
-    },
-    "b_story": {
-      "size": "single",
-      "goes": "22%, usually right after the Break into Two; always within the first 25%.",
-      "does": "Introduces the character who will help the hero learn the theme.",
-      "teach": [
-        "The single-scene beat is the introduction. The B Story character then appears through the rest of Act 2 and often Act 3, and that longer thread is a storyline of its own.",
-        "Two tests: they belong to the upside-down Act 2 world, someone the hero would not have met or noticed in Act 1; and they help guide the hero toward the life lesson.",
-        "They can be a love interest, a friend, a mentor, even a nemesis. They can embody the theme, bring it out by their nature, or mirror the hero's flaw in an exaggerated form.",
-        "There can be two, a twin B story, as long as each guides the hero in a different way."
-      ],
-      "checklist": ["Have you introduced a new love interest, mentor, friend or nemesis?", "Can you say how this character represents the theme?", "Is the character a product of the upside-down Act 2 world?"]
-    },
-    "fun_and_games": {
-      "size": "multi",
-      "goes": "20% to 50%: the whole first half of Act 2.",
-      "range": [0.2, 0.5],
-      "does": "Delivers the promise of the premise: the hero either shines or flounders in the new world.",
-      "teach": [
-        "This is the part the reader picked the book up for. Fun is for the reader, not necessarily for the hero.",
-        "Vary it: up, down, up, down. It is sometimes called the bouncing ball. A win, then a loss, a breakthrough, then a false lead.",
-        "Underneath the bouncing there is one overall direction, an upward path or a downward path. Choose it, because it decides the Midpoint and the rest of Act 2."
-      ],
-      "checklist": ["Is the hero clearly floundering or succeeding in the new world?", "Does it deliver on the promise of the premise?", "Does it show how Act 2 is the upside-down version of Act 1?"]
-    },
-    "midpoint": {
-      "size": "single",
-      "goes": "50%.",
-      "does": "Marks the middle with a false victory or a false defeat, while raising the stakes.",
-      "teach": [
-        "Three things happen here: a false victory or a false defeat; the stakes are raised; the A and B stories cross.",
-        "An upward Fun and Games leads to a false victory, a downward one to a false defeat. Either way it is false, because the hero still has not learned the theme.",
-        "Ways to raise the stakes: a love story ramps up, a ticking clock appears, a game-changing twist lands, or a big party or celebration puts the new self on public view.",
-        "Here the story begins to shift from the want to the need, and it becomes harder than ever for the hero to go back."
-      ],
-      "checklist": ["Can you name a false victory or a false defeat?", "Have the stakes been raised?", "Do the A and B stories cross?", "Is there a shift from the want toward the need?"]
-    },
-    "bad_guys_close_in": {
-      "size": "multi",
-      "goes": "50% to 75%: often the longest beat in the book.",
-      "range": [0.5, 0.75],
-      "does": "Things get steadily worse after a false victory, or better after a false defeat, while the internal bad guys keep working.",
-      "teach": [
-        "Its direction is the opposite of the Fun and Games. After a false victory, things go downhill; after a false defeat, they climb.",
-        "There do not have to be literal villains. Every story has internal bad guys: the hero's own flaws, still sabotaging them because the theme has not been learned."
-      ],
-      "checklist": ["Does this beat run opposite to the Fun and Games?", "Have you shown how the internal bad guys, the flaws, work against the hero?"]
-    },
-    "all_is_lost": {
-      "size": "single",
-      "goes": "75%.",
-      "does": "The hero's rock bottom.",
-      "teach": [
-        "Something happens to the hero that knocks them deep into defeat. Make it bigger than the Catalyst; they must be worse off than when the book began. A timid All Is Lost makes the final change feel contrived.",
-        "The whiff of death: someone dies or nearly dies, or something ends. The old world, the old self, the old way of thinking dies here so a new one can be born.",
-        "The hero is in some way responsible, even if they did not cause the event. Without responsibility there is no lesson.",
-        "It works like another Catalyst: the first pushed the hero into the Debate, this one pushes them into the Dark Night of the Soul."
-      ],
-      "checklist": ["Does something happen to the hero?", "Is it big enough to push the hero into Act 3?", "Is there a whiff of death?", "Does it feel like another Catalyst?"]
-    },
-    "dark_night": {
-      "size": "multi",
-      "goes": "75% to 80%: to the end of Act 2.",
-      "range": [0.75, 0.8],
-      "does": "How the hero reacts to the All Is Lost, and how they break through to a resolution.",
-      "teach": [
-        "It is another Debate. The All Is Lost lasted one scene; now the hero needs time to process it, which is why this beat gets several scenes or chapters. It is sometimes called the wallowing beat. Not every hero wallows: some rage, some deny.",
-        "It is the darkness before the dawn. Something deep inside is working, and it ends in the Dark Night epiphany, where the hero sees the truth in a new light.",
-        "It often revolves around a question, like the Debate did.",
-        "It is the one beat where the hero may move backward: the return to the familiar. Going home shows how much they have changed, because home no longer fits."
-      ],
-      "checklist": ["Is the hero reflecting on something here?", "Is this beat leading the hero toward an epiphany?", "Does the hero's life seem worse off than at the beginning?"]
-    },
-    "break_into_three": {
-      "size": "single",
-      "goes": "80%.",
-      "does": "The hero realizes what they must do to fix the problems they caused, and to fix themselves.",
-      "teach": [
-        "The hero finally faces the truth: I am flawed, but now that I know that, I can fix it. They learn the theme.",
-        "The mirror of the Break into Two. That was fixing things the wrong way, for the want; this is fixing them the right way, for the need.",
-        "One scene or chapter. It can be done in a page, even a paragraph."
-      ],
-      "checklist": ["Does the hero learn the universal lesson, the theme, here?", "Does the hero make a proactive decision to fix something?", "Is the decision based on what the hero needs, and can you say why it is the right way to change?"]
-    },
-    "finale": {
-      "size": "multi",
-      "goes": "80% to 99%: nearly all of Act 3.",
-      "range": [0.8, 0.99],
-      "does": "The hero proves they have learned the theme and acts on it.",
-      "teach": [
-        "Act 3 is the synthesis: the hero blends who they were in Act 1 with what they learned in Act 2. The A and B stories intertwine.",
-        "The Five-Point Finale gives the long beat road markers: gathering the team, executing the plan, the High Tower Surprise, dig deep down, and executing the new plan. The High Tower Surprise is yet another Catalyst; Dig Deep Down is yet another Debate.",
-        "Make the hero work for it. A finale with no struggle reads as too easy."
-      ],
-      "checklist": ["Is Act 3 a synthesis of Act 1 and Act 2?", "Does the hero struggle to enact the plan?", "Is there a Dig Deep Down moment that proves the theme is learned?", "Do the A and B stories intertwine?"]
-    },
-    "final_image": {
-      "size": "single",
-      "goes": "99% to 100%: the last scene or chapter.",
-      "does": "An after snapshot that shows how much the hero has changed.",
-      "teach": [
-        "The mirror of the Opening Image. If the two pictures are not starkly different, rethink the beats: the distance between them is the proof the journey mattered.",
-        "Like the Opening Image, show it, as an image."
-      ],
-      "checklist": ["Is it one scene, or a set of closely connected ones?", "Is it visual?", "Is the hero's transformation evident?", "Does the after picture mirror the before picture?"]
-    }
+  "theme_stated": {
+   "size": "single",
+   "goes": "Around 5%, and within the first 10%.",
+   "does": "An early hint at the truth the main character will come to understand.",
+   "teach": [
+    "It usually comes from someone else, said lightly, in the middle of something else. If the scene stops to explain it, it is too loud.",
+    "The main character shrugs it off. They are not ready for it yet, so it helps if it comes from someone they can easily brush aside.",
+    "It need not be spoken. A note, a sign, a song on the radio can carry it, as long as it points toward what the character truly needs."
+   ],
+   "checklist": [
+    "Does it point at what the character needs, not what they want?",
+    "Does it come from someone, or something, other than the main character?",
+    "Is it believable that the main character ignores it?"
+   ]
+  },
+  "setup": {
+   "size": "multi",
+   "goes": "1% to 10%: the first tenth of the book.",
+   "range": [
+    0.01,
+    0.1
+   ],
+   "does": "The main character's world as it is, with its comforts, its goals and its cracks.",
+   "teach": [
+    "Give the character something they are actively going after. It is what they want, and it will not fix what is really wrong.",
+    "Bring in the people who belong to this life: family, coworkers, the neighbors, the rival.",
+    "Let the same problem show up in more than one corner of the character's life, at home, at work, with friends. Once a reader sees it twice, they believe it.",
+    "Keep a list of what is broken. Those items are how you will measure change later; if none of them shift by the end, the character has not changed enough.",
+    "Before the Setup ends, make it clear that standing still will cost the character something. Snyder calls this moment Stasis = Death."
+   ],
+   "checklist": [
+    "Is at least one broken thing on the page?",
+    "Have we met at least one person from the character's current life?",
+    "Do we know what the character is chasing?",
+    "Do we see the character in more than one part of their life?",
+    "Do we feel that staying the same is no longer safe?"
+   ]
+  },
+  "stasis_death": {
+   "goes": "Inside the Setup, just before the Catalyst.",
+   "does": "The moment we understand that if nothing changes, the character loses something.",
+   "teach": [
+    "It lives inside the Setup rather than standing alone, so it takes no room of its own."
+   ],
+   "checklist": []
+  },
+  "catalyst": {
+   "size": "single",
+   "goes": "10%.",
+   "does": "An event that knocks the character's life off its track.",
+   "teach": [
+    "Something happens to the character from outside. It is an event, not a slow realization.",
+    "It is often unwelcome. Most people do not change until something forces them to.",
+    "Test its size: if the character could shrug it off and carry on next week, it is not big enough yet."
+   ],
+   "checklist": [
+    "Does the event happen to the character?",
+    "Is it something that happens, rather than something they come to understand?",
+    "Does it break the way things were?",
+    "Is going back to normal now out of reach?"
+   ]
+  },
+  "debate": {
+   "size": "multi",
+   "goes": "10% to 20%: from the Catalyst to the end of Act 1.",
+   "range": [
+    0.1,
+    0.2
+   ],
+   "does": "The character's struggle over what to do about the Catalyst, or their getting ready for what comes next.",
+   "teach": [
+    "Real people hesitate. Show the character weighing it, arguing with themselves or others, trying to wish it away. A character who simply says yes is hard to believe.",
+    "Let the hesitation spill into more than one part of their life.",
+    "Sometimes there is no real choice, and this stretch is about getting ready: training, planning, gathering nerve. The question becomes whether they are ready, not whether they will go."
+   ],
+   "checklist": [
+    "Can you put the character's dilemma into a single question? Or, if they are preparing, can you say for what?",
+    "Does the hesitation feel real?",
+    "Does it touch more than one part of the character's life?"
+   ]
+  },
+  "break_into_two": {
+   "size": "single",
+   "goes": "20%.",
+   "does": "The character commits, and steps into a different life or a different way of living.",
+   "teach": [
+    "The new world should feel unlike the old one, in place, in rules, or in how the character spends their days. The line between the two should be easy to see.",
+    "The character makes the move. Others can open the door, but walking through it is their choice, and that choice is part of why we root for them.",
+    "They are still after what they want, so this is a fix that will not hold. The Break into Three answers it with a fix that will."
+   ],
+   "checklist": [
+    "Does the character leave the old life, or begin something new?",
+    "Does the new world feel unlike the old one?",
+    "Is the move clear on the page?",
+    "Does the character choose it?",
+    "Does the choice come from what they want, and can you say why that will not be enough?"
+   ]
+  },
+  "b_story": {
+   "size": "single",
+   "goes": "22%, usually right after the Break into Two; always within the first 25%.",
+   "does": "The arrival of the person who will help the main character see the truth.",
+   "teach": [
+    "The beat itself is the first meeting. The relationship then runs alongside the main plot for the rest of the book as a thread of its own.",
+    "Two signs you have the right person: they belong to the new world, someone the character would not have met before; and through them, the character edges toward what they need.",
+    "It can be a romance, a friendship, a teacher, even an enemy. Some carry the truth in who they are, some draw it out, some show the character's own flaw in a larger size.",
+    "Two such people can work, if each pushes the character in a different way."
+   ],
+   "checklist": [
+    "Have we met someone new who matters: a love, a friend, a teacher, a rival?",
+    "Can you say how they connect to what the character needs to learn?",
+    "Do they belong to the new world rather than the old one?"
+   ]
+  },
+  "fun_and_games": {
+   "size": "multi",
+   "goes": "20% to 50%: the whole first half of Act 2.",
+   "range": [
+    0.2,
+    0.5
+   ],
+   "does": "The stretch where the book delivers what its premise promised, with the character thriving or struggling in the new world.",
+   "teach": [
+    "Ask what made a reader choose this book. This is where they get it. The enjoyment is the reader's; the character may be miserable.",
+    "Keep it moving: wins and setbacks, good days and bad.",
+    "Beneath the ups and downs, pick a general direction for the character, rising or sinking. That choice shapes the Midpoint and everything after it."
+   ],
+   "checklist": [
+    "Is it clear whether the character is mostly rising or mostly sinking?",
+    "Does this stretch give readers what the premise promised?",
+    "Can we see how different this life is from the old one?"
+   ]
+  },
+  "midpoint": {
+   "size": "single",
+   "goes": "50%.",
+   "does": "The middle of the book: a win or a loss that is not what it seems, and a rise in what is at stake.",
+   "teach": [
+    "Three things tend to meet here: a victory or defeat that will not last, higher stakes, and the main plot crossing the relationship thread.",
+    "If the character has been rising, the Midpoint is a win; if sinking, a loss. Either way it is hollow, because the character has not yet changed.",
+    "Stakes can rise many ways: a deadline appears, a relationship deepens, a twist changes the board, or the character's new self goes on public display.",
+    "From here the story starts to turn from what the character wants toward what they need, and the way back closes."
+   ],
+   "checklist": [
+    "Can you name the win or the loss?",
+    "Are the stakes higher afterward?",
+    "Does the main plot meet the relationship thread?",
+    "Does the character begin to turn from the want toward the need?"
+   ]
+  },
+  "bad_guys_close_in": {
+   "size": "multi",
+   "goes": "50% to 75%: often the longest beat in the book.",
+   "range": [
+    0.5,
+    0.75
+   ],
+   "does": "The second half of the middle, running the opposite way from Fun and Games, while the character's own flaws keep working against them.",
+   "teach": [
+    "If the Midpoint was a win, things now slide; if it was a loss, they slowly improve.",
+    "Not every story has a villain, but every character has flaws, and here those flaws do damage because the character still has not changed."
+   ],
+   "checklist": [
+    "Does this stretch run the opposite direction from Fun and Games?",
+    "Can we see the character's own flaws making things worse?"
+   ]
+  },
+  "all_is_lost": {
+   "size": "single",
+   "goes": "75%.",
+   "does": "The lowest point.",
+   "teach": [
+    "Something happens that leaves the character worse off than at the start of the book. A soft low point makes the turnaround feel unearned.",
+    "Something ends here: a life, a relationship, a hope, an old version of the self. Snyder calls this the whiff of death. The ending makes room for what comes next.",
+    "The character bears some of the blame, even if they did not cause it. Without that, there is nothing to learn.",
+    "It works like a second Catalyst: the first pushed the character into hesitation, and this one pushes them into despair."
+   ],
+   "checklist": [
+    "Does something happen to the character?",
+    "Is it enough to drive them into the last act?",
+    "Does something end or die, even symbolically?",
+    "Does it feel like a second Catalyst?"
+   ]
+  },
+  "dark_night": {
+   "size": "multi",
+   "goes": "75% to 80%: to the end of Act 2.",
+   "range": [
+    0.75,
+    0.8
+   ],
+   "does": "The character's response to the lowest point, and the way out of it.",
+   "teach": [
+    "Like the Debate, this is coping time. The blow was quick; absorbing it takes longer. Some characters grieve, some rage, some deny.",
+    "Something is shifting under the surface. It ends when the character finally sees what has been true all along.",
+    "A question often drives it, as with the Debate.",
+    "Some characters go back somewhere familiar here, and find it no longer fits. That is how we see how far they have come."
+   ],
+   "checklist": [
+    "Is the character taking stock?",
+    "Is this leading toward a moment of understanding?",
+    "Is the character's situation worse than at the beginning?"
+   ]
+  },
+  "break_into_three": {
+   "size": "single",
+   "goes": "80%.",
+   "does": "The character understands what must change, in the world and in themselves, and decides to act.",
+   "teach": [
+    "The character sees the truth about themselves and accepts it. This is where the theme lands.",
+    "It answers the Break into Two. That was a fix built on what they wanted; this one is built on what they need.",
+    "It can be brief: a scene, a page, even a line."
+   ],
+   "checklist": [
+    "Does the character grasp the truth the theme pointed to?",
+    "Do they decide to act on it?",
+    "Does the decision come from what they need, and can you say why it will work?"
+   ]
+  },
+  "finale": {
+   "size": "multi",
+   "goes": "80% to 99%: nearly all of Act 3.",
+   "range": [
+    0.8,
+    0.99
+   ],
+   "does": "The character proves the change is real by acting on it.",
+   "teach": [
+    "The final act blends the old self with what the middle taught. The main plot and the relationship thread come together.",
+    "Brody breaks the Finale into five steps: gathering the team, carrying out the plan, the Hightower Surprise, Dig Deep Down, and carrying out a new plan. The surprise works like one more Catalyst, and digging deep like one more Debate.",
+    "Make victory cost something. An easy ending feels unearned."
+   ],
+   "checklist": [
+    "Does the last act combine who the character was with what they learned?",
+    "Does carrying out the plan take real effort?",
+    "Is there a moment where the character draws on what they have learned?",
+    "Do the main plot and the relationship thread come together?"
+   ]
+  },
+  "final_image": {
+   "size": "single",
+   "goes": "99% to 100%: the last scene or chapter.",
+   "does": "A picture of the character's life after the story, showing what changed.",
+   "teach": [
+    "It answers the Opening Image. If the two look too alike, look again at the middle: the difference between them is how a reader knows the story mattered.",
+    "As with the opening, show it as something a reader can picture."
+   ],
+   "checklist": [
+    "Does it fit in one scene, or a few closely tied ones?",
+    "Could a reader picture it?",
+    "Is the change in the character plain to see?",
+    "Does it answer the opening picture?"
+   ]
   }
+ }
 }

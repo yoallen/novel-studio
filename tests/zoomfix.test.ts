@@ -24,8 +24,8 @@ describe('Narrative Zoom, as a novelist reads it', () => {
     expect(v.children.map((c: any) => c.world)).toEqual(['thesis', 'antithesis', 'antithesis', 'synthesis']);
     const thesis = v.worlds.find((w: any) => w.key === 'thesis');
     expect(thesis.meaning).toMatch(/before/);
-    // Her sheet's words, typos and all, are never changed.
-    expect(v.worlds.find((w: any) => w.key === 'antithesis').description).toContain('the old wolrd');
+    // Rewritten in our own words (hers, 2026-12-06: walk the fine line on borrowed wording).
+    expect(v.worlds.find((w: any) => w.key === 'antithesis').description).toContain('The opposite of the old world');
   });
 
   it('reads beat places as a novelist would: a moment, a stretch, and a moment inside a stretch', () => {

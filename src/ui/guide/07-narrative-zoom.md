@@ -82,10 +82,10 @@ Every one of them works with the Board, the beat pages, the Story Strip and the 
 
 **What it is.** Robert McKee, in his book *Story*, describes one design that shapes every level of a story: a scene, a sequence of scenes, an act, and the whole book. It has five parts. **McKee's Five Parts** is that design as a beat sheet.
 
-1. **Inciting Incident.** The event that radically upsets the balance of the hero's life, for better or worse, and wakes a conscious desire to set it right. McKee places it within the first quarter of the story. It raises the question the climax will answer.
+1. **Inciting Incident.** The event that throws the hero's life out of balance, for good or ill, and makes them want to put it right. McKee places it within the first quarter of the story. It raises the question the climax will answer.
 2. **Progressive Complications.** Scene by scene, it gets harder. The hero acts, and the world answers in a way they didn't expect. McKee calls the space between what a character expects and what happens **the gap**. Each complication costs more than the last, until there is no going back.
 3. **Crisis.** At the moment of greatest pressure, the hero faces a true **dilemma**: the best of two bad choices, or two good things that can't both be kept. The choice shows who they really are.
-4. **Climax.** The action the hero takes on that choice, and the change it causes. McKee's test is that the change is *absolute and irreversible*.
+4. **Climax.** The action the hero takes on that choice, and the change it causes. McKee's test is that the change can never be undone.
 5. **Resolution.** Whatever follows the climax: the change spreading through the hero's world, and a moment for the reader to feel it.
 
 **Why it works.** The five parts are about pressure and choice, not page counts. That makes them a good partner for Save the Cat: Snyder tells you *where* the turns usually fall, and McKee tells you *what each turn must do*. Story Canon ties McKee's Crisis to Save the Cat's Break into Three, and his Climax to the Finale, so a scene placed on one sheet finds its place on the other.
@@ -405,12 +405,12 @@ This field is a check against that. Does this turn happen because of what the he
 
 **What it is.** Jessica Brody, in *Save the Cat! Writes a Novel*, gives every beat one of two sizes:
 
-- **A single-scene beat** is one scene or one chapter. It is one piece of information. Opening Image, Theme Stated, Catalyst, Break into Two, B Story, Midpoint, All Is Lost, Break into Three and Final Image are single-scene beats.
+- **A single-scene beat** is one scene or one chapter, carrying one turn. Opening Image, Theme Stated, Catalyst, Break into Two, B Story, Midpoint, All Is Lost, Break into Three and Final Image are single-scene beats.
 - **A multi-scene beat** spans several scenes or chapters. Setup, Debate, Fun and Games, Bad Guys Close In, Dark Night of the Soul and Finale are multi-scene beats.
 
 Stasis = Death has no size of its own: it is a moment inside the Setup. The five Finale steps take their room from the Finale.
 
-**Why it works.** The beats come in pairs of action and reaction. A single-scene beat is an action, a hinge the story turns on. The multi-scene beat after it is the reaction, the stretch where the hero lives with what just happened. The Catalyst is followed by the Debate. The All Is Lost is another Catalyst, and the Dark Night of the Soul is another Debate. Inside the Finale, the High Tower Surprise and Dig Deep Down repeat the pair once more. Knowing which beats are hinges and which are stretches tells you how many scene cards each one should hold before you write a word.
+**Why it works.** Short beats and long beats take turns. A short beat is something that happens; the long beat after it is the character coping with it. The Catalyst lands, and the Debate is the coping. All Is Lost lands, and the Dark Night of the Soul is the coping. In the Finale the same pair turns up once more: the Hightower Surprise lands, and Dig Deep Down answers it. Knowing which beats are short and which are long tells you how many scene cards each one should hold before you write a word.
 
 **How it fails, in both directions.** A hinge stretched across several chapters loses its punch: a Catalyst that dawns on the hero slowly is no longer a blow. A stretch squeezed into one scene breaks its promise: a Fun and Games of one scene never delivers the premise the reader came for.
 
@@ -855,7 +855,7 @@ The two disagree slightly (Snyder's Catalyst comes a little later, for example).
 
 ### Where Beats Fall: Questions at the Top
 
-If your draft doesn't match the sheet's advice, a box at the top asks about it. For example: "Break into Two starts at 42.6% of the manuscript. Your sheet says: "Before you get one-quarter of the way through your novel." Intended?"
+If your draft doesn't match the sheet's advice, a box at the top asks about it. For example: "Break into Two starts at 42.6% of the manuscript. Your sheet says: "Within the first quarter of the novel." Intended?"
 
 **This may look wrong early in a draft, but it's working as designed.** The percentage is measured against what you've *written so far*, not your target. With only two short scenes written, the second one sits halfway through your manuscript. The question settles as the draft grows. You can answer it in the **Story Review**, with **It's Intentional** and a reason such as "Only two scenes written." See [Catching Problems: The Continuity Checks](#catching-problems-the-continuity-checks).
 

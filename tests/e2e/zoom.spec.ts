@@ -14,7 +14,7 @@ test('zoom from the whole story to a scene and its page, and back, never losing 
   await page.getByRole('button', { name: 'Use This Method' }).click();
   await page.getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '4. Catalyst' }).click();
-  await expect(page.getByText('With the catlyst, we knock it all down.')).toBeVisible();
+  await expect(page.getByText('the Catalyst knocks it over', { exact: false })).toBeVisible();
   await page.getByRole('tab', { name: /Scenes Here/i }).click();
   await page.getByLabel('New Scene Card').fill('The fish guts');
   await page.getByRole('button', { name: 'Add Scene Card' }).click();
@@ -147,7 +147,7 @@ test('the overview shows the three worlds above their acts; a beat page credits 
   await expect(overview.locator('li').nth(5)).toContainText('Synthesis World');
   await expect(overview.locator('li').nth(6)).toContainText('Act Three');
   await overview.getByText('Read the Full Description From the Beat Sheet').first().click();
-  await expect(page.getByText('If events that follow did not occur')).toBeVisible();
+  await expect(page.getByText('Left alone, it would go on the same way', { exact: false })).toBeVisible();
 
   await page.getByRole('button', { name: 'Act One' }).click();
   await expect(page.locator('.act-beats > li').filter({ hasText: 'Theme Stated' })).toContainText('5%, during Setup');

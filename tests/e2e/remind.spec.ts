@@ -75,7 +75,7 @@ test('Remind me teaches the beat the scene sits on, and any beat on request', as
   const panel = page.getByRole('complementary', { name: 'Remind Me' });
   await panel.getByRole('button', { name: 'Remind Me About a Beat…' }).click();
   await panel.getByRole('button', { name: 'Dark Night of the Soul' }).click();
-  await expect(panel).toContainText('How the hero reacts to the All Is Lost');
+  await expect(panel).toContainText("The character's response to the lowest point");
   await expect(panel).toContainText('Questions to Check It');
   await expect(panel).toContainText("Jessica Brody's Save the Cat! Writes a Novel");
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/remind-craft.png` });
