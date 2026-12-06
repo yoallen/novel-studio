@@ -6,24 +6,43 @@ import type { Ctx } from './App';
 // Remind me: the story's memory and the craft, beside the page. It only reads; nothing she writes is touched,
 // and she never has to leave the scene. Each answer links to where its full page lives, for when she wants more.
 
-type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene';
+export type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene' | 'names' | 'when';
 
 const QUESTIONS: Record<Topic, string> = {
   characters: 'Who Are My Characters?',
   voice: 'Whose Voice Is This?',
   storylines: 'Where Did I Leave a Storyline?',
-  knows: 'What does my viewpoint character know right now?',
+  knows: 'What Does My Viewpoint Character Know Right Now?',
   decided: 'What Did I Decide About…',
   promises: 'What Did I Promise the Reader?',
   next: 'What Comes Next in My Plan?',
   beat: 'What Does This Beat Need?',
   beats: 'Remind Me About a Beat…',
   scene: 'What Makes a Scene Work?',
+  names: 'Who Goes by What Name?',
+  when: 'When Is This?',
 };
 
-export function RemindMe({ ctx, sceneId, onShowPlan }: { ctx: Ctx; sceneId: string; onShowPlan: () => void }) {
+/** Where each answer comes from, for a writer still learning the program. She can hide these lines. */
+const SOURCE: Partial<Record<Topic, string>> = {
+  characters: 'From your character records in the Story Brain.',
+  voice: "From the viewpoint set on this scene, its chapter, or the book's Story World.",
+  storylines: 'From your storyline records, and the scene cards that move each one forward (Narrative Zoom, Continuity Checks, Storylines).',
+  knows: 'From Who Knows What, in Narrative Zoom.',
+  decided: 'From everything you marked Decided, anywhere in the Story Brain.',
+  promises: 'From Setups and Payoffs, in Narrative Zoom.',
+  next: 'From the scene cards on your plan, in Narrative Zoom.',
+  beat: "From your beat sheet's teaching for this beat.",
+  names: 'From Also Called, on each character\'s record in the Story Brain.',
+  when: "From When It Happens on this scene's card, Year Born on each character, and the Story World's Time page.",
+};
+const SHOW_SOURCE = 'ns-remind-source';
+
+export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'Remind Me' }: { ctx: Ctx; sceneId: string; onShowPlan: () => void; topics?: Topic[]; startAt?: Topic | null; title?: string }) {
   const [menu, setMenu] = useState<any>(null);
-  const [topic, setTopic] = useState<Topic | null>(null);
+  const [topic, setTopic] = useState<Topic | null>(startAt ?? null);
+  const [showSource, setShowSource] = useState(() => { try { return localStorage.getItem(SHOW_SOURCE) !== 'off'; } catch { return true; } });
+  const has = (t: Topic) => !topics || topics.includes(t);
   const [beatId, setBeatId] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -51,38 +70,41 @@ export function RemindMe({ ctx, sceneId, onShowPlan }: { ctx: Ctx; sceneId: stri
   const openRecord = (id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
   const pov = menu?.povName as string | null | undefined;
 
-  const ask = (t: Topic, title: string, hint?: string | null, beat?: string) => (
+  const ask = (t: Topic, title: string, hint?: string | null, beat?: string) => !has(t) ? null : (
     <li><button className="remind-q" onClick={() => open(t, beat)}>{title}</button>{hint && <span className="remind-hint">{hint}</span>}</li>
   );
 
   return (
     <div className="remind">
-      <h2 className="remind-head">Remind Me</h2>
+      <h2 className="remind-head">{title}</h2>
       <p className="small muted remind-sub">Your story and your craft, without leaving the page.</p>
       {error && <div className="notice error small">{error}</div>}
       {!topic ? (
         <>
           <p className="remind-group">Your Story</p>
           <ul className="remind-list">
-            {ask('characters', 'Remind me, who are my characters?')}
+            {ask('characters', 'Remind Me, Who Are My Characters?')}
+            {ask('names', QUESTIONS.names, 'Nicknames, family names, and who calls whom what.')}
+            {ask('when', QUESTIONS.when, "This scene's day and year, and everyone's age in it.")}
             {ask('voice', 'Whose Voice Is This?', menu?.voice ?? 'No viewpoint set for this scene yet.')}
             {ask('storylines', 'Where Did I Leave a Storyline?')}
-            {ask('knows', pov ? `What does ${pov.split(' ')[0]} know right now?` : QUESTIONS.knows, pov ? `${pov} is this scene's viewpoint character.` : null)}
+            {ask('knows', pov ? `What Does ${pov.split(' ')[0]} Know Right Now?` : QUESTIONS.knows, pov ? `${pov} is this scene's viewpoint character.` : null)}
             {ask('decided', QUESTIONS.decided)}
             {ask('promises', QUESTIONS.promises, 'Setups still waiting for their payoff.')}
             {ask('next', QUESTIONS.next)}
           </ul>
-          <p className="remind-group">Your Craft</p>
+          {(has('beat') || has('beats') || has('scene')) && <p className="remind-group">Your Craft</p>}
           <ul className="remind-list">
-            {menu?.beat && ask('beat', `What does this beat need? ${menu.beat.name}`, `This scene is placed on the ${menu.beat.name}${menu.beat.decided ? '' : ', for now'}.`, menu.beat.id)}
+            {menu?.beat && ask('beat', `What Does This Beat Need? ${menu.beat.name}`, `This scene is placed on the ${menu.beat.name}${menu.beat.decided ? '' : ', for now'}.`, menu.beat.id)}
             {menu?.hasBeats && ask('beats', QUESTIONS.beats)}
             {ask('scene', QUESTIONS.scene)}
           </ul>
-          <p className="small faint remind-keys">Ctrl+Shift+M opens and closes Remind me from the page.</p>
+          {!topics && <p className="small faint remind-keys">Ctrl+Shift+M opens and closes Remind Me from the page.</p>}
+          <button className="btn link small remind-source-toggle" onClick={() => { const v = !showSource; setShowSource(v); try { localStorage.setItem(SHOW_SOURCE, v ? 'on' : 'off'); } catch { /* fine */ } }}>{showSource ? 'Hide Where Answers Come From' : 'Show Where Answers Come From'}</button>
         </>
       ) : (
         <div className="remind-answer">
-          <button className="btn link small remind-back" onClick={back}>← All reminders</button>
+          <button className="btn link small remind-back" onClick={back}>All Reminders</button>
           {topic === 'characters' && <Characters data={data} openRecord={openRecord} />}
           {topic === 'voice' && <Voice data={data} openRecord={openRecord} onShowPlan={onShowPlan} />}
           {topic === 'storylines' && <Storylines data={data} />}
@@ -93,6 +115,9 @@ export function RemindMe({ ctx, sceneId, onShowPlan }: { ctx: Ctx; sceneId: stri
           {topic === 'beat' && <Beat data={data} showBeat={ctx.showBeat} />}
           {topic === 'beats' && <BeatList data={data} pick={(id) => open('beat', id)} />}
           {topic === 'scene' && <SceneWork data={data} onShowPlan={onShowPlan} />}
+          {topic === 'names' && <Names data={data} openRecord={openRecord} />}
+          {topic === 'when' && <When data={data} openRecord={openRecord} />}
+          {showSource && SOURCE[topic] && <p className="small faint remind-source">{SOURCE[topic]}</p>}
         </div>
       )}
     </div>
@@ -293,4 +318,70 @@ function SceneWork({ data, onShowPlan }: { data: any; onShowPlan: () => void }) 
     )}
     <div className="remind-links"><button className="btn link small" onClick={onShowPlan}>Open the Scene Plan</button></div>
   </>);
+}
+
+function Names({ data, openRecord }: { data: any[] | null; openRecord: (id: string) => void }) {
+  const named = (data ?? []).filter((c) => c.names.length);
+  return (<>
+    <H>Who Goes by What Name?</H>
+    {!data ? <Loading /> : named.length === 0 ? <p className="small muted">No other names yet. On a character's record, Also Called holds every name they go by, who uses it and how: a nickname, a family title such as Big Mama or Auntie, a name only one person uses.</p> : (
+      <ul className="remind-people">
+        {named.map((c) => (
+          <li key={c.id}>
+            <div className="remind-name"><b>{c.title}</b></div>
+            {c.names.map((n: any) => <div key={n.name} className="remind-line"><b>{n.name}</b>{n.who ? `, by ${n.who}` : ''}{n.how ? `: ${n.how}` : ''}</div>)}
+            <button className="btn link small" onClick={() => openRecord(c.id)}>Open in the Story Brain</button>
+          </li>
+        ))}
+      </ul>
+    )}
+  </>);
+}
+
+function When({ data, openRecord }: { data: any; openRecord: (id: string) => void }) {
+  if (!data) return <><H>When Is This?</H><Loading /></>;
+  const any = data.day || data.date || data.year || data.timeOfDay || data.season;
+  return (<>
+    <H>When Is This?</H>
+    <Label>{data.scene}</Label>
+    {!data.planned ? <p className="small muted">This scene has no scene card yet, so it has no place on the story clock. Make its card from the Scene Plan, and fill in When It Happens.</p> : !any ? <p className="small muted">When It Happens is still blank on this scene's card: the day, the date, the year, the time of day.</p> : (
+      <dl className="remind-facts">
+        {data.day && <><dt>{data.clock ? `Day (${data.clock})` : 'Day in the Story'}</dt><dd>{data.day}</dd></>}
+        {data.date && <><dt>Date</dt><dd>{data.date}</dd></>}
+        {data.year && <><dt>Year</dt><dd>{data.year}</dd></>}
+        {data.timeOfDay && <><dt>Time of Day</dt><dd>{data.timeOfDay}</dd></>}
+        {data.season && <><dt>Season</dt><dd>{data.season}</dd></>}
+      </dl>
+    )}
+    {data.era && <p className="small">The book's time: {data.era}.</p>}
+    {data.ages.length > 0 && (<>
+      <Label>How Old Everyone Is Here</Label>
+      <ul className="remind-people">{data.ages.map((p: any) => <li key={p.id}><b>{p.title}</b>: {p.age != null ? p.age : <span className="faint">no age yet (add Year Born on their record, and a Year on this scene)</span>} {p.age != null && <button className="btn link small" onClick={() => openRecord(p.id)}>Open</button>}</li>)}</ul>
+    </>)}
+  </>);
+}
+
+/** Remind Me in a room other than the Writing Room: the room's own questions, each opening in a peek beside the
+ *  room, so she never loses her place. Answers are read for the scene she was last on. */
+export function RoomRemind({ ctx, topics, label }: { ctx: Ctx; topics: Topic[]; label?: string }) {
+  const [scene, setScene] = useState<string | null>(ctx.currentSceneId);
+  const [open, setOpen] = useState<Topic | null>(null);
+  useEffect(() => {
+    if (ctx.currentSceneId) { setScene(ctx.currentSceneId); return; }
+    api.get(`/api/projects/${ctx.projectId}/outline`).then((o: any) => setScene(o.chapters?.flatMap((c: any) => c.scenes)[0]?.id ?? null)).catch(() => {});
+  }, [ctx.projectId, ctx.currentSceneId]);
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
+  if (!scene) return null;
+  return (
+    <nav className="room-remind small" aria-label={label ?? 'Remind Me'}>
+      <span className="room-remind-label">Remind Me</span>
+      {topics.map((t) => <button key={t} className="btn link small" onClick={() => setOpen(t)}>{QUESTIONS[t]}</button>)}
+      {open && (
+        <aside className="remind-peek" aria-label="Remind Me">
+          <button className="btn link small remind-peek-close" onClick={() => setOpen(null)}>Close</button>
+          <RemindMe key={open} ctx={ctx} sceneId={scene} onShowPlan={() => { setOpen(null); ctx.go('write'); }} topics={topics} startAt={open} />
+        </aside>
+      )}
+    </nav>
+  );
 }

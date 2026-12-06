@@ -1,3 +1,5 @@
+import { CommonThings } from './HowTo';
+import { RoomRemind } from './RemindMe';
 import { BRAND } from '../brand';
 import { LOOSE_ENDS } from '../core/labels';
 import { FoundPanel, type FoundReport } from './FoundPanel';
@@ -63,6 +65,8 @@ export function Home({ ctx }: { ctx: Ctx }) {
         <p className="small"><button className="btn link small" style={{ padding: 0 }} onClick={() => setWall(true)}>The Wall Display</button> <span className="muted">puts a few big numbers on the whole screen, to read from across the room.</span></p>
         {wall && <WallDisplay ctx={ctx} onClose={() => setWall(false)} />}
       </header>
+      <RoomRemind ctx={ctx} topics={['storylines', 'next', 'promises']} label="Remind Me, on Where Was I?" />
+      <CommonThings ctx={ctx} room="home" />
       <BookMap ctx={ctx} />
       <HolesLine ctx={ctx} />
       <section className="hero" aria-labelledby="next-h">

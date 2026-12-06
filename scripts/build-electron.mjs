@@ -25,4 +25,6 @@ await build({
 });
 if (!picked) throw new Error(`The desktop shell was built without choosing its edition (${edition}).`);
 copyFileSync('electron/preload.cjs', 'dist-electron/preload.cjs');
+// The offline Dictionary and Thesaurus travels beside the bundle.
+copyFileSync('src/core/data/wordnet.json.gz', 'dist-electron/wordnet.json.gz');
 console.log(`Desktop shell built: ${edition}`);

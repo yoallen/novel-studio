@@ -124,6 +124,25 @@ If a scene you want to write is already planned in Narrative Zoom, do not use **
 
 A chapter Story Canon makes is named with a plain number: *Chapter 1*, *Chapter 2*. When **New Chapter** or **Split the Chapter Here** puts a chapter in the middle of the book, the plain-numbered chapters after it move up by one, so the numbers always run in book order. A chapter you named yourself, such as *Prologue* or *The Storm*, is never renamed. If your plain numbers already skip on purpose (*Chapter 1*, then *Chapter 7*), Story Canon leaves all of them alone and gives the new chapter the next number in the count.
 
+### Writing Room: Dictionary and Thesaurus
+
+**What it is.** **Dictionary and Thesaurus**, in the row above the page (or **Shift+F7**, as in Word), opens beside the page. Right-click a word on the page and choose **Look Up**, and it opens at that word. Select a word and press **Shift+F7** to do the same.
+
+- **Look Up a Word.** Type a word, in any form (*tides*, *walked*), and click **Look Up**. Every meaning is listed, grouped as a thesaurus does it: the part of speech in italic, the meaning, an example in quotation marks, then **Other Words** for that meaning, **Opposites**, and **Broader** words. Click any of them to look it up in turn.
+- **Tip of My Tongue.** Describe the word you are reaching for in a few words of your own, such as *tower light ships*, and click **Find It**. Every word whose meaning holds them all is listed; click one to look it up.
+- **Let Me Try First.** Tick it, and the other words stay folded under **Show Other Words** until you ask, so you can reach for your own word first. It is remembered.
+
+**Where the words come from.** The **Built-In Dictionary** is Princeton University's WordNet, inside the program: it works without the internet, has no ads, and nothing is sent anywhere. Under **Your Word Tools**, at the foot of the panel:
+
+- **Use Wiktionary Too (Online)** adds **Wiktionary**, the free dictionary from the people behind Wikipedia. Its words show in these same pages, with no ads. **Look First In** chooses which one opens first.
+- **A Site of Your Own** adds any dictionary you like, such as Merriam-Webster: give its name and its address with {word} where the word goes. It opens in your own web browser, with whatever ads that site shows.
+
+These are your tools, for every book on this computer.
+
+**Why it matters.** The right word without leaving the page. And when the word is on the tip of your tongue, a way to find it from what it means.
+
+**Example.** You wrote *the light swept the water* and want something stronger than *swept*. You right-click it, choose **Look Up "swept"**. It finds *sweep*, the base of *swept*, and under **Other Words** offers *brush* and *sail*. You write *the light brushed the water*.
+
 ### Writing Room: Spelling
 
 **What it is.** A word the spelling check does not know has a wavy red line under it. Right-click the word, and the menu on the page starts with it: *"Birdie" is not in the spelling list.*, then up to six suggestions in bold (click one to put it in place of the word), then:
@@ -555,19 +574,21 @@ Microsoft Azure and ElevenLabs are separate companies. Story Canon is not affili
 
 **Why it works this way.** Everything Remind Me shows is already kept somewhere in Story Canon: in the Story Brain, in your plan in Narrative Zoom, in the continuity checks. The trouble is that going to look is a detour, and a detour mid-scene costs the sentence you were holding. Remind Me brings the answer to the page instead. It only reads: nothing you see there changes, and it never adds a detour to the Writing Trail.
 
-**What you can ask.** The list has two groups. Click any question to see its answer, and **← All reminders** to go back.
+**What you can ask.** The list has two groups. Click any question to see its answer, and **All Reminders** to go back. Under each answer, one quiet line says where it comes from, so you learn where things live; **Hide Where Answers Come From**, at the foot of the list, puts those lines away (and **Show Where Answers Come From** brings them back).
 
 *Your story*
 
 | Question | What it shows | Where the full answer lives |
 | --- | --- | --- |
-| **Remind Me, who are my characters?** | Every character, main characters first, with their role and their **Who They Are** line | Each one's record in the Story Brain |
+| **Remind Me, Who Are My Characters?** | Every character, main characters first, with their role and their **Who They Are** line | Each one's record in the Story Brain |
 | **Whose Voice Is This?** | This scene's viewpoint character, person (first "I", second "you", third "she" or "he"), tense and distance, and whether it was set for the scene or for the whole chapter. Under it, how that character sounds: their accent and rhythm, and their sayings and verbal habits, from the **Language and Voice** page of their record. The list shows the short answer under the question, such as *Marisol Vega, third person, past tense* | The scene plan's page **2 About It**, and the character's record |
 | **Where Did I Leave a Storyline?** | Each storyline, the last scene card that moved it up to this point in the book, and the next one planned to | Narrative Zoom, **Continuity Checks**, **Storylines** |
-| **What does (your viewpoint character) know right now?** | What she knows, suspects or believes wrongly as of this scene, and, kept apart, what she only learns later | **Continuity Checks**, **Who Knows What** |
+| **What Does (Your Viewpoint Character) Know Right Now?** | What she knows, suspects or believes wrongly as of this scene, and, kept apart, what she only learns later | **Continuity Checks**, **Who Knows What** |
 | **What Did I Decide About…** | Type a name, a place or any word. It finds what you marked **Decided** that mentions it, newest first | The record each answer comes from |
 | **What Did I Promise the Reader?** | Every setup you planted, with where it pays off. The ones still waiting for a payoff come first, in your pink | **Continuity Checks**, **Setups and Payoffs** |
 | **What Comes Next in My Plan?** | The beat this scene sits on, the next beat, and the next scene cards you planned but haven't written | Narrative Zoom, and **Planned, Not Written Yet** in the Binder |
+| **Who Goes by What Name?** | Every other name a character goes by, who uses it and how: nicknames, family titles such as Big Mama or Auntie, a name only one person uses. Characters with the most names come first | **Also Called**, on each character's record |
+| **When Is This?** | This scene's day on your story clock, date, year, time of day and season, the book's time from the Story World, and how old everyone in the scene is | **When It Happens** on the scene's card, and **Year Born** on each character |
 
 *Your craft*
 
@@ -581,7 +602,21 @@ Microsoft Azure and ElevenLabs are separate companies. Story Canon is not affili
 
 **The common mistake** is treating Remind Me as the place to fix things. It is a glance, not a desk. If an answer shows something wrong, such as a character's line that is out of date, finish the sentence you are on first, then use the link to open the record and change it there. During a first draft, the glance is the point.
 
-**Example.** Lands: forty thousand words into *The Keeper of Gull Point*, you are writing the storm and stop: does Marisol know yet that Cyrus cut the page from the harbor ledger? You press **Ctrl+Shift+M** and choose **What does Marisol know right now?**. Under *Not yet. Marisol learns these later* is *Cyrus cut the page (in The storm)*. So she can't know it before this scene ends. You close Remind Me and keep writing, sure of it, two seconds later. Misleads: you ask the same thing in a book where nothing was connected in **Who Knows What**. The answer says nothing is on record, which does not mean she knows nothing. Remind Me can only remember what you told Story Canon.
+**Example.** Lands: forty thousand words into *The Keeper of Gull Point*, you are writing the storm and stop: does Marisol know yet that Cyrus cut the page from the harbor ledger? You press **Ctrl+Shift+M** and choose **What Does Marisol Know Right Now?**. Under *Not yet. Marisol learns these later* is *Cyrus cut the page (in The storm)*. So she can't know it before this scene ends. You close Remind Me and keep writing, sure of it, two seconds later. Misleads: you ask the same thing in a book where nothing was connected in **Who Knows What**. The answer says nothing is on record, which does not mean she knows nothing. Remind Me can only remember what you told Story Canon.
+
+### Remind Me in the Other Rooms
+
+Remind Me is not only beside the page. Near the top of three other rooms is one quiet line, **Remind Me**, followed by the questions that room needs most:
+
+| Room | Its questions |
+| --- | --- |
+| **Where Was I?** | Where Did I Leave a Storyline?, What Comes Next in My Plan?, What Did I Promise the Reader? |
+| **Story Brain** | Who Are My Characters?, Who Goes by What Name?, What Did I Decide About… |
+| **Narrative Zoom** | What Does This Beat Need?, What Does My Viewpoint Character Know Right Now?, Where Did I Leave a Storyline?, When Is This? |
+
+Click a question and its answer opens in a peek on the right, over the room, so you never lose your place. **Close**, or Esc, puts it away. The answers are read for the scene you were last writing (or the book's first scene, before you have written one).
+
+**Why these.** Coming back after days away, you need the threads and the next step. In the Story Brain, you need the people and their names. In Narrative Zoom, you need the plan, the clock and what each character knows at that point. A big family across generations, a church or a neighborhood full of people, a book set against real history: these are where names, ages and dates slip, so they get their own questions.
 
 ### Writing Room: Show in Narrative Zoom
 

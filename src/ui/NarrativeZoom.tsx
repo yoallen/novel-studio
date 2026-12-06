@@ -1,3 +1,5 @@
+import { CommonThings } from './HowTo';
+import { RoomRemind } from './RemindMe';
 import { tagWord } from '../core/labels';
 import { BRAND } from '../brand';
 import { sceneTurnDeep } from '../core/turn';
@@ -61,6 +63,8 @@ export function NarrativeZoom({ ctx, request }: { ctx: Ctx; request: ZoomRequest
           {CHECKS.map(tabBtn)}
         </div>
       </div>
+      <RoomRemind ctx={ctx} topics={['beat', 'knows', 'storylines', 'when']} label="Remind Me, in Narrative Zoom" />
+      <CommonThings ctx={ctx} room="zoom" />
       {error && <div className="notice error" role="alert">{error}</div>}
       {tab === 'zoom' && view && (
         <>

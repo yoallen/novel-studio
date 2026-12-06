@@ -1807,3 +1807,54 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .shared-events td[data-mode="tells"] { box-shadow: inset 3px 0 0 var(--jewel-emerald); }
 .shared-events td[data-mode="absent"] { box-shadow: inset 3px 0 0 var(--edge); }
 .shared-mode { font-weight: 700; color: var(--muted); }
+
+/* The Dictionary and Thesaurus, beside the page. */
+.words-ask { gap: 0.5rem; margin: 0.25rem 0 0.6rem; }
+.words-ask input { flex: 1; width: auto; }
+.words-source { flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 0 0 0.4rem; }
+.words-try { gap: 0.4rem; margin: 0 0 0.9rem; align-items: baseline; }
+.words-word { margin: 0.2rem 0 0.6rem; font-family: var(--book); font-size: 1.5rem; color: var(--struct); }
+.words-meaning { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.words-meaning p { margin: 0 0 0.3rem; line-height: 1.5; }
+.words-pos { font-family: var(--book); font-style: italic; color: var(--struct); margin-right: 0.25rem; }
+.words-example { font-family: var(--book); font-style: italic; color: var(--muted); font-size: 0.9375rem; }
+.words-others { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.35rem 0 0; }
+.word-chip { cursor: pointer; font: inherit; font-size: 0.9375rem; }
+.words-tips { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.words-tips .btn.link { padding: 0; font-family: var(--book); font-weight: 700; }
+.words-tools { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.words-tools summary { cursor: pointer; font-weight: 700; color: var(--struct); }
+.words-tools > * + * { margin-top: 0.6rem; }
+.words-sites ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+
+/* Remind Me in the other rooms: one quiet line of questions; each answer opens in a peek beside the room. */
+.room-remind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin: 0 0 1rem; }
+.room-remind-label { font-family: var(--book); font-style: italic; color: var(--struct); }
+.room-remind > .btn.link { padding: 0; }
+.remind-peek { position: fixed; top: 0; right: 0; bottom: 0; z-index: 900; width: min(26rem, 100vw); background: var(--page); box-shadow: var(--held); overflow: auto; padding: 1.25rem 1.4rem 2rem; animation: panel-in 320ms var(--ease-page); }
+.remind-peek-close { float: right; }
+.remind-source { margin-top: 1rem; }
+.remind-source-toggle { margin-top: 0.75rem; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .remind-peek { animation: none; } }
+
+/* Common Things You Can Do Here, and the How To view. */
+.common-things { margin: 0 0 1rem; font-size: 0.9375rem; }
+.common-things summary { cursor: pointer; color: var(--struct); font-family: var(--book); font-style: italic; }
+.common-things ul { list-style: none; margin: 0.4rem 0 0; padding: 0 0 0 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.common-things .btn.link { padding: 0; text-align: left; }
+.binder .common-things, .desk .common-things { margin-top: 1.25rem; }
+.howto-grid { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 1rem; }
+.howto-list { flex: 1 1 15rem; max-width: 18rem; }
+.howto-room { margin: 0 0 0.3rem; font-family: var(--book); font-style: italic; color: var(--struct); }
+.howto-list ul { list-style: none; margin: 0 0 1.1rem; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.howto-list .btn.link { padding: 0; text-align: left; }
+.howto-list [aria-current] { font-weight: 700; color: var(--struct); }
+.howto-lesson { flex: 3 1 26rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.75rem 2rem; max-width: 44rem; }
+.howto-kicker { margin: 0 0 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.howto-lesson h1 { margin: 0 0 0.5rem; }
+.howto-why { font-family: var(--book); font-style: italic; font-size: 1.125rem; color: var(--muted); }
+.howto-steps { margin: 1rem 0 1.5rem; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; line-height: 1.55; }
+.howto-actions { gap: 1rem; align-items: center; }
+.shown-here { box-shadow: 0 0 0 3px var(--yours) !important; border-radius: var(--r-sm); transition: box-shadow 200ms; }
+.show-me-pen { position: fixed; z-index: 950; margin: 0; font-family: var(--pen); font-size: 1.9rem; color: var(--coach-ink); pointer-events: none; animation: wall-in 400ms var(--ease-page); }
+@media (prefers-reduced-motion: reduce) { .show-me-pen { animation: none; } .shown-here { transition: none; } }

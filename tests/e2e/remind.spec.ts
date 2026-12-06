@@ -31,22 +31,22 @@ test('Remind me answers beside the page and never leaves the scene', async ({ pa
   await expect(panel).toContainText('Marisol Vega, third person, past tense');
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/remind-list.png` });
 
-  await panel.getByRole('button', { name: 'Remind me, who are my characters?' }).click();
+  await panel.getByRole('button', { name: 'Remind Me, Who Are My Characters?' }).click();
   await expect(panel).toContainText('Keeper of the Gull Point light');
   await expect(panel).toContainText('Protagonist');
-  await panel.getByRole('button', { name: '← All reminders' }).click();
+  await panel.getByRole('button', { name: 'All Reminders' }).click();
 
   await panel.getByRole('button', { name: 'Whose Voice Is This?' }).click();
   await expect(panel).toContainText('Third person');
   await expect(panel).toContainText('Down East flat and slow');
   await expect(panel).toContainText('Weather is coming');
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/remind-voice.png` });
-  await panel.getByRole('button', { name: '← All reminders' }).click();
+  await panel.getByRole('button', { name: 'All Reminders' }).click();
 
   await panel.getByRole('button', { name: 'What Did I Decide About…' }).click();
   await panel.getByLabel('What Did I Decide About').fill('boat');
   await expect(panel).toContainText('Marisol Vega');
-  await panel.getByRole('button', { name: '← All reminders' }).click();
+  await panel.getByRole('button', { name: 'All Reminders' }).click();
 
   await panel.getByRole('button', { name: 'What Makes a Scene Work?' }).click();
   await expect(panel).toContainText("The Viewpoint Character's Objective");

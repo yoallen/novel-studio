@@ -6,6 +6,7 @@ import { withoutLater } from '../core/later';
 import { LaterNotes } from './laterMarks';
 import { PageBreak } from './pageBreak';
 import { speller, addToBook, addToMine } from './spelling';
+import { lookUpWord } from './WordsPanel';
 import { Extension } from '@tiptap/core';
 import { AddToBrain } from './AddToBrain';
 import { useEffect, useRef, useState } from 'react';
@@ -55,7 +56,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   // Add to Story Brain: selected words, from Ctrl+Shift+A or a right-click on them.
   const [chosen, setChosen] = useState(false);
   const [adding, setAdding] = useState<{ text: string; at: { left: number; top: number } } | null>(null);
-  const [pageMenu, setPageMenu] = useState<{ left: number; top: number; spell?: { text: string; from: number; to: number; suggestions: string[] } } | null>(null);
+  const [pageMenu, setPageMenu] = useState<{ left: number; top: number; word?: string; spell?: { text: string; from: number; to: number; suggestions: string[] } } | null>(null);
   const openAdd = useRef<() => boolean>(() => false);
   const [addExt] = useState(() => Extension.create({ name: 'addToBrain', addKeyboardShortcuts: () => ({ 'Mod-Shift-a': () => openAdd.current() }) }));
   const pageRef = useRef<HTMLDivElement>(null);
@@ -131,7 +132,8 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       if (!editor?.isEditable) return;
       if (at) editor.commands.setTextSelection(at.pos);
       e.preventDefault();
-      setPageMenu({ left: Math.min(e.clientX, window.innerWidth - 280), top: Math.min(e.clientY, window.innerHeight - (wrong ? 360 : 80)), spell: wrong ? { ...wrong, suggestions: sp!.suggestions(wrong.text) } : undefined });
+      const near = at && editor ? wordAt(editor.state.doc, at.pos) : null;
+      setPageMenu({ word: near?.text, left: Math.min(e.clientX, window.innerWidth - 280), top: Math.min(e.clientY, window.innerHeight - (wrong ? 400 : 130)), spell: wrong ? { ...wrong, suggestions: sp!.suggestions(wrong.text) } : undefined });
     };
     dom.addEventListener('contextmenu', onMenu);
     return () => dom.removeEventListener('contextmenu', onMenu);
@@ -347,7 +349,8 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
               <button role="menuitem" onClick={done}>Ignore Here</button>
               <hr className="page-menu-rule" />
             </>); })()}
-            <button role="menuitem" autoFocus={!pageMenu.spell} onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }} onClick={() => { editor?.commands.focus(); (editor?.commands as any)?.setPageBreak(); setPageMenu(null); }}>Start a New Page Here <span className="faint small">Ctrl+Enter</span></button>
+            {pageMenu.word && <button role="menuitem" autoFocus={!pageMenu.spell} onClick={() => { lookUpWord(pageMenu.word!); setPageMenu(null); }}>Look Up "{pageMenu.word}" <span className="faint small">Shift+F7</span></button>}
+            <button role="menuitem" autoFocus={!pageMenu.spell && !pageMenu.word} onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }} onClick={() => { editor?.commands.focus(); (editor?.commands as any)?.setPageBreak(); setPageMenu(null); }}>Start a New Page Here <span className="faint small">Ctrl+Enter</span></button>
           </div>
         </div>
       )}

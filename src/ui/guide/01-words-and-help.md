@@ -273,6 +273,18 @@ The version also shows at the foot of the Library, under everything else, as the
 
 **Example.** After installing a new copy, you open **About Story Canon**, see version 0.1.80, built December 6, and open **What's New** to find that **Read It Back** can now read **As a Book**.
 
+### Common Things You Can Do Here
+
+**What it is.** In the Writing Room (under **New Chapter**, in the Binder), on Where Was I?, in the Story Brain and in Narrative Zoom is one quiet line: **Common Things You Can Do Here**. Click it, and it folds open into a short list of jobs in a writer's words, such as *Move a scene* or *Bring back something I deleted*. Click it again to fold it away.
+
+Click a job, and the **How To** view opens, apart from the room so the room stays uncluttered. It shows the job, why you might want it, and the steps, numbered. Down the left are all the jobs, room by room; click any to read it. **Back to** (the room) returns you.
+
+**Show Me in the Room** takes you back to the room, and the coach's pen points at the real button, with a pink ring around it, for a few seconds.
+
+**Why it matters.** Most writers start without reading the guide. When you know what you want to do but not where it is, the list says it in your words, and Show Me points at it on your own book.
+
+**Example.** You want a new chapter. In the Binder you open **Common Things You Can Do Here**, click *Start a new chapter*, read the two ways, and click **Show Me in the Room**. The pen points at **New Chapter**.
+
 ### Teaching Beside Your Work
 
 These folds sit right where you need them, and none opens on its own.
@@ -297,6 +309,8 @@ The last chapter of this guide, [Every Kind and Every Field](#every-kind-and-eve
 **What Story Canon borrows, and what it does not.** The ideas are borrowed: a beat sheet's order, where its beats fall, the names its creator gave them. The wording is not. Every explanation, example and checklist is written in Story Canon's own words. If you want a method in its creator's own voice, read their book; the teaching here is a guide to it, not a copy of it.
 
 **Not affiliated.** Story Canon is not affiliated with, endorsed by or sponsored by any of the authors, publishers or companies named below. Their names appear only to say where an idea comes from.
+
+**Words.** The built-in Dictionary and Thesaurus is WordNet 3.1, from Princeton University, used under the WordNet license, with WordNet 3.0's lists of irregular word forms. Wiktionary, if you turn it on, is the free dictionary from the Wikimedia Foundation; its words are shared under the Creative Commons Attribution-ShareAlike license, and each answer says so. Neither is affiliated with Story Canon.
 
 | In Story Canon | Comes from |
 | --- | --- |

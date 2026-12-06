@@ -4,6 +4,7 @@ import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
 import { Mood } from '../core/mood.js';
 import { Companions } from '../core/companions.js';
+import { lookUp, tipOfTongue, wiktionary } from '../core/words.js';
 import { mosaicOf } from '../core/mosaic.js';
 import { createReadStream } from 'node:fs';
 // HTTP routes for the core services. Each handler validates input with zod before touching data.
@@ -21,7 +22,7 @@ import { z } from 'zod';
 import type { Services } from './app.js';
 import { STATUSES, RELATIONS } from '../core/brain.js';
 import { exportArchive, importArchive, planImport, snapshot, listSnapshots } from '../core/backup.js';
-import { NotFoundError } from '../core/store.js';
+import { NotFoundError, ValidationError } from '../core/store.js';
 import { describeChange, undoMeaning } from '../core/trailwords.js';
 import { DEFAULT_STATUS_LABELS } from '../core/labels.js';
 import { createHash } from 'node:crypto';
@@ -300,7 +301,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   // ----- Remind me: answers beside the page -----
   const remind = new Remind(store, brain, ms, structure, continuity, ripple);
-  const RT = z.object({ id, topic: z.enum(['menu', 'characters', 'voice', 'storylines', 'knows', 'decided', 'promises', 'next', 'beat', 'beats', 'scene']) });
+  const RT = z.object({ id, topic: z.enum(['menu', 'characters', 'voice', 'storylines', 'knows', 'decided', 'promises', 'next', 'beat', 'beats', 'scene', 'names', 'when']) });
   app.get('/api/scenes/:id/remind/:topic', async (req) => {
     const p = params(req, RT); const q = query(req, z.object({ q: z.string().max(200).optional(), beat: id.optional() }));
     const pid = ms.scene(p.id).project_id as string;
@@ -315,6 +316,16 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       case 'next': return remind.next(p.id);
       case 'beats': return remind.beats(pid);
       case 'scene': return remind.scene(p.id);
+      // Who Goes by What Name?: every other name a character goes by, who uses it, and how.
+      case 'names': return brain.elements(pid, { kind: 'character' }).map((c) => ({ id: c.id as string, title: c.title as string, names: brain.alsoCalled(c.id as string) })).sort((a, b) => b.names.length - a.names.length || a.title.localeCompare(b.title));
+      // When Is This?: this scene's place on the story clock, and how old everyone in it is.
+      case 'when': {
+        const sc = ms.scene(p.id); const plan = sc.plan_element_id as string | null;
+        const v = (f: string) => { if (!plan) return null; const x = brain.field(plan, f); const y = x.current?.value ?? x.latest?.value; return y == null || y === '' ? null : String(y); };
+        const world = brain.elements(pid, { kind: 'storyworld' })[0];
+        const w = (f: string) => { if (!world) return null; const x = brain.field(world.id as string, f); const y = x.current?.value ?? x.latest?.value; return y == null || y === '' ? null : String(y); };
+        return { scene: sc.title as string, planned: !!plan, day: v('story_day'), date: v('story_date'), year: v('story_year'), timeOfDay: v('time_of_day'), season: v('season'), era: w('era'), clock: w('day_counter'), ages: svc.storytime.agesInScene(p.id).people };
+      }
       case 'beat': { const b = q.beat ?? remind.menu(p.id).beat?.id; if (!b) throw new NotFoundError('beat'); return remind.beat(pid, b); }
     }
   });
@@ -493,6 +504,17 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.patch('/api/pad/:id', async (req) => pad.write(params(req, P).id, body(req, z.object({ body: z.string().max(200_000) })).body));
   app.delete('/api/pad/:id', async (req) => { pad.remove(params(req, P).id); return { ok: true }; });
+  // ----- the Dictionary and Thesaurus, and the writer's own word tools -----
+  const WT = z.object({ first: z.enum(['wordnet', 'wiktionary']), online: z.boolean(), sites: z.array(z.object({ name: z.string().min(1).max(60), url: z.string().max(300).regex(/^https?:\/\/\S*\{word\}\S*$/) })).max(12) });
+  const wordTools = () => { const r = store.db.prepare("SELECT value_json FROM settings WHERE key='word_tools'").get() as { value_json: string } | undefined; const d = { first: 'wordnet', online: false, sites: [] }; try { return r ? { ...d, ...JSON.parse(r.value_json) } : d; } catch { return d; } };
+  app.get('/api/word-tools', async () => wordTools());
+  app.put('/api/word-tools', async (req) => { const b = body(req, WT); store.db.prepare("INSERT INTO settings(key,value_json) VALUES ('word_tools',?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json").run(JSON.stringify(b)); return b; });
+  app.get('/api/words/look-up', async (req) => {
+    const q = z.object({ word: z.string().min(1).max(80), source: z.enum(['wordnet', 'wiktionary']).optional() }).parse(req.query ?? {});
+    if (q.source === 'wiktionary') { if (!wordTools().online) throw new ValidationError('Wiktionary is turned off. Turn it on under Your Word Tools.'); return { source: 'wiktionary', ...(await wiktionary(q.word)) }; }
+    return { source: 'wordnet', ...lookUp(q.word) };
+  });
+  app.get('/api/words/tip', async (req) => tipOfTongue(z.object({ q: z.string().min(1).max(200) }).parse(req.query ?? {}).q));
   app.get('/api/projects/:id/companions', async (req) => companions.get(params(req, P).id));
   app.post('/api/projects/:id/companions', async (req) => companions.join(params(req, P).id, body(req, z.object({ otherId: id })).otherId));
   app.delete('/api/projects/:id/companions', async (req) => companions.leave(params(req, P).id));

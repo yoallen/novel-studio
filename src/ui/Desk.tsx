@@ -1,4 +1,6 @@
+import { CommonThings } from './HowTo';
 import { ScratchPad } from './ScratchPad';
+import { WordsPanel } from './WordsPanel';
 import { ReadBack } from './ReadBack';
 import { ReaderLine } from './EditorsDesk';
 import { doorClosed } from '../core/goals';
@@ -23,8 +25,9 @@ import { sceneCircle, CIRCLE_WORDS } from '../core/labels';
 export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
   const [outline, setOutline] = useState<any>(null);
   // What the panel beside the page shows: the scene plan, Read it back, or Remind me.
-  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad'>('plan');
-  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
+  const [side, setSide] = useState<'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words'>('plan');
+  const [lookWord, setLookWord] = useState('');
+  const toggleSide = (s: 'plan' | 'read' | 'remind' | 'songs' | 'pad' | 'words') => { if (panel && side === s) { setPanel(false); setSide('plan'); } else { setSide(s); setPanel(true); } };
   const [panel, setPanel] = useState<boolean>(() => { try { return localStorage.getItem('ns-panel') !== '0'; } catch { return true; } });
   const [focus, setFocus] = useState(false);
   const [error, setError] = useState('');
@@ -47,10 +50,18 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       if (e.key === 'Escape' && focus) setFocus(false);
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'Enter' && !ctx.sprinting) { e.preventDefault(); void newChapterRef.current(); }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'm' && !ctx.sprinting && !focus) { e.preventDefault(); toggleSideRef.current('remind'); }
+      // Shift+F7, as in Word: the Dictionary and Thesaurus, at the chosen word.
+      if (e.shiftKey && e.key === 'F7' && !ctx.sprinting && !focus) { e.preventDefault(); const w = (window.getSelection()?.toString() ?? '').trim().split(/\s+/)[0] ?? ''; setLookWord(w); setSide('words'); setPanel(true); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [focus, ctx.sprinting]);
+  // Look Up, from the page's right-click menu.
+  useEffect(() => {
+    const f = (e: Event) => { setLookWord(String((e as CustomEvent).detail ?? '')); setSide('words'); setPanel(true); };
+    window.addEventListener('ns-lookup', f);
+    return () => window.removeEventListener('ns-lookup', f);
+  }, []);
   // Focus reaches past the desk: the whole window goes quiet while it is on.
   useEffect(() => {
     const app = document.querySelector('.app');
@@ -291,6 +302,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                 </div>
               ))}
               <button className="btn small" title="A blank chapter right after this one (Ctrl+Shift+Enter)" onClick={() => void newChapter()}>New Chapter</button>
+              <CommonThings ctx={ctx} room="write" />
               {planned.length > 0 && (
                 <section className="planned" aria-label="Planned, Not Written Yet">
                   <h3>Planned, Not Written Yet</h3>
@@ -314,6 +326,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'read'} onClick={() => toggleSide('read')}>Read It Back</button>}
           {!quiet && sceneId && <button className="btn link small" aria-pressed={panel && side === 'remind'} title="Your story and your craft, without leaving the page (Ctrl+Shift+M)" onClick={() => toggleSide('remind')}>Remind Me</button>}
           {!quiet && sceneId && <button className="btn link small" onClick={() => void showPlace()} title="Where this scene sits in your plan: its card and its beat">Show in Narrative Zoom</button>}
+          {!quiet && <button className="btn link small" aria-pressed={panel && side === 'words'} title="Look up a word, or find one on the tip of your tongue (Shift+F7)" onClick={() => toggleSide('words')}>Dictionary and Thesaurus</button>}
           {!quiet && <button className="btn link small" aria-pressed={panel && side === 'pad'} title="A page to think on, outside your manuscript" onClick={() => toggleSide('pad')}>Scratch Pad</button>}
           {!quiet && <button className="btn link small" onClick={() => ctx.openStuck(sceneId ?? undefined)}>I'm Stuck</button>}
           {HAS_AI && !quiet && sceneId && <button className="btn link small" onClick={() => void askAboutScene()}>Ask About This Scene</button>}
@@ -346,6 +359,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
       {!quiet && found && sceneId && !(panel && side === 'pad') && <aside className="panel" aria-label="New on Your Pages"><FoundPanel ctx={ctx} report={found.report} where={found.where} onDone={doneFound} reading={reading} readingNow={readingNow}
         onOpenPlan={(id) => { doneFound(); setSide('plan'); setPanel(true); if (id !== sceneId) ctx.openScene(id); }}
         onPlaceOnBeat={(id) => { doneFound(); ctx.showInMap(id); }} /></aside>}
+      {panel && side === 'words' && <aside className="panel" aria-label="Dictionary and Thesaurus"><WordsPanel start={lookWord} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {panel && side === 'pad' && <aside className="panel" aria-label="Scratch Pad"><ScratchPad ctx={ctx} onClose={() => { setSide('plan'); setPanel(false); }} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'read' && <aside className="panel" aria-label="Read It Back"><ReadBack ctx={ctx} /></aside>}
       {!quiet && !found && panel && sceneId && side === 'remind' && <aside className="panel" aria-label="Remind Me"><RemindMe key={sceneId} ctx={ctx} sceneId={sceneId} onShowPlan={() => setSide('plan')} /></aside>}

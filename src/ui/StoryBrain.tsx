@@ -1,3 +1,5 @@
+import { CommonThings } from './HowTo';
+import { RoomRemind } from './RemindMe';
 import { CompanionNovels } from './CompanionNovels';
 import { StyleSheetView } from './StyleSheet';
 import { MoodBoard } from './MoodBoard';
@@ -128,6 +130,8 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         </form>
       </aside>
       <div className="pagewrap"><div className="content" style={{ maxWidth: 920 }}>
+        <RoomRemind ctx={ctx} topics={['characters', 'names', 'decided']} label="Remind Me, in the Story Brain" />
+        <CommonThings ctx={ctx} room="brain" />
         {error && <div className="notice error" role="alert">{error}</div>}
         {sel.kind === 'notes' && <NotesView ctx={ctx} embedded onOpen={(id) => setSel({ kind: 'element', id })} />}
         {sel.kind === 'archetypes' && <ArchetypesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onKept={() => void load()} />}
