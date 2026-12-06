@@ -6,6 +6,7 @@ import { CONDITIONAL_GROUPS, CHARACTERISTIC_FIELDS, STORY_TYPES } from './catalo
 import { methods } from './methods.js';
 import { SETTING_WORDS } from './trailwords.js';
 import { TAG_HANDLED } from './labels.js';
+import { relationPhrase } from './relations.js';
 import { settingsOf, mergeSettings, ProjectSettings, pausePush, resumePush, endPushEarly } from './settings.js';
 import { templateFor, FieldDef, KIND_LABELS, BEAT_BOARD_FIELDS } from './templates.js';
 import { Store, Row, IdRow, withFields, NotFoundError, ValidationError, ConflictError, nowIso, newId } from './store.js';
@@ -688,6 +689,67 @@ export class Brain {
     // Suggestions that came inside her planning documents wait too, beside the Sounding Board's.
     const slips = (this.store.db.prepare("SELECT COUNT(*) AS n FROM statements s JOIN elements e ON e.id=s.element_id WHERE s.project_id=? AND s.status='proposed' AND s.deleted_at IS NULL AND s.superseded_by_id IS NULL AND e.deleted_at IS NULL").get(projectId) as { n: number }).n;
     return { stillOpen: stillOpen.map(named), choosing: choosing.map(named), questions, reserved, pending, slips };
+  }
+
+  /**
+   * One open choice, looked at closely: what in the story rests on it (connected records, scenes told from or
+   * naming the record), and for each idea in pencil, the evidence behind it: who offered it, where it came from,
+   * and the scenes whose words already lean toward it. Evidence, never a verdict: the choice stays hers.
+   */
+  choiceDetail(projectId: string, elementId: string, field: string) {
+    const e = this.element(elementId, projectId);
+    const title = String(e.title ?? '');
+    const label = this.fieldLabeler(projectId);
+    const links = this.store.db.prepare(
+      `SELECT l.relation, l.from_id, l.to_id, f.title AS from_title, f.kind AS from_kind, t.title AS to_title, t.kind AS to_kind FROM links l
+       JOIN elements f ON f.id=l.from_id JOIN elements t ON t.id=l.to_id
+       WHERE l.project_id=? AND (l.from_id=? OR l.to_id=?) AND f.deleted_at IS NULL AND t.deleted_at IS NULL ORDER BY l.created_at`,
+    ).all(projectId, elementId, elementId) as Row[];
+    const records = links.map((l) => {
+      const forward = l.from_id === elementId;
+      const other = forward ? { id: l.to_id, title: l.to_title, kind: l.to_kind } : { id: l.from_id, title: l.from_title, kind: l.from_kind };
+      return { id: other.id as string, title: other.title as string, kind: (KIND_LABELS[other.kind as string]?.label ?? String(other.kind)).toLowerCase(), says: `${title} ${relationPhrase(l.relation as string, forward ? 'forward' : 'back', other.title as string)}` };
+    });
+    // The other fields of the same record that are already decided lean on this one too.
+    const decided = (this.store.db.prepare(
+      "SELECT DISTINCT field FROM statements WHERE element_id=? AND status='established' AND superseded_by_id IS NULL AND deleted_at IS NULL AND field<>?",
+    ).all(elementId, field) as { field: string }[]).map((r) => label(e.kind as string, r.field));
+    // Scenes: told from this character's eyes, or naming the record on the page.
+    let aliases: string[] = [];
+    try { const a = JSON.parse(String(e.attrs_json ?? '{}')); aliases = Array.isArray(a.aliases) ? a.aliases.filter((x: unknown) => typeof x === 'string' && x.trim()) : []; } catch { /* none */ }
+    const names = [...new Set([title, ...aliases].map((n) => n.trim()).filter((n) => n.length >= 3))];
+    const sceneRows = this.store.db.prepare(
+      `SELECT s.id, s.title, s.text, s.pov_element_id, s.chapter_id FROM scenes s JOIN chapters c ON c.id=s.chapter_id
+       WHERE s.project_id=? AND s.deleted_at IS NULL AND c.deleted_at IS NULL ORDER BY c.position, s.position`,
+    ).all(projectId) as Row[];
+    const chapterNo = new Map((this.store.db.prepare('SELECT id FROM chapters WHERE project_id=? AND deleted_at IS NULL ORDER BY position').all(projectId) as Row[]).map((c, i) => [c.id as string, i + 1]));
+    for (const r of sceneRows) r.chapter = chapterNo.get(r.chapter_id as string) ?? null;
+    const named = (text: string, n: string) => new RegExp(`(^|[^\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(text);
+    const scenes = sceneRows.flatMap((r) => {
+      const pov = r.pov_element_id === elementId;
+      const on = names.some((n) => named(String(r.text ?? ''), n));
+      return pov || on ? [{ id: r.id as string, title: String(r.title || 'Untitled scene'), chapter: r.chapter as number | null, why: pov ? 'told from this viewpoint' : 'names it on the page' }] : [];
+    });
+    // The ideas in pencil for this field, each with its evidence.
+    const STOP = new Set(['about', 'after', 'again', 'because', 'before', 'being', 'could', 'every', 'their', 'there', 'these', 'thing', 'those', 'through', 'where', 'which', 'while', 'would', 'should', 'still', 'other', 'never', 'always', 'maybe', 'might', 'something', 'someone']);
+    const options = (this.store.db.prepare(
+      `SELECT s.*, src.name AS source_name, src.kind AS source_kind, x.text AS excerpt FROM statements s
+       LEFT JOIN sources src ON src.id=s.source_id LEFT JOIN excerpts x ON x.id=s.excerpt_id
+       WHERE s.element_id=? AND s.field=? AND s.status IN ('developing','proposed','unanswered') AND s.superseded_by_id IS NULL AND s.deleted_at IS NULL ORDER BY s.made_at`,
+    ).all(elementId, field) as Row[]).map((r) => {
+      const st = parseStatement(r);
+      const text = typeof st.value === 'string' ? st.value : st.value == null ? '' : JSON.stringify(st.value);
+      const words = [...new Set((text.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter((w) => !STOP.has(w) && !names.some((n) => n.toLowerCase() === w)))];
+      const need = Math.min(3, Math.max(2, Math.ceil(words.length / 3)));
+      const pages = words.length < 2 ? [] : sceneRows.flatMap((sc) => {
+        const body = String(sc.text ?? '').toLowerCase();
+        const hits = words.filter((w) => body.includes(w));
+        return hits.length >= need ? [{ id: sc.id as string, title: String(sc.title || 'Untitled scene'), chapter: sc.chapter as number | null, words: hits.slice(0, 4) }] : [];
+      });
+      const who = r.speaker_kind === 'author' ? 'You' : r.speaker_kind === 'assistant' ? 'The Sounding Board' : String(r.speaker_name || r.source_name || 'A document you brought in');
+      return { id: r.id as string, value: text, status: r.status as string, who, when: r.made_at as string, note: String(r.note ?? ''), source: r.source_name ? { name: String(r.source_name), kind: String(r.source_kind) } : null, excerpt: r.excerpt ? String(r.excerpt).slice(0, 600) : '', pages: pages.slice(0, 6) };
+    });
+    return { element: { id: elementId, title, kind: (KIND_LABELS[e.kind as string]?.label ?? String(e.kind)).toLowerCase() }, field, fieldLabel: label(e.kind as string, field), records, decided, scenes, options };
   }
 
   /** One line per record for a kind's list: a few telling fields, and how much is decided, developing and still open. */

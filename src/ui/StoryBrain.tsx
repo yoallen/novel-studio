@@ -203,6 +203,58 @@ function byKind(rows: any[]): [string, any[]][] {
   return [...m.entries()];
 }
 
+/**
+ * One choice, opened: what depends on it in the story, and for each idea in pencil, the evidence behind it.
+ * Evidence, never a verdict: which idea wins stays hers.
+ */
+function ChoiceDetail({ ctx, elementId, field, onOpen, ideas }: { ctx: Ctx; elementId: string; field: string; onOpen: (id: string) => void; ideas?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [d, setD] = useState<any>(null);
+  const [error, setError] = useState('');
+  useEffect(() => { if (open && !d) api.get(`/api/projects/${ctx.projectId}/choice?element=${encodeURIComponent(elementId)}&field=${encodeURIComponent(field)}`).then(setD).catch((e) => setError(e.message)); }, [open, d, ctx.projectId, elementId, field]);
+  const when = (iso: string) => { const t = new Date(iso); return Number.isNaN(t.getTime()) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); };
+  const sceneName = (x: any) => `${x.chapter ? `Chapter ${x.chapter}, ` : ''}${x.title}`;
+  const depends = d ? d.records.length + d.scenes.length + d.decided.length : 0;
+  return (
+    <>
+      <button className="btn link small choice-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{ideas ? 'What Depends on It, and the Evidence' : 'What Depends on It'}</button>
+      {open && (
+        <div className="choice-detail">
+          {error && <p className="small notice error" role="alert">{error}</p>}
+          {!d && !error && <p className="small muted">Looking through your story…</p>}
+          {d && (<>
+            <h4>What Depends on It</h4>
+            {depends === 0 ? <p className="small muted">Nothing in your story leans on this yet, so it is free to go any way you like.</p> : (
+              <ul className="choice-list">
+                {d.decided.length > 0 && <li>On {d.element.title}'s own record, you have already decided: {d.decided.join(', ')}.</li>}
+                {d.records.map((r: any, i: number) => <li key={r.id + i}><button className="btn link small" onClick={() => onOpen(r.id)}>{r.title}</button> <span className="faint">({r.kind})</span>: {r.says}.</li>)}
+                {d.scenes.length > 0 && <li>{d.scenes.length === 1 ? 'One scene' : `${d.scenes.length} scenes`} on your pages: {d.scenes.slice(0, 8).map((x: any, i: number) => <span key={x.id}>{i ? ', ' : ''}<button className="btn link small" onClick={() => ctx.openScene(x.id)}>{sceneName(x)}</button> <span className="faint">({x.why})</span></span>)}{d.scenes.length > 8 ? `, and ${d.scenes.length - 8} more` : ''}.</li>}
+              </ul>
+            )}
+            {ideas && (<>
+              <h4>The Evidence for Each Idea</h4>
+              {d.options.length === 0 ? <p className="small muted">No ideas in pencil here yet.</p> : (
+                <ol className="choice-options">
+                  {d.options.map((o: any) => (
+                    <li key={o.id}>
+                      <p className="choice-idea">{o.value || <span className="muted">(an idea with no words yet)</span>}</p>
+                      <p className="small muted">{o.status === 'proposed' ? 'A suggestion' : 'In pencil'}, from {o.who === 'You' ? 'you' : o.who}{o.when ? `, ${when(o.when)}` : ''}{o.source ? `, in ${o.source.name}` : ''}.</p>
+                      {o.excerpt && <blockquote className="choice-excerpt small">{o.excerpt}</blockquote>}
+                      {o.note && <p className="small">Your note: {o.note}</p>}
+                      <p className="small">{o.pages.length === 0 ? <span className="muted">Nothing on your pages leans toward it yet.</span> : <>Your pages already lean toward it in {o.pages.map((x: any, i: number) => <span key={x.id}>{i ? ', ' : ''}<button className="btn link small" onClick={() => ctx.openScene(x.id)}>{sceneName(x)}</button> <span className="faint">({x.words.join(', ')})</span></span>)}.</>}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p className="small muted">Which idea becomes the decision is yours. <button className="btn link small" onClick={() => onOpen(d.element.id)}>Open {d.element.title}</button> to ink one.</p>
+            </>)}
+          </>)}
+        </div>
+      )}
+    </>
+  );
+}
+
 function ChoicesAhead({ ctx, onOpen, onNotes }: { ctx: Ctx; onOpen: (id: string) => void; onNotes: () => void }) {
   const [m, setM] = useState<any>(null);
   useEffect(() => { api.get(`/api/projects/${ctx.projectId}/open-decisions`).then(setM).catch(() => {}); }, [ctx.projectId]);
@@ -214,10 +266,10 @@ function ChoicesAhead({ ctx, onOpen, onNotes }: { ctx: Ctx; onOpen: (id: string)
       <Pages storeKey={`choices:${ctx.projectId}`} label="Choices Ahead" pages={[
         { title: `${statusWord(ctx.settings, 'unanswered')} (${m.stillOpen.length})`, filled: m.stillOpen.length > 0, content: (
           <section><p className="small muted">Places you marked as not decided yet, gathered by kind of record.</p>{m.stillOpen.length === 0 ? <p className="muted small">Nothing marked.</p> : byKind(m.stillOpen).map(([k, rows]) => (
-            <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((s: any) => <li key={s.id} className="st" data-s="unanswered"><button className="btn link" onClick={() => onOpen(s.element_id)}>{s.element_title}</button>, {s.field_label}{valueText(s.value) ? <>: <RefText text={valueText(s.value)} projectId={ctx.projectId} /></> : ''}</li>)}</ul></div>))}</section>) },
+            <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((s: any) => <li key={s.id} className="st" data-s="unanswered"><button className="btn link" onClick={() => onOpen(s.element_id)}>{s.element_title}</button>, {s.field_label}{valueText(s.value) ? <>: <RefText text={valueText(s.value)} projectId={ctx.projectId} /></> : ''} <ChoiceDetail ctx={ctx} elementId={s.element_id} field={s.field} onOpen={onOpen} /></li>)}</ul></div>))}</section>) },
         { title: `Possibilities (${m.choosing.length})`, filled: m.choosing.length > 0, content: (
           <section><p className="small muted">Places with ideas in pencil and no decision yet, gathered by kind of record.</p>{m.choosing.length === 0 ? <p className="muted small">None.</p> : byKind(m.choosing).map(([k, rows]) => (
-            <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((c: any) => <li key={c.element_id + c.field} className="st" data-s="developing"><button className="btn link" onClick={() => onOpen(c.element_id)}>{c.element_title}</button>, {c.field_label} <span className="faint small">({c.options === 1 ? 'one idea so far' : `${c.options} ideas side by side`})</span></li>)}</ul></div>))}</section>) },
+            <div key={k} className="choices-kind"><h3>{k} <span className="faint small">({rows.length})</span></h3><ul className="list">{rows.map((c: any) => <li key={c.element_id + c.field} className="st" data-s="developing"><button className="btn link" onClick={() => onOpen(c.element_id)}>{c.element_title}</button>, {c.field_label} <span className="faint small">({c.options === 1 ? 'one idea so far' : `${c.options} ideas side by side`})</span> <ChoiceDetail ctx={ctx} elementId={c.element_id} field={c.field} onOpen={onOpen} ideas /></li>)}</ul></div>))}</section>) },
         { title: `Questions I Have (${m.questions.length})`, filled: m.questions.length > 0, content: (
           <section><p className="small muted">Your open questions, the same ones kept in Questions and ideas. <button className="btn link small" onClick={onNotes}>Open Questions and Ideas</button></p>{m.questions.length === 0 ? <p className="muted small">None open.</p> : <ul className="list">{m.questions.map((q: any) => <li key={q.id} className="st" data-s="unanswered"><button className="btn link" style={{ textAlign: 'left' }} onClick={() => onOpen(q.id)}><RefText text={q.title} inert /></button></li>)}</ul>}</section>) },
         { title: `${MOSAIC ? "I've Got It" : 'Kept for You'} (${m.reserved.length})`, filled: m.reserved.length > 0, content: (

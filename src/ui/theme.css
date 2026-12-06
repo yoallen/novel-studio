@@ -1427,3 +1427,16 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .binding[aria-checked="true"] .binding-swatch { outline: 2px solid var(--yours); outline-offset: 3px; }
 .binding-name { font-family: var(--book); font-size: 1.05rem; }
 .binding-line { line-height: 1.3; }
+
+/* Choices Ahead: one choice opened, what depends on it and the evidence for each idea */
+.choice-toggle { margin-left: 0.25rem; }
+.choice-detail { margin: 0.6rem 0 1rem; padding: 0.9rem 1.1rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); }
+.choice-detail h4 { font-family: var(--book); font-style: italic; font-weight: 400; color: var(--struct); font-size: 1.02rem; margin: 0.2rem 0 0.4rem; }
+.choice-detail h4 + * { margin-top: 0; }
+.choice-list { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.choice-list li { margin: 0.2rem 0; }
+.choice-options { margin: 0; padding-left: 1.2rem; }
+.choice-options > li { margin: 0 0 0.9rem; }
+.choice-options p { margin: 0.15rem 0; }
+.choice-idea { font-family: var(--book); }
+.choice-excerpt { margin: 0.3rem 0; padding-left: 0.8rem; box-shadow: inset 2px 0 0 var(--edge); color: var(--muted); font-style: italic; }

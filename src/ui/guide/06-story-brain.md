@@ -1796,6 +1796,31 @@ Click a tab to turn to that page, or use the links at the bottom of each page, w
 
 **Example.** Before drafting the storm chapters, Marisol's writer turns to the page **Possibilities** and, under the heading *event*, sees *The boat comes in*, *How it could happen (2 ideas side by side)*. She decides one, sets the other aside, and starts writing.
 
+### Choices Ahead: What Depends on It, and the Evidence
+
+Every entry on **Still Open** and **Possibilities** ends with a small link. On **Still Open** it reads **What Depends on It**; on **Possibilities** it reads **What Depends on It, and the Evidence**. Click it and the entry opens on a sheet of its own, right where it is.
+
+**What Depends on It** lists everything in your story that leans on this choice:
+
+- what you have already decided on the same record, such as a character's want and need;
+- every record connected to it, read as a sentence, such as "Eli knows The Brass Key";
+- every scene on your pages told from this character's eyes or naming the record, with its chapter. Click a scene to open it in the Writing Room.
+
+When nothing leans on it yet, the sheet says so: the choice is free to go any way you like.
+
+**The Evidence for Each Idea** (on **Possibilities** only) shows each idea in pencil, one after another, with what stands behind it:
+
+- who offered it and when: you, <!--ai-->the Sounding Board, <!--/ai-->or a document you brought in, with the document's name;
+- the passage it came from, when it came from a document;
+- your own note on it, if you wrote one;
+- the scenes whose words already lean toward it, with the words they share, such as *(brother, storm)*.
+
+**Why it helps.** A choice is easier to make when you can see what it touches. An open choice with six scenes leaning on it is worth settling before you draft the seventh; one that touches nothing can wait. And when two ideas sit side by side, the one your pages already lean toward is often the one your story has chosen without telling you.
+
+**The common mistake** is reading the evidence as a verdict. Pages that lean toward an idea show where you have been, not where you must go: a writer often finds the better choice is the one the pages have not reached yet. Which idea becomes the decision is always yours, made on the record itself.
+
+**Example.** Under **Possibilities**, Eli's **Wound** has two ideas side by side. You open **What Depends on It, and the Evidence**. Eli knows The Brass Key, and Eli is named in three scenes. The first idea, that he lost his brother in the storm, already has a scene leaning toward it: *Chapter 1, The Stair (brother, storm)*. The second, that his father left, has nothing on the page yet. You press **Open Eli** at the foot of the sheet and ink the first.
+
 ## Story Brain Questions People Ask
 
 **I filled in a field, but I can't find it now.** It is on one of the record's pages. Look for the blue page numbers in the tabs, or click **All Pages** to see everything at once.

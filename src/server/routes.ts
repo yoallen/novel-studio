@@ -508,6 +508,10 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.delete('/api/fields/:id', async (req) => { brain.removeField(params(req, P).id); return { removed: true }; });
   app.get('/api/elements/:id/page', async (req) => brain.elementPage(params(req, P).id));
   app.get('/api/projects/:id/open-decisions', async (req) => brain.openDecisions(params(req, P).id));
+  app.get('/api/projects/:id/choice', async (req) => {
+    const q = z.object({ element: id, field: z.string().min(1).max(80) }).parse(req.query);
+    return brain.choiceDetail(params(req, P).id, q.element, q.field);
+  });
   // Bring records from another novel on her shelf, one by one, as one step she can undo.
   app.get('/api/projects/:id/bring', async (req) => { const q = query(req, z.object({ from: id, kind: z.string().max(60) })); return brain.bringable(params(req, P).id, q.from, q.kind); });
   app.post('/api/projects/:id/bring', async (req) => { const b = body(req, z.object({ from: id, ids: z.array(id).min(1).max(500) })); return brain.bring(params(req, P).id, b.from, b.ids); });
