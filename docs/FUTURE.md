@@ -374,3 +374,24 @@ Approved mockup, built. Read from scene_revisions: typed words (after cuts), pas
 Hers: "who the heck is Mrs Avery?" The guide teaches with one example novel, The Keeper of Gull Point, and its canon is set in the guide: Marisol Vega (41, keeper, never left the island, parents dead, worked under her father), Eli (her younger brother, drowned October 2012 after she told him to go), Ana Ruiz (new doctor in Port Ellery, B story, Lie: if I stay too long I'll be trapped), Cyrus Hale (harbor master; heard Eli's mayday and did not launch the boat; cut the empty boat's mooring line; calls Marisol Birdie; protects his son). Storylines: A: Who sent the boat, B: Marisol and Ana, C: Cyrus's debt. Marisol's value: trust (doubt, betrayal, trusting no one and calling it keeping watch). Before writing any example, guide text, test fixture or mockup, check it against the guide. Never invent events in her own novels (I Declare War, The Death of Sabrina Sawyer, her parked ideas) for examples. Fixed: Mrs. Avery, Ruth, a living Eli, Eli's "brother", the unlit lamp, the drips, a grandfather, a sister, a father who denies things, invented storylines, and invented events in her real novels in three mockups.
 
 Scene values (hers): the value ladder applies to every scene's Opening and Ending Value too, not only the story's. Taught in the guide now, with "a turn can go deeper, not only across" (doubt to betrayal is minus to minus and still turns). Open: the card's teaching moment still fires when both values share a sign; a smarter check could compare depth when the writer names it (Trust: doubt - and Trust: betrayal -). Needs her say.
+
+## 2026-12-06, afternoon: everything built for her to test (hers: "Build everything. No more mockups.")
+
+BUILT, each with its guide section, unit and end-to-end tests, and screenshots checked in both editions:
+- Turn depth: How Deep under each scene value (The Positive, The Contrary, The Contradictory, The Negation of the Negation). The card tells deeper from held still; Change the Ending Value, Choose the Depths, Keep This Turn, It Holds Still on Purpose. The Board shows ", deeper" or ", climbing"; Pacing reads depth.
+- Movement: drag a scene in the Binder; panels slide in; Story Strip labels no longer overlap.
+- Start a New Page Here (Ctrl+Enter or right-click), kept by every export and by Book Design.
+- Read It Back, As a Book: two pages side by side, turned with buttons or arrow keys, same 250-word pages.
+- The Value Square for every storyline (corners named on the storyline record, under The Value Square; scenes placed only by the depth she chose; Not Placed Yet), and the Braid (Storylines check, See It As The Braid or The Grid; gold knots; quiet stretches).
+- About under Help and at the foot of the Library (version, build, edition, What's New, Open the Guide); the Wall Display from Where Was I?.
+- Scratch Pad: Make It a Task (due date), Give It a Label (beats offered), Question or Idea in one click; My Tasks; Labels; Tasks Due Today on Where Was I?.
+- Genre Starter Kits at the top of Novel Setup (Mystery, Romance, Fantasy, Women's Fiction; genre, story type, Save the Cat, target length from agents' usual ranges per Writer's Digest); kits mix.
+- Style Sheet and This Book's Words (Story Brain); Your Style Sheet check in Self-Editing; spelling suggestions on the page's right-click menu with Add to This Book's Words, Add to My Dictionary, Ignore Here (the computer's own spelling check, desktop only; untested inside the real desktop shell from here).
+- Mood Board (Story Brain): pictures kept inside the novel, links, each tied to a record and shown on its page.
+- Companion novels (Story Brain): books on one shelf share events; each tells it, hides it, or was not there.
+
+Not built in this push, and why:
+- The phone app (Android): a separate app, plus the sync between phone and PC. Not something this push can build or test; it needs its own plan.
+- Dictionary and Thesaurus beside the page (WordNet, offline), and the research pane (sandboxed web view with clips): mocked up 12-05, not built yet.
+- Plot Holes comparing companion books' tellings for contradictions (the mockup's "Plot Holes asks"): needs a rule she can trust; not built.
+- Still unanswered: Remind Me on the room lists; Common Things You Can Do in This Room. Brand artwork: not started (the About band waits for the Muses mosaic).
