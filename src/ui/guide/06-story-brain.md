@@ -2025,18 +2025,26 @@ Here is every word in the **Make a Connection** dropdown, grouped under the same
 
 This belongs to the character's **What Opposes Them** page (see [Character Page: What Opposes Them](#character-page-what-opposes-them)), and to the field **The Worst Form of Their Value**.
 
-**What it is.** Robert McKee shows that a value (something characters care about that can swing positive or negative) doesn't just have an opposite. The forces against it come in degrees, and a story that goes the full distance moves through all of them. McKee names four positions (*Story*, pages 319 to 323):
+**What a value is.** A **value** is what a story is really about beneath its events: something people cannot live well without, such as truth, love, justice, freedom, loyalty or self-respect. It can swing from positive to negative and back, and every scene moves it one way or the other. A character's value is the one their own story puts under pressure.
 
-1. **The positive**: the value itself.
-2. **The contrary**: somewhat negative, but not fully the opposite. For justice, something unfair that breaks no law: a promotion that goes to the boss's nephew.
-3. **The contradictory**: the direct opposite. For justice, plain injustice: the law itself is broken, and the wrong person pays.
-4. **The negation of the negation**: a double negative, where things turn worse in kind, not only in degree. For justice, a world where the powerful decide what is right and call it the law.
+**What it is.** Robert McKee shows that a value has more than one opposite. The forces against it come in kinds, each worse than the last, and a story that goes the full distance passes through all of them (*Story*, pages 319 to 323). Taught here in this program's own words:
 
-**Every example is one possibility, not the answer.** For love, the ladder might run from indifference, to hate, to cruelty that calls itself love. Those are illustrations. Hate is not the only opposite of love, and a mask is not the only shape the fourth position takes: some forces rule openly, and some turn inward, as when a character comes to loathe himself. Your story decides what each position means for its own value.
+1. **The positive: the value whole.** The value alive and working: what the character stands to keep, win back or lose. For justice, people getting what they are due.
+2. **The contrary: the first step away.** A negative that is not yet the opposite. Nothing is broken outright, so it is easy to excuse and easy to live with, which is why so many stories begin here. For justice, something unfair that breaks no law: a promotion that goes to the boss's nephew.
+3. **The contradictory: the value reversed.** The direct opposite, out in the open, where someone can be blamed for it. For justice, plain injustice: the law itself is broken, and the wrong person pays.
+4. **The negation of the negation: the opposite turned on itself.** Not more of the opposite but a worse kind of it: a negative folded back on itself until it no longer looks like a negative at all. The contradictory is still a wrong that everyone can see as a wrong. The fourth position has lost even that. For justice, it is a world where the powerful decide what is right and call it the law, so the wrong now wears the value's own clothes and there is nowhere left to appeal.
 
-**Why it matters.** Most stories stop at the contradictory. Strong ones push all the way to the negation of the negation before the end, so the positive side has to rise to its full strength and the climb back means something.
+**The three shapes the fourth position usually takes.** Look for it in one of these, or find your own:
 
-**How it fails.** Two ways. Stopping at the contradictory because the fourth position feels too dark for your book; set its depth for your book's tone instead, since a cozy mystery's darkest point is different from a tragedy's, but both books need one. Or borrowing someone else's examples instead of finding what your own value's positions really are.
+- **The negative turned inward.** The character does to herself what was once done to others: lying to herself, hating herself, betraying her own promises. A liar still knows the truth; someone deceiving herself has lost even that, because the lie now lives where the truth used to.
+- **The negative done in the value's name.** Cruelty called love, control called protection, a prison called safety, revenge called justice. The worst harm is the one that believes it is the good.
+- **The negative a person has come to want.** The character stops fighting the wrong and starts choosing it: the prisoner who no longer wants to leave, the lonely woman who now turns every visitor away.
+
+**Every example is one possibility, not the answer.** For love, the ladder might run from indifference, to hate, to cruelty that calls itself love. Those are illustrations. Hate is not the only opposite of love, and a mask is not the only shape the fourth position takes. Your story decides what each position means for its own value.
+
+**Why it matters.** A story that stops at the contradictory has shown the opposite of its value, but not the bottom of it. Going all the way to the fourth position shows the most a character can lose, and whatever comes after, a climb back to the positive or a fall, carries the weight of how far down the story went. It is the difference between a book about a lie and a book about what a lie does to the person who lives inside it. Stories rarely move through the positions in order; scenes swing back and forth. What matters is whether, somewhere, the story goes all the way down.
+
+**How it fails.** Three ways. Writing the fourth position as a bigger contradictory, with higher stakes or more people harmed; bigger is still the contradictory, so ask what would be worse in kind, not in size. Stopping at the contradictory because the fourth position feels too dark for your book; set its depth for your book's tone instead, since a cozy mystery's darkest point is different from a tragedy's, but both books need one, and in a quiet book it can be quiet. Or borrowing someone else's examples instead of finding what your own value's positions really are.
 
 **Example.** For Marisol, whose value is trust: trust (she trusts the light, and Cyrus); doubt, the contrary (the empty boat makes her wonder what Cyrus knows); betrayal, the contradictory (she learns he sent it); trusting no one, not even herself, and calling it keeping watch, the negation of the negation. Another writer with the same value might choose suspicion, abandonment and a cruelty that calls itself honesty. That last position is Marisol's **The Worst Form of Their Value**.
 

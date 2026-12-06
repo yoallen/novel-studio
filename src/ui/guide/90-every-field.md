@@ -104,7 +104,7 @@ Example: Lands: the keeper hands the light's keys to his apprentice and walks to
 
 *From Robert McKee: the value at stake in the character's story and the forces that push on it, from inside, from people close to them, and from the wider world, down to the value's darkest form.*
 
-**The value they live by.** From Robert McKee's forces of antagonism: the value at stake in this character's own story, such as justice, love, freedom or truth. It is the quality the story puts under pressure. Useful for many books. Naming the value lets you test it from every side. Each force against the character should push on this same value. Without it, the pressures feel random rather than pointed.
+**The value they live by.** From Robert McKee's forces of antagonism: the value at stake in this character's own story, something people cannot live well without, such as justice, love, freedom, truth or self-respect. It can swing from positive to negative and back, and the story keeps it under pressure. Useful for many books. Naming the value lets you test it from every side. Each force against the character should push on this same value. Without it, the pressures feel random rather than pointed.
 
 The common mistake: Picking a value that is too broad to test. "Goodness" is hard to push on. "Loyalty" or "self-respect" can be attacked in specific ways.
 
@@ -130,9 +130,9 @@ The common mistake: Leaving the wider world as backdrop. If the institution neve
 
 Example: Lands: the county decides to automate the lighthouse, with a date on the letter. Fails: "Times are changing," with no letter, no date and no one doing the changing.
 
-**The worst form of their value.** From Robert McKee: the character's value pushed past its opposite to the limit, where things turn worse in kind, not only in degree. What that looks like is yours to find for your story. For example: past injustice lies a world where the powerful simply decide what is right; past hate lies cruelty that calls itself love. Some take a mask, some rule openly, some turn inward. These are illustrations, not the only answers. Useful for many books. It shows how far down the story can go. Only a force this strong makes the positive side rise to its full strength. Set its depth to fit this book's tone.
+**The worst form of their value.** From Robert McKee: the darkest form of the character's value. Not more of the opposite but a worse kind of it, a negative turned back on itself until it no longer looks like a negative at all. It usually takes one of three shapes: the negative turned inward (lying to herself, hating herself), the negative done in the value's name (cruelty called love, control called protection), or the negative the character has come to want. What it looks like is yours to find for your story. Useful for many books. It shows how far down the story can go. A story that stops at the opposite has not shown the bottom; reaching this form shows the most a character can lose, and whatever comes after carries the weight of that depth. Set its depth to fit this book's tone; in a quiet book it can be quiet.
 
-The common mistake: Stopping at the opposite. In one story love against hate is a fight, while love against a smothering control that calls itself love is a tragedy. Another common mistake is borrowing someone else's example instead of finding your own story's worst form.
+The common mistake: Writing it as a bigger opposite: higher stakes, more people harmed. Bigger is still the opposite. Ask what would be worse in kind, not in size. Another common mistake is borrowing someone else's example instead of finding your own story's worst form.
 
 Example: Lands: the baker's independence twists into cutting off everyone who ever helped her, and calling it strength. Fails: she becomes dependent, which stops at an opposite.
 
