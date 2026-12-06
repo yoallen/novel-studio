@@ -5,12 +5,12 @@ export interface Run { text: string; i?: boolean; b?: boolean; u?: boolean; s?: 
 export type Block =
   | { type: 'p'; runs: Run[]; quote?: boolean; align?: 'center' | 'right' }
   | { type: 'h'; level: number; runs: Run[] }
-  | { type: 'break' };
+  | { type: 'break'; page?: boolean };
 
 interface PMNode { type?: string; text?: string; content?: PMNode[]; attrs?: Record<string, unknown>; marks?: { type: string }[] }
 
 export const plain = (runs: Run[]) => runs.map((r) => r.text).join('');
-export const blockText = (b: Block) => (b.type === 'break' ? '* * *' : plain(b.runs));
+export const blockText = (b: Block) => (b.type === 'break' ? (b.page ? '' : '* * *') : plain(b.runs));
 
 /** A scene-break line as writers type it: *, * * *, ***, #, ~~~, a centered ornament. */
 export function isBreakLine(t: string) {
@@ -53,6 +53,7 @@ export function docToBlocks(doc: PMNode): Block[] {
     }
     if (n.type === 'heading') { out.push({ type: 'h', level: Number(n.attrs?.level ?? 2), runs: tidy(runsOf(n)) }); return; }
     if (n.type === 'horizontalRule') { out.push({ type: 'break' }); return; }
+    if (n.type === 'pageBreak') { out.push({ type: 'break', page: true }); return; }
     if (n.type === 'blockquote') { (n.content ?? []).forEach((c) => walk(c, true)); return; }
     if (n.type === 'codeBlock') { out.push({ type: 'p', runs: [{ text: runsOf(n).map((r) => r.text).join('') }] }); return; }
     (n.content ?? []).forEach((c) => walk(c, quote));
@@ -75,7 +76,7 @@ export function blocksToDoc(blocks: Block[]): PMNode {
   };
   const content: PMNode[] = [];
   for (const b of blocks) {
-    if (b.type === 'break') content.push({ type: 'horizontalRule' });
+    if (b.type === 'break') content.push({ type: b.page ? 'pageBreak' : 'horizontalRule' });
     else if (b.type === 'h') content.push({ type: 'heading', attrs: { level: Math.min(Math.max(b.level, 1), 6) }, content: textNodes(b.runs) });
     else {
       const p: PMNode = { type: 'paragraph', content: textNodes(b.runs) };

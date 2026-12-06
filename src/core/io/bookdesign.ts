@@ -203,6 +203,7 @@ export async function typeset(book: Book, d: BookDesign, year = new Date().getFu
 
   const blocks = (bs: Block[], afterBreak: { v: boolean }, first: { drop: boolean; leadIn: boolean }) => {
     for (const b of bs) {
+      if (b.type === 'break' && b.page) { if (row > 0) more(); afterBreak.v = true; continue; }
       if (b.type === 'break') { breakAt(d.sceneBreak); afterBreak.v = true; continue; }
       if (b.type === 'h') { if (row > 0) row++; paragraph(b.runs.map((r) => ({ ...r, i: true })), { indent: 0, align: 'center' }); row++; afterBreak.v = true; continue; }
       const noIndent = afterBreak.v || !!b.align || !!b.quote;
@@ -401,7 +402,7 @@ ${body}
       : `<p class="num sc">Chapter</p><p class="num grand">${numberWord(c.number)}</p>${t ? `<h2 class="title it">${t}</h2>` : ''}${orn ? `<p class="orn">${ornSvg(orn, ink, 56)}</p>` : ''}`;
     let first = true; let after = true;
     const body = c.scenes.map((s, si) => (si ? brk : '') + s.blocks.map((b) => {
-      if (b.type === 'break') { after = true; return brk; }
+      if (b.type === 'break') { after = true; return b.page ? '<div class="page-break" style="page-break-after:always;break-after:page"></div>' : brk; }
       if (b.type === 'h') { after = true; return `<p class="sub">${runsHtml(b.runs)}</p>`; }
       const cls = [first ? 'first' : '', first && d.dropCap ? 'drop' : '', after && !first ? 'noindent' : ''].filter(Boolean).join(' ');
       first = false; after = false;

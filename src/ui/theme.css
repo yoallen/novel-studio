@@ -1577,3 +1577,15 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 @keyframes panel-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .scene-row { transition: background 160ms var(--ease-page), color 160ms var(--ease-page); }
 @media (prefers-reduced-motion: reduce) { .scene-item, .scene-row { transition: none; } .panel { animation: none; } }
+
+/* Start a New Page Here: a ruby line with its name and Remove; the words after it begin a fresh page. */
+.page-break { display: flex; align-items: center; gap: 0.75rem; margin: 1.2rem 0; user-select: none; font-family: var(--ui); }
+.page-break-line { flex: 1; border-top: 2px dashed var(--yours); }
+.page-break-label { font-size: 0.875rem; font-weight: 700; color: var(--yours); }
+.page-break-remove { font: inherit; font-size: 0.875rem; background: none; border: 0; padding: 0; color: var(--struct); text-decoration: underline; cursor: pointer; }
+.ProseMirror-selectednode.page-break { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.page-menu-cover { position: fixed; inset: 0; z-index: 60; }
+.page-menu { position: fixed; background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--held); padding: 0.35rem; min-width: 15rem; }
+.page-menu button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; font: inherit; text-align: left; background: none; border: 0; border-radius: var(--r-sm); padding: 0.55rem 0.75rem; cursor: pointer; color: var(--ink); }
+.page-menu button:hover, .page-menu button:focus-visible { background: var(--ground-deep); outline: none; }
+@media print { .page-break { break-after: page; border: 0; } .page-break * { display: none; } }

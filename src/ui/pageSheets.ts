@@ -2,7 +2,7 @@ import { Extension } from '@tiptap/react';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
 import type { Node as PMNode } from '@tiptap/pm/model';
-import { turnsIn, wordsIn } from '../core/pages';
+import { turnsIn, wordsIn, WORDS_PER_PAGE } from '../core/pages';
 
 // Pages in the Writing Room. Every 250 words a sheet ends and the next begins, exactly at the word where the
 // page turns, often mid-sentence, the way a word processor shows it. The turn is drawn as a widget between
@@ -30,6 +30,8 @@ function build(doc: PMNode, info: PageInfo | null) {
   const out: Decoration[] = [];
   let before = info.offset;
   doc.descendants((node, pos) => {
+    // A page break she put in: the next word begins a fresh page, so the count jumps to the next page's start.
+    if (node.type.name === 'pageBreak') { if (before % WORDS_PER_PAGE) before = Math.ceil(before / WORDS_PER_PAGE) * WORDS_PER_PAGE; return false; }
     if (!node.isTextblock) return true;
     let text = '';
     const at: number[] = [];

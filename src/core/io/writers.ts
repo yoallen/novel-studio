@@ -82,7 +82,7 @@ function runsHtml(runs: Run[]) {
 
 function blocksHtml(blocks: Block[], sceneBreak: string) {
   return blocks.map((b) => {
-    if (b.type === 'break') return `<p class="break">${esc(sceneBreak)}</p>`;
+    if (b.type === 'break') return b.page ? '<div class="page-break" style="page-break-after:always;break-after:page"></div>' : `<p class="break">${esc(sceneBreak)}</p>`;
     if (b.type === 'h') return `<h${Math.min(b.level + 2, 6)}>${runsHtml(b.runs)}</h${Math.min(b.level + 2, 6)}>`;
     const p = `<p${b.align ? ` style="text-align:${b.align}"` : ''}>${runsHtml(b.runs)}</p>`;
     return b.quote ? `<blockquote>${p}</blockquote>` : p;
@@ -122,7 +122,7 @@ export function toText(book: Book, o: WriteOptions) {
   const out: string[] = [];
   if (o.titlePage) out.push(book.title.toUpperCase(), book.author ? `by ${book.author}` : '', stampAt(o) === 'title' ? o.stamp! : '', '');
   if (stampAt(o) === 'top') out.push(o.stamp!, '');
-  const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? o.sceneBreak : plain(b.runs)));
+  const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (b.page ? '\f' : o.sceneBreak) : plain(b.runs)));
   for (const c of book.chapters) {
     out.push('', c.heading, '');
     c.scenes.forEach((s, i) => {
@@ -152,7 +152,7 @@ export function toMarkdown(book: Book, o: WriteOptions) {
   const out: string[] = [];
   if (o.titlePage) out.push(`# ${book.title}`, '', book.author ? `*by ${book.author}*` : '', '', stampAt(o) === 'title' ? `*${o.stamp}*` : '', '');
   if (stampAt(o) === 'top') out.push(`*${o.stamp}*`, '');
-  const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (o.sceneBreak === '* * *' ? '\\* \\* \\*' : o.sceneBreak) : b.type === 'h' ? `${'#'.repeat(Math.min(b.level + 2, 6))} ${mdRuns(b.runs)}` : `${b.quote ? '> ' : ''}${mdRuns(b.runs)}`));
+  const blk = (bs: Block[]) => bs.map((b) => (b.type === 'break' ? (b.page ? '<div style="page-break-after: always"></div>' : o.sceneBreak === '* * *' ? '\\* \\* \\*' : o.sceneBreak) : b.type === 'h' ? `${'#'.repeat(Math.min(b.level + 2, 6))} ${mdRuns(b.runs)}` : `${b.quote ? '> ' : ''}${mdRuns(b.runs)}`));
   for (const c of book.chapters) {
     out.push(`## ${c.heading}`, '');
     c.scenes.forEach((s, i) => {
@@ -192,7 +192,8 @@ export function toRtf(book: Book, o: WriteOptions) {
   if (o.titlePage) out.push(`\\pard\\qc\\sb4000 {\\fs36\\b ${rtfEsc(book.title)}}\\par\\pard\\qc ${rtfEsc(book.author ? `by ${book.author}` : '')}\\par${stampAt(o) === 'title' ? `\\pard\\qc\\sb600 {\\fs20\\i ${rtfEsc(o.stamp!)}}\\par` : ''}\\page`);
   if (stampAt(o) === 'top') out.push(`\\pard\\qr {\\fs18\\i ${rtfEsc(o.stamp!)}}\\par`);
   const blk = (bs: Block[]) => bs.forEach((b) => {
-    if (b.type === 'break') out.push(`\\pard\\qc\\sb240\\sa240 ${rtfEsc(o.sceneBreak)}\\par`);
+    if (b.type === 'break' && b.page) out.push('\\page');
+    else if (b.type === 'break') out.push(`\\pard\\qc\\sb240\\sa240 ${rtfEsc(o.sceneBreak)}\\par`);
     else if (b.type === 'h') out.push(`\\pard\\sb240\\sa120\\outlinelevel${Math.min(b.level + 1, 8)} {\\b ${rtfRuns(b.runs)}}\\par`);
     else out.push(`\\pard${b.align === 'center' ? '\\qc' : b.align === 'right' ? '\\qr' : ''}${b.quote ? '\\li720\\ri720' : ''}${para} ${rtfRuns(b.runs)}\\par`);
   });
@@ -223,6 +224,7 @@ export async function toDocx(book: Book, o: WriteOptions): Promise<Buffer> {
     let first = true;
     const made: { opts: Record<string, unknown>; kids: unknown[] }[] = [];
     for (const b of bs) {
+      if (b.type === 'break' && b.page) { made.push({ opts: {}, kids: [new d.PageBreak()] }); first = true; continue; }
       if (b.type === 'break') { made.push({ opts: { alignment: AlignmentType.CENTER, spacing: { before: 240, after: 240 } }, kids: [new TextRun(o.sceneBreak)] }); first = true; continue; }
       if (b.type === 'h') { made.push({ opts: { heading: b.level <= 1 ? HeadingLevel.HEADING_3 : HeadingLevel.HEADING_4 }, kids: runs(b.runs) }); first = true; continue; }
       made.push({ opts: {
@@ -287,7 +289,8 @@ export async function toOdt(book: Book, o: WriteOptions): Promise<Buffer> {
   };
   const body: string[] = [];
   const blk = (bs: Block[]) => bs.forEach((b) => {
-    if (b.type === 'break') body.push(`<text:p text:style-name="Break">${x(o.sceneBreak)}</text:p>`);
+    if (b.type === 'break' && b.page) body.push('<text:p text:style-name="PageBreak"/>');
+    else if (b.type === 'break') body.push(`<text:p text:style-name="Break">${x(o.sceneBreak)}</text:p>`);
     else if (b.type === 'h') body.push(`<text:h text:style-name="Heading_20_${Math.min(b.level + 1, 6)}" text:outline-level="${Math.min(b.level + 1, 6)}">${b.runs.map(span).join('')}</text:h>`);
     else body.push(`<text:p text:style-name="${b.quote ? 'Quote' : b.align === 'center' ? 'Center' : 'Body'}">${b.runs.map(span).join('')}</text:p>`);
   });
@@ -315,6 +318,7 @@ ${['IB', 'IU', 'BU', 'IBU', 'IS', 'BS', 'US', 'IBS', 'IUS', 'BUS', 'IBUS'].map((
 <style:style style:name="Quote" style:family="paragraph"><style:paragraph-properties fo:margin-left="0.5in" fo:margin-right="0.5in" fo:line-height="${lh}"/></style:style>
 <style:style style:name="Center" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/></style:style>
 <style:style style:name="Break" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="0.17in" fo:margin-bottom="0.17in"/></style:style>
+<style:style style:name="PageBreak" style:family="paragraph"><style:paragraph-properties fo:break-after="page"/></style:style>
 <style:style style:name="Stamp" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="0.4in"/><style:text-properties fo:font-size="10pt" fo:font-style="italic"/></style:style>
 <style:style style:name="StampTop" style:family="paragraph"><style:paragraph-properties fo:text-align="end" fo:margin-bottom="0.17in"/><style:text-properties fo:font-size="9pt" fo:font-style="italic"/></style:style>
 <style:style style:name="TitleP" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:margin-top="3in"/><style:text-properties fo:font-size="20pt" fo:font-weight="bold"/></style:style>
@@ -408,6 +412,7 @@ export async function toPdf(book: Book, o: WriteOptions): Promise<Buffer> {
   const blk = (bs: Block[]) => {
     let first = true;
     for (const b of bs) {
+      if (b.type === 'break' && b.page) { doc.addPage(); first = true; continue; }
       if (b.type === 'break') { breakLine(); first = true; continue; }
       if (b.type === 'h') { doc.moveDown(0.5); doc.font('B').fontSize(size + 1).text(plain(b.runs), 72, undefined, { width: doc.page.width - 144 }); doc.moveDown(0.3); first = true; continue; }
       para(b.runs, { indent: first || b.align || b.quote ? 0 : 24, align: b.align ?? 'left', quote: b.quote });

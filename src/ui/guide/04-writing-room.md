@@ -124,6 +124,20 @@ If a scene you want to write is already planned in Narrative Zoom, do not use **
 
 A chapter Story Canon makes is named with a plain number: *Chapter 1*, *Chapter 2*. When **New Chapter** or **Split the Chapter Here** puts a chapter in the middle of the book, the plain-numbered chapters after it move up by one, so the numbers always run in book order. A chapter you named yourself, such as *Prologue* or *The Storm*, is never renamed. If your plain numbers already skip on purpose (*Chapter 1*, then *Chapter 7*), Story Canon leaves all of them alone and gives the new chapter the next number in the count.
 
+### Writing Room: Start a New Page Here
+
+**What it is.** A **page break** inside a chapter, the way a word processor does it: the words after it begin on a fresh page. Use it for a letter, a diary entry, a document a character reads, or a hard pause you want the reader to feel by turning a page.
+
+**How to put one in.** Click where the new page should start and press **Ctrl+Enter**. Or right-click there, with no words chosen, and choose **Start a New Page Here**. A dashed ruby line marks the break, labeled **A New Page Starts Here**, with **Remove** beside it. The page sheet ends at the line, and the next words start the next page, so the page numbers after it move. Your words never change.
+
+**Where it goes.** Every export keeps it: a Word file, an OpenDocument file, an RTF file and a PDF start a new page there, a web page and an e-book break the page there, and a plain text file marks it with a page-feed character. Book Design starts a new page there too.
+
+**Why it helps.** Some moments read differently on a new page. A letter that begins at the top of a page looks like a letter; one that runs straight on from the last paragraph looks like narration.
+
+**The common mistake** is using a page break where you mean a scene break. A scene break (a line of * * *) marks a change of time or place inside a chapter, and it stays on the same page. A page break says "turn the page here." To start a whole new chapter, use **Split the Chapter Here** instead.
+
+**Example.** In *The Keeper of Gull Point*, Marisol finds that a page has been cut from the harbor ledger. You press **Ctrl+Enter** after *Marisol closed the logbook.*, and the ledger scene begins at the top of a fresh page, the way a reader would turn to it.
+
 ### Writing Room: Split the Chapter Here
 
 **What it is.** **Split the Chapter Here** makes a new chapter begin exactly where your cursor is. It is one of the links under the open scene in the Binder, beside **↑ Up**, **↓ Down** and **Delete**.

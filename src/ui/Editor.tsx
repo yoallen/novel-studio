@@ -4,6 +4,7 @@ import { tagWord } from '../core/labels';
 import { doorClosed } from '../core/goals';
 import { withoutLater } from '../core/later';
 import { LaterNotes } from './laterMarks';
+import { PageBreak } from './pageBreak';
 import { Extension } from '@tiptap/core';
 import { AddToBrain } from './AddToBrain';
 import { useEffect, useRef, useState } from 'react';
@@ -53,12 +54,13 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   // Add to Story Brain: selected words, from Ctrl+Shift+A or a right-click on them.
   const [chosen, setChosen] = useState(false);
   const [adding, setAdding] = useState<{ text: string; at: { left: number; top: number } } | null>(null);
+  const [pageMenu, setPageMenu] = useState<{ left: number; top: number } | null>(null);
   const openAdd = useRef<() => boolean>(() => false);
   const [addExt] = useState(() => Extension.create({ name: 'addToBrain', addKeyboardShortcuts: () => ({ 'Mod-Shift-a': () => openAdd.current() }) }));
   const pageRef = useRef<HTMLDivElement>(null);
 
   const editor = useEditor({
-    extensions: [StarterKit.configure({ link: false }), Placeholder.configure({ placeholder: 'Write anything. A sentence counts.' }), LaterNotes, pageExt, addExt],
+    extensions: [StarterKit.configure({ link: false }), Placeholder.configure({ placeholder: 'Write anything. A sentence counts.' }), LaterNotes, PageBreak, pageExt, addExt],
     content: { type: 'doc', content: [] },
     editable: false,
     editorProps: {
@@ -115,7 +117,15 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
   useEffect(() => {
     const dom = editor?.view.dom;
     if (!dom) return;
-    const onMenu = (e: MouseEvent) => { if (openAdd.current()) e.preventDefault(); };
+    // Right-click: with words chosen, Add to Story Brain; with none, Start a New Page Here.
+    const onMenu = (e: MouseEvent) => {
+      if (openAdd.current()) { e.preventDefault(); return; }
+      if (!editor?.isEditable) return;
+      const at = editor.view.posAtCoords({ left: e.clientX, top: e.clientY });
+      if (at) editor.commands.setTextSelection(at.pos);
+      e.preventDefault();
+      setPageMenu({ left: Math.min(e.clientX, window.innerWidth - 260), top: Math.min(e.clientY, window.innerHeight - 80) });
+    };
     dom.addEventListener('contextmenu', onMenu);
     return () => dom.removeEventListener('contextmenu', onMenu);
   }, [editor]);
@@ -319,6 +329,13 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       <EditorContent editor={editor} />
       {place && lastPage != null && <div className="sheet-end" aria-hidden="true"><span className="sheet-fill" /><span className="sheet-foot">{lastPage}</span></div>}
 
+      {pageMenu && (
+        <div className="page-menu-cover" onMouseDown={() => setPageMenu(null)}>
+          <div role="menu" aria-label="On the Page" className="page-menu" style={{ left: pageMenu.left, top: pageMenu.top }} onMouseDown={(e) => e.stopPropagation()}>
+            <button role="menuitem" autoFocus onKeyDown={(e) => { if (e.key === 'Escape') setPageMenu(null); }} onClick={() => { editor?.commands.focus(); (editor?.commands as any)?.setPageBreak(); setPageMenu(null); }}>Start a New Page Here <span className="faint small">Ctrl+Enter</span></button>
+          </div>
+        </div>
+      )}
       {adding && (
         <AddToBrain ctx={ctx} text={adding.text} at={adding.at} bornIn={sceneId ? { sceneId, title: titleRef.current || title || 'this scene' } : null}
           onClose={() => { setAdding(null); editor?.commands.focus(); }} />
