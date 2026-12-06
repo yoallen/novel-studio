@@ -10,11 +10,11 @@ test('notes for later: typed in the page, left out of the count, gathered on Whe
   await heroWrite(page).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
-  await page.keyboard.type('Francine knelt in the dirt. ');
+  await page.keyboard.type('Ana knelt in the dirt. ');
   await page.keyboard.press('Control+Shift+L');
   await page.keyboard.type('what does she grow in October');
   await page.keyboard.press('End');
-  await page.keyboard.type(' Kevin brought the hose.');
+  await page.keyboard.type(' Cyrus brought the hose.');
   await waitSaved(page);
   await expect(editor(page)).toContainText('[[what does she grow in October]]');
   await expect(editor(page).locator('.later-note')).toHaveText('[[what does she grow in October]]');

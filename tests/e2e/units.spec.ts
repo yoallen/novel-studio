@@ -6,7 +6,7 @@ const SHOT = process.env.SHOT_DIR;
 
 test('in the Practice Book: scene and sequel forming in The Living Mosaic, and a character at a glance', async ({ page, request }) => {
   await page.goto('/#t=' + TOKEN);
-  await page.getByRole('button', { name: 'Make the Practice Book' }).click();
+  await page.getByRole('button', { name: /^(Make|Open) the Practice Book$/ }).click();
   await expect(page.getByRole('banner').getByRole('button', { name: 'The Keeper of Gull Point (Practice Book)' })).toBeVisible({ timeout: 15_000 });
   await nav(page).getByRole('button', { name: 'The Living Mosaic' }).click();
   const units = page.getByRole('region', { name: 'Scene and Sequel, as They Form' });
@@ -25,19 +25,34 @@ test('in the Practice Book: scene and sequel forming in The Living Mosaic, and a
 
 test('a clue planted in book 1 pays off in book 2', async ({ page, request }) => {
   await page.goto('/#t=' + TOKEN);
-  const one = await (await request.post('/api/projects', { headers: H, data: { title: 'The Keeper of Gull Point' } })).json();
-  const two = await (await request.post('/api/projects', { headers: H, data: { title: 'The Harbor Fire' } })).json();
+  const one = await (await request.post('/api/projects', { headers: H, data: { title: 'Gull Point Light' } })).json();
+  const two = await (await request.post('/api/projects', { headers: H, data: { title: 'The Fog Bell' } })).json();
   const ledger = await (await request.post(`/api/projects/${one.id}/elements`, { headers: H, data: { kind: 'object', title: 'The Harbor Ledger' } })).json();
-  await request.put(`/api/projects/${one.id}/series`, { headers: H, data: { name: 'The Gull Point Mysteries', number: 1 } });
-  await request.put(`/api/projects/${two.id}/series`, { headers: H, data: { name: 'The Gull Point Mysteries', number: 2 } });
+  await request.put(`/api/projects/${one.id}/series`, { headers: H, data: { name: 'The Ledger Books', number: 1 } });
+  await request.put(`/api/projects/${two.id}/series`, { headers: H, data: { name: 'The Ledger Books', number: 2 } });
   await request.put(`/api/elements/${ledger.id}/planted`, { headers: H, data: { plan: { forBook: 'Book 2', note: 'The missing October 2012 page turns up.' } } });
   await page.evaluate((id) => localStorage.setItem('novel-studio-last-project', id), two.id);
   await page.reload();
   await nav(page).getByRole('button', { name: 'Story Brain' }).click();
   await page.getByRole('button', { name: 'Series Memory' }).click();
-  const from = page.getByRole('region', { name: 'From The Keeper of Gull Point' });
+  const from = page.getByRole('region', { name: 'From Gull Point Light' });
   await expect(from).toContainText('Planted for a Later Book');
   await from.getByRole('button', { name: 'It Pays Off in This Book' }).click();
   await expect(from.getByRole('button', { name: 'Paid Off Here (Undo)' })).toBeVisible();
   if (SHOT) await page.screenshot({ path: `${SHOT}/series-plant.png` });
+});
+
+test('a beat page teaches the kind of beat, its shapes with Gull Point examples, and whose beat it is', async ({ page }) => {
+  await page.goto('/#t=' + TOKEN);
+  await page.getByRole('button', { name: /^(Make|Open) the Practice Book$/ }).click();
+  await expect(page.getByRole('banner').getByRole('button', { name: 'The Keeper of Gull Point (Practice Book)' })).toBeVisible({ timeout: 15_000 });
+  await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
+  await page.getByRole('main').getByRole('button', { name: 'Act One', exact: true }).click();
+  await page.getByRole('main').getByRole('button', { name: /Catalyst/ }).first().click();
+  const deep = page.locator('.beat-depth');
+  await expect(deep).toContainText('A Moment');
+  await expect(deep).toContainText('Four Kinds of Catalyst');
+  await expect(deep).toContainText("Eli's boat, gone twelve years, is in the cove at first light.");
+  await expect(deep).toContainText('Whose Beat Is It?');
+  if (SHOT) { await deep.getByRole('heading', { name: 'Four Kinds of Catalyst' }).scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOT}/beat-depth.png` }); }
 });

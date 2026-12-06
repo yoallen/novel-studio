@@ -12,19 +12,19 @@ test('viewpoint: a chapter viewpoint flows to its scenes; a second head is asked
   await newNovel(page, 'Cont One');
   const pid = await pidOf(request, 'Cont One');
   const post = (u: string, d: unknown) => request.post(u, { headers: H, data: d }).then((r) => r.json());
-  const kevin = await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Kevin' });
-  await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Anthony' });
+  const kevin = await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Cyrus' });
+  await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Eli' });
   const world = await post(`/api/projects/${pid}/storyworld`, {});
   await post(`/api/elements/${world.id}/statements`, { field: 'pov_rule', value: 'One viewpoint per scene', status: 'established' });
   void kevin;
 
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Viewpoint' }).click();
-  await page.getByRole('combobox', { name: 'Viewpoint' }).first().selectOption({ label: 'Kevin' });
-  await expect(page.getByLabel('Viewpoint character for Scene 1')).toContainText('Kevin (From Chapter)');
-  await page.getByLabel('Second viewpoint for Scene 1').selectOption({ label: 'Anthony' });
+  await page.getByRole('combobox', { name: 'Viewpoint' }).first().selectOption({ label: 'Cyrus' });
+  await expect(page.getByLabel('Viewpoint character for Scene 1')).toContainText('Cyrus (From Chapter)');
+  await page.getByLabel('Second viewpoint for Scene 1').selectOption({ label: 'Eli' });
   await page.getByRole('tab', { name: 'Story Review' }).click();
-  await expect(page.getByText(/lists more than one viewpoint \(Kevin, Anthony\)/i)).toBeVisible();
+  await expect(page.getByText(/lists more than one viewpoint \(Cyrus, Eli\)/i)).toBeVisible();
   await page.getByLabel('Your Reason').first().fill('The fence argument is the one scene shared on purpose.');
   await page.getByRole('button', { name: "It's Intentional" }).first().click();
   await expect(page.getByText(/lists more than one viewpoint/i).first()).toBeVisible();
@@ -37,7 +37,7 @@ test('continuity counts planned scene cards and a clue\'s own words, marks plann
   await newNovel(page, 'Cont Two');
   const pid = await pidOf(request, 'Cont Two');
   const post = (u: string, d: unknown) => request.post(u, { headers: H, data: d }).then((r) => r.json());
-  const kevin = await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Kevin' });
+  const kevin = await post(`/api/projects/${pid}/elements`, { kind: 'character', title: 'Cyrus' });
   const card = await post(`/api/projects/${pid}/cards`, { title: 'The cruel exchange' });
   await post(`/api/projects/${pid}/links`, { fromId: kevin.id, toId: card.id, relation: 'appears_in' });
   const clue = await post(`/api/projects/${pid}/elements`, { kind: 'clue', title: 'No grave marker' });
@@ -54,7 +54,7 @@ test('continuity counts planned scene cards and a clue\'s own words, marks plann
   await how.getByText('How This View Works').click();
   await expect(how).toContainText('Where It Comes From');
   await expect(page.getByRole('table', { name: 'Who Is Where' })).toContainText('Not on a Beat Yet');
-  await expect(page.getByRole('button', { name: 'Kevin, in the scene (your records), The cruel exchange' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cyrus, in the scene (your records), The cruel exchange' })).toBeVisible();
   await expect(page.getByRole('tab', { name: /^\d+\s*The Bechdel test$/i })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Setups and Payoffs' }).click();

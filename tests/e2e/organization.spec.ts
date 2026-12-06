@@ -35,18 +35,18 @@ test('Story Brain lists, answering a question, a readable connection, and the St
 
   // A place connects to a scene, read from the place: "is where ... happens".
   await kinds.getByRole('button', { name: /^Places/i }).click();
-  await page.getByLabel('New Place').fill("Miss Francine's garden");
+  await page.getByLabel('New Place').fill("Miss Ana's garden");
   await page.getByRole('button', { name: 'Add Place' }).click();
   await page.getByRole('tab', { name: /Notes and Connections/i }).click();
   await page.getByLabel('Relationship').selectOption('located_at|back');
   await page.getByLabel('Connect To').selectOption({ label: 'Opening image' });
-  await expect(page.locator('.link-reads')).toContainText("Miss Francine's garden is where Opening image happens");
+  await expect(page.locator('.link-reads')).toContainText("Miss Ana's garden is where Opening image happens");
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
-  await expect(page.locator('.conn-verb')).toHaveText("Miss Francine's garden is where … happens");
+  await expect(page.locator('.conn-verb')).toHaveText("Miss Ana's garden is where … happens");
 
   // The Story Trail says it in words, and an undone change is plainly not in effect.
   await nav(page).getByRole('button', { name: 'Story Trail' }).click();
-  const row = page.locator('.trail-row').filter({ hasText: "Connected: Opening image happens at Miss Francine's garden" });
+  const row = page.locator('.trail-row').filter({ hasText: "Connected: Opening image happens at Miss Ana's garden" });
   await expect(row).toBeVisible();
   await row.getByRole('button', { name: /^Undo/i }).click();
   await expect(page.locator('.trail-row.undone').filter({ hasText: 'Connected: Opening image' })).toContainText('Not in effect');

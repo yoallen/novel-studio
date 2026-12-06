@@ -17,14 +17,14 @@ test('a chat is picked out of a Claude export zip and brought in whole', async (
   await page.getByRole('button', { name: 'Bring In From a Claude or ChatGPT Export' }).click();
   await page.getByLabel('Choose the Export File').setInputFiles({ name: 'data-export.zip', mimeType: 'application/zip', buffer });
   // Searching what was said finds a chat whose name never mentions it.
-  await page.getByRole('searchbox', { name: 'Find Chats by Name or by What Was Said' }).fill('Aretha');
-  await expect(page.getByText('1 chat with "Aretha"')).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Find Chats by Name or by What Was Said' }).fill('hums');
+  await expect(page.getByText('1 chat with "hums"')).toBeVisible();
   await expect(page.getByText('mentions it 1 time')).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Writing funny with subtext and depth' }).click();
+  await page.getByRole('checkbox', { name: 'Writing Cyrus with subtext and depth' }).click();
   await page.getByRole('button', { name: 'Bring in 1 chat' }).click();
   await expect(page.getByRole('status').first()).toContainText('Everything Kept');
   await expect(page.getByRole('status').first()).toContainText('2 messages (1 from you); 3 behind-the-scenes steps (tools, reasoning) left out');
   await expect(page.getByText('already here')).toBeVisible();
-  await page.getByRole('dialog').getByRole('button', { name: 'Writing funny with subtext and depth' }).click();
-  await expect(page.getByText('People would respect you more if you gave them something to respect!')).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Writing Cyrus with subtext and depth' }).click();
+  await expect(page.getByText('You can\'t keep a light for people you won\'t let in!')).toBeVisible();
 });

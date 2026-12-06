@@ -36,7 +36,7 @@ test('a first-visit welcome in each room, once, with Show Me the Welcome Again; 
 
 test('the Practice Book opens The Keeper of Gull Point, and Start It Over asks first', async ({ page }) => {
   await page.goto('/#t=e2etoken0123456789');
-  await page.getByRole('button', { name: 'Make the Practice Book' }).click();
+  await page.getByRole('button', { name: /^(Make|Open) the Practice Book$/ }).click();
   await expect(page.getByRole('banner').getByRole('button', { name: 'The Keeper of Gull Point (Practice Book)' })).toBeVisible({ timeout: 15_000 });
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'The Writing Room' }).click();
   await page.getByRole('button', { name: /The lamp at dusk 171/ }).click();

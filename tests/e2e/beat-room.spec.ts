@@ -12,7 +12,7 @@ test('a beat names itself on every page, says how much room it takes, and teache
   await request.post(`/api/projects/${pid}/structure/save-the-cat`, { headers: H, data: {} });
   const board = await (await request.get(`/api/projects/${pid}/board`, { headers: H })).json();
   const beat = (k: string) => board.rows.flatMap((r: any) => r.beats).find((b: any) => b.key === k).id;
-  for (const t of ['The dog in the garden', 'The violation notice', 'Kevin vows war']) await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: t, beatId: beat('catalyst') } });
+  for (const t of ['The dog in the garden', 'The violation notice', 'Cyrus vows war']) await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: t, beatId: beat('catalyst') } });
   await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'The first prank', beatId: beat('fun_and_games') } });
   await page.reload();
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();

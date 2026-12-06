@@ -44,7 +44,7 @@ test('she brings two characters from an older novel into a clean one, chosen one
   await done.getByRole('button', { name: 'Marisol Vega' }).click();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Marisol Vega');
   await expect(page.getByText(/^Brought from The Harbor Master on /i)).toBeVisible();
-  await expect(page.getByText('Protagonist')).toBeVisible();
+  await expect(page.getByRole('tabpanel').getByText('Protagonist')).toBeVisible();
   await expect(page.getByText('From The Harbor Master').first()).toBeVisible();
 
   // One step in the Story Trail; one undo removes both, and the older novel is untouched.

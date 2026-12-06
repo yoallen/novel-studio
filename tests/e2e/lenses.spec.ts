@@ -8,7 +8,7 @@ test('Read it back shows echoes and watch words and selects them on the page; pa
   await heroWrite(page).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
-  await page.keyboard.type('Kevin walked to the window. He walked back and just stood there. Later Marla laughed at Marla and Marlla. ');
+  await page.keyboard.type('Cyrus walked to the window. He walked back and just stood there. Later Marla laughed at Marla and Marlla. ');
   await waitSaved(page);
   await page.getByRole('button', { name: 'Read It Back' }).click();
   const panel = page.getByRole('complementary', { name: 'Read It Back' });
@@ -30,22 +30,22 @@ test('the cast view: who is where, who meets whom, and the Bechdel test with her
   await newNovel(page, 'Cast Test');
   const h = { 'x-studio-token': 'e2etoken0123456789', 'content-type': 'application/json' };
   const pid = (await (await request.get('/api/projects', { headers: h })).json()).find((p: any) => p.title === 'Cast Test').id;
-  for (const [t, g] of [['Francine', 'woman'], ['Gloria', 'woman'], ['Kevin', null]] as const) {
+  for (const [t, g] of [['Ana', 'woman'], ['Gloria', 'woman'], ['Cyrus', null]] as const) {
     const e = await (await request.post(`/api/projects/${pid}/elements`, { headers: h, data: { kind: 'character', title: t } })).json();
     if (g) await request.post(`/api/elements/${e.id}/statements`, { headers: h, data: { field: 'gender', value: g, status: 'established' } });
   }
   const outline = await (await request.get(`/api/projects/${pid}/outline`, { headers: h })).json();
   const chId = outline.chapters[0].id;
-  await request.post(`/api/chapters/${chId}/scenes`, { headers: h, data: { title: 'Garden', text: 'Francine handed Gloria the shears while Kevin watched.' } });
+  await request.post(`/api/chapters/${chId}/scenes`, { headers: h, data: { title: 'Garden', text: 'Ana handed Gloria the shears while Cyrus watched.' } });
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Cast' }).click();
-  await expect(page.getByRole('table', { name: 'Who Is Where' })).toContainText('Francine');
+  await expect(page.getByRole('table', { name: 'Who Is Where' })).toContainText('Ana');
   await page.getByRole('tab', { name: /^\d+\s*Two at a time$/i }).click();
-  await expect(page.getByRole('region', { name: 'Who Meets Whom' })).toContainText('Francine and Gloria');
+  await expect(page.getByRole('region', { name: 'Who Meets Whom' })).toContainText('Ana and Gloria');
   await page.getByRole('tab', { name: /^\d+\s*Who is together$/i }).click();
   const pickers = page.getByRole('group', { name: 'Choose Characters' });
-  for (const n of ['Francine', 'Gloria', 'Kevin']) await pickers.getByRole('button', { name: n }).click();
-  await expect(page.getByRole('region', { name: 'Scenes Together' })).toContainText('Francine, Gloria and Kevin: 1 scene together');
+  for (const n of ['Ana', 'Gloria', 'Cyrus']) await pickers.getByRole('button', { name: n }).click();
+  await expect(page.getByRole('region', { name: 'Scenes Together' })).toContainText('Ana, Gloria and Cyrus: 1 scene together');
   await page.getByRole('tab', { name: /^\d+\s*The Bechdel test$/i }).click();
   const b = page.getByRole('region', { name: 'Bechdel Test' });
   await expect(b).toContainText('Waiting for your answers.');

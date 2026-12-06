@@ -11,7 +11,7 @@ function book(): Book {
     chapters: [1, 2].map((n) => ({
       number: n, title: '', heading: n === 2 ? 'Chapter 2: In Which the Dogs Escape' : 'Chapter 1',
       scenes: [
-        { title: '', blocks: [{ type: 'p', runs: [{ text: 'Kevin said it was ' }, { text: 'not', i: true }, { text: ` his fault, chapter ${n}.` }] }] },
+        { title: '', blocks: [{ type: 'p', runs: [{ text: 'Cyrus said it was ' }, { text: 'not', i: true }, { text: ` his fault, chapter ${n}.` }] }] },
         { title: '', blocks: [{ type: 'p', runs: [{ text: `Later that night, chapter ${n}.` }] }] },
       ],
     })),
@@ -56,7 +56,7 @@ test('a Word manuscript comes in after she looks it over, and goes out again as 
   // Each book's files are named with their version, date and time, unless she chooses otherwise in Settings.
   expect(file.suggestedFilename()).toMatch(/^Import Test v1 \d{4}-\d{2}-\d{2} \d{4}\.txt$/);
   const text = readFileSync((await file.path())!, 'utf8');
-  expect(text).toContain('Kevin said it was not his fault, chapter 2.');
+  expect(text).toContain('Cyrus said it was not his fault, chapter 2.');
   const done = page.getByRole('status').filter({ hasText: 'Import Test v1' });
   await expect(done).toContainText('Checked: all 3 chapters are in the file, in order, word for word.');
   await expect(done).toContainText('Your browser saved it where downloads go');
@@ -135,7 +135,7 @@ test("an editor's tracked changes come back and she decides each one (R-B-083)",
   await page.locator('.hero').getByRole('button', { name: 'Write' }).click();
   await expect(page.locator('.ProseMirror')).toHaveAttribute('contenteditable', 'true');
   await page.locator('.ProseMirror').click();
-  await page.keyboard.type('Kevin said it was not his fault.');
+  await page.keyboard.type('Cyrus said it was not his fault.');
   await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible({ timeout: 10_000 });
   await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Import and Export' }).click();
   const h = { 'x-studio-token': 'e2etoken0123456789', 'content-type': 'application/json' };
@@ -147,7 +147,7 @@ test("an editor's tracked changes come back and she decides each one (R-B-083)",
   const JSZip = (await import('jszip')).default;
   const zip = await JSZip.loadAsync(Buffer.from(ex.data, 'base64'));
   const xml = await zip.file('word/document.xml')!.async('string');
-  zip.file('word/document.xml', xml.replace(/<w:t xml:space="preserve">Kevin said it was not his fault\.<\/w:t>/, '<w:t xml:space="preserve">Kevin said it was not his </w:t></w:r><w:del w:id="1" w:author="Ed"><w:r><w:delText>fault</w:delText></w:r></w:del><w:ins w:id="2" w:author="Ed"><w:r><w:t>doing</w:t></w:r></w:ins><w:r><w:t>.</w:t>'));
+  zip.file('word/document.xml', xml.replace(/<w:t xml:space="preserve">Cyrus said it was not his fault\.<\/w:t>/, '<w:t xml:space="preserve">Cyrus said it was not his </w:t></w:r><w:del w:id="1" w:author="Ed"><w:r><w:delText>fault</w:delText></w:r></w:del><w:ins w:id="2" w:author="Ed"><w:r><w:t>doing</w:t></w:r></w:ins><w:r><w:t>.</w:t>'));
   const edited = await zip.generateAsync({ type: 'nodebuffer' });
   await page.getByLabel("My Editor's Changes").check();
   await page.getByLabel('File to Bring In').setInputFiles({ name: 'Editor Test edited.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: edited });
@@ -159,5 +159,5 @@ test("an editor's tracked changes come back and she decides each one (R-B-083)",
   await page.getByRole('button', { name: 'Make My Decisions' }).click();
   await expect(page.getByRole('status')).toContainText('1 scene updated');
   await page.getByRole('button', { name: 'Go to the Writing Room' }).click();
-  await expect(page.locator('.ProseMirror')).toContainText('Kevin said it was not his doing.');
+  await expect(page.locator('.ProseMirror')).toContainText('Cyrus said it was not his doing.');
 });

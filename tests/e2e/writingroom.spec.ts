@@ -41,15 +41,15 @@ test('Where was I: questions and decisions open their record', async ({ page, re
   await newNovel(page, 'Open Things');
   const pid = await pidOf(request, 'Open Things');
   const q = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'question', title: 'Why does the ledger matter?', state: 'open' } })).json();
-  const kevin = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Kevin' } })).json();
+  const kevin = await (await request.post(`/api/projects/${pid}/elements`, { headers: H, data: { kind: 'character', title: 'Cyrus' } })).json();
   await request.post(`/api/elements/${kevin.id}/statements`, { headers: H, data: { field: 'want', value: 'To be right, once.', status: 'established' } });
   await page.reload();
   await nav(page).getByRole('button', { name: 'Where was I' }).click();
   await page.getByRole('tab', { name: /Still Open/i }).click();
   const decisions = page.getByRole('region', { name: 'Latest Decisions' });
   await expect(decisions).toContainText('To be right, once.');
-  await decisions.getByRole('button', { name: 'Kevin' }).click();
-  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Kevin');
+  await decisions.getByRole('button', { name: 'Cyrus' }).click();
+  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Cyrus');
   await nav(page).getByRole('button', { name: 'Where was I' }).click();
   await page.getByRole('region', { name: 'Questions Still Open' }).getByRole('button', { name: q.title }).click();
   await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue(q.title);
@@ -67,7 +67,7 @@ test('the scene plan teaches its blanks, says Saved, and the circle follows the 
   await expect(plan).toContainText('Open: What This Scene Must Do');
   await plan.getByRole('tab', { name: /The Plan/i }).click();
   const must = plan.getByLabel('What This Scene Must Do');
-  await must.fill('Show Kevin cannot let a slight go.');
+  await must.fill('Show Cyrus cannot let a slight go.');
   await plan.getByLabel('Central Conflict').click();
   await expect(plan.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
   await plan.getByRole('tab', { name: /About It/i }).click();

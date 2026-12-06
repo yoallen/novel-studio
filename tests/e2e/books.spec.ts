@@ -12,7 +12,7 @@ test('several books at different stages; switching keeps each one\'s place; a dr
   // Start writing opens the page itself.
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
-  await page.keyboard.type('Kevin said it was not his fault.');
+  await page.keyboard.type('Cyrus said it was not his fault.');
   await waitSaved(page);
 
   await page.getByRole('button', { name: /Book Drafting/i }).click();

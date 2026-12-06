@@ -39,13 +39,13 @@ test('the Writing Room shows Word-style pages that never touch the text', async 
     const r = document.createRange(); r.setStart(next, 0); r.collapse(true);
     const s = window.getSelection()!; s.removeAllRanges(); s.addRange(r);
   });
-  await page.keyboard.type('Kevin ');
+  await page.keyboard.type('Cyrus ');
   await waitSaved(page);
-  await expect.poll(() => words(page)).toContain('w249 Kevin w250');
+  await expect.poll(() => words(page)).toContain('w249 Cyrus w250');
   await expect(page.locator('.sheet-turn')).toHaveCount(2);
-  // The turn moves with the words: Kevin is now the 251st word, so the page turns before him.
+  // The turn moves with the words: Cyrus is now the 251st word, so the page turns before him.
   const after = await page.locator('.sheet-turn').nth(0).evaluate((el) => (el.nextSibling as Text | null)?.textContent?.trim().split(' ')[0]);
-  expect(after).toBe('Kevin');
+  expect(after).toBe('Cyrus');
   await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace');
   await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace');
   await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace');

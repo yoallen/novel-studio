@@ -26,11 +26,11 @@ test('zoom from the whole story to a scene and its page, and back, never losing 
   await page.getByRole('button', { name: 'Write This Scene' }).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
-  await page.keyboard.type('The smell hit Anthony before the sun did.');
+  await page.keyboard.type('The smell hit Eli before the sun did.');
   await page.getByRole('button', { name: 'Show in Narrative Zoom' }).click();
   await expect(page.getByRole('heading', { name: 'The fish guts' })).toBeVisible();
   await page.getByRole('tab', { name: /The Page So Far/i }).click();
-  await expect(page.getByText('The smell hit Anthony before the sun did.')).toBeVisible();
+  await expect(page.getByText('The smell hit Eli before the sun did.')).toBeVisible();
   await crumbs.getByRole('button', { name: 'Act One' }).click();
   await expect(page.getByRole('heading', { name: 'Act One' })).toBeVisible();
   await page.getByRole('button', { name: 'Return to Writing' }).click();
@@ -58,16 +58,16 @@ test('moving a scene shows what it would change first; leaving it changes nothin
   await request.post(`/api/projects/${pid}/structure/save-the-cat`, { headers: H, data: {} });
   const board = await (await request.get(`/api/projects/${pid}/board`, { headers: H })).json();
   const beat = (k: string) => board.rows.flatMap((r: any) => r.beats).find((b: any) => b.key === k).id;
-  const find = await (await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Kevin finds the ledger', beatId: beat('all_is_lost') } })).json();
-  const show = await (await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Kevin shows Anthony', beatId: beat('dark_night') } })).json();
+  const find = await (await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Cyrus finds the ledger', beatId: beat('all_is_lost') } })).json();
+  const show = await (await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Cyrus shows Eli', beatId: beat('dark_night') } })).json();
   await request.post(`/api/projects/${pid}/links`, { headers: H, data: { fromId: find.id, toId: show.id, relation: 'causes' } });
 
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Board' }).click();
-  await page.getByRole('button', { name: 'Kevin shows Anthony' }).click();
+  await page.getByRole('button', { name: 'Cyrus shows Eli' }).click();
   await page.getByRole('button', { name: 'Move…' }).click();
   await page.getByLabel('Move to Beat').selectOption({ label: '8. Fun and Games' });
-  await expect(page.getByRole('dialog')).toContainText('"Kevin shows Anthony" is caused by "Kevin finds the ledger", but would now come first in the book.');
+  await expect(page.getByRole('dialog')).toContainText('"Cyrus shows Eli" is caused by "Cyrus finds the ledger", but would now come first in the book.');
   await page.getByRole('button', { name: 'Leave It' }).click();
   await expect(page.getByRole('navigation', { name: 'Where You Are' })).toContainText('Dark Night of the Soul');
 
@@ -76,7 +76,7 @@ test('moving a scene shows what it would change first; leaving it changes nothin
   await page.getByRole('button', { name: 'Make This Move' }).click();
   await expect(page.getByRole('navigation', { name: 'Where You Are' })).toContainText('Fun and Games');
   await nav(page).getByRole('button', { name: 'Story Trail' }).click();
-  await page.locator('li').filter({ hasText: 'Move "Kevin shows Anthony" to Fun and Games' }).getByRole('button', { name: 'Undo' }).click();
+  await page.locator('li').filter({ hasText: 'Move "Cyrus shows Eli" to Fun and Games' }).getByRole('button', { name: 'Undo' }).click();
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await expect(page.getByRole('navigation', { name: 'Where You Are' })).toContainText('Dark Night of the Soul');
 });
@@ -112,7 +112,7 @@ test("I'm stuck: one beat, its example, one sentence, and that counts (R-B-021, 
   await page.getByRole('button', { name: "I'm Stuck" }).click();
   await expect(page.getByText('Read only this beat. Do not look at the others.')).toBeVisible();
   await expect(page.getByText(/Jack Torrance is interviewing for a job/i)).toBeVisible();
-  await page.getByLabel('One Sentence of What Happens at This Beat').fill('Kevin waters the lawn like it owes him money.');
+  await page.getByLabel('One Sentence of What Happens at This Beat').fill('Cyrus waters the lawn like it owes him money.');
   await page.getByRole('button', { name: 'Save the Sentence' }).click();
   await expect(page.getByText('Saved. That counts.')).toBeVisible();
 });
@@ -136,7 +136,7 @@ test('the overview shows the three worlds above their acts; a beat page credits 
   await newNovel(page, 'Zoom Seven');
   const pid = await pidOf(request, 'Zoom Seven');
   await request.post(`/api/projects/${pid}/structure/save-the-cat`, { headers: H, data: {} });
-  await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Kevin waters the lawn' } });
+  await request.post(`/api/projects/${pid}/cards`, { headers: H, data: { title: 'Cyrus waters the lawn' } });
   await nav(page).getByRole('button', { name: 'Narrative Zoom' }).click();
   await page.getByRole('tab', { name: 'Zoom' }).click();
   const overview = page.locator('.story-overview');
@@ -156,9 +156,9 @@ test('the overview shows the three worlds above their acts; a beat page credits 
   await expect(ex).toContainText('An example from the beat sheet, from The Shining by Stephen King');
   await expect(ex).toContainText('Jack Torrance is interviewing for a job');
   await page.getByRole('tab', { name: /Scenes Here/i }).click();
-  await page.getByLabel('A Card You Already Have').selectOption({ label: 'Kevin waters the lawn' });
+  await page.getByLabel('A Card You Already Have').selectOption({ label: 'Cyrus waters the lawn' });
   await page.getByRole('button', { name: 'Place It Here' }).click();
-  await expect(page.getByRole('tabpanel', { name: /Scenes Here/i }).getByRole('button', { name: 'Kevin waters the lawn' })).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: /Scenes Here/i }).getByRole('button', { name: 'Cyrus waters the lawn' })).toBeVisible();
 
   await page.getByRole('navigation', { name: 'Where You Are' }).getByRole('button', { name: 'Act One' }).click();
   await page.getByRole('button', { name: '3. Setup' }).click();
