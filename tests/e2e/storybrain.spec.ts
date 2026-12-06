@@ -126,7 +126,7 @@ test('she can add a kind of element the program never defined, with her own fiel
   await page.getByRole('textbox', { name: 'How it escalates' }).fill('Each time it stalls, Kevin talks to it more tenderly.');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('talks to it more tenderly')).toBeVisible();
-  await nav(page).getByRole('button', { name: 'Search' }).click();
+  await nav(page).getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByLabel('Search This Novel').fill('more tenderly');
   await expect(page.getByText('1 found')).toBeVisible();
 });

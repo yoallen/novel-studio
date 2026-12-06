@@ -24,7 +24,7 @@ test('typing that never became a saved version is offered back after a crash, an
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
   await editor(page).click();
   await page.keyboard.type('Saved part. ');
-  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('button', { name: 'Return to Writing' }).click();
   await expect(editor(page)).toContainText('Saved part.');
   // From here the service refuses to commit versions, as if the program died before it could.
@@ -58,7 +58,7 @@ test('two windows on one scene: the stale save is refused and both versions are 
   await heroWrite(a).click();
   await editor(a).click();
   await a.keyboard.type('Base text. ');
-  await a.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search' }).click();
+  await a.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search', exact: true }).click();
   await a.getByRole('button', { name: 'Return to Writing' }).click();
 
   const b = await ctx.newPage();
@@ -67,11 +67,11 @@ test('two windows on one scene: the stale save is refused and both versions are 
   await expect(editor(b)).toContainText('Base text.');
 
   await editor(a).click(); await a.keyboard.press('End'); await a.keyboard.type('Window A words.');
-  await a.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search' }).click(); // commits A
+  await a.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search', exact: true }).click(); // commits A
   await expect(a.getByRole('button', { name: 'Return to Writing' })).toBeVisible();
 
   await editor(b).click(); await b.keyboard.press('End'); await b.keyboard.type('Window B words.');
-  await b.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search' }).click();
+  await b.getByRole('navigation', { name: 'Views' }).getByRole('button', { name: 'Search', exact: true }).click();
   await b.getByRole('button', { name: 'Return to Writing' }).click();
   // B's commit was refused; it reopens with A's text and B's typing waiting as kept typing.
   await expect(b.getByRole('dialog')).toContainText('Window B words.');
@@ -94,7 +94,7 @@ test('Return to Writing puts the cursor back exactly where it was, through sever
   for (let i = 0; i < 'After the cursor.'.length; i++) await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(1200);
   const nav = page.getByRole('navigation', { name: 'Views' });
-  await nav.getByRole('button', { name: 'Search' }).click();
+  await nav.getByRole('button', { name: 'Search', exact: true }).click();
   await nav.getByRole('button', { name: 'Story Brain' }).click();
   await nav.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Return to Writing' }).click();

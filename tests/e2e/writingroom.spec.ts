@@ -33,7 +33,7 @@ test('Return to Writing waits until there is writing to return to', async ({ pag
   await expect(page.getByRole('button', { name: 'Return to Writing' })).toHaveCount(0);
   await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
   await expect(editor(page)).toHaveAttribute('contenteditable', 'true');
-  await nav(page).getByRole('button', { name: 'Search' }).click();
+  await nav(page).getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Return to Writing' })).toBeVisible();
 });
 

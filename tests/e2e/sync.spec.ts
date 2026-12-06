@@ -47,7 +47,7 @@ test('work done on the other computer comes in with one click, and the Surface s
     await expect(page.getByRole('complementary', { name: 'Binder' })).toContainText('Lunch scene');
     // Looking around is not writing: visiting every room leaves nothing to share.
     for (const v of ['Where was I', 'Story Brain', 'Narrative Zoom', 'Conversations', 'Search', 'Story Trail', 'Import and Export']) {
-      await views.getByRole('button', { name: v }).click();
+      await views.getByRole('button', { name: v, exact: v === 'Search' }).click();
       await page.waitForTimeout(300);
     }
     await page.getByRole('button', { name: 'Open Novel Setup' }).count();

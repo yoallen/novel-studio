@@ -27,7 +27,7 @@ test('replace a name across her pages, see it first, and undo it in one step', a
   await nav(page).getByRole('button', { name: 'The Writing Room' }).click();
   await editor(page).click();
   await page.keyboard.type('Ana came back to Port Ellery.');
-  await nav(page).getByRole('button', { name: 'Search' }).click();
+  await nav(page).getByRole('button', { name: 'Search', exact: true }).click();
 
   await page.getByRole('button', { name: 'Replace in Your Pages' }).click();
   await expect(page.getByText('This changes only your pages')).toBeVisible();
