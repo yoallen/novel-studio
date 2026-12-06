@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
+import { BRAND } from '../brand';
 
 // The Pitch Kit: the logline, the synopsis and the blurb, in her words. Each is kept in the Story World, and the
 // kit points out what has changed in the story since she wrote it. It coaches; it never writes them for her.
@@ -17,7 +18,7 @@ export function PitchKit({ ctx }: { ctx: Ctx }) {
   return (
     <div className="scroll"><div className="content pitch-kit">
       <h1>The Pitch Kit</h1>
-      <p className="lead muted desk-lead">The words that sell your book: a logline, a synopsis and a blurb. You write them; Story Canon keeps them in step as the book changes, and tells you when the story has moved on since you wrote one.</p>
+      <p className="lead muted desk-lead">The words that sell your book: a logline, a synopsis and a blurb. You write them; {BRAND.name} keeps them in step as the book changes, and tells you when the story has moved on since you wrote one.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       {!pieces ? <p className="muted">Gathering…</p> : pieces.map((p) => <PieceEditor key={p.key} ctx={ctx} piece={p} onChange={(k) => setPieces(k)} />)}
     </div></div>
