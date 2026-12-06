@@ -26,6 +26,7 @@ import { SelfEdit } from '../core/selfedit.js';
 import { PitchKit } from '../core/pitch.js';
 import { Readers } from '../core/readers.js';
 import { SeriesMemory } from '../core/series.js';
+import { CastLens } from '../core/castlens.js';
 import { Remind } from '../core/remind.js';
 import { bookDesignOf, TRIMS, type BookDesign } from '../core/io/bookChoices.js';
 
@@ -630,6 +631,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.put('/api/reader-notes/:id', async (req) => readers.setState(params(req, P).id, body(req, z.object({ state: z.enum(['new', 'kept', 'done']) })).state));
   app.get('/api/projects/:id/series', async (req) => series.memory(params(req, P).id));
   app.put('/api/projects/:id/series', async (req) => { const b = body(req, z.object({ name: z.string().max(120), number: z.number().int().nullable() })); return series.set(params(req, P).id, b); });
+  app.get('/api/projects/:id/archetypes', async (req) => new CastLens(svc.store, svc.brain).read(params(req, P).id));
   app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });

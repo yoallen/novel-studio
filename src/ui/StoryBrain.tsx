@@ -29,7 +29,7 @@ const KIND_NOTE: Record<string, string> = {
   hidden_move: 'A hidden move is something a character does in secret, offstage, that the reader does not see yet. Only you see these. They also show in Narrative Zoom, under Who knows what, in story order.',
   note: 'Notes that came in from your planning documents: findings, conflicts and reminders, kept word for word. Numbers in them point back to your planning documents.',
 };
-type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' } | { kind: 'series' };
+type Sel = { kind: 'kind'; key: string } | { kind: 'element'; id: string; field?: string } | { kind: 'map' } | { kind: 'suggestions' } | { kind: 'notes' } | { kind: 'series' } | { kind: 'archetypes' };
 
 export function StoryBrain({ ctx }: { ctx: Ctx }) {
   const [kinds, setKinds] = useState<any[]>([]);
@@ -101,6 +101,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
         <button className="scene-row" aria-current={sel.kind === 'notes' ? 'true' : undefined} onClick={() => setSel({ kind: 'notes' })}>Questions and Ideas<span className="wc">{count('question') + count('idea') + count('thought')}</span></button>
         <button className="scene-row" aria-current={sel.kind === 'map' ? 'true' : undefined} onClick={() => setSel({ kind: 'map' })}>Choices Ahead{choicesCount != null && <span className="wc">{choicesCount}</span>}</button>
         <button className="scene-row" aria-current={sel.kind === 'suggestions' ? 'true' : undefined} onClick={() => setSel({ kind: 'suggestions' })}>Suggestions Waiting<span className="wc">{pending.length + slips.length}</span></button>
+        <button className="scene-row" aria-current={sel.kind === 'archetypes' ? 'true' : undefined} onClick={() => setSel({ kind: 'archetypes' })}>Archetypes</button>
         <button className="scene-row" aria-current={sel.kind === 'series' ? 'true' : undefined} onClick={() => setSel({ kind: 'series' })}>Series Memory</button>
         <div className="section" />
         {visibleKinds.map((k) => (
@@ -123,6 +124,7 @@ export function StoryBrain({ ctx }: { ctx: Ctx }) {
       <div className="pagewrap"><div className="content" style={{ maxWidth: 920 }}>
         {error && <div className="notice error" role="alert">{error}</div>}
         {sel.kind === 'notes' && <NotesView ctx={ctx} embedded onOpen={(id) => setSel({ kind: 'element', id })} />}
+        {sel.kind === 'archetypes' && <ArchetypesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onKept={() => void load()} />}
         {sel.kind === 'series' && <SeriesView ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onBrought={() => void load()} />}
         {sel.kind === 'map' && <ChoicesAhead ctx={ctx} onOpen={(id) => setSel({ kind: 'element', id })} onNotes={() => setSel({ kind: 'notes' })} />}
         {sel.kind === 'suggestions' && (<>
@@ -203,6 +205,64 @@ function byKind(rows: any[]): [string, any[]][] {
   const m = new Map<string, any[]>();
   for (const r of rows) { const k = (r.element_kind && KIND_LABELS[r.element_kind]?.plural) || (r.kind_label ? r.kind_label[0].toUpperCase() + r.kind_label.slice(1) : 'Other'); m.set(k, [...(m.get(k) ?? []), r]); }
   return [...m.entries()];
+}
+
+/** Archetypes: every character through three lenses, and questions for characters who meet. */
+function ArchetypesView({ ctx, onOpen, onKept }: { ctx: Ctx; onOpen: (id: string) => void; onKept: () => void }) {
+  const [r, setR] = useState<any>(null);
+  const [kept, setKept] = useState<Set<string>>(new Set());
+  const [error, setError] = useState('');
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/archetypes`).then(setR).catch((e) => setError(e.message)); }, [ctx.projectId]);
+  async function keep(q: string) {
+    try { await api.post(`/api/projects/${ctx.projectId}/elements`, { kind: 'question', title: q }); setKept((k) => new Set(k).add(q)); onKept(); } catch (e) { setError((e as Error).message); }
+  }
+  if (!r) return error ? <div className="notice error" role="alert">{error}</div> : <p className="muted">Gathering…</p>;
+  const seen = r.cast.filter((c: any) => c.set), unseen = r.cast.filter((c: any) => !c.set);
+  return (
+    <>
+      <h1>Archetypes</h1>
+      <p className="muted">Three lenses on your characters, side by side, all optional: the job each does in the plot, who each is at heart, and the fear and desire under everything they do. Set them on each character's record, under <strong>Archetypes and Personality</strong>; this page turns them into questions.</p>
+      <dl className="lens-key small">
+        <div><dt>Story Roles</dt><dd>The jobs in the plot, from the Hero's Journey: Hero, Mentor, Threshold Guardian, Herald, Shapeshifter, Shadow, Ally, Trickster. A role is a mask; one character can wear several.</dd></div>
+        <div><dt>Archetype</dt><dd>Who they are at heart: one of twelve, each with a want, a fear, a gift and a shadow.</dd></div>
+        <div><dt>Enneagram Type</dt><dd>Nine types built on fear and desire. Under pressure a type slides toward another; growing, it reaches toward a third.</dd></div>
+      </dl>
+      {error && <div className="notice error" role="alert">{error}</div>}
+      {r.cast.length === 0 ? <p className="muted">No characters yet. Add one in Characters, and set their lenses on their record.</p> : (<>
+        <section className="section" aria-label="Your Cast">
+          <h2>Your Cast</h2>
+          {seen.length === 0 && <p className="small muted">No character has a lens set yet. Open a character and fill in <strong>Story Roles</strong>, <strong>Archetype</strong> or <strong>Enneagram Type</strong>; each offers its choices to tap.</p>}
+          <ul className="list lens-cast">
+            {seen.map((c: any) => (
+              <li key={c.id}>
+                <button className="btn link lens-name" onClick={() => onOpen(c.id)}>{c.title}</button>
+                <div className="lens-row small">
+                  {c.roles.length > 0 && <span><span className="faint">Story Roles:</span> {c.roles.join(', ')}</span>}
+                  {c.archetype && <span><span className="faint">Archetype:</span> {c.archetype.name}, wanting {c.archetype.wants} and fearing {c.archetype.fears}</span>}
+                  {c.enneagram && <span><span className="faint">Enneagram:</span> Type {c.enneagram.n}, {c.enneagram.name}</span>}
+                </div>
+                {c.arc && <p className="small lens-arc">{c.arc}</p>}
+              </li>
+            ))}
+          </ul>
+          {unseen.length > 0 && seen.length > 0 && <p className="small muted">Not yet seen through any lens: {unseen.map((c: any, i: number) => <span key={c.id}>{i ? ', ' : ''}<button className="btn link small" onClick={() => onOpen(c.id)}>{c.title}</button></span>)}.</p>}
+          {seen.length > 0 && r.missingRoles.length > 0 && <p className="small">No one is doing these jobs yet: {r.missingRoles.join(', ')}. That can be a choice; it is worth knowing.</p>}
+        </section>
+        {r.pairs.length > 0 && (
+          <section className="section" aria-label="When They Meet">
+            <h2>When They Meet</h2>
+            <p className="small muted">Questions for two characters at a time, from what each wants and fears. Characters already connected come first. Keep a question and it joins your Questions and Ideas.</p>
+            {r.pairs.map((p: any) => (
+              <div key={p.a + p.b} className="lens-pair">
+                <h3>{p.aTitle} and {p.bTitle}</h3>
+                <ul className="list">{p.questions.map((q: string) => <li key={q}>{q} {kept.has(q) ? <span className="faint small">Kept.</span> : <button className="btn link small" onClick={() => void keep(q)}>Keep This Question</button>}</li>)}</ul>
+              </div>
+            ))}
+          </section>
+        )}
+      </>)}
+    </>
+  );
 }
 
 /** Series Memory: the books in a series, and what the books before this one know. */

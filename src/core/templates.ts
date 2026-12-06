@@ -3,6 +3,7 @@
 // The author can add her own kinds and fields per novel (R-A-109); they merge with these.
 // Private fields are off-page writing aids and never leave the program in manuscript exports (R-A-070).
 import { forEdition } from '../editionText.js';
+import { ROLE_SUGGESTIONS, ARCHETYPE_SUGGESTIONS, ENNEAGRAM_SUGGESTIONS } from './archetypes.js';
 
 export interface FieldDef {
   field: string;
@@ -121,6 +122,11 @@ const CHARACTER: FieldDef[] = [
   f('Contradiction layers', 'underlying_motivation', 'Why They Really Do It'),
 
   f('Comparisons', 'comparisons', 'Like…', { multi: true, prompt: 'A person or character whose qualities you are borrowing. Note which qualities, so it never becomes a literal copy.' }),
+
+  // Three lenses, all optional: the job in the plot, who they are at heart, and the Enneagram (src/core/archetypes.ts).
+  f('Archetypes and personality', 'story_roles', 'Story Roles', { multi: true, suggestions: ROLE_SUGGESTIONS, prompt: 'The job they do in the plot, from the Hero\u2019s Journey. One character can wear several, and change masks as the story goes.' }),
+  f('Archetypes and personality', 'archetype', 'Archetype', { suggestions: ARCHETYPE_SUGGESTIONS, prompt: 'Who they are at heart: one of the twelve archetypes, each with its own want, fear, gift and shadow.' }),
+  f('Archetypes and personality', 'enneagram', 'Enneagram Type', { suggestions: ENNEAGRAM_SUGGESTIONS, prompt: 'The fear and desire under everything they do. Under pressure a type slides toward another; growing, it reaches toward a third.' }),
 
   f('Writing aids (private)', 'tuning_fork', 'Casting Tuning Fork', { private: true, prompt: 'An actor whose voice and tempo help you write them. Never a description of the character.' }),
   f('Writing aids (private)', 'theme_music', 'Theme Music', { private: true }),

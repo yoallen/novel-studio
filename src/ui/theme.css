@@ -1490,3 +1490,13 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .series-books { list-style: none; padding-left: 0; font-family: var(--book); }
 .series-records { list-style: none; padding: 0; margin: 0 0 0.6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.2rem 1rem; }
 .series-threads-h { margin-top: 1.2rem; }
+
+/* Archetypes */
+.lens-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem 1.4rem; margin: 1rem 0 1.4rem; }
+.lens-key dt { font-family: var(--book); font-style: italic; color: var(--struct); font-size: 1rem; }
+.lens-key dd { margin: 0.15rem 0 0; color: var(--muted); }
+.lens-cast > li { margin: 0 0 1rem; }
+.lens-name { font-family: var(--book); font-size: 1.1rem; padding-left: 0; }
+.lens-row { display: flex; flex-direction: column; gap: 0.1rem; }
+.lens-arc { margin: 0.3rem 0 0; max-width: 46rem; }
+.lens-pair h3 { font-family: var(--book); font-style: italic; font-weight: 400; color: var(--struct); margin: 1rem 0 0.3rem; }

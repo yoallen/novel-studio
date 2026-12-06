@@ -36,16 +36,17 @@ The left list has four parts, from top to bottom: the three special lists, the k
 
 ### The Three Gathering Lists at the Top of the Story Brain
 
-These four are not kinds of records. The first three gather things from every record in the book; the fourth gathers from the other books in a series.
+These five are not kinds of records. The first four gather things from records across the book; the fifth gathers from the other books in a series.
 
 | In the list | What it gathers | Its number counts |
 | --- | --- | --- |
 | **Questions and Ideas** | Every question you have about the story, every idea you are turning over, and every thought you caught with Capture. | Your questions, ideas and captured thoughts together, in every state (open and answered alike). |
 | **Choices Ahead** | A map of everything not yet decided: fields marked **Still Open**, and fields holding ideas in pencil with nothing chosen. | Those two together. Your open questions have a page of their own there but are not counted here. |
 | **Suggestions Waiting** | Ideas someone else offered (<!--ai-->the Sounding Board, or a chat or document you brought in<!--/ai--><!--noai in a document you brought in-->) that you have not accepted or turned down. | Every suggestion waiting, from both places. |
+| **Archetypes** | Every character through three lenses (story roles, archetype and Enneagram type), with questions for characters who meet. | It has no number. |
 | **Series Memory** | The books of this book's series, and what the books before it know: their people, places and threads left open. | It has no number. |
 
-Each has its own section at the end of this chapter: [Questions and Ideas: Your Open Questions and Possibilities](#questions-and-ideas-your-open-questions-and-possibilities), [Suggestions Waiting: Ideas You Have Not Taken Yet](#suggestions-waiting-ideas-you-have-not-taken-yet) [Choices Ahead: A Map of What Is Still Undecided](#choices-ahead-a-map-of-what-is-still-undecided) and [Series Memory: The Next Book Starts Knowing the Last](#series-memory-the-next-book-starts-knowing-the-last).
+Each has its own section at the end of this chapter: [Questions and Ideas: Your Open Questions and Possibilities](#questions-and-ideas-your-open-questions-and-possibilities), [Suggestions Waiting: Ideas You Have Not Taken Yet](#suggestions-waiting-ideas-you-have-not-taken-yet) [Choices Ahead: A Map of What Is Still Undecided](#choices-ahead-a-map-of-what-is-still-undecided) [Archetypes: Three Lenses on Your Characters](#archetypes-three-lenses-on-your-characters) and [Series Memory: The Next Book Starts Knowing the Last](#series-memory-the-next-book-starts-knowing-the-last).
 
 ### The Kinds Your Book Uses
 
@@ -1821,6 +1822,30 @@ When nothing leans on it yet, the sheet says so: the choice is free to go any wa
 **The common mistake** is reading the evidence as a verdict. Pages that lean toward an idea show where you have been, not where you must go: a writer often finds the better choice is the one the pages have not reached yet. Which idea becomes the decision is always yours, made on the record itself.
 
 **Example.** Under **Possibilities**, Eli's **Wound** has two ideas side by side. You open **What Depends on It, and the Evidence**. Eli knows The Brass Key, and Eli is named in three scenes. The first idea, that he lost his brother in the storm, already has a scene leaning toward it: *Chapter 1, The Stair (brother, storm)*. The second, that his father left, has nothing on the page yet. You press **Open Eli** at the foot of the sheet and ink the first.
+
+## Archetypes: Three Lenses on Your Characters
+
+An **archetype** is a pattern of character so old that readers recognize it at once: the rebel, the caregiver, the wise guide. Archetypes are not formulas. They are roots, and the specific person you write grows from them. Story Canon offers three lenses, side by side, all optional.
+
+| Lens | What it shows | Where it comes from |
+| --- | --- | --- |
+| **Story Roles** | The job a character does in the plot: **Hero**, **Mentor**, **Threshold Guardian**, **Herald**, **Shapeshifter**, **Shadow**, **Ally** or **Trickster**. A role is a mask: one character can wear several, and change masks as the story goes. | The Hero's Journey, as Christopher Vogler names its roles after Joseph Campbell. |
+| **Archetype** | Who a character is at heart: one of twelve, such as **The Rebel**, **The Caregiver** or **The Sage**, each with a want, a fear, a gift and a shadow. | The twelve archetypes after Carl Jung and Carol S. Pearson. |
+| **Enneagram Type** | The fear and desire under everything they do, as one of nine types. Under pressure a type slides toward another type; growing, it reaches toward a third. | The Enneagram. The type names here, such as *Type 6, Staying Safe*, are Story Canon's own. |
+
+**Setting them.** On a character's record, under **Archetypes and Personality**, each lens is a field with its choices to tap, like any field. Write your own words instead if you like, and give them any status: a lens can stay in pencil while you get to know someone.
+
+**The Archetypes page.** Click **Archetypes** in the left list.
+
+- **Your Cast** shows each character with their lenses: their roles, their archetype with what it wants and fears, and their Enneagram type. Under a character with a type, an arc question: which way pressure pushes them, which way growth pulls, and which scene does it. Characters with no lens set are listed after, as links.
+- A line names the main jobs no one is doing yet (Hero, Mentor, Shadow, Ally). A book can leave a job empty on purpose; it is worth knowing.
+- **When They Meet** gives questions for two characters at a time, built from what each wants and fears, with characters already connected first. **Keep This Question** adds it to your Questions and Ideas.
+
+**Why it helps.** Friction between characters comes from wants that collide with fears. Seeing a Rebel's want beside a Ruler's fear shows you a scene before you write it. And an Enneagram type's stress and growth directions give you a character arc ready to use.
+
+**The common mistake** is letting a lens write the character. "She's a Type 2, so she helps everyone" is a summary, not a person. Use the lenses to ask questions, then answer them with this character's own history and choices.
+
+**Example.** Marisol is **The Caregiver** and *Type 2, Being Needed*; Eli is **The Rebel** and **Shapeshifter**. When They Meet asks: "Marisol (Caregiver) wants to protect and care for others; Eli (Rebel) fears powerlessness. What if getting what Marisol wants is exactly what Eli fears most?" You keep it. It becomes the argument on the lighthouse stairs in chapter 9.
 
 ## Series Memory: The Next Book Starts Knowing the Last
 

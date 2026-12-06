@@ -25,7 +25,8 @@
    "Contradiction layers": "The gaps between public and private self, and between what they do and why. Complex characters live in these gaps.",
    "Comparisons": "Real people or other characters whose qualities you are borrowing, with a note of which qualities.",
    "Writing aids (private)": "Tools just for you: an actor's voice, a song or a playlist that puts you back inside this character. Never shown as part of the book.",
-   "Other facts": "Facts that came in from your planning without a place of their own, and anything that fits nowhere else. Kept here, last, so the page above stays in order."
+   "Other facts": "Facts that came in from your planning without a place of their own, and anything that fits nowhere else. Kept here, last, so the page above stays in order.",
+   "Archetypes and personality": "Three lenses on a character, side by side, all optional: the job they do in the plot (the Hero's Journey roles), who they are at heart (the twelve archetypes) and the Enneagram, a personality lens built on fear and desire. The Story Brain's Archetypes page turns them into questions about how your characters play off one another."
   },
   "fields": {
    "role": {
@@ -613,6 +614,27 @@
     "need": "situational",
     "mistake": "Helpful if music moves you. The mistake is spending more time on the playlist than on the pages.",
     "example": "Lands: three songs, one for before, during and after her loss. Fails: sixty songs and no chapters."
+   },
+   "story_roles": {
+    "what": "The job a character does in the plot, from the Hero's Journey as Christopher Vogler names its roles: Hero, Mentor, Threshold Guardian, Herald, Shapeshifter, Shadow, Ally, Trickster. A role is a mask, not a personality: one character can wear several, and change masks as the story goes.",
+    "why": "Naming the jobs shows you who is doing what in the plot, and which job nobody is doing yet.",
+    "need": "situational",
+    "mistake": "Treating a role as who the character is. The mentor can be the villain's sister; the trickster can be the hero for a chapter.",
+    "example": "Lands: Mrs. Avery is Mentor to Marisol and, in the storm chapters, a Threshold Guardian who will not let her climb the stairs. Fails: every older character labeled Mentor because they are old."
+   },
+   "archetype": {
+    "what": "Who a character is at heart: one of twelve archetypes after Carl Jung and Carol S. Pearson, such as the Rebel, the Caregiver or the Sage. Each has a want, a fear, a gift and a shadow.",
+    "why": "An archetype is a shortcut to what a character wants and fears, and readers recognize it at once. Two archetypes in one scene tell you where the friction is.",
+    "need": "situational",
+    "mistake": "Using the archetype as the whole character. It is the root; the specific person grows from it.",
+    "example": "Lands: Marisol is the Caregiver whose shadow, martyrdom, keeps her climbing the lighthouse for a brother who is gone. Fails: Marisol is the Caregiver, so she is kind to everyone."
+   },
+   "enneagram": {
+    "what": "The Enneagram describes nine types, each built on a core fear and a core desire. Under stress a type slides toward the worst of another type; in growth it reaches toward the best of a third. The type names here are our own.",
+    "why": "Fear and desire map onto a character's Lie and Need, and the stress and growth directions give you an arc ready-made: which way does the story push them?",
+    "need": "situational",
+    "mistake": "Reading a type as a set of traits to tick off. The fear and the desire are what matter; the behavior comes from them.",
+    "example": "Lands: Eli is Type 6, Staying Safe: he fears being left without support. Under pressure he slides toward Type 3 and performs a confidence he does not feel. Fails: Eli is a Type 6, so he is anxious in every scene."
    }
   }
  },
