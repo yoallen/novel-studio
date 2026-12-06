@@ -293,6 +293,53 @@ export class Structure {
     return this.brain.addStatement({ elementId, field: 'beat', value: beatId, status: mode === 'decide' ? 'established' : 'developing', speaker: { kind: 'author' }, supersedes: mode === 'decide' ? 'current' : null });
   }
 
+  /**
+   * Every beat she could put a card on, from every method, whether or not the book uses that method: her plan's
+   * first, then methods already in the book, then the rest. A writer with no structure can still name a beat.
+   */
+  beatChoices(projectId: string) {
+    const reg = this.registry();
+    const spine = this.spine(projectId);
+    const sheets: Record<string, { key: string; name: string; act: string }[]> = {
+      save_the_cat: SAVE_THE_CAT.map((d) => ({ key: d.key, name: d.name, act: d.act })),
+      ...Object.fromEntries(Object.entries(reg.beats).map(([t, bs]) => [t, bs.map((b) => ({ key: b.key, name: b.name, act: b.act }))])),
+    };
+    const names: Record<string, string> = { save_the_cat: 'Save the Cat', ...reg.names };
+    const els = new Map(this.brain.elements(projectId, { kind: 'beat' }).map((e) => { const a = JSON.parse((e.attrs_json as string) || '{}'); return [`${a.template ?? 'save_the_cat'}|${a.template_key}`, { id: e.id as string, lone: !!a.lone }]; }));
+    const inBook = (t: string) => sheets[t]!.some((b) => { const x = els.get(`${t}|${b.key}`); return x && !x.lone; });
+    const order = Object.keys(sheets).sort((a, b) => Number(b === spine) - Number(a === spine) || Number(inBook(b)) - Number(inBook(a)));
+    return { spine, methods: order.map((t) => ({ template: t, name: names[t] ?? t, isSpine: t === spine, inBook: inBook(t), beats: sheets[t]!.map((b) => ({ ...b, id: els.get(`${t}|${b.key}`)?.id ?? null })) })) };
+  }
+
+  /** Put a card on a beat of any method. A method the book does not use gets only that one beat, so its card
+   *  has somewhere to stand; her plan and her board are left as they are. */
+  placeOnBeat(elementId: string, template: string, key: string) {
+    const el = this.brain.element(elementId);
+    const projectId = el.project_id as string;
+    const m = this.beatChoices(projectId).methods.find((x) => x.template === template);
+    const i = m?.beats.findIndex((b) => b.key === key) ?? -1;
+    if (!m || i < 0) throw new NotFoundError('beat');
+    const b = m.beats[i]!;
+    let beatId = b.id;
+    this.store.batch({ projectId, actor: 'author', reason: `Put "${el.title}" on ${b.name} (${m.name})` }, () => {
+      if (!beatId) {
+        const p = this.brain.project(projectId);
+        if (p.profile.spine === undefined) this.brain.updateProject(projectId, { profile: { ...p.profile, spine: this.spine(projectId) } });
+        const def = template === 'save_the_cat' ? SAVE_THE_CAT[i]! : null;
+        beatId = this.brain.createElement(projectId, { kind: 'beat', title: b.name, sortKey: i + 1, attrs: { template, template_key: key, act: b.act, number: def?.number ?? null, ...(def ? { group: def.group } : {}), lone: true } }).id as string;
+      }
+      this.place(elementId, beatId);
+    });
+    return this.placements(elementId);
+  }
+
+  /** Take a card off its beat. The placement stays in its history. */
+  unplace(elementId: string) {
+    const d = this.placements(elementId).decided;
+    if (d) this.brain.retractStatement(d.statementId as string);
+    return this.placements(elementId);
+  }
+
   /** A scene card on the board: a scene plan, optionally linked to a manuscript scene. */
   addCard(projectId: string, input: { title: string; beatId?: string | null; mode?: 'decide' | 'candidate' }) {
     const cards = this.brain.elements(projectId, { kind: 'scene_plan' });

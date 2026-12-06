@@ -547,15 +547,21 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.post('/api/projects/:id/cards', async (req) => structure.addCard(params(req, P).id, body(req, z.object({ title: z.string().min(1).max(300), beatId: id.nullable().optional(), mode: z.enum(['decide', 'candidate']).optional() }))));
   app.post('/api/elements/:id/place', async (req) => { const b = body(req, z.object({ beatId: id, mode: z.enum(['decide', 'candidate']).optional() })); return structure.place(params(req, P).id, b.beatId, b.mode); });
   // Where a scene card stands: its idea, the beat it is placed on, and the scene written from it.
+  app.get('/api/projects/:id/beat-choices', async (req) => structure.beatChoices(params(req, P).id));
+  app.put('/api/elements/:id/beat', async (req) => {
+    const b = body(req, z.object({ template: z.string().max(80).optional(), key: z.string().max(80).optional() }));
+    return b.template && b.key ? structure.placeOnBeat(params(req, P).id, b.template, b.key) : structure.unplace(params(req, P).id);
+  });
   app.get('/api/elements/:id/card-place', async (req) => {
     const el = brain.element(params(req, P).id);
     if (el.kind !== 'scene_plan') throw new NotFoundError('scene card');
     let a: any = {}; try { a = JSON.parse(String((el as any).attrs_json ?? '{}')); } catch { /* none */ }
     const idea = a.fromIdea ? store.db.prepare("SELECT id, title FROM elements WHERE id=? AND deleted_at IS NULL").get(a.fromIdea) as any : null;
     const beatId = structure.placements(el.id as string).decided?.beatId ?? null;
-    const beat = beatId ? store.db.prepare("SELECT id, title FROM elements WHERE id=? AND deleted_at IS NULL").get(beatId) as any : null;
+    const beat = beatId ? store.db.prepare("SELECT id, title, attrs_json FROM elements WHERE id=? AND deleted_at IS NULL").get(beatId) as any : null;
+    let ba: any = {}; try { ba = JSON.parse(String(beat?.attrs_json ?? '{}')); } catch { /* none */ }
     const sc = store.db.prepare('SELECT s.id, s.title, s.word_count, c.title AS chapter FROM scenes s JOIN chapters c ON c.id = s.chapter_id WHERE s.plan_element_id=? AND s.deleted_at IS NULL').get(el.id) as any;
-    return { idea: idea ?? null, beat: beat ? { id: beat.id, name: beat.title } : null, scene: sc ? { id: sc.id, title: sc.title, words: sc.word_count, chapter: sc.chapter } : null };
+    return { idea: idea ?? null, beat: beat ? { id: beat.id, name: beat.title, template: ba.template ?? 'save_the_cat', key: ba.template_key, method: structure.registry().names[ba.template] ?? (ba.template ? ba.template : 'Save the Cat') } : null, scene: sc ? { id: sc.id, title: sc.title, words: sc.word_count, chapter: sc.chapter } : null };
   });
   app.post('/api/elements/:id/write-scene', async (req) => {
     const planId = params(req, P).id;

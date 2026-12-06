@@ -786,9 +786,43 @@ function TurnTeach({ ctx, cardId, value }: { ctx: Ctx; cardId: string; value: (f
 
 /** A scene card's face: the scene at a glance, like a real index card. Its job, whose goal, what stands in the
  *  way, what is at stake and how it turns, with the idea it grew from and where it lives in the book. */
+/** The beat a card sits on, chosen from any method, even one the book does not use. */
+function BeatChoice({ ctx, cardId, beat, onChange }: { ctx: Ctx; cardId: string; beat: { name: string; template: string; key: string; method: string } | null; onChange: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [choices, setChoices] = useState<any>(null);
+  const [error, setError] = useState('');
+  useEffect(() => { if (open && !choices) api.get(`/api/projects/${ctx.projectId}/beat-choices`).then(setChoices).catch((e) => setError(e.message)); }, [open, choices, ctx.projectId]);
+  async function pick(v: string) {
+    setError('');
+    const [template, key] = v ? v.split('|') : [undefined, undefined];
+    try { await api.put(`/api/elements/${cardId}/beat`, template ? { template, key } : {}); setOpen(false); onChange(); } catch (e) { setError((e as Error).message); }
+  }
+  return (
+    <div className="face-beat">
+      <span className="tl">Beat</span>
+      {beat ? <span className="face-beat-name">{beat.name} <span className="faint small">({beat.method})</span></span> : <span className="empty">Not on a beat yet</span>}
+      <button className="btn link small" aria-expanded={open} onClick={() => setOpen(!open)}>{beat ? 'Change the Beat' : 'Choose a Beat'}</button>
+      {open && (
+        <label className="face-beat-pick small">Put this scene on
+          <select aria-label="Beat" value={beat ? `${beat.template}|${beat.key}` : ''} onChange={(e) => void pick(e.target.value)} disabled={!choices}>
+            <option value="">Not on a beat yet</option>
+            {(choices?.methods ?? []).map((m: any) => (
+              <optgroup key={m.template} label={`${m.name}${m.isSpine ? ' (your plan)' : m.inBook ? ' (in this book)' : ''}`}>
+                {m.beats.map((b: any) => <option key={b.key} value={`${m.template}|${b.key}`}>{b.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      {error && <span className="small notice error" role="alert">{error}</span>}
+    </div>
+  );
+}
+
 function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; onOpen: (id: string) => void; value: (field: string) => { text: string; decided: boolean } }) {
   const [place, setPlace] = useState<any>(null);
-  useEffect(() => { api.get(`/api/elements/${cardId}/card-place`).then(setPlace).catch(() => setPlace(null)); }, [cardId]);
+  const loadPlace = () => api.get(`/api/elements/${cardId}/card-place`).then(setPlace).catch(() => setPlace(null));
+  useEffect(() => { void loadPlace(); }, [cardId]); // eslint-disable-line react-hooks/exhaustive-deps
   const row = (label: string, field: string) => { const v = value(field); return (
     <div className="face-row"><dt>{label}</dt><dd className={v.text ? (v.decided ? 'decided' : 'pencil') : 'empty'}>{v.text || 'Not written yet'}</dd></div>); };
   const start = value('value_start').text, end = value('value_end').text, stake = value('stake').text;
@@ -799,9 +833,10 @@ function CardFace({ ctx, cardId, onOpen, value }: { ctx: Ctx; cardId: string; on
       <p className="face-ladder">
         {place?.idea && <>Grew from the idea <button className="btn link small" onClick={() => onOpen(place.idea.id)}>{place.idea.title}</button>. </>}
         {place?.scene ? <>Written in {place.scene.chapter}, as <button className="btn link small" onClick={() => ctx.openScene(place.scene.id)}>{place.scene.title}</button>.</>
-          : place?.beat ? <>Placed on {place.beat.name}. Not written yet.</>
+          : place?.beat ? <>Not written yet.</>
           : <>Not placed in the book yet. <button className="btn link small" onClick={() => ctx.go('zoom')}>Give It a Place</button></>}
       </p>
+      <BeatChoice ctx={ctx} cardId={cardId} beat={place?.beat ?? null} onChange={() => void loadPlace()} />
       <dl className="face-grid">
         {row('What This Scene Must Do', 'purpose')}
         {row("The Viewpoint Character's Objective", 'objective')}

@@ -48,6 +48,19 @@ test("The Editor's Desk opens from Settings, asks about plot holes, and quiets a
 });
 
 // Self-Editing: her own words counted on the Desk; a word opens the page with that word selected.
+test('Plot Holes offers the Sounding Board\'s look in Story Canon', async ({ page, request }) => {
+  await newNovel(page, 'The Keeper of Gull Point');
+  const pid = (await (await request.get('/api/projects', { headers: H })).json()).find((p: any) => p.title === 'The Keeper of Gull Point').id;
+  await request.patch(`/api/projects/${pid}/settings`, { headers: H, data: { editorsDesk: { open: true, plotHoles: true, onHome: true, selfEdit: true, betaReaders: true } } });
+  await page.reload();
+  await nav(page).getByRole('button', { name: "The Editor's Desk" }).click();
+  await page.getByRole('button', { name: 'Plot Holes' }).click();
+  const board = page.getByRole('region', { name: 'From the Sounding Board' });
+  if (process.env.STORY_EDITION === 'mosaic') { await expect(board).toHaveCount(0); return; }
+  await expect(board.getByRole('button', { name: 'Ask the Sounding Board to Look' })).toBeVisible();
+  if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.screenshot({ path: `${process.env.SHOT_DIR}/plot-holes-board.png` }); }
+});
+
 test("Self-Editing counts her habits and shows a word on the page", async ({ page, request }) => {
   await newNovel(page, 'The Keeper of Gull Point');
   const list = await (await request.get('/api/projects', { headers: H })).json();

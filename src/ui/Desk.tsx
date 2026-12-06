@@ -246,6 +246,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                         <span className="scene-tools" role="group" aria-label="This Scene">
                           <button className="btn link small" aria-label="Move Scene Up" onClick={() => void moveScene(s, -1)}>↑ Up</button>
                           <button className="btn link small" aria-label="Move Scene Down" onClick={() => void moveScene(s, 1)}>↓ Down</button>
+                          <button className="btn link small" title="The scene's name is above the page. Click it to rename." onClick={() => { const t = document.querySelector<HTMLInputElement>('input.scene-title'); t?.focus(); t?.select(); }}>Rename</button>
                           <button className="btn link small" aria-label="Delete This Scene" title="Moves this scene to Deleted Things. You can restore it from Story Trail." onClick={() => void deleteScene(s)}>Delete</button>
                           <button className="btn link small" title="Start a new chapter at the cursor. Asks first." onClick={() => void askSplit(s)}>Split the Chapter Here</button>
                         </span>
@@ -254,6 +255,7 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                   ))}
                   <div className="row" style={{ gap: '0.75rem' }}>
                     <button className="btn link small" onClick={() => void addScene(c.id, c.scenes[c.scenes.length - 1]?.id)}>Add Scene</button>
+                    <button className="btn link small faint" aria-label={`Rename ${c.title}`} onClick={() => setRenaming({ id: c.id, title: c.title })}>Rename Chapter</button>
                     <button className="btn link small faint" aria-label={`Delete ${c.title}`} onClick={() => void deleteChapter(c)}>Delete Chapter</button>
                     {c.part_title
                       ? <button className="btn link small faint" onClick={() => void api.put(`/api/chapters/${c.id}/part`, { title: '' }).then(() => setTick((t) => t + 1))}>Remove This Part Heading</button>

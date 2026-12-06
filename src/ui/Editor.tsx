@@ -315,7 +315,7 @@ export function Editor({ ctx, sceneId, onChanged, onWords, quiet, chapters, onNe
       {error && <div className="notice error" role="alert">{error}</div>}
       {opening && <p className="opening" role="status">Opening the page…</p>}
       {scene?.reserved && <p className="hers" style={{ marginBottom: '1rem' }}>{tagWord(scene.reserved)}</p>}
-      <input className="scene-title" aria-label="Scene Title" disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
+      <input className="scene-title" aria-label="Scene Title" title="Click to rename this scene" disabled={!scene} value={title} onChange={(e) => { setTitle(e.target.value); titleRef.current = e.target.value; }} onBlur={() => void saveTitle()} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void saveTitle(); editor?.commands.focus(); } }} />
       <EditorContent editor={editor} />
       {place && lastPage != null && <div className="sheet-end" aria-hidden="true"><span className="sheet-fill" /><span className="sheet-foot">{lastPage}</span></div>}
 

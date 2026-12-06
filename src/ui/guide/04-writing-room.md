@@ -147,8 +147,8 @@ Everything after the cursor becomes the first scene of the new chapter, and ever
 
 ### Writing Room: Renaming Chapters and Scenes
 
-- **A chapter:** double-click its name in the Binder, type the new name, and press **Enter** (or **Esc** to cancel).
-- **A scene:** click its title at the top of the page, type, and press **Enter**.
+- **A chapter:** click **Rename Chapter** under its scenes in the Binder, or double-click its name. Type the new name and press **Enter** (or **Esc** to cancel).
+- **A scene:** click its title at the top of the page (a dotted line appears under it when the cursor passes over), type, and press **Enter**. **Rename** among the open scene's tools in the Binder takes you to the same place.
 
 ### Writing Room: The Status Circles
 

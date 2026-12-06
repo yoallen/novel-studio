@@ -1510,3 +1510,10 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .ask-all-answer textarea { font-family: var(--book); }
 .desk-board-note { max-width: 46rem; margin: 0.2rem 0 0.6rem; }
 .desk-board-ask { gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.face-beat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; margin: 0 0 0.9rem; }
+.face-beat .tl { font-size: 0.8rem; color: var(--muted); }
+.face-beat-name { font-family: var(--book); }
+.face-beat .empty { color: var(--muted); font-style: italic; }
+.face-beat-pick { display: inline-flex; gap: 0.5rem; align-items: center; flex-basis: 100%; }
+/* The scene's name can be renamed in place: it says so when the cursor passes over it. */
+.scene-title:hover:not(:focus):not(:disabled) { text-decoration: underline dotted var(--line); text-underline-offset: 6px; cursor: text; }

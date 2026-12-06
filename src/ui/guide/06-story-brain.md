@@ -2077,7 +2077,15 @@ These words describe two characters set side by side. You meet them when you rea
 
 **What it is.** Open any scene card and the top of its record is its face, like a real index card with a ruby rule across it. It shows the scene at a glance: **What This Scene Must Do**, **The Viewpoint Character's Objective**, **The Conflict**, **Where**, then **What's at Stake in This Scene**, and the turn from **Opening Value** to **Ending Value**, with each charge in color (+ in emerald, − in ruby). Words you have decided are in ink blue; words still in pencil are slanted gray; a blank says *Not written yet*.
 
-Above the face, one line says where the card stands: the idea it grew from, and either *Not placed in the book yet* with **Give It a Place**, the beat it is placed on, or the chapter it is written in. The card's pages below hold every detail.
+Above the face, one line says where the card stands: the idea it grew from, and either *Not placed in the book yet* with **Give It a Place**, *Not written yet* once it stands on a beat, or the chapter it is written in. The card's pages below hold every detail.
+
+**The card's beat.** Under that line, **Beat** names the beat the card stands on, with its method, such as *Catalyst (Save the Cat)*, or says *Not on a beat yet*. Click **Choose a Beat** (or **Change the Beat**) and choose from the list. It holds the beats of every method Story Canon knows, and your own methods: your plan comes first, marked *your plan*, then methods already in this book, then all the others. Choose **Not on a beat yet** to take the card off its beat; the earlier choice stays in its history.
+
+**Why it helps.** You can name the moment a scene plays without leaving the card, and without committing to a structure. A writer who uses no structure can still say "this is my midpoint."
+
+**The common mistake** is expecting a beat from another method to appear on your board. Narrative Zoom's board shows the method you chose as your plan. A beat from another method is kept with the card, and if you later choose that method as your plan, the card is already standing on it.
+
+**Example.** Your book uses no structure. On the card *The Empty Boat* you choose **Beat**, then *The Ordeal* under *The Hero's Journey*. The card now reads *The Ordeal (The Hero's Journey)*. Your book still has no plan forced on it.
 
 **Why it helps.** You see what the scene is for without scrolling through every field.
 
