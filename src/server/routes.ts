@@ -254,6 +254,23 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
 
   // ----- manuscript -----
+  // Read It Back as a book: the chapter that holds a scene, laid out as numbered pages.
+  app.get('/api/projects/:id/book-pages', async (req) => {
+    const pid = params(req, P).id;
+    const q = z.object({ scene: id.optional(), chapter: id.optional() }).parse(req.query);
+    const chapters = ms.outline(pid) as any[];
+    const { docToBlocks } = await import('../core/io/blocks.js');
+    const { chapterPages, pagesFor } = await import('../core/pages.js');
+    const idx = Math.max(0, chapters.findIndex((c) => (q.chapter ? c.id === q.chapter : c.scenes.some((s: any) => s.id === q.scene))));
+    const ch = chapters[idx];
+    if (!ch) return { chapter: null, pages: [], chapterStart: 1, totalPages: 0, scenePage: 0, prev: null, next: null };
+    let start = 1, total = 0;
+    chapters.forEach((c, i) => { const w = c.scenes.reduce((a: number, s: any) => a + s.word_count, 0); if (i < idx) start += pagesFor(w); total += pagesFor(w); });
+    const scenes = ch.scenes.map((s: any) => ({ id: s.id as string, blocks: docToBlocks(JSON.parse(String(ms.scene(s.id).doc_json))) }));
+    const pages = chapterPages(scenes);
+    let before = 0; for (const s of ch.scenes) { if (s.id === q.scene) break; before += s.word_count; }
+    return { chapter: { id: ch.id, number: idx + 1, title: ch.title }, pages, chapterStart: start, totalPages: Math.max(total, start + pages.length - 1), scenePage: Math.min(pages.length - 1, Math.floor(before / 250)), prev: chapters[idx - 1]?.id ?? null, next: chapters[idx + 1]?.id ?? null };
+  });
   app.get('/api/projects/:id/outline', async (req) => { const pid = params(req, P).id; brain.project(pid); return { chapters: ms.outline(pid), totalWords: ms.totalWords(pid) }; });
   app.post('/api/projects/:id/chapters', async (req) => {
     const b = body(req, z.object({ title: z.string().max(300).optional(), after: id.nullable().optional() }));

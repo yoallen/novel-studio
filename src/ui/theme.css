@@ -1331,7 +1331,7 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .grow-lands { font-size: 0.9375rem; color: var(--muted); margin-top: -0.3rem; }
 .grow-teach { background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--lift); padding: 1.1rem 1.4rem; margin: 1rem 0 1.75rem; max-width: 70ch; }
 .grow-teach p:last-child { margin-bottom: 0; }
-.grow-box textarea { font-family: var(--book); font-size: 1.0625rem; line-height: 1.6; }
+.grow-box textarea { font-family: var(--book); font-size: 1rem; line-height: 1.55; }
 .grow-decided { font-style: normal; color: var(--st-decided); margin-left: 0.4rem; }
 .grow-pencil { font-style: italic; font-weight: 400; color: var(--pencil); margin-left: 0.4rem; }
 .grow-who { margin-bottom: 1rem; max-width: 60ch; }
@@ -1589,3 +1589,27 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .page-menu button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; font: inherit; text-align: left; background: none; border: 0; border-radius: var(--r-sm); padding: 0.55rem 0.75rem; cursor: pointer; color: var(--ink); }
 .page-menu button:hover, .page-menu button:focus-visible { background: var(--ground-deep); outline: none; }
 @media print { .page-break { break-after: page; border: 0; } .page-break * { display: none; } }
+
+/* Read It Back, as a book: a two-page spread on a warm sheet, turned like a book. */
+.read-how { display: flex; gap: 1rem; align-items: baseline; margin: 0 0 0.75rem; }
+.read-how [aria-current], .book-how [aria-current] { font-weight: 700; color: var(--struct); box-shadow: inset 0 -2px 0 var(--yours); padding-bottom: 2px; }
+.book-reader { position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: auto; padding: 1.5rem clamp(1rem, 3vw, 3rem) 2rem; display: flex; flex-direction: column; gap: 1rem; animation: panel-in 320ms var(--ease-page); }
+.book-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1rem; }
+.book-head h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; color: var(--struct); }
+.book-sub { color: var(--muted); }
+.book-how { display: flex; gap: 1rem; align-items: baseline; }
+.book-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 30rem)); justify-content: center; gap: 0; transition: opacity 180ms var(--ease-page), transform 180ms var(--ease-page); }
+.book-spread.turning { opacity: 0.35; transform: translateX(-6px); }
+.book-page { background: #fffdf9; color: #1a1a1a; box-shadow: var(--lift); padding: 3rem 2.75rem 2.25rem; min-height: 36rem; display: flex; flex-direction: column; font-family: var(--book); font-size: 1rem; line-height: 1.55; }
+.book-page.left { border-radius: var(--r-md) 0 0 var(--r-md); box-shadow: var(--lift), inset -14px 0 18px -16px rgba(30,16,44,.25); }
+.book-page.right { border-radius: 0 var(--r-md) var(--r-md) 0; box-shadow: var(--lift), inset 14px 0 18px -16px rgba(30,16,44,.25); }
+.book-text { flex: 1; }
+.book-text p { margin: 0; text-indent: 1.5em; overflow-wrap: anywhere; }
+.book-text p.book-cont, .book-text p.book-h { text-indent: 0; }
+.book-text p.book-break { text-indent: 0; text-align: center; margin: 0.8em 0; letter-spacing: 0.4em; }
+.book-chapter { margin: 2rem 0 2rem; font-family: var(--display); font-size: 1.6rem; color: #522876; text-align: center; text-indent: 0; }
+.book-folio { margin: 1.5rem 0 0; text-align: center; font-size: 0.9375rem; color: #4a4352; }
+.book-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; }
+.book-hint { text-align: center; margin: 0; }
+@media (max-width: 760px) { .book-spread { grid-template-columns: minmax(0, 1fr); } .book-page.left, .book-page.right { border-radius: var(--r-md); } .book-page { min-height: 0; padding: 2rem 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .book-reader { animation: none; } .book-spread { transition: none; } .book-spread.turning { transform: none; } }

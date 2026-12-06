@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { BookReader } from './BookReader';
 import { api } from './api';
 import type { Ctx } from './App';
 import { currentEditor, onEditorChange, selectRange, textMap } from './flush';
@@ -14,6 +15,7 @@ export function ReadBack({ ctx }: { ctx: Ctx }) {
   const [watchList, setWatchList] = useState<string[]>(ctx.settings?.watchWords ?? DEFAULT_WATCH_WORDS);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [asBook, setAsBook] = useState(false);
   const cursor = useRef<Record<string, number>>({});
 
   useEffect(() => {
@@ -54,6 +56,13 @@ export function ReadBack({ ctx }: { ctx: Ctx }) {
   return (
     <div className="readback">
       <h2 className="small" style={{ marginTop: 0 }}>Read It Back</h2>
+      {ctx.currentSceneId && (
+        <nav aria-label="How to Read" className="read-how small">
+          <span aria-current="page">Down the Page</span>
+          <button className="btn link small" onClick={() => setAsBook(true)}>As a Book</button>
+        </nav>
+      )}
+      {asBook && ctx.currentSceneId && <BookReader ctx={ctx} sceneId={ctx.currentSceneId} onClose={() => setAsBook(false)} />}
       <ReadAloud text={text} ctx={ctx} />
       <DoorNote ctx={ctx} what="echoes, watch words and long sentences">
       <section className="section" aria-label="Echoes">

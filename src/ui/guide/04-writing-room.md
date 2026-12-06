@@ -475,6 +475,25 @@ While the door is closed (a setting that stops Story Canon judging your draft un
 
 **The common mistake** is fixing every chip. The panel points; you decide.
 
+### Read It Back: As a Book
+
+**What it is.** At the top of the **Read It Back** panel are two ways to read: **Down the Page**, the way you write, and **As a Book**. **As a Book** opens your chapter as two pages side by side on a warm sheet, with the chapter's heading on its first page and a page number at the foot of each. It opens at the page your scene is on.
+
+**How to use it.**
+
+- **Turn the Page** and **Turn Back** move two pages at a time. The arrow keys do the same.
+- Past the last page of a chapter, you turn into the next chapter; before the first, you turn back into the one before.
+- The line under the pages says where you are, such as *Chapter 1, pages 3 and 4 of 212*.
+- **Down the Page**, or Escape, closes the book and puts you back where you were writing.
+
+The pages are the same 250-word pages, with the same numbers, as the Writing Room's page count, and a page break you put in with **Start a New Page Here** starts a fresh page here too. Nothing in the book can be changed; it only reads.
+
+**Why it matters.** A draft reads differently once it looks like a book. You see where a chapter opens and ends on the page, where a scene runs long without a break, and where white space would let a moment land.
+
+**The common mistake** is reading for typos here. Read it the way a reader would, start to finish, and make a note of where you lost interest. Fix those places afterward, back down the page.
+
+**Example.** You open "The empty boat" as a book. Its first line, "The boat came in on the morning tide with nobody in it.", sits alone under *Chapter 1*, and the page after it is all Marisol on the stairs. You turn the page twice and still have not reached the boat. That tells you more than a word count would.
+
 ### Read It Back: Choosing Voices
 
 Under the buttons, a line says who is reading, such as "Read by Aria, with two characters in voices of their own." Click **Choose Voices** beside it to open the voices.

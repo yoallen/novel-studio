@@ -81,3 +81,35 @@ export function turnsIn(text: string, before: number): { at: number; page: numbe
 
 /** Story words in a block, counted the same way as the word count. */
 export const wordsIn = (text: string) => (withoutLater(text).match(WORD_RE) ?? []).length;
+
+/** One printed page of a chapter, as Read It Back shows it: the words on it, split where the page turns. */
+export interface BookPage { lines: { text: string; kind: 'p' | 'cont' | 'break' | 'h' }[] }
+
+/**
+ * A chapter's scenes laid out as pages of about 250 words, the same pages the Writing Room numbers: a page turns
+ * mid-paragraph at the word where it fills, a page break she put in starts a fresh page, and scene breaks show.
+ */
+export function chapterPages(scenes: { blocks: { type: string; page?: boolean; runs?: { text: string }[] }[] }[]): BookPage[] {
+  const pages: BookPage[] = [{ lines: [] }];
+  let n = 0;
+  const cur = () => pages[pages.length - 1]!;
+  const turn = () => { if (cur().lines.length) pages.push({ lines: [] }); n = Math.ceil(n / WORDS_PER_PAGE) * WORDS_PER_PAGE; };
+  scenes.forEach((s, si) => {
+    if (si > 0 && cur().lines.length) cur().lines.push({ text: '* * *', kind: 'break' });
+    for (const b of s.blocks) {
+      if (b.type === 'break') { if (b.page) turn(); else cur().lines.push({ text: '* * *', kind: 'break' }); continue; }
+      const text = (b.runs ?? []).map((r) => r.text).join('');
+      const words = text.split(/(\s+)/);
+      let kind: 'p' | 'cont' | 'h' = b.type === 'h' ? 'h' : 'p';
+      let buf = '';
+      for (const piece of words) {
+        if (/^\s+$/.test(piece) || !piece) { buf += piece; continue; }
+        if (n > 0 && n % WORDS_PER_PAGE === 0 && buf.trim()) { cur().lines.push({ text: buf.trimEnd(), kind }); pages.push({ lines: [] }); buf = ''; kind = 'cont'; }
+        else if (n > 0 && n % WORDS_PER_PAGE === 0 && !buf.trim() && cur().lines.length) { pages.push({ lines: [] }); }
+        buf += piece; n++;
+      }
+      if (buf.trim()) cur().lines.push({ text: buf.trim(), kind });
+    }
+  });
+  return pages.filter((p, i) => p.lines.length || i === 0);
+}
