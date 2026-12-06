@@ -21,7 +21,9 @@ import { exportArchive, importArchive, planImport, snapshot, listSnapshots } fro
 import { NotFoundError } from '../core/store.js';
 import { describeChange, undoMeaning } from '../core/trailwords.js';
 import { DEFAULT_STATUS_LABELS } from '../core/labels.js';
+import { createHash } from 'node:crypto';
 import { Remind } from '../core/remind.js';
+import { bookDesignOf, TRIMS, type BookDesign } from '../core/io/bookChoices.js';
 
 const id = z.string().min(1).max(64);
 const P = z.object({ id });
@@ -162,6 +164,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
       notNames: z.array(z.string().min(1).max(120)).max(2000).optional(),
       writingNow: z.array(z.string().max(64)).max(40).nullable().optional(),
       editorsDesk: z.object({ open: z.boolean(), plotHoles: z.boolean(), onHome: z.boolean() }).optional(),
+      bookDesign: z.record(z.string(), z.unknown()).optional().transform((v) => (v === undefined ? undefined : bookDesignOf(v))),
     }).strict());
     return brain.updateSettings(params(req, P).id, b);
   });
@@ -766,6 +769,59 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ profile: z.string().max(60).default('brody'), newVersion: z.boolean().optional() }));
     const r = await svc.exporter.beatSheet(params(req, P).id, b.profile, b.newVersion);
     return { filename: r.filename, version: r.version, mime: r.mime, data: r.data.toString('base64'), bytes: r.data.length, losses: r.losses, verification: r.verification };
+  });
+
+  // ----- Book Design: the book as it will look in print and as an e-book. The manuscript is only read. -----
+  const setCache = new Map<string, Promise<import('../core/io/bookdesign.js').Typeset>>();
+  const designedBook = (pid: string) => svc.exporter.book(pid, { format: 'pdf', manuscript: true, sections: [], includePrivate: false, includeExamples: false, chapterHeading: 'number_title', options: {} });
+  const typesetFor = async (pid: string, d: BookDesign) => {
+    const book = designedBook(pid);
+    const key = createHash('sha256').update(JSON.stringify([pid, d, book])).digest('hex');
+    let ts = setCache.get(key);
+    if (!ts) {
+      const { typeset } = await import('../core/io/bookdesign.js');
+      ts = typeset(book, d);
+      setCache.set(key, ts); ts.catch(() => setCache.delete(key));
+      while (setCache.size > 4) setCache.delete(setCache.keys().next().value!);
+    }
+    return { book, ts: await ts };
+  };
+  const designBody = z.object({ design: z.record(z.string(), z.unknown()).optional() });
+  app.post('/api/projects/:id/book-design/pages', async (req) => {
+    const pid = params(req, P).id;
+    const b = body(req, designBody.extend({ from: z.number().int().min(0).max(100000).optional(), chapter: z.number().int().min(0).max(100000).optional(), count: z.number().int().min(1).max(8).default(2) }));
+    const d = b.design ? bookDesignOf(b.design) : brain.settings(pid).bookDesign;
+    const { ts } = await typesetFor(pid, d);
+    // The spread to show first: a chapter opening facing a page of text, as the book will open.
+    let feature = 1;
+    for (const st of ts.chapterStarts) {
+      if (ts.pages[st]!.side === 'verso') { feature = st; break; }
+      if (ts.pages[st - 1]?.part === 'chapter') { feature = st - 1; break; }
+    }
+    if (feature >= ts.pages.length) feature = Math.max(0, ts.pages.length - 1);
+    // A chapter asked for by number opens on the spread that holds its first page.
+    const ch = b.chapter !== undefined ? ts.chapters.find((c) => c.number === b.chapter) : undefined;
+    const want = ch ? (ts.pages[ch.page]!.side === 'verso' ? ch.page : ch.page - 1) : b.from ?? feature;
+    const from = Math.min(Math.max(0, want), Math.max(0, ts.pages.length - 1));
+    return { w: ts.w, h: ts.h, ink: ts.ink, total: ts.pages.length, chapterStarts: ts.chapterStarts, chapters: ts.chapters, feature, from, pages: ts.pages.slice(from, from + b.count) };
+  });
+  app.post('/api/projects/:id/book-design/make', async (req) => {
+    const pid = params(req, P).id;
+    const b = body(req, designBody.extend({ format: z.enum(['pdf', 'epub']) }));
+    const d = b.design ? bookDesignOf(b.design) : brain.settings(pid).bookDesign;
+    const p = brain.project(pid);
+    const now = new Date(); const pad = (n: number) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}${pad(now.getMinutes())}`;
+    const safe = String(p.title || 'My Novel').replace(/[\\/:*?"<>|]+/g, '').trim() || 'My Novel';
+    if (b.format === 'pdf') {
+      const { ts, book } = await typesetFor(pid, d);
+      const { toBookPdf } = await import('../core/io/bookdesign.js');
+      const data = await toBookPdf(ts, d, { title: book.title, author: book.author });
+      return { filename: `${safe} - Print, ${TRIMS[d.trim].name.replace(' inches', '')} - ${stamp}.pdf`, mime: 'application/pdf', data: data.toString('base64'), bytes: data.length, pages: ts.pages.length };
+    }
+    const { toBookEpub } = await import('../core/io/bookdesign.js');
+    const data = await toBookEpub(designedBook(pid), d, pid);
+    return { filename: `${safe} - E-book - ${stamp}.epub`, mime: 'application/epub+zip', data: data.toString('base64'), bytes: data.length };
   });
 
   // ----- backups and archives -----

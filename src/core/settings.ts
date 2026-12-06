@@ -5,6 +5,7 @@ import { readVersions, type VersionSettings } from './io/versions.js';
 import { DEFAULT_STATUS_LABELS, DEFAULT_OWNED_LABEL, StatusKey } from './labels.js';
 import { EDITION_ID } from '../edition.js';
 import { ValidationError } from './store.js';
+import { bookDesignOf, type BookDesign } from './io/bookChoices.js';
 
 export interface LadderStep { key: string; label: string; drafted?: boolean }
 
@@ -139,6 +140,8 @@ export interface ProjectSettings {
   versions: VersionSettings;
   /** The Editor's Desk: the revising tools. Closed on a new book, so a draft can simply be written. */
   editorsDesk: EditorsDesk;
+  /** Book Design: how the book looks in print and as an e-book. Never changes the manuscript. */
+  bookDesign: BookDesign;
 }
 
 export interface EditorsDesk { open: boolean; plotHoles: boolean; onHome: boolean }
@@ -205,6 +208,7 @@ function readSettings(profile: Record<string, unknown> | undefined): ProjectSett
     coachOwn: Array.isArray(s.coachOwn) ? s.coachOwn.filter((x): x is string => typeof x === 'string') : [],
     writingNow: Array.isArray(s.writingNow) ? s.writingNow.filter((x): x is string => typeof x === 'string').slice(0, 40) : null,
     versions: readVersions(s.versions),
+    bookDesign: bookDesignOf(s.bookDesign),
     editorsDesk: { ...DEFAULT_EDITORS_DESK, ...Object.fromEntries(Object.entries((s.editorsDesk ?? {}) as Record<string, unknown>).filter(([k, v]) => k in DEFAULT_EDITORS_DESK && typeof v === 'boolean')) },
   };
 }

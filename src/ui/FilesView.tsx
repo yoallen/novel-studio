@@ -403,10 +403,10 @@ function SheetReview({ plan, edit }: { plan: any; edit: (e: Record<string, unkno
 
 // ---------------- export ----------------
 
-type Saved = { where: 'desktop'; path: string } | { where: 'browser' } | { where: 'cancelled' };
+export type Saved = { where: 'desktop'; path: string } | { where: 'browser' } | { where: 'cancelled' };
 
 /** Save an exported file. On the desktop she picks the place and is told the exact path; in a browser it goes where downloads go. */
-async function download(r: { filename: string; mime: string; data: string }): Promise<Saved> {
+export async function download(r: { filename: string; mime: string; data: string }): Promise<Saved> {
   const desktop = (window as any).storyCanon;
   if (desktop?.saveFile) {
     const path = await desktop.saveFile(r.filename, r.data);
@@ -421,7 +421,7 @@ async function download(r: { filename: string; mime: string; data: string }): Pr
 }
 
 /** Where the file went, in one sentence, with a way to find it or save it again. */
-function SavedNote({ saved, onAgain }: { saved: Saved; onAgain: () => void }) {
+export function SavedNote({ saved, onAgain }: { saved: Saved; onAgain: () => void }) {
   const desktop = (window as any).storyCanon;
   if (saved.where === 'desktop') return <div className="saved-where">Saved to <strong className="path">{saved.path}</strong>. {desktop?.showFile && <button className="btn link small" onClick={() => void desktop.showFile(saved.path)}>Show It in Its Folder</button>}</div>;
   if (saved.where === 'cancelled') return <div className="saved-where">The file was made but not saved, because the save window was closed. <button className="btn link small" onClick={onAgain}>Save It</button></div>;
@@ -509,6 +509,7 @@ function ExportPanel({ ctx }: { ctx: Ctx }) {
     <>
       <h1>Send Something Out</h1>
       <p className="muted">Exporting never changes your novel. Each file is read back after it is made and checked against your chapters, word for word.</p>
+      <p className="muted small">For the book itself, designed to print or to sell as an e-book, use <button className="btn link small" onClick={() => ctx.go('design')}>Book Design</button>.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
       <Pages storeKey={`export:${ctx.projectId}`} label="Send Something Out" pages={[
         { title: 'Your Book and Records', filled: true, content: (<>

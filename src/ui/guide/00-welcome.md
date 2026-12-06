@@ -87,6 +87,7 @@ The first names are large. These are the main rooms, where you will spend most o
 | **Search** | Look through everything at once: your pages, everything in the Story Brain, every <!--ai-->conversation and every <!--/ai-->document you brought in. |
 | **Story Trail** | The history of every change to your story, newest first, with **Undo** beside each one. From here, **Deleted Things** opens the place where anything you deleted waits to be restored. |
 | **Import and Export** | Bringing files in (a manuscript, a planning document, a spreadsheet, an editor's changes) and sending your book out (as a Word file, a PDF, an ebook and more). |
+| **Book Design** | How your book looks in print and as an e-book: the page, the type, the chapter openings. It shows your book as it will print and makes the print PDF and the e-book. See [Book Design](#book-design). |
 | **Settings** | Choices for this novel and for all your novels, including **Novel Setup** (what kind of book this is and which methods you use), <!--ai-->**About You**, the Sounding Board, <!--/ai--><!--noai your -->goals, your other computers and backups. |
 | **Help** | This guide, inside the program. |
 
@@ -167,6 +168,7 @@ The guide follows the order in which you will meet things in the program. Each c
 | [Conversations and the Sounding Board](#conversations-and-the-sounding-board) | The optional AI writing partner, and the chats you keep. <!--ai-line--> |
 | [Finding Things: Search and Story Trail](#finding-things-search-and-story-trail) | Finding anything, and undoing any change. |
 | [Bringing Things in and Sending Things Out](#bringing-things-in-and-sending-things-out) | Importing your files and exporting your book. |
+| [Book Design](#book-design) | How your book looks in print and as an e-book, and making the files a printer asks for. |
 | [Settings and Your Other Computers](#settings-and-your-other-computers) | Every choice in Settings, and using Story Canon on more than one computer. |
 | [Common Questions](#common-questions) | Short answers to the questions writers ask most. |
 | [Every Kind and Every Field](#every-kind-and-every-field) | A reference: every place to write in the Story Brain, what it is for, and an example. |
