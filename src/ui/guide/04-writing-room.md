@@ -105,7 +105,7 @@ If a number seems stuck, pause for twenty seconds or click another scene, and it
 
 ## Writing Room: The Binder
 
-The **Binder** is the left column of the Writing Room. Its name is at the top, in the same type as **Scene Plan** on the right, with one line under it: *Your chapters and scenes, in order.* Like a ring binder on a desk, it holds your manuscript in book order: each chapter, with its scenes under it. Click a scene to open it. The open scene is marked with a purple bar down its left side.
+The **Binder** is the left column of the Writing Room. Its name is at the top, in the same type as **Scene Plan** on the right, with one line under it: *Your chapters and scenes, in order. Drag a scene to move it; the others make room.* Like a ring binder on a desk, it holds your manuscript in book order: each chapter, with its scenes under it. Click a scene to open it. The open scene is marked with a purple bar down its left side.
 
 **Why it matters.** The Binder is your map of the written book. You see at a glance how many scenes each chapter has, how long they are, and how far along each one is. It is also where the book's shape changes: adding scenes and chapters, splitting a chapter, moving and deleting.
 
@@ -166,8 +166,16 @@ Point at a circle to see the scene's status in words, for example *Drafting: bei
 
 The open scene has four links under its name: **↑ Up**, **↓ Down**, **Delete** and **Split the Chapter Here** (see [Writing Room: Split the Chapter Here](#writing-room-split-the-chapter-here)).
 
+**Drag it.** Press on any scene in the Binder and drag it. As you pass over the other scenes, they make room, and a ruby line shows where it will land. Let go on a scene, and the one you are dragging goes just before it. Let go on a chapter's name, and it becomes that chapter's first scene. A line under the Binder's name says where it went, such as *"The keeper's cottage" now comes before "The morning after". Your page numbers follow.*
+
+**Or one place at a time.**
+
 1. Click the scene you want to move, so it is the open one.
 2. Click **↑ Up** or **↓ Down** to move it one place. At the top or bottom of a chapter, it moves into the chapter before or after.
+
+Moving a scene changes only where it sits. Its words stay as they are, and none of them count as new writing. Each move is one step in the Story Trail, so you can undo it.
+
+**The common mistake** is dragging when you meant to open. A click opens a scene; a press-and-drag moves it. If a scene lands in the wrong place, drag it back, or undo the move in Story Trail.
 
 Chapters themselves can't be moved in the Binder.
 

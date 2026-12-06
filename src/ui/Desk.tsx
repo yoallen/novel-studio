@@ -176,6 +176,26 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
     if (c && renaming.title.trim() && renaming.title !== c.title) await api.patch(`/api/chapters/${c.id}`, { title: renaming.title }).catch((e) => setError(e.message));
     setRenaming(null); setTick((x) => x + 1);
   }
+  // Drag a scene to a new place: drop it on another scene and it goes just before it, or on a chapter's name for the top.
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const [moved, setMoved] = useState('');
+  async function dropScene(dragId: string, toChapterId: string, beforeId: string | null) {
+    setDragging(null); setOver(null);
+    if (!dragId || dragId === beforeId) return;
+    const chapters = outline.chapters as any[];
+    const target = chapters.find((c) => c.id === toChapterId);
+    const dragged = chapters.flatMap((c) => c.scenes).find((x: any) => x.id === dragId);
+    if (!target || !dragged) return;
+    const rest = target.scenes.filter((x: any) => x.id !== dragId);
+    const index = beforeId ? Math.max(0, rest.findIndex((x: any) => x.id === beforeId)) : 0;
+    try {
+      await api.post(`/api/scenes/${dragId}/move`, { chapterId: toChapterId, index });
+      const before = beforeId ? rest.find((x: any) => x.id === beforeId) : null;
+      setMoved(before ? `"${dragged.title}" now comes before "${before.title}". Your page numbers follow.` : `"${dragged.title}" now opens ${target.title}. Your page numbers follow.`);
+    } catch (e) { setError((e as Error).message); }
+    setTick((t) => t + 1);
+  }
   async function moveScene(s: any, dir: -1 | 1) {
     const chapters = outline.chapters as any[];
     const ci = chapters.findIndex((c) => c.id === s.chapter_id);
@@ -220,7 +240,8 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
           {outline && (
             <>
               <h2 className="binder-head">Binder</h2>
-              <p className="small muted binder-sub">Your chapters and scenes, in order.</p>
+              <p className="small muted binder-sub">Your chapters and scenes, in order. Drag a scene to move it; the others make room.</p>
+              <p className="small binder-moved" role="status" aria-live="polite">{moved}</p>
               <p className="small muted" style={{ margin: '0 0 0.75rem' }}>{(outline.totalWords + liveDelta(outline, live)).toLocaleString()} words{ctx.settings.targetWords ? ` of ${Number(ctx.settings.targetWords).toLocaleString()}` : ''}</p>
               {outline.chapters.map((c: any) => (
                 <div className="chapter" key={c.id}>
@@ -229,14 +250,20 @@ export function Desk({ ctx, sceneId }: { ctx: Ctx; sceneId: string | null }) {
                       ? <input type="text" autoFocus aria-label="Part Name" value={partEdit!.title} placeholder="Part One: Winter" onChange={(e) => setPartEdit({ id: c.id, title: e.target.value })} onBlur={() => void savePart()} onKeyDown={(e) => { if (e.key === 'Enter') void savePart(); if (e.key === 'Escape') setPartEdit(null); }} />
                       : <button className="part-head" title="Double-click to rename" onDoubleClick={() => setPartEdit({ id: c.id, title: c.part_title })}>{c.part_title}</button>
                   )}
-                  <div className="chapter-head">
+                  <div className="chapter-head" data-over={over === `ch:${c.id}` ? 'true' : undefined}
+                    onDragOver={(e) => { if (!dragging) return; e.preventDefault(); if (over !== `ch:${c.id}`) setOver(`ch:${c.id}`); }}
+                    onDrop={(e) => { e.preventDefault(); void dropScene(e.dataTransfer.getData('text/x-scene') || dragging || '', c.id, null); }}>
                     {renaming?.id === c.id
                       ? <input type="text" autoFocus aria-label="Chapter Name" value={renaming!.title} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} onBlur={() => void finishRename()} onKeyDown={(e) => { if (e.key === 'Enter') void finishRename(); if (e.key === 'Escape') setRenaming(null); }} />
                       : <button className="name" onDoubleClick={() => setRenaming({ id: c.id, title: c.title })} title="Double-click to rename">{c.title}</button>}
                     <span className="wc">{(c.word_count + (c.scenes.some((x: any) => x.id === live?.id) ? liveDelta(outline, live) : 0)).toLocaleString()}</span>
                   </div>
                   {c.scenes.map((s: any) => (
-                    <div key={s.id} className="scene-item">
+                    <div key={s.id} className="scene-item" draggable onDragStart={(e) => { e.dataTransfer.setData('text/x-scene', s.id); e.dataTransfer.effectAllowed = 'move'; setDragging(s.id); }}
+                      onDragEnd={() => { setDragging(null); setOver(null); }}
+                      onDragOver={(e) => { if (!dragging || dragging === s.id) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (over !== s.id) setOver(s.id); }}
+                      onDrop={(e) => { e.preventDefault(); void dropScene(e.dataTransfer.getData('text/x-scene') || dragging || '', c.id, s.id); }}
+                      data-dragging={dragging === s.id ? 'true' : undefined} data-over={over === s.id && dragging !== s.id ? 'true' : undefined}>
                       <button className="scene-row" aria-current={s.id === sceneId ? 'true' : undefined} onClick={() => ctx.openScene(s.id)}>
                         <span className="mark" data-c={circle(s.status)} title={`${ladder.find((x) => x.key === s.status)?.label ?? s.status}: ${CIRCLE_WORDS[circle(s.status)]}`} />
                         <span className="grow" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.title}</span>

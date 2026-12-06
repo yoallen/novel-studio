@@ -322,7 +322,7 @@ function Strip({ projectId, sceneId, refresh, onOpen }: { projectId: string; sce
           const from = i === 0 ? 0 : (acts[i - 1]!.to + x.from) / 2;
           return <span key={x.a} className="act" style={{ left: pct(from), width: `calc(${pct(to - from)} - 3px)` }}><em>{d.acts[x.a]}</em></span>;
         })}
-        {d.mode === 'chapters' && segs.map((x, i) => <span key={x.id} className="act" style={{ left: pct(x.from), width: `calc(${pct(x.to - x.from)} - 3px)` }}>{i === 0 || x.to - x.from > 0.08 ? <em>{x.name}</em> : null}</span>)}
+        {d.mode === 'chapters' && segs.map((x, i) => <span key={x.id} className="act" style={{ left: pct(x.from), width: `calc(${pct(x.to - x.from)} - 3px)` }}>{x.to - x.from > 0.08 || segs.length === 1 ? <em>{x.name}</em> : null}</span>)}
         {segs.map((x) => {
           const mid = (x.from + x.to) / 2;
           const pips = [...Array(Math.min(x.decided, 5)).fill('d'), ...Array(Math.min(x.maybe, Math.max(0, 5 - x.decided))).fill('m')];
