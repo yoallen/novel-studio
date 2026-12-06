@@ -1895,7 +1895,7 @@ An **archetype** is a pattern of character so old that readers recognize it at o
 
 **What it is.** **Companion Novels**, in the list on the left of the Story Brain, joins this book with other books on your shelf that tell the same story from another side. Choose a book under **Join a Companion Book** and click **Join as Companions**. Then each **shared event** lives once, for every book joined: add one with **A Shared Event** and, if you like, **When**, then **Add the Event**.
 
-The table has a column for each book, this one first. In this book's column, choose how it handles the event: **Tells It**, **Hides It** (the narrator knows and keeps it from the reader), **Not There** (the narrator never sees it), or **Not Decided**, and write where and how, such as *Chapter 9, as a memory*. The other books' columns show what they decided, in their words; you change those from inside those books. **Remove** takes an event away from every companion. **This Book Leaves Its Companions** takes this book out; the events stay with the books still joined.
+The table has a column for each book, this one first. In this book's column, choose how it handles the event: **Tells It**, **Hides It** (the narrator knows and keeps it from the reader), **Not There** (the narrator never sees it), or **Not Decided**, and write where and how, such as *Chapter 9, as a memory*. The other books' columns show what they decided, in their words; you change those from inside those books. When this book tells or hides the event, two more boxes appear: **When, in This Book** (the time as this narrator gives it, such as *11:40 p.m.*) and **Who Is There** (names, with commas between). They are optional; when you fill them in for two books, Plot Holes in The Editor's Desk asks where the books disagree. **Remove** takes an event away from every companion. **This Book Leaves Its Companions** takes this book out; the events stay with the books still joined.
 
 **Why it matters.** When two books tell one story, the facts have to agree, and each book's silences have to be on purpose. Seeing every event once, with each book's telling beside it, shows where one book reveals what the other hides, and where a reader of both will put the pieces together.
 
@@ -1945,12 +1945,21 @@ Click **Series Memory** in the left list.
 
 - Tick the records you want, then press **Bring the Ticked Ones Into This Book**. Each comes over as its own copy, with what was decided and what is still in pencil, and says where it came from. Changing the copy never changes the earlier book. It is one step in the Story Trail, so one Undo takes it back.
 - **Threads It Left Open** lists the promises the earlier book made and never kept (a setup with no payoff, for one) and its questions still open. These are the threads a later book can pick up, or must settle.
+- **Planted for a Later Book** lists what the earlier book set down on purpose to pay off later. Click **It Pays Off in This Book** when this book pays it off; the earlier book then shows *Paid off in* this book's title. **Paid Off Here (Undo)** takes that back.
+
+**Planting something for a later book.** Under **Planted in This Book for Later**, choose **The Record** (a clue, a secret, an object, a question, an idea, a person, a place, a storyline, an event or a scene card), say **For Which Book** if you know, and **What It Sets Up**, then click **Plant It for a Later Book**. **Take It Off** removes the plant; the record itself stays.
+
+**Why planting matters.** Series readers remember. A clue left in book 1 and forgotten by book 3 reads as a broken promise; one that pays off two books later is the moment readers talk about. A plant you have written down cannot slip.
+
+**The common mistake** is planting everything. Plant only what you mean to pay off; the rest is ordinary story.
 
 **Why it helps.** Readers of a series remember. They remember the color of the detective's car, the scar on her hand and the clue that never paid off. A series written over years drifts unless each book starts from what the last one fixed.
 
 **The common mistake** is bringing in everything. A new book is a new story: bring the people and places it needs, and let the rest stay where they are. Anything you leave can be brought in later.
 
 **Example.** *The Harbor Fire* is book 2 of *The Gull Point Mysteries*. Series Memory shows, from book 1, *Marisol* with three decided fields and *Gull Point Light*, already in this book. Under **Threads It Left Open**: "Who lit the lamp the night Eli drowned?" You tick Marisol, bring her in, and make that question the spine of book 2.
+
+In book 1 you plant *The Harbor Ledger*, for Book 2, with *the missing October 2012 page turns up*. In book 2 it shows under **Planted for a Later Book**; when you write the scene where the page surfaces, you click **It Pays Off in This Book**.
 
 ## Story Brain Questions People Ask
 

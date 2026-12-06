@@ -5,7 +5,7 @@ import type { Ctx } from './App';
 // Companion novels: one story told from different sides, in books that share events. Each event lives once;
 // each book says whether it tells it, hides it, or was not there, and where.
 type Mode = 'tells' | 'hides' | 'absent' | '';
-interface Data { books: { id: string; title: string }[]; others: { id: string; title: string }[]; events: { id: string; title: string; when: string; tellings: Record<string, { mode: Mode; where: string }> }[] }
+interface Data { books: { id: string; title: string }[]; others: { id: string; title: string }[]; events: { id: string; title: string; when: string; tellings: Record<string, { mode: Mode; where: string; toldWhen?: string; who?: string }> }[] }
 const MODE: Record<Exclude<Mode, ''>, string> = { tells: 'Tells It', hides: 'Hides It', absent: 'Not There' };
 
 export function CompanionNovels({ ctx }: { ctx: Ctx }) {
@@ -42,13 +42,18 @@ export function CompanionNovels({ ctx }: { ctx: Ctx }) {
               <th scope="row"><strong>{ev.title}</strong>{ev.when && <span className="small muted"><br />{ev.when}</span>}<br /><button className="btn link small" onClick={() => void act(() => api.del(`${base}/shared-events/${ev.id}`))}>Remove</button></th>
               {books.map((b) => {
                 const t = ev.tellings[b.id] ?? { mode: '' as Mode, where: '' };
-                if (b.id !== ctx.projectId) return <td key={b.id} data-mode={t.mode || 'open'}>{t.mode ? <><span className="shared-mode">{MODE[t.mode]}:</span> {t.where}</> : <span className="faint">Not decided in that book yet.</span>}</td>;
+                if (b.id !== ctx.projectId) return <td key={b.id} data-mode={t.mode || 'open'}>{t.mode ? <><span className="shared-mode">{MODE[t.mode]}:</span> {t.where}{t.toldWhen && <span className="small muted"><br />When: {t.toldWhen}</span>}{t.who && <span className="small muted"><br />There: {t.who}</span>}</> : <span className="faint">Not decided in that book yet.</span>}</td>;
+                const save = (patch: Partial<typeof t>) => void act(() => api.patch(`${base}/shared-events/${ev.id}`, { telling: { mode: t.mode, where: t.where, toldWhen: t.toldWhen ?? '', who: t.who ?? '', ...patch } }));
                 return (
                   <td key={b.id} data-mode={t.mode || 'open'}>
-                    <select aria-label={`How ${b.title} Tells "${ev.title}"`} value={t.mode} onChange={(e) => void act(() => api.patch(`${base}/shared-events/${ev.id}`, { telling: { mode: e.target.value, where: t.where } }))}>
+                    <select aria-label={`How ${b.title} Tells "${ev.title}"`} value={t.mode} onChange={(e) => save({ mode: e.target.value as Mode })}>
                       <option value="">Not Decided</option><option value="tells">Tells It</option><option value="hides">Hides It</option><option value="absent">Not There</option>
                     </select>
-                    <textarea rows={2} defaultValue={t.where} key={`${ev.id}-${t.where}`} aria-label={`Where and How, in ${b.title}`} placeholder="Where, and how: Chapter 9, as a memory." onBlur={(e) => { if (e.target.value !== t.where) void act(() => api.patch(`${base}/shared-events/${ev.id}`, { telling: { mode: t.mode, where: e.target.value } })); }} />
+                    <textarea rows={2} defaultValue={t.where} key={`${ev.id}-${t.where}`} aria-label={`Where and How, in ${b.title}`} placeholder="Where, and how: Chapter 9, as a memory." onBlur={(e) => { if (e.target.value !== t.where) save({ where: e.target.value }); }} />
+                    {(t.mode === 'tells' || t.mode === 'hides') && (<>
+                      <input type="text" className="shared-fact" defaultValue={t.toldWhen ?? ''} key={`${ev.id}-w-${t.toldWhen ?? ''}`} aria-label={`When, in ${b.title}`} placeholder="When, in this book: 11:40 p.m." onBlur={(e) => { if (e.target.value !== (t.toldWhen ?? '')) save({ toldWhen: e.target.value }); }} />
+                      <input type="text" className="shared-fact" defaultValue={t.who ?? ''} key={`${ev.id}-p-${t.who ?? ''}`} aria-label={`Who Is There, in ${b.title}`} placeholder="Who is there: Cyrus, Eli" onBlur={(e) => { if (e.target.value !== (t.who ?? '')) save({ who: e.target.value }); }} />
+                    </>)}
                   </td>
                 );
               })}

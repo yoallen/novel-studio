@@ -479,6 +479,28 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const rest = brain.elements(pid, { kind: 'scene_plan' }).filter((c) => !seen.has(c.id as string)).map((c) => ({ id: c.id as string, title: c.title as string, beat: null }));
     return [...ordered.map((c) => ({ id: c.id, title: c.title, beat: c.beat ?? null })), ...rest].map((c) => ({ ...c, stake: val(c.id, 'stake'), start: val(c.id, 'value_start'), end: val(c.id, 'value_end') }));
   });
+  // Scene and sequel as they form: every scene card in story order, grouped by act and beat, with which of
+  // Swain's three parts each already has. Nothing judged: a card with no parts yet is simply still forming.
+  app.get('/api/projects/:id/units', async (req) => {
+    const pid = params(req, P).id; brain.project(pid);
+    const val = (eid: string, f: string) => { try { const v = brain.field(eid, f); const x = v.current ?? v.latest; return typeof x?.value === 'string' ? x.value.trim() : ''; } catch { return ''; } };
+    const beats = structure.beats(pid);
+    const actOf = new Map<string, string>(beats.map((b) => [b.element.id as string, String(b.act ?? '')]));
+    const parentOf = new Map<string, string | null>(beats.map((b) => [b.element.id as string, (b.element.parent_id as string | null) ?? null]));
+    const ACTS: Record<string, string> = { I: 'Act One', IIA: 'Act Two, First Half', IIB: 'Act Two, Second Half', III: 'Act Three' };
+    const cards = structure.plannedOrder(pid).map((c) => {
+      const goal = val(c.id, 'objective'), conflict = val(c.id, 'conflict'), disaster = val(c.id, 'outcome');
+      const reaction = val(c.id, 'reaction'), dilemma = val(c.id, 'dilemma'), decision = val(c.id, 'decision');
+      const said = val(c.id, 'scene_kind').toLowerCase();
+      const kind = /sequel/.test(said) ? 'sequel' : /scene/.test(said) ? 'scene' : (reaction || dilemma || decision) && !(goal || conflict || disaster) ? 'sequel' : (goal || conflict || disaster) ? 'scene' : null;
+      const parts = kind === 'sequel' ? [['Reaction', !!reaction], ['Dilemma', !!dilemma], ['Decision', !!decision]] : [['Goal', !!goal], ['Conflict', !!conflict], ['Disaster', !!disaster]];
+      const top = c.beatId ? (parentOf.get(c.beatId) ?? c.beatId) : null;
+      return { id: c.id, title: c.title, beat: c.beat, act: c.beatId ? actOf.get(c.beatId) ?? actOf.get(top ?? '') ?? '' : '', kind, parts: parts.map(([name, has]) => ({ name, has })), written: c.words > 0 };
+    });
+    const acts = Object.entries(ACTS).map(([k, name]) => ({ name, cards: cards.filter((c) => c.act === k) })).filter((a) => a.cards.length);
+    const loose = cards.filter((c) => !ACTS[c.act]);
+    return { acts: loose.length ? [...acts, { name: 'Not on a Beat Yet', cards: loose }] : acts };
+  });
   // Grow Your Story: the Snowflake Method's steps, landing where each belongs.
   const grow = new Grow(brain, continuity, svc.setup);
   app.get('/api/projects/:id/grow', async (req) => { const pid = params(req, P).id; brain.project(pid); return grow.state(pid); });
@@ -537,7 +559,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.post('/api/projects/:id/companions', async (req) => companions.join(params(req, P).id, body(req, z.object({ otherId: id })).otherId));
   app.delete('/api/projects/:id/companions', async (req) => companions.leave(params(req, P).id));
   app.post('/api/projects/:id/shared-events', async (req) => companions.addEvent(params(req, P).id, body(req, z.object({ title: z.string().max(200), when: z.string().max(120).optional() }))));
-  app.patch('/api/projects/:id/shared-events/:eid', async (req) => { const q = params(req, z.object({ id, eid: id })); return companions.updateEvent(q.id, q.eid, body(req, z.object({ title: z.string().max(200).optional(), when: z.string().max(120).optional(), telling: z.object({ mode: z.enum(['tells', 'hides', 'absent', '']), where: z.string().max(600) }).optional() }))); });
+  app.patch('/api/projects/:id/shared-events/:eid', async (req) => { const q = params(req, z.object({ id, eid: id })); return companions.updateEvent(q.id, q.eid, body(req, z.object({ title: z.string().max(200).optional(), when: z.string().max(120).optional(), telling: z.object({ mode: z.enum(['tells', 'hides', 'absent', '']), where: z.string().max(600), toldWhen: z.string().max(120).optional(), who: z.string().max(400).optional() }).optional() }))); });
   app.delete('/api/projects/:id/shared-events/:eid', async (req) => { const q = params(req, z.object({ id, eid: id })); return companions.removeEvent(q.id, q.eid); });
   app.get('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.list(pid, z.object({ element: id.optional() }).parse(req.query ?? {}).element); });
   app.post('/api/projects/:id/mood', async (req) => { const pid = params(req, P).id; brain.project(pid); return moodBoard.add(pid, body(req, z.object({ kind: z.enum(['picture', 'link']), title: z.string().max(200).optional(), url: z.string().max(2000).optional(), data: z.string().max(5_000_000).optional(), elementId: id.nullable().optional() }))); });
@@ -737,6 +759,8 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/scenes/:id/readers', async (req) => readers.onScene(params(req, P).id));
   app.put('/api/reader-notes/:id', async (req) => readers.setState(params(req, P).id, body(req, z.object({ state: z.enum(['new', 'kept', 'done']) })).state));
   app.get('/api/projects/:id/series', async (req) => series.memory(params(req, P).id));
+  app.put('/api/elements/:id/planted', async (req) => { const b = body(req, z.object({ plan: z.object({ forBook: z.string().max(120), note: z.string().max(600) }).nullable() })); return series.plant(params(req, P).id, b.plan); });
+  app.put('/api/projects/:id/paid-off', async (req) => { const b = body(req, z.object({ elementId: id, paid: z.boolean() })); return series.payOff(params(req, P).id, b.elementId, b.paid); });
   app.put('/api/projects/:id/series', async (req) => { const b = body(req, z.object({ name: z.string().max(120), number: z.number().int().nullable() })); return series.set(params(req, P).id, b); });
   app.get('/api/projects/:id/archetypes', async (req) => new CastLens(svc.store, svc.brain).read(params(req, P).id));
   app.post('/api/projects/:id/checkin/reply', async (req) => {

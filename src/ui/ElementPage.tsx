@@ -231,6 +231,7 @@ export function ElementPage({ ctx, elementId, onOpen, onChanged, embedded, focus
       )}
       {!embedded && <MoodStrip ctx={ctx} elementId={el.id} />}
       {el.kind === 'storyline' && !embedded && <SquareOpener ctx={ctx} storylineId={el.id} onOpen={onOpen} />}
+      {!embedded && el.kind !== 'scene_plan' && <RecordFace kind={el.kind} label={kindLabel(el.kind)} fields={page.fields} onGo={(f) => { setOpen({ ...open, [f]: true }); const n = pageOfField(f); if (n >= 0) setPageNo(n); window.setTimeout(() => document.getElementById(`field-${f}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80); }} />}
       {el.kind === 'scene_plan' && <CardFace ctx={ctx} cardId={el.id} onOpen={onOpen} attrs={elAttrs} onAttrs={patchAttrs} value={(k) => { const v = page.fields.find((f: any) => f.def.field === k)?.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; return { text: typeof x?.value === 'string' ? x.value : '', decided: x?.status === 'established' }; }} />}
       {el.kind === 'hidden_move' && (
         <label className="row small record-between">Whose move is this?
@@ -890,6 +891,35 @@ function CardFace({ ctx, cardId, onOpen, value, attrs, onAttrs }: { ctx: Ctx; ca
         <span className="arrow" aria-hidden="true" />
         <div><span className="tl">Ending Value</span><span className="tv">{end ? <>{words(end)} {charge(end)}</> : <span className="empty">Not written yet</span>}</span>{end && depthPick('end')}</div>
       </div>
+    </section>
+  );
+}
+
+// The record at a glance: a card face like the scene card's, with the few things that matter most for its kind.
+// Each line opens the page and field where the detail lives. Ink is decided, pencil is still being thought about.
+const FACES: Record<string, string[]> = {
+  character: ['role', 'goal', 'conflict', 'wound_event'],
+  location: ['description', 'atmosphere', 'who_is_here', 'season'],
+  storyline: ['letter', 'values', 'state', 'promises'],
+  storyworld: ['logline', 'controlling_idea', 'era', 'atmosphere_now'],
+  relationship: [], arc: [], event: [], clue: [], object: [], culture: [], faction: [], belief: [], era: [], magic: [], set_piece: [], motif: [], being: [], language: [],
+};
+function RecordFace({ kind, label, fields, onGo }: { kind: string; label: string; fields: any[]; onGo: (field: string) => void }) {
+  if (!(kind in FACES) && !kind.startsWith('x_')) return null;
+  const read = (f: any) => { const v = f.view; const x = v?.current ?? v?.latest ?? v?.possibilities?.[0]; const t = typeof x?.value === 'string' ? x.value : x?.value != null ? String(x.value) : ''; return { text: t, decided: x?.status === 'established' }; };
+  // The face's own fields first, where this novel shows them; then whatever this record already holds.
+  const pick: any[] = (FACES[kind] ?? []).map((k) => fields.find((f: any) => f.def.field === k)).filter(Boolean);
+  for (const f of fields) { if (pick.length >= 4) break; if (!pick.includes(f) && read(f).text) pick.push(f); }
+  for (const f of fields) { if (pick.length >= 4) break; if (!pick.includes(f)) pick.push(f); }
+  if (pick.length < 2) return null;
+  return (
+    <section className="card-face record-face" aria-label={`The ${label} at a Glance`}>
+      <p className="face-ladder">{label}, at a glance. Click a line to open it.</p>
+      <dl className="face-grid">
+        {pick.map((f: any) => { const v = read(f); return (
+          <div key={f.def.field} className="face-row"><dt>{f.def.label}</dt>
+            <dd className={v.text ? (v.decided ? 'decided' : 'pencil') : 'empty'}><button type="button" className="face-go" onClick={() => onGo(f.def.field)}>{v.text || 'Not written yet'}</button></dd></div>); })}
+      </dl>
     </section>
   );
 }

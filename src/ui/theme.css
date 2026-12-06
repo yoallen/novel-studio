@@ -1915,3 +1915,40 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .desk > .panel { position: relative; }
 .desk > .panel::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 5; }
 .desk > .panel:hover::before { box-shadow: inset 2px 0 0 var(--edge); }
+.series-plants li { margin: 0 0 0.5rem; line-height: 1.5; }
+.series-plants .btn.link { margin-left: 0.5rem; }
+.series-paid { color: var(--ok); }
+.shared-fact { display: block; width: 100%; margin-top: 0.35rem; font-size: 0.875rem; }
+.record-face::before { top: 2.9rem; }
+.face-go { all: unset; cursor: pointer; display: inline; }
+.face-go:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.face-go:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+/* The Living Mosaic: pieces set since she last looked settle into place one by one. */
+.mosaic-art .piece.settling { animation: piece-settle 700ms var(--ease-page) both; }
+@keyframes piece-settle { 0% { opacity: 0; transform: translateY(-14px) scale(.4) rotate(-25deg); } 70% { opacity: 1; transform: translateY(1px) scale(1.06); } 100% { opacity: 1; transform: none; } }
+/* Scene and sequel, as they form. */
+.units { grid-column: 2; margin-top: 3rem; max-width: 66rem; }
+.units > p.muted { max-width: 66ch; }
+.units-count { color: var(--struct); font-family: var(--book); font-style: italic; font-size: 1rem; }
+.units-act { margin: 1.5rem 0 0; }
+.units-act h3 { margin: 0 0 0.5rem; }
+.units-runs { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; }
+.units-run { display: flex; flex-direction: column; gap: 0.3rem; }
+.units-beat { font-size: 0.8125rem; color: var(--muted); }
+.units-pieces { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.unit { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 5.5rem; text-align: center; }
+.unit:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
+.unit-tile { display: inline-flex; align-items: flex-end; justify-content: center; gap: 4px; width: 38px; height: 38px; padding-bottom: 6px; box-sizing: border-box; border-radius: 7px; background: transparent; border: 2px dashed var(--jewel-sapphire); }
+.unit.sequel .unit-tile, .sequel-key { border-color: var(--jewel-amethyst); }
+.unit.forming .unit-tile, .forming-key { border-color: var(--line-strong); }
+.unit.written .unit-tile, .scene-key { background: var(--jewel-sapphire); border-style: solid; box-shadow: var(--lift); }
+.unit.sequel.written .unit-tile, .sequel-key { background: var(--jewel-amethyst); border-style: solid; }
+.unit-tile i { width: 6px; height: 6px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--jewel-gold); }
+.unit-tile i.has { background: var(--jewel-gold); box-shadow: none; }
+.unit-name { font-size: 0.8125rem; line-height: 1.25; color: var(--ink); }
+.unit:hover .unit-name { color: var(--struct); text-decoration: underline; text-underline-offset: 2px; }
+.units-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 1.25rem 0 0; color: var(--muted); }
+.units-key li { display: flex; align-items: center; gap: 0.5rem; }
+.units-key .unit-tile { width: 26px; height: 26px; padding-bottom: 4px; gap: 3px; }
+.units-key .unit-tile i { width: 4px; height: 4px; }
+.series-note { display: block; color: var(--ink); }

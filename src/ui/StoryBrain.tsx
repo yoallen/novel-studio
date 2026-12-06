@@ -335,6 +335,11 @@ function SeriesView({ ctx, onBrought }: { ctx: Ctx; onOpen: (id: string) => void
     setError(''); setMsg('');
     try { take(await api.put(`/api/projects/${ctx.projectId}/series`, { name, number: num ? Number(num) : null })); setMsg(name.trim() ? 'Saved.' : 'This book is no longer in a series.'); } catch (e) { setError((e as Error).message); }
   }
+  const [records, setRecords] = useState<{ id: string; title: string; kind: string }[]>([]);
+  const [plantId, setPlantId] = useState(''); const [plantFor, setPlantFor] = useState(''); const [plantNote, setPlantNote] = useState('');
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/elements`).then((l: any[]) => setRecords(l.filter((e) => ['clue', 'secret', 'object', 'question', 'idea', 'character', 'location', 'storyline', 'event', 'scene_plan'].includes(e.kind)).map((e) => ({ id: e.id, title: e.title, kind: e.kind })))).catch(() => {}); }, [ctx.projectId]);
+  const run = async (f: () => Promise<any>, said = '') => { setError(''); setMsg(''); try { take(await f()); if (said) setMsg(said); } catch (e) { setError((e as Error).message); } };
+  const plant = () => run(() => api.put(`/api/elements/${plantId}/planted`, { plan: { forBook: plantFor, note: plantNote } }), 'Planted for a later book.').then(() => { setPlantId(''); setPlantFor(''); setPlantNote(''); });
   const toggle = (book: string, id: string) => setPicked((p) => { const n = new Set(p[book] ?? []); if (n.has(id)) n.delete(id); else n.add(id); return { ...p, [book]: n }; });
   async function bring(book: any) {
     const ids = [...(picked[book.id] ?? [])]; if (!ids.length) return;
@@ -365,6 +370,21 @@ function SeriesView({ ctx, onBrought }: { ctx: Ctx; onOpen: (id: string) => void
           <ol className="series-books">{m.books.map((b: any) => <li key={b.id}>{b.number ? `Book ${b.number}: ` : ''}<em>{b.title}</em>{b.isThis && <span className="faint small"> (this book)</span>}</li>)}</ol>
           {m.books.length === 1 && <p className="small muted">This is the only book in the series on your shelf so far. When another book has the same series name, what it knows appears here.</p>}
         </section>
+        <section className="section series-plant" aria-label="Planted in This Book for Later">
+          <h2>Planted in This Book for Later</h2>
+          <p className="small muted">A clue, a secret, an object or a question you are setting down now to pay off in a later book. The later book sees it under the book it came from, and marks it paid off when it does.</p>
+          {m.plantedHere.length > 0 && <ul className="list series-plants">{m.plantedHere.map((p: any) => (
+            <li key={p.id}><strong>{p.title}</strong>{p.forBook && <span className="faint small"> for {p.forBook}</span>}{p.note && <span className="small series-note">{p.note}</span>}
+              {p.paidIn && <span className="small series-paid"> Paid off in <em>{p.paidIn}</em>.</span>}
+              <button className="btn link small" onClick={() => void run(() => api.put(`/api/elements/${p.id}/planted`, { plan: null }))}>Take It Off</button></li>
+          ))}</ul>}
+          <div className="row series-fields">
+            <label className="field"><span>The Record</span><select value={plantId} onChange={(e) => setPlantId(e.target.value)}><option value="">Choose one</option>{records.filter((r) => !m.plantedHere.some((p: any) => p.id === r.id)).map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}</select></label>
+            <label className="field series-num"><span>For Which Book (Optional)</span><input type="text" value={plantFor} onChange={(e) => setPlantFor(e.target.value)} placeholder="Book 2" /></label>
+          </div>
+          <label className="field"><span>What It Sets Up</span><input type="text" value={plantNote} onChange={(e) => setPlantNote(e.target.value)} placeholder="The missing October 2012 page turns up" /></label>
+          <button className="btn" disabled={!plantId} onClick={() => void plant()}>Plant It for a Later Book</button>
+        </section>
         {m.before.map((x: any) => (
           <section key={x.book.id} className="section series-before" aria-label={`From ${x.book.title}`}>
             <h2>From {x.book.number ? `Book ${x.book.number}, ` : ''}<em>{x.book.title}</em></h2>
@@ -379,6 +399,15 @@ function SeriesView({ ctx, onBrought }: { ctx: Ctx; onOpen: (id: string) => void
               </div>
             ))}
             {x.groups.length > 0 && <button className="btn write small" disabled={!(picked[x.book.id]?.size)} onClick={() => void bring(x.book)}>Bring the Ticked Ones Into This Book</button>}
+            {x.planted.length > 0 && (<>
+              <h3 className="series-threads-h">Planted for a Later Book</h3>
+              <ul className="list series-plants">{x.planted.map((p: any) => (
+                <li key={p.id}><strong>{p.title}</strong>{p.forBook && <span className="faint small"> for {p.forBook}</span>}{p.note && <span className="small series-note">{p.note}</span>}
+                  {p.paidIn && <span className="small series-paid"> Paid off in <em>{p.paidIn}</em>.</span>}
+                  {!p.paidIn && <button className="btn link small" aria-pressed={p.paidHere} onClick={() => void run(() => api.put(`/api/projects/${ctx.projectId}/paid-off`, { elementId: p.id, paid: !p.paidHere }))}>{p.paidHere ? 'Paid Off Here (Undo)' : 'It Pays Off in This Book'}</button>}
+                </li>
+              ))}</ul>
+            </>)}
             <h3 className="series-threads-h">Threads It Left Open</h3>
             {x.threads.length === 0 ? <p className="small muted">Every promise it made was kept, and no question is left open.</p> : (
               <ul className="list series-threads">{x.threads.map((t: any, i: number) => <li key={i}>{t.text} <span className="faint small">{t.kind}</span></li>)}</ul>

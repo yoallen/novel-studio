@@ -6,6 +6,11 @@ import { Brain } from './brain.js';
 import { Continuity } from './continuity.js';
 
 export interface SeriesPlace { name: string; number: number | null }
+/** A record planted in one book to pay off in a later one (a clue, a secret, an object, a question). */
+interface Planted { for_book: string; note: string; at: string }
+interface PaidOff { project_id: string; title: string; at: string }
+const attrsOf = (e: Row) => { try { return JSON.parse((e.attrs_json as string) ?? '{}') as Record<string, unknown>; } catch { return {}; } };
+const PLANT_KINDS = ['clue', 'secret', 'object', 'question', 'idea', 'character', 'location', 'storyline', 'event', 'scene_plan'];
 const KINDS = [['character', 'People'], ['location', 'Places'], ['storyline', 'Storylines'], ['clue', 'Clues'], ['secret', 'Secrets'], ['object', 'Objects']] as const;
 
 export class SeriesMemory {
@@ -25,11 +30,39 @@ export class SeriesMemory {
     return this.memory(projectId);
   }
 
+  /** Plant a record in this book to pay off in a later one; null takes the plant away. */
+  plant(elementId: string, plan: { forBook: string; note: string } | null) {
+    const e = this.brain.element(elementId);
+    if (!PLANT_KINDS.includes(String(e.kind))) throw new ValidationError('Plant a clue, a secret, an object, a question, a person, a place, a storyline, an event or a scene card.');
+    const value: Planted | null = plan ? { for_book: plan.forBook.trim().slice(0, 120), note: plan.note.trim().slice(0, 600), at: new Date().toISOString() } : null;
+    this.brain.updateElement(elementId, { attrs: { planted_later: value } });
+    return this.memory(e.project_id as string);
+  }
+
+  /** In a later book: mark a plant from an earlier book as paid off here (or not). */
+  payOff(projectId: string, elementId: string, paid: boolean) {
+    const e = this.brain.element(elementId);
+    const here = this.brain.project(projectId);
+    if (e.project_id === projectId) throw new ValidationError('A plant pays off in a later book, not the one it was planted in.');
+    if (!attrsOf(e).planted_later) throw new ValidationError('That record was not planted for a later book.');
+    const value: PaidOff | null = paid ? { project_id: projectId, title: here.title as string, at: new Date().toISOString() } : null;
+    this.brain.updateElement(elementId, { attrs: { paid_off: value } });
+    return this.memory(projectId);
+  }
+
+  private plantsIn(bookId: string, readerId: string) {
+    return this.brain.elements(bookId).filter((e) => !!attrsOf(e).planted_later).map((e) => {
+      const a = attrsOf(e); const pl = a.planted_later as Planted; const po = (a.paid_off as PaidOff | null) ?? null;
+      return { id: e.id as string, kind: e.kind as string, title: e.title as string, forBook: pl.for_book, note: pl.note, paidHere: po?.project_id === readerId, paidIn: po && po.project_id !== readerId ? po.title : null };
+    });
+  }
+
   memory(projectId: string) {
     const p = this.brain.project(projectId);
     const here = this.seriesOf(p.profile);
     const names = [...new Set(this.brain.listProjects().map((x) => this.seriesOf(x.profile)?.name).filter((n): n is string => !!n))].sort();
-    if (!here) return { series: null, names, books: [], before: [] };
+    const plantedHere = this.plantsIn(projectId, '');
+    if (!here) return { series: null, names, books: [], before: [], plantedHere };
     const books = this.brain.listProjects().filter((x) => this.seriesOf(x.profile)?.name.toLowerCase() === here.name.toLowerCase())
       .map((x) => ({ id: x.id as string, title: x.title as string, number: this.seriesOf(x.profile)!.number, isThis: x.id === projectId }))
       .sort((a, b) => (a.number ?? 999) - (b.number ?? 999) || a.title.localeCompare(b.title));
@@ -48,8 +81,8 @@ export class SeriesMemory {
       const holes = this.continuity.holes(b.id);
       const promises = holes.groups.filter((g) => g.name === 'Promises Not Kept').flatMap((g) => g.items.map((i) => ({ text: i.question, kind: i.kind })));
       const questions = (this.store.db.prepare("SELECT title FROM elements WHERE project_id=? AND kind='question' AND state='open' AND deleted_at IS NULL ORDER BY created_at").all(b.id) as Row[]).map((r) => String(r.title));
-      return { book: b, groups, threads: [...promises, ...questions.map((q) => ({ text: q, kind: 'A Question Still Open' }))] };
+      return { book: b, groups, planted: this.plantsIn(b.id, projectId), threads: [...promises, ...questions.map((q) => ({ text: q, kind: 'A Question Still Open' }))] };
     });
-    return { series: here, names, books, before };
+    return { series: here, names, books, before, plantedHere };
   }
 }

@@ -26,3 +26,27 @@ describe('companion novels', () => {
     expect(() => c.join(keeper, keeper)).toThrow();
   });
 });
+
+describe('Plot Holes across companion novels', () => {
+  it('asks when two tellings of one event disagree on when it happened or who was there', async () => {
+    env = freshStore();
+    const { companionQuestions } = await import('../src/core/companions.js');
+    const keeper = env.brain.createProject('The Keeper of Gull Point').id as string;
+    const harbor = env.brain.createProject('The Harbor Master').id as string;
+    const c = new Companions(env.store, env.brain);
+    c.join(keeper, harbor);
+    const ev = c.addEvent(keeper, { title: 'The night Eli drowned' }).events[0]!;
+    c.updateEvent(keeper, ev.id, { telling: { mode: 'tells', where: 'Chapter 9', toldWhen: '11:40 p.m.', who: 'Eli' } });
+    c.updateEvent(harbor, ev.id, { telling: { mode: 'tells', where: 'Chapter 1', toldWhen: '11:40 p.m.', who: 'Eli' } });
+    expect(companionQuestions(env.store, env.brain, keeper)).toEqual([]);
+    c.updateEvent(harbor, ev.id, { telling: { mode: 'tells', where: 'Chapter 1', toldWhen: 'just before midnight', who: 'Eli, Cyrus' } });
+    const qs = companionQuestions(env.store, env.brain, keeper);
+    expect(qs.map((q) => q.kind)).toEqual(['The Two Books Disagree on When', 'Who Was There?']);
+    expect(qs[1]!.question).toContain('The Harbor Master has Cyrus there and this book does not');
+    // A book that was not there is never compared.
+    c.updateEvent(harbor, ev.id, { telling: { mode: 'absent', where: '' } });
+    expect(companionQuestions(env.store, env.brain, keeper)).toEqual([]);
+    // Keeps what was recorded when only the mode changes.
+    expect(c.get(keeper).events[0]!.tellings[keeper]).toMatchObject({ toldWhen: '11:40 p.m.', who: 'Eli' });
+  });
+});

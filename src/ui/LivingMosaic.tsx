@@ -47,6 +47,10 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
   const ink = useMemo(() => (m?.pieces ?? []).filter((p) => p.ink), [m]);
   const pencil = useMemo(() => (m?.pieces ?? []).filter((p) => !p.ink), [m]);
   const { cells, tile } = useMemo(() => cellsFor(ink.length), [ink.length]);
+  // Pieces set since she last looked settle into place one by one, the mosaic's own moment. Read once per visit.
+  const [since] = useState(() => { try { return localStorage.getItem(`ns-mosaic-seen-${ctx.projectId}`) ?? ''; } catch { return ''; } });
+  useEffect(() => { if (m) { try { localStorage.setItem(`ns-mosaic-seen-${ctx.projectId}`, new Date().toISOString()); } catch { /* fine */ } } }, [m, ctx.projectId]);
+  const fresh = useMemo(() => { const out = new Map<string, number>(); if (!since) return out; let k = 0; for (const p of ink) if (p.at > since && k < 60) out.set(p.id, k++); return out; }, [ink, since]);
 
   function open(p: Piece) {
     if (p.elementId) { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id: p.elementId })); } catch { /* ignore */ } ctx.go('brain'); }
@@ -85,7 +89,11 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
                   const p = ink[i];
                   const t = `rotate(${c.r} ${c.x} ${c.y})`;
                   return p
-                    ? <rect key={i} className="piece" x={c.x - tile / 2} y={c.y - tile / 2} width={tile} height={tile} rx={tile * 0.18} fill={JEWEL[p.kind]} transform={t}
+                    ? fresh.has(p.id)
+                      // The rotation rides on the group, so the settling motion on the piece never undoes it.
+                      ? <g key={i} transform={t}><rect className="piece settling" style={{ animationDelay: `${300 + fresh.get(p.id)! * 110}ms`, transformBox: 'fill-box', transformOrigin: 'center' }} x={c.x - tile / 2} y={c.y - tile / 2} width={tile} height={tile} rx={tile * 0.18} fill={JEWEL[p.kind]}
+                          onMouseEnter={(e) => setOver({ p, x: e.clientX, y: e.clientY })} onMouseLeave={() => setOver(null)} onClick={() => open(p)} /></g>
+                      : <rect key={i} className="piece" x={c.x - tile / 2} y={c.y - tile / 2} width={tile} height={tile} rx={tile * 0.18} fill={JEWEL[p.kind]} transform={t}
                         onMouseEnter={(e) => setOver({ p, x: e.clientX, y: e.clientY })} onMouseLeave={() => setOver(null)} onClick={() => open(p)} />
                     : <rect key={i} className={i < ink.length + 24 ? 'room near' : 'room'} x={c.x - tile / 2 + 0.6} y={c.y - tile / 2 + 0.6} width={tile - 1.2} height={tile - 1.2} rx={tile * 0.18} transform={t} />;
                 })}
@@ -121,7 +129,9 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
             <div><span className="h">Possibilities</span><b>{n(m.pencil)}</b><span>In Pencil</span></div>
           </div>
           {m.grewToday && <p className="mosaic-grew"><b>Your Story Grew Today.</b> {m.grewToday.sentence}</p>}
+          {fresh.size > 0 && <p className="mosaic-grew small">{fresh.size === 1 ? 'One new piece set itself in' : `${fresh.size} new pieces set themselves in`} since you last looked.</p>}
         </section>
+        <Units ctx={ctx} />
         <Stakes ctx={ctx} />
       </div>
     </div>
@@ -148,6 +158,56 @@ function Stakes({ ctx }: { ctx: Ctx }) {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/** Scene and sequel, as they form: every scene card in story order, by act and beat. A scene has a goal, a
+ *  conflict and a disaster; a sequel a reaction, a dilemma and a decision (Swain and Bickham). Each card shows
+ *  which of its three parts it has, so she can watch the units of the story take shape. Never a score. */
+function Units({ ctx }: { ctx: Ctx }) {
+  const [d, setD] = useState<{ acts: { name: string; cards: { id: string; title: string; beat: string | null; kind: 'scene' | 'sequel' | null; parts: { name: string; has: boolean }[]; written: boolean }[] }[] } | null>(null);
+  useEffect(() => { api.get(`/api/projects/${ctx.projectId}/units`).then(setD).catch(() => setD({ acts: [] })); }, [ctx.projectId]);
+  if (!d || d.acts.length === 0) return null;
+  const open = (id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
+  const all = d.acts.flatMap((a) => a.cards);
+  const scenes = all.filter((c) => c.kind === 'scene').length, sequels = all.filter((c) => c.kind === 'sequel').length;
+  return (
+    <section className="units" aria-labelledby="units-h">
+      <h2 id="units-h">Scene and Sequel, as They Form</h2>
+      <p className="muted">Your story is built from small units into large ones: a beat (McKee's smallest change), a scene, a sequence of scenes, an act, the story. Here every scene card stands in story order, by act and beat. A scene has a <em>goal</em>, a <em>conflict</em> and a <em>disaster</em>; a sequel, the quieter unit after it, has a <em>reaction</em>, a <em>dilemma</em> and a <em>decision</em>, and the decision becomes the next scene's goal. The three marks on each piece show which parts it has so far.</p>
+      <p className="small units-count">{scenes} {scenes === 1 ? 'scene' : 'scenes'} and {sequels} {sequels === 1 ? 'sequel' : 'sequels'} so far{all.length - scenes - sequels ? `, and ${all.length - scenes - sequels} still forming` : ''}.</p>
+      {d.acts.map((a) => {
+        const runs: { beat: string | null; cards: typeof a.cards }[] = [];
+        for (const c of a.cards) { const last = runs.at(-1); if (last && last.beat === c.beat) last.cards.push(c); else runs.push({ beat: c.beat, cards: [c] }); }
+        return (
+          <div key={a.name} className="units-act">
+            <h3>{a.name}</h3>
+            <div className="units-runs">
+              {runs.map((r, i) => (
+                <div key={i} className="units-run" title={r.beat ?? undefined}>
+                  {r.beat && <span className="units-beat">{r.beat}</span>}
+                  <div className="units-pieces">
+                    {r.cards.map((c) => (
+                      <button key={c.id} type="button" className={`unit ${c.kind ?? 'forming'}${c.written ? ' written' : ''}`} onClick={() => open(c.id)}
+                        aria-label={`${c.title}: ${c.kind === 'sequel' ? 'a sequel' : c.kind === 'scene' ? 'a scene' : 'still forming'}, ${c.parts.filter((p) => p.has).map((p) => p.name).join(', ') || 'no parts yet'}${c.written ? ', written' : ''}`}>
+                        <span className="unit-tile" aria-hidden="true">{c.parts.map((p) => <i key={p.name} className={p.has ? 'has' : ''} />)}</span>
+                        <span className="unit-name">{c.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <ul className="units-key small" aria-label="What the Pieces Mean">
+        <li><span className="unit-tile scene-key" aria-hidden="true"><i className="has" /><i className="has" /><i className="has" /></span>A scene</li>
+        <li><span className="unit-tile sequel-key" aria-hidden="true"><i className="has" /><i className="has" /><i className="has" /></span>A sequel</li>
+        <li><span className="unit-tile forming-key" aria-hidden="true"><i /><i /><i /></span>Still forming</li>
+        <li>A solid piece is written; an outlined one is planned.</li>
+      </ul>
     </section>
   );
 }

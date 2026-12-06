@@ -3,6 +3,7 @@
 // "intentional" note quiets a question for good (R-C-035 to R-C-065, R-C-077, R-B-036).
 
 import { parseYear } from './storytime.js';
+import { companionQuestions } from './companions.js';
 import { Store, Row, NotFoundError, ValidationError } from './store.js';
 import { Brain } from './brain.js';
 import { Manuscript } from './manuscript.js';
@@ -18,7 +19,7 @@ const partRank = (t: unknown) => { const s = String(t ?? '').toLowerCase(); cons
 const yes = (v: unknown) => /^(y|yes|true|significant|must)/i.test(String(v ?? '').trim());
 
 /** The groups Plot Holes are gathered into, in the order she reads them. */
-export const HOLE_GROUPS = ['Promises Not Kept', 'Knowledge and Time', 'People and Threads', 'From the Sounding Board'] as const;
+export const HOLE_GROUPS = ['Promises Not Kept', 'Knowledge and Time', 'People and Threads', 'Across Companion Novels', 'From the Sounding Board'] as const;
 /** Which checks amount to a hole, their plain names, and why each may be one. Checks not listed here are not holes. */
 export const HOLE_KINDS: Record<string, { group: (typeof HOLE_GROUPS)[number]; kind: string; why: string }> = {
   'unpaid promise': { group: 'Promises Not Kept', kind: 'A Setup With No Payoff', why: 'You marked this as a detail that matters. Readers remember a detail like that and wait for it to pay off; if the book ends first, it reads as forgotten. Pay it off, cut it, or mark it intentional if it belongs to a later book.' },
@@ -373,6 +374,12 @@ export class Continuity {
       const links = b.records.map((t) => titles.get(t.toLowerCase())).filter(Boolean).map((e) => ({ id: e!.id as string, title: e!.title as string, sceneId: sceneOf(e!.id as string) }));
       const h = { key: b.key, group: 'From the Sounding Board' as const, kind: b.kind, question: b.question, why: b.why, links, sceneId: links.find((l) => l.sceneId)?.sceneId ?? null };
       const n = notes.get(b.key);
+      if (!n) open.push(h); else if (n.status === 'deferred') later.push({ ...h, noteId: n.id as string });
+    }
+    // Across companion novels: where this book and a companion disagree on a shared event's facts.
+    for (const q of companionQuestions(this.store, this.brain, projectId)) {
+      const h = { key: q.key, group: 'Across Companion Novels' as const, kind: q.kind, question: q.question, why: q.why, links: [] as { id: string; title: string; sceneId: string | null }[], sceneId: null };
+      const n = notes.get(q.key);
       if (!n) open.push(h); else if (n.status === 'deferred') later.push({ ...h, noteId: n.id as string });
     }
     const groups = HOLE_GROUPS.map((name) => ({ name, items: open.filter((h) => h.group === name) })).filter((g) => g.items.length);

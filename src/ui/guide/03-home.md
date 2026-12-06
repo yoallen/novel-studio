@@ -450,6 +450,29 @@ On a slow day, or at the end of a week, add two more steps: clear a few notes fr
 
 **Example.** You spend an evening on Marisol: what she wants, what she fears, why she climbs to the lamp room. You set three of those in ink and leave one in pencil. Tomorrow, Where Was I? says *Your mosaic grew by 4 pieces today*, and in The Living Mosaic three ruby tiles sit at the edge of the mind, with one loose ruby tile resting beside them, waiting for you to decide.
 
+**Pieces settle in.** When you open The Living Mosaic, the pieces you set in ink since you last looked drop into their places one at a time, and a line under the numbers says how many: *4 new pieces set themselves in since you last looked.* It happens once per visit. If your computer is set to reduce motion, they are simply there.
+
+## Scene and Sequel, as They Form
+
+**What it is.** Below the numbers in The Living Mosaic, **Scene and Sequel, as They Form** shows every scene card in story order, under its act (**Act One** to **Act Three**) and its beat, with **Not on a Beat Yet** at the end. Each card is a small square tile with three gold marks inside and its name under it.
+
+A story is built from small units into large ones. McKee names them: a **beat** (the smallest change in behavior inside a scene), a **scene**, a **sequence** (several scenes building to a bigger turn), an **act**, and the **story**. Dwight Swain and Jack Bickham name the two kinds of unit a novel alternates between: a **scene**, with a **goal**, a **conflict** and a **disaster**, and a **sequel**, the quieter unit after it, with a **reaction**, a **dilemma** and a **decision**. The decision becomes the next scene's goal, and the chain pulls the reader on.
+
+**Reading the tiles.**
+
+- **Sapphire** is a scene; **amethyst** is a sequel; a gray dashed outline is a card **still forming** (none of the six parts yet).
+- The three gold marks are the three parts. A filled mark is a part the card has: for a scene, **The Viewpoint Character's Objective** (the goal), **The Conflict** and **Intended Outcome or Change** (the disaster); for a sequel, **Reaction**, **Dilemma** and **Decision**.
+- A **solid** tile is written; an **outlined** one is planned.
+- Cards on the same beat stand together. When several cards build toward one beat, you are watching a sequence form.
+
+The line at the top counts them: *3 scenes and 1 sequel so far, and 2 still forming.* Click a tile to open its card. To say which a card is, fill in **Scene or Sequel** on the scene card; otherwise the program reads it from the parts you filled in.
+
+**Why it helps.** You can see the rhythm of the book at once: scene, sequel, scene. A run of scenes with no sequel can feel breathless; a run of sequels can stall.
+
+**The common mistake** is treating empty marks as homework. A card can live with one part for a long time, and many fine scenes never name a disaster. The tiles show what is there; they never score it.
+
+**Example.** In Act One, *The Empty Boat* is a solid sapphire tile with all three marks filled: Marisol's goal (find out whose boat it is), the conflict (it cannot be Eli's, and it is) and the disaster (his knife on the thwart). Beside it, *Cyrus at the harbor office* has no marks yet. You decide it is a sequel: Marisol's reaction, her dilemma about trusting Cyrus, and her decision to go to him.
+
 ## The Stakes, Scene by Scene
 
 **What it is.** Under the numbers in **The Living Mosaic** is **The Stakes, Scene by Scene**: every scene card's **What's at Stake in This Scene**, in story order, with its Opening Value and Ending Value under it. A card with no stake yet says *No stake named yet*.

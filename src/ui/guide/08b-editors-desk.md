@@ -34,6 +34,7 @@ The questions are gathered into groups, so related problems sit together:
 - **Promises Not Kept**: setups with no payoff, payoffs with no setup, a question the story raises and never answers, and hints or answers that come in the wrong order.
 - **Knowledge and Time**: a character who knows too soon, someone in two places at once, and an effect that comes before its cause.
 - **People and Threads**: a storyline dropped or running on its own, a viewpoint character who goes quiet, and a secret seen too soon.
+- **Across Companion Novels**: only for a book with companions (see Companion Novels in the Story Brain chapter). Where this book and a companion both tell or hide a shared event and disagree on what each wrote down: **The Two Books Disagree on When** (this book says *11:40 p.m.*, the other *just before midnight*) and **Who Was There?** (one book has Cyrus there, the other does not). It compares only what you recorded under **When, in This Book** and **Who Is There**, word for word, so you can always see why it asked. A narrator who lies, or leaves someone out, is a choice: say so with **It's Intentional**.
 
 Under each question is its **kind** in small gray letters, such as *A Setup With No Payoff*, then links to the scenes and records involved. A link to a scene opens that page in the Writing Room; a link to a record opens it in the Story Brain.
 

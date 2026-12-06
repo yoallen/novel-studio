@@ -206,6 +206,12 @@ The full steps are in [Writing Room: Capture While Writing](#writing-room-captur
 
 When you open a record in the Story Brain, you see its name in large letters, a line of small controls, the **Legend** (the key to the status inks), and then the row of page tabs with the page itself below. The Story Brain chapter walks through every part from top to bottom: [The Story Brain](#the-story-brain). Two parts are worth knowing on your first day: the Legend and the pages.
 
+### Reading a Record: At a Glance
+
+Under the name of most records is a white card with a pink line across it, like an index card: **(The kind), at a glance.** It shows four lines: the fields that matter most for that kind of record (for a character, **Role** first; for a place, what it is like; for a storyline, its letter and the values it fights over), then whatever the record already holds. Ink blue is decided; pencil gray and slanted is still being thought about; *Not written yet* is empty. Click any line to open the page and the field where it lives. A scene card has its own fuller face, **The Scene at a Glance**.
+
+**Example.** You open Cyrus Hale and read, at a glance, *The harbor master. Raised Marisol as much as her father did.*, and *Hard of hearing in his left ear*, without turning a page.
+
 ### Reading a Record: The Legend
 
 Just under the record's name is a line of six small samples, one for each status:

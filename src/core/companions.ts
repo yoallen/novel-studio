@@ -5,7 +5,7 @@ import { Brain } from './brain.js';
 // Companion novels: two or more books on her shelf that tell one story from different sides. Each shared event
 // lives once, and each book says whether it tells it, hides it, or was not there, and where.
 
-export type Telling = { mode: 'tells' | 'hides' | 'absent' | ''; where: string };
+export type Telling = { mode: 'tells' | 'hides' | 'absent' | ''; where: string; toldWhen?: string; who?: string };
 export const MODES: Record<Exclude<Telling['mode'], ''>, string> = { tells: 'Tells It', hides: 'Hides It', absent: 'Not There' };
 
 export class Companions {
@@ -59,7 +59,9 @@ export class Companions {
     if (patch.when !== undefined) set.when_text = patch.when.trim().slice(0, 120);
     if (patch.telling) {
       const t = JSON.parse(String(cur.tellings_json || '{}')) as Record<string, Telling>;
-      t[projectId] = { mode: patch.telling.mode, where: patch.telling.where.trim().slice(0, 600) };
+      const toldWhen = (patch.telling.toldWhen ?? t[projectId]?.toldWhen ?? '').trim().slice(0, 120);
+      const who = (patch.telling.who ?? t[projectId]?.who ?? '').trim().slice(0, 400);
+      t[projectId] = { mode: patch.telling.mode, where: patch.telling.where.trim().slice(0, 600), ...(toldWhen ? { toldWhen } : {}), ...(who ? { who } : {}) };
       set.tellings_json = JSON.stringify(t);
     }
     this.store.batch({ projectId, actor: 'author', reason: 'Shared event changed' }, (w) => w.update('shared_events', id, set));
@@ -72,4 +74,45 @@ export class Companions {
     this.store.batch({ projectId, actor: 'author', reason: 'Shared event removed' }, (w) => w.remove('shared_events', id));
     return this.get(projectId);
   }
+}
+
+/**
+ * Plot Holes across companion novels: where two books that both tell (or hide) a shared event disagree on a fact
+ * each one recorded. Only facts she wrote down are compared, word for word after tidying, so the rule is one she
+ * can check: when it happens, and who is there. Questions, never errors: a narrator may lie on purpose.
+ */
+export function companionQuestions(store: Store, brain: Brain, projectId: string) {
+  const g = brain.settings(projectId).companionGroup;
+  if (!g) return [];
+  const titles = new Map((store.db.prepare('SELECT id, title FROM projects WHERE deleted_at IS NULL').all() as Row[]).map((p) => [p.id as string, p.title as string]));
+  const groupOf = (id: string) => { try { return brain.settings(id).companionGroup; } catch { return null; } };
+  const events = store.db.prepare('SELECT id, title, tellings_json FROM shared_events WHERE group_id=? AND deleted_at IS NULL ORDER BY sort_key, created_at').all(g) as Row[];
+  const tidy = (x: string) => x.toLowerCase().replace(/[.,;]+$/g, '').replace(/\s+/g, ' ').trim();
+  const names = (x: string) => new Set(x.split(/,|\band\b|;/i).map((n) => n.trim()).filter(Boolean).map((n) => n.toLowerCase()));
+  const out: { key: string; kind: string; question: string; why: string }[] = [];
+  for (const e of events) {
+    const t = JSON.parse(String(e.tellings_json || '{}')) as Record<string, Telling>;
+    const mine = t[projectId];
+    if (!mine || (mine.mode !== 'tells' && mine.mode !== 'hides')) continue;
+    for (const [other, o] of Object.entries(t)) {
+      if (other === projectId || !titles.has(other) || groupOf(other) !== g || (o.mode !== 'tells' && o.mode !== 'hides')) continue;
+      const book = titles.get(other)!;
+      if (mine.toldWhen && o.toldWhen && tidy(mine.toldWhen) !== tidy(o.toldWhen)) {
+        out.push({ key: `companion:${e.id}:${other}:when:${tidy(mine.toldWhen)}|${tidy(o.toldWhen)}`, kind: 'The Two Books Disagree on When',
+          question: `"${e.title}" happens ${mine.toldWhen} in this book, and ${o.toldWhen} in ${book}. Is one narrator wrong, or lying?`,
+          why: 'Companion readers read both books. A different time in each telling reads as a mistake unless the story means it.' });
+      }
+      if (mine.who && o.who) {
+        const a = names(mine.who), b = names(o.who);
+        const onlyHere = [...a].filter((n) => !b.has(n)), onlyThere = [...b].filter((n) => !a.has(n));
+        if (onlyHere.length || onlyThere.length) {
+          const say = (xs: string[]) => xs.map((n) => mine.who!.split(/,|\band\b|;/i).map((x) => x.trim()).find((x) => x.toLowerCase() === n) ?? o.who!.split(/,|\band\b|;/i).map((x) => x.trim()).find((x) => x.toLowerCase() === n) ?? n).join(', ');
+          out.push({ key: `companion:${e.id}:${other}:who:${[...a].sort().join('+')}|${[...b].sort().join('+')}`, kind: 'Who Was There?',
+            question: `At "${e.title}", ${onlyHere.length ? `this book has ${say(onlyHere)} there and ${book} does not` : ''}${onlyHere.length && onlyThere.length ? '; ' : ''}${onlyThere.length ? `${book} has ${say(onlyThere)} there and this book does not` : ''}. Who was really there?`,
+            why: 'Each narrator may leave someone out on purpose. If it is not on purpose, one book has the scene wrong.' });
+        }
+      }
+    }
+  }
+  return out;
 }
