@@ -1464,3 +1464,12 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .voice-who { font-family: var(--book); }
 .voice-select { max-width: 100%; }
 .voice-note { margin: 0.4rem 0 0.6rem; }
+
+/* The Pitch Kit */
+.pitch-piece { margin: 2.2rem 0 0; }
+.pitch-teach { max-width: 46rem; margin: 0.2rem 0 0.4rem; }
+.pitch-text { width: 100%; font-family: var(--book); font-size: 1.05rem; line-height: 1.6; padding: 0.9rem 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--lift); resize: vertical; margin-top: 0.6rem; }
+.pitch-count { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.4rem 0 0; }
+.pitch-changes { margin: 0.8rem 0 0; padding: 0.8rem 1rem; background: var(--sheet); border-radius: var(--r-md); box-shadow: inset 3px 0 0 var(--yours), var(--lift); }
+.pitch-changes p { margin: 0.2rem 0; }
+.pitch-changes ul { margin: 0.3rem 0 0.5rem; padding-left: 1.1rem; }

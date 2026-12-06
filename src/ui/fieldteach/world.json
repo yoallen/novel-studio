@@ -274,6 +274,13 @@
     "need": "useful",
     "mistake": "Naming only a topic (\"grief\") instead of a value and a cause.",
     "example": "Lands: \"Love returns when we stop guarding our old wounds.\" Fails: \"This book is about love.\""
+   },
+   "blurb": {
+    "what": "The words on the back cover, or on the book's page in a store: the hook, the trouble, what is at stake, and a question that makes a reader open the book. About 150 to 200 words, never the ending.",
+    "why": "Readers decide in seconds. The blurb is often the only part of the book they read before they choose it.",
+    "need": "core",
+    "mistake": "Telling the whole plot, or the ending. A blurb sells the question; the synopsis tells the answer.",
+    "example": "Lands: \"Marisol Reyes has climbed the dark lighthouse at Gull Point every night for eleven years. Then a stranger washes ashore with her brother's key in his pocket.\" Fails: \"This is a story about grief, family and the sea, and how one woman learns to heal.\""
    }
   }
  },

@@ -402,6 +402,7 @@ const STORYWORLD: FieldDef[] = [
   f('The core', 'paragraph', 'The One Paragraph', { prompt: 'Setup, three disasters, and the ending, one sentence each.' }),
   f('The core', 'synopsis_page', 'The One-Page Synopsis', { prompt: 'Each sentence of the one paragraph grown into a paragraph of its own.' }),
   f('The core', 'synopsis_long', 'The Longer Synopsis', { prompt: 'The one-page synopsis grown again: about four pages, the whole story told plainly.' }),
+  f('The core', 'blurb', 'The Blurb', { prompt: 'The back cover: the hook, the trouble, the stakes and a question, never the ending. About 150 to 200 words.' }),
   f('The core', 'ending', 'How It Might End', { prompt: 'A guess is fine. Endings found early give the middle somewhere to go.' }),
   f('Moral premise', 'vice', 'The Vice', { prompt: '[Vice] leads to defeat…' }),
   f('Moral premise', 'virtue', 'The Virtue', { prompt: '…but [virtue] leads to success.' }),

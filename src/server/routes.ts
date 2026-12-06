@@ -23,6 +23,7 @@ import { describeChange, undoMeaning } from '../core/trailwords.js';
 import { DEFAULT_STATUS_LABELS } from '../core/labels.js';
 import { createHash } from 'node:crypto';
 import { SelfEdit } from '../core/selfedit.js';
+import { PitchKit } from '../core/pitch.js';
 import { Remind } from '../core/remind.js';
 import { bookDesignOf, TRIMS, type BookDesign } from '../core/io/bookChoices.js';
 
@@ -39,6 +40,7 @@ function query<T extends z.ZodTypeAny>(req: FastifyRequest, s: T): z.infer<T> { 
 export function registerRoutes(app: FastifyInstance, svc: Services) {
   const pad = new Pad(svc.store);
   const selfEdit = new SelfEdit(svc.store, svc.ms);
+  const pitchKit = () => new PitchKit(svc.store, svc.brain, svc.continuity, svc.setup);
   const { brain, ms, store, desk, convs, structure, ripple, zoom, continuity } = svc;
 
   // Routes that exist only while the Sounding Board is on. When it is off they answer as if absent.
@@ -611,6 +613,9 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get('/api/projects/:id/motifs', async (req) => continuity.motifs(params(req, P).id));
   app.get('/api/projects/:id/review', async (req) => continuity.review(params(req, P).id));
   app.get('/api/projects/:id/self-edit', async (req) => { const pid = params(req, P).id; brain.project(pid); return selfEdit.pass(pid, { chapterId: query(req, z.object({ chapter: id.optional() })).chapter ?? null }); });
+  app.get('/api/projects/:id/pitch', async (req) => pitchKit().get(params(req, P).id));
+  app.put('/api/projects/:id/pitch', async (req) => { const b = body(req, z.object({ key: z.enum(['logline', 'synopsis', 'blurb']), text: z.string().max(20000) })); return pitchKit().write(params(req, P).id, b.key, b.text); });
+  app.post('/api/projects/:id/pitch/checked', async (req) => pitchKit().checked(params(req, P).id, body(req, z.object({ key: z.enum(['logline', 'synopsis', 'blurb']) })).key));
   app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));
   app.delete('/api/finding-notes/:id', async (req) => { continuity.reopen(params(req, P).id); return { reopened: true }; });
