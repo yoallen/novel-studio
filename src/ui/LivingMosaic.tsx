@@ -26,9 +26,9 @@ function cellsFor(count: number) {
   const path = typeof Path2D !== 'undefined' ? new Path2D(HEAD) : null;
   const inside = (x: number, y: number) => (ctx && path ? ctx.isPointInPath(path, x, y) : true);
   const R = rng(7919);
-  for (let pitch = 21; pitch >= 7; pitch -= 1) {
+  for (let pitch = 21; pitch >= 4; pitch -= 1) {
     const cells: { x: number; y: number; o: number; r: number }[] = [];
-    for (let y = 20 + pitch / 2; y < 600; y += pitch) for (let x = 30 + pitch / 2; x < 480; x += pitch) {
+    for (let y = 20 + pitch / 2; y < 584 - pitch / 2; y += pitch) for (let x = 30 + pitch / 2; x < 480; x += pitch) {
       if (inside(x, y)) cells.push({ x, y, o: Math.hypot((x - 240) * 1.05, (y - 150) * 1.25) + R() * pitch * 1.6, r: (R() - 0.5) * 6 });
     }
     if (cells.length >= Math.max(40, Math.ceil(count * 1.6))) { cells.sort((a, b) => a.o - b.o); return { cells, tile: pitch * 0.82 }; }
@@ -75,11 +75,10 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
           <svg viewBox="0 0 500 610" role="img" aria-hidden="true">
             <defs>
               <clipPath id="mosaic-head"><path d={HEAD} /></clipPath>
-              <linearGradient id="mosaic-neck" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-              <mask id="mosaic-fade"><rect x="0" y="0" width="500" height="610" fill="url(#mosaic-neck)" /></mask>
+              <clipPath id="mosaic-above-shoulders"><rect x="0" y="0" width="500" height="586" /></clipPath>
               <filter id="mosaic-loose" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#1e102c" floodOpacity=".3" /></filter>
             </defs>
-            <g mask="url(#mosaic-fade)">
+            <g clipPath="url(#mosaic-above-shoulders)">
               <path d={HEAD} className="mosaic-head" />
               <g clipPath="url(#mosaic-head)">
                 {cells.map((c, i) => {
@@ -92,6 +91,8 @@ export function LivingMosaic({ ctx }: { ctx: Ctx }) {
                 })}
               </g>
             </g>
+            {/* A clean shoulder line where the neck meets the body, instead of a fade. */}
+            <path className="mosaic-shoulders" d="M14 609 C50 596 104 588 146 586 L338 586 C380 588 434 596 486 609" />
             {pencil.slice(0, 40).map((p, i) => {
               const c = edge[Math.floor(R() * Math.max(1, edge.length))] ?? cells[0] ?? { x: 250, y: 250 };
               const x = c.x + (R() - 0.5) * tile, y = c.y + (R() - 0.5) * tile, s = tile * 1.05;

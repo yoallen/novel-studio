@@ -1888,3 +1888,4 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .board-may .choice { margin: 0.4rem 0; }
 .board-promises-head { margin: 1rem 0 0.3rem; font-family: var(--book); font-style: italic; color: var(--struct); }
 .board-promises { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; line-height: 1.45; }
+.mosaic-shoulders { fill: none; stroke: var(--struct); stroke-width: 2.5; stroke-linecap: round; opacity: .55; }

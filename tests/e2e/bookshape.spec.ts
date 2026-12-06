@@ -34,6 +34,7 @@ test('Where Was I? leads to The Living Mosaic, and the push stays on its own lin
   // The line opens The Living Mosaic: one piece in ink, one in pencil, and a scene with words.
   await page.getByRole('button', { name: 'See Your Story Taking Shape' }).click();
   await expect(page.getByRole('heading', { name: 'Your Story Taking Shape' })).toBeVisible();
+  if (process.env.SHOT_DIR) { await page.setViewportSize({ width: 1440, height: 1000 }); await page.waitForTimeout(400); await page.screenshot({ path: `${process.env.SHOT_DIR}/living-mosaic.png` }); }
   await expect(page.getByRole('list', { name: 'What the Colors Mean' })).toContainText('Characters');
   await expect(page.getByRole('list', { name: 'What the Colors Mean' })).toContainText('Room to Grow');
   const nums = page.getByRole('region', { name: 'Your Story in Numbers' });
