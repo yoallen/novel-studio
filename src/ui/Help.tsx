@@ -1,3 +1,4 @@
+import { AboutButton } from './About';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { HAS_AI } from '../edition';
@@ -66,6 +67,7 @@ export function Help({ anchor, onClose }: { anchor: string | null; onClose?: () 
   return (
     <div className="help">
       <nav className="help-toc" aria-label="Guide Chapters">
+        <p className="help-about"><AboutButton /></p>
         <label className="field" style={{ margin: '0 0 0.75rem' }}><span>Search the Guide</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: beat, sprint, decided" /></label>
         {q.trim().length >= 2 ? (
           <ul className="help-hits">

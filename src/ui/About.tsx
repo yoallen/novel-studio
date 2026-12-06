@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { BRAND } from '../brand';
+import { EDITION_ID, HAS_AI } from '../edition';
+import { clockTime } from './clock';
+
+// About: the program's name, version, when this copy was built, which edition it is, and what is new.
+
+/** What is new in this copy, in plain words. The newest first. */
+export const WHATS_NEW: { title: string; items: string[] }[] = [
+  {
+    title: 'December 2026',
+    items: [
+      'Read It Back, As a Book: your chapter as two pages side by side, turned like a book, with the same page numbers as the Writing Room.',
+      'Start a New Page Here: a page break inside a chapter, with Ctrl+Enter or a right-click. Every export keeps it.',
+      'Drag a scene in the Binder to move it, within a chapter or into another.',
+      'How Deep, on a scene card: The Positive, The Contrary, The Contradictory or The Negation of the Negation under each value, so a scene that stays on a minus can still go deeper.',
+      'The Value Square for every storyline, and the Braid: your storylines as threads, with a gold knot where one scene moves two.',
+      'The Authorship Record: the words you typed, kept apart from words you pasted or brought in, with a report you can save.',
+      'Online voices for Read It Back, from Microsoft Azure or ElevenLabs, with your own key.',
+      'The Wall Display: a few big numbers to read from across the room.',
+      'About, under Help, and the version at the foot of the Library.',
+    ],
+  },
+];
+
+const built = (() => { try { const d = new Date(__BUILD_TIME__); return isNaN(d.getTime()) ? '' : `${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, ${clockTime(d)}`; } catch { return ''; } })();
+
+export function edition() {
+  if (EDITION_ID !== 'mosaic') return 'Story Canon, with the Sounding Board always on.';
+  return HAS_AI ? 'The Sounding Board is on. Turn it off in Settings, page 4.' : 'The Sounding Board is off. Turn it on in Settings, page 4.';
+}
+
+export function AboutDialog({ onClose }: { onClose: () => void }) {
+  const [news, setNews] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  const guide = () => { onClose(); window.dispatchEvent(new CustomEvent('ns-help', { detail: '' })); };
+  return createPortal(
+    <div className="about-scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <section className="about" role="dialog" aria-modal="true" aria-label={`About ${BRAND.name}`}>
+        <div className="about-band"><p>{BRAND.name}</p></div>
+        <div className="about-body">
+          {BRAND.motto && <p className="about-motto">{BRAND.motto}</p>}
+          <p>A writer's study for planning, writing and finishing a novel, for plotters, pantsers and every writer in between. Your books live on your computer and leave in standard files whenever you want.</p>
+          <dl className="about-facts">
+            <dt>Version</dt><dd>{__APP_VERSION__}</dd>
+            {built && <><dt>Built</dt><dd>{built}</dd></>}
+            <dt>Edition</dt><dd>{edition()}</dd>
+          </dl>
+          {news && (
+            <section className="about-news" aria-label="What's New">
+              {WHATS_NEW.map((n) => (
+                <div key={n.title}>
+                  <h2>{n.title}</h2>
+                  <ul>{n.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                </div>
+              ))}
+            </section>
+          )}
+          <div className="about-actions">
+            <button className="btn link" aria-expanded={news} onClick={() => setNews(!news)}>{news ? "Hide What's New" : "What's New"}</button>
+            <button className="btn link" onClick={guide}>Open the Guide</button>
+            <span className="grow" />
+            <button ref={closeRef} className="btn write" onClick={onClose}>Close</button>
+          </div>
+        </div>
+      </section>
+    </div>,
+    document.body,
+  );
+}
+
+/** A small button that opens About, wherever it is placed. */
+export function AboutButton({ label, className = 'btn link small' }: { label?: string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button className={className} onClick={() => setOpen(true)}>{label ?? `About ${BRAND.name}`}</button>
+      {open && <AboutDialog onClose={() => setOpen(false)} />}
+    </>
+  );
+}

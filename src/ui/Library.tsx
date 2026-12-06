@@ -1,3 +1,4 @@
+import { AboutButton } from './About';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../brand';
 import { HAS_AI, HAS_CONVERSATIONS } from '../edition';
@@ -181,6 +182,8 @@ export function Library({ onOpen }: { onOpen: (id: string) => void }) {
           </ul>
         </section>
       )}
+
+      <p className="library-version small"><AboutButton label={`${BRAND.name} ${__APP_VERSION__}`} className="btn link small muted" /></p>
 
       {plan && (
         <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="imp-h">

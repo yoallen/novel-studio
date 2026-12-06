@@ -1668,3 +1668,43 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .braid-squares { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .braid-pen { flex: 1 1 320px; align-self: center; }
 @media (prefers-reduced-motion: reduce) { .sheet-overlay { animation: none; } }
+
+/* About: name, version, build, edition, What's New. */
+.about-scrim { position: fixed; inset: 0; z-index: 1100; background: rgba(28,18,40,.35); display: grid; place-items: center; padding: 1rem; overflow: auto; }
+.about { width: min(36rem, 100%); background: var(--sheet); border-radius: var(--r-md); box-shadow: var(--held); overflow: hidden; }
+.about-band { height: 9rem; background: var(--cloth); display: flex; align-items: center; justify-content: center; }
+.about-band p { margin: 0; font-family: var(--display); font-size: 2.75rem; color: var(--cloth-ink); text-align: center; padding: 0 1rem; }
+.about-body { padding: 1.75rem 2.25rem 2rem; }
+.about-body > p { margin: 0 0 1.1rem; line-height: 1.55; }
+.about-motto { font-family: var(--book); font-style: italic; font-size: 1.25rem; color: var(--muted); }
+.about-facts { margin: 0 0 1.4rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.1rem; }
+.about-facts dt { font-size: 0.875rem; font-weight: 700; color: var(--muted); align-self: center; }
+.about-facts dd { margin: 0; }
+.about-news { margin: 0 0 1.25rem; padding: 1rem 1.2rem; background: var(--ground-deep); border-radius: var(--r-md); max-height: 16rem; overflow: auto; }
+.about-news h2 { margin: 0 0 0.5rem; font-family: var(--book); font-size: 1.125rem; color: var(--struct); }
+.about-news ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; line-height: 1.45; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+.help-about { margin: 0 0 0.75rem; }
+.library-version { margin: 2.5rem 0 0.5rem; }
+
+/* The Wall Display: read from across the room. */
+.wall { position: fixed; inset: 0; z-index: 1200; background: var(--bg); color: var(--ink); padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem); display: flex; flex-direction: column; gap: clamp(1rem, 3vw, 2.5rem); cursor: default; overflow: hidden; }
+.wall-head { display: flex; align-items: baseline; gap: 2rem; }
+.wall-brand { margin: 0; font-family: var(--book); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 2.1rem); color: var(--struct); }
+.wall-time { margin: 0; font-size: clamp(1.1rem, 2vw, 1.75rem); color: var(--muted); }
+.wall-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 0.95; color: var(--struct); overflow-wrap: break-word; }
+.wall-page { animation: wall-in 600ms var(--ease-page); }
+@keyframes wall-in { from { opacity: 0; } to { opacity: 1; } }
+.wall-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.wall-n { margin: 0; font-family: var(--book); font-weight: 700; font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 1; }
+.wall-label { margin: 0.5rem 0 0; font-size: clamp(1.25rem, 2.2vw, 1.9rem); color: var(--muted); }
+.wall-line { margin: 0; font-family: var(--book); font-size: clamp(1.5rem, 3vw, 2.5rem); }
+.wall-foot { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.wall-next { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.9rem); }
+.wall-next span { font-family: var(--book); font-style: italic; }
+.wall-dots { display: flex; gap: 0.75rem; }
+.wall-dots span { width: 2.5rem; height: 6px; background: var(--edge); }
+.wall-dots span[data-on] { background: var(--yours); }
+.wall-close { position: absolute; right: 1.25rem; bottom: 1.25rem; opacity: 0; transition: opacity 200ms; }
+.wall:hover .wall-close, .wall-close:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wall-page { animation: none; } .wall-close { transition: none; } }

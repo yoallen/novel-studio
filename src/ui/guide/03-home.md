@@ -83,6 +83,22 @@ At the very top, the heading **Where Was I?**, then the line *This is (your titl
 
 That last sentence is the whole idea. If you get lost anywhere in the program, click **Where Was I?** in Views on the right.
 
+## Where Was I? The Wall Display
+
+**What it is.** Under the opening paragraph, **The Wall Display** puts a few big numbers on the whole screen, set large enough to read from across the room: the novel's title, the date and time, and pages that turn on their own every 20 seconds.
+
+- The first page: the words you wrote today (or yesterday, before you start today), your **decisions in ink** (choices you marked Decided), and your **days in a row**.
+- The second: the words in the book, and how far along you are toward your target, if you set one.
+- While a writing push such as November is running, a third: the push's words so far, and the days left.
+
+Along the foot: **Next**, the same next step as on this page, and a short bar for each page, with the current one in pink. Click anywhere, or press the arrow keys, to turn a page yourself. Press Esc, or **Leave the Wall Display** (it appears in the corner when you move the mouse), to come back.
+
+**Why it matters.** A book you can see from across the room stays on your mind. A second monitor on the wall, or a laptop on a shelf, keeps the book's big picture in view while you live your day. It shows counts and titles only, never your words.
+
+**The common mistake** is reading the numbers as a score. They are there to remind you the book is waiting, not to judge the day.
+
+**Example.** On a Sunday morning, the wall shows *The Keeper of Gull Point*: 612 words yesterday, 41 decisions in ink, 9 days in a row, and Next: *Write "Ana at the door"*.
+
 ## Where Was I? A Line to The Living Mosaic
 
 **What it is.** Under the opening paragraph is one line that leads to **The Living Mosaic**, the view where you watch your story take shape. On a day you have added to your story, it counts what you added: *Your mosaic grew by 12 pieces today.* Click **See Your Story Taking Shape** to open it. The view itself is explained in [The Living Mosaic](#the-living-mosaic).

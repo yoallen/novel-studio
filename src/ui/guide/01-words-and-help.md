@@ -263,6 +263,16 @@ You can read the guide before you have a novel at all.
 
 **The common mistake** is scrolling through chapters looking for a word. Type it in **Search the Guide** instead.
 
+### About Story Canon: Version and What's New
+
+**What it is.** **About Story Canon**, the link at the top of the Help screen above **Search the Guide**, opens a small window with the program's name, its line, and three facts: the **Version** (such as 0.1.80), when this copy was **Built** (a date and a time), and the **Edition**: <!--canon-->Story Canon always has the Sounding Board on.<!--/canon--><!--mosaic what is switched on in this copy, and where to change it (Settings, page 4).--> **What's New** folds out a short list of what changed recently, in plain words; click **Hide What's New** to fold it away. **Open the Guide** takes you to the start of this guide. **Close**, or Esc, closes the window.
+
+The version also shows at the foot of the Library, under everything else, as the program's name and number. Click it to open the same window.
+
+**Why it matters.** When something looks different from what you expect, the version and the build tell you which copy you are running, and What's New tells you what changed. If you ever report a problem, the version is the first thing to give.
+
+**Example.** After installing a new copy, you open **About Story Canon**, see version 0.1.80, built December 6, and open **What's New** to find **Read It Back, As a Book**.
+
 ### Teaching Beside Your Work
 
 These folds sit right where you need them, and none opens on its own.

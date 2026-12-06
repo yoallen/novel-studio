@@ -1,3 +1,4 @@
+import { addDays } from '../core/progress.js';
 import { Grow } from '../core/grow.js';
 import { SceneIdeas, PURPOSES } from '../core/ideas.js';
 import { Pad } from '../core/pad.js';
@@ -434,6 +435,16 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   });
   app.post('/api/projects/:id/seed/skip', async (req) => { svc.setup.skipSeed(params(req, P).id); return { skipped: true }; });
   app.get('/api/projects/:id/this-week', async (req) => desk.thisWeek(params(req, P).id));
+  // The wall display: a few big numbers, read from across the room. Counts only; none of her words.
+  app.get('/api/projects/:id/wall', async (req) => {
+    const pid = params(req, P).id; const proj = brain.project(pid);
+    const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;
+    const pr = svc.progress.progress(pid, { tz });
+    const daily = svc.progress.dailyWords(pid, tz);
+    const inInk = (store.db.prepare("SELECT COUNT(*) AS n FROM statements s JOIN elements e ON e.id=s.element_id WHERE s.project_id=? AND s.status='established' AND s.speaker_kind IN ('author','source') AND s.deleted_at IS NULL AND e.deleted_at IS NULL").get(pid) as { n: number }).n;
+    const next = desk.nextWritingAction(pid);
+    return { title: proj.title, today: pr.todayWords, yesterday: daily.get(addDays(pr.today, -1)) ?? 0, streak: pr.streak, inInk, bookWords: pr.bookWords, targetWords: pr.targetWords, push: pr.push, pushTotal: pr.total, daysLeft: pr.daysLeft, pushStatus: pr.status, next: next ? next.text : null };
+  });
   app.get('/api/projects/:id/progress', async (req) => {
     const pid = params(req, P).id; brain.project(pid);
     const tz = z.object({ tz: z.string().max(64).optional() }).parse(req.query ?? {}).tz;

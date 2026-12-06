@@ -32,6 +32,6 @@ export default defineConfig({
   root: resolve(__dirname, 'src/ui'),
   base: './',
   plugins: [pickEdition, react()],
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(version), __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   build: { outDir: resolve(__dirname, 'dist/ui'), emptyOutDir: true, sourcemap: true, chunkSizeWarningLimit: 2000 },
 });
