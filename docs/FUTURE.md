@@ -300,10 +300,10 @@ Shaped by her catalog and her reading (King, Rowling, Jemisin, Barker, Gaiman, F
 - Her response (9:31 a.m.): loves the look. Labels become Opening Value and Ending Value. When the card's place is unknown, the ladder line says "Not placed in the book yet" with Give It a Place; once placed, "Becomes Chapter 3"; once written, where it is written. How the pages fill: she writes in any field herself (it saves itself and starts in pencil); some fields fill from elsewhere (Where from a place record, On the Board from Narrative Zoom, the Snowflake scene step, Add to Story Brain from the page); with the Sounding Board on, it may suggest, as suggestions waiting, never filled in for her; no page needs to be complete.
 - What's at Stake in This Scene (hers, 2026-12-05; named so it never blurs with the stakes of the whole story): a row on the card face, above Opening Value and Ending Value, names what the scene's values are tied to ("Marisol knowing the truth about the harbor"). It teaches on screen that a value is never decoration: it rides on a stake. When Opening Value and Ending Value match or barely change, a teaching moment is offered. A simple rules check can do this with the Sounding Board off (same value, same charge); with it on, the Sounding Board reads the scene and asks what if. Offered when she reviews the card or plans, never while she is drafting, and never a verdict.
 
-## Already approved, not yet built
+## Already approved, BUILT 2026-12-06
 
-- Color presets ("bindings") a writer can choose.
-- Choices Ahead: show what depends on each open decision, and the evidence for each option.
+- Color presets: Bindings (Amethyst, Emerald, Sapphire, Ruby, Midnight) in Settings, Appearance, beside Light or Dark.
+- Choices Ahead: each open choice opens to What Depends on It (connected records, decided fields, scenes that name it or are told from it), and each pencil idea to its evidence (who offered it, when, the source passage, scenes whose words lean toward it).
 
 ## 2026-12-02: the name is Mosaic & Ink
 
@@ -334,3 +334,15 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 - Narrative Zoom: Kishotenketsu, Romancing the Beat, Freytag's Pyramid, Set Your Own; both meanings of beat taught.
 - Grow Your Story: the Snowflake Method's ten steps, each landing where it belongs (the name used: Grow Your Story).
 - Still to build (round 2): Book Design, Read Aloud, the Pitch Kit, the Beta Reader Inbox, Series Memory, archetypes and the Enneagram, the question sets, the self-editing pass, the Sounding Board part of New on Your Pages, the Sounding Board's version of the check-in and the stake teaching, color presets, Choices Ahead.
+
+## BUILT 2026-12-06 (round 2, on her word "just build em": no mockups; not pushed to main until she says)
+- Book Design (the approved mockup): five muses (Erato, Melpomene, Thalia, Calliope, Clio), four inks, four trim sizes, two type pairings, five chapter openings, six scene breaks, running heads, page numbers, chapters on a right-hand page, front and back matter (title page, copyright, dedication, acknowledgments, about the author, also by). One typesetter sets the whole book into pages; the live spread, See Every Page and the print PDF all draw the same pages. Make the E-book makes an EPUB in the same design with the fonts inside. Ornaments are drawn shapes, not font glyphs.
+- Bindings and Choices Ahead (above).
+- The Editor's Desk: Self-Editing (adverbs, her watch words, weak verbs, repeated words, long sentences; whole book or one chapter; a word opens the page with it selected) and Beta Readers (Make a Beta Reader Copy, bring back a reader's Word file, comments filed on their scenes, Keep It and I've Dealt With It, a line above the page in the Writing Room while the Desk is open and the door is open).
+- Read Aloud: a narrator voice and a voice per character, dialogue given to the character named beside it (or followed back and forth), Hear a Sample, voices grouped by accent with online ones marked, kept with the novel. Still to come: online voice services (need a key and may cost).
+- The Pitch Kit (its own view): The Logline (the Story World's One Sentence), The Synopsis (the One-Page Synopsis) and The Blurb (new Story World field); word counts against usual lengths; The story has moved on since you wrote this, with It Still Holds.
+- Series Memory (Story Brain): series name and book number, the books in order, records from the books before with Bring the Ticked Ones Into This Book, and Threads It Left Open.
+- Archetypes (Story Brain, and three fields on every character): Story Roles, Archetype, Enneagram Type (our own type names), arc questions from stress and growth, When They Meet questions, Keep This Question.
+- Question sets for places, relationships, storylines, the Story World, events and set pieces; two more character sets (Under Pressure, In Their Own Words); Ask Them All on the Characters list.
+- The Sounding Board: its reply to How Did Today Feel? when she writes her own words (falls back to the coach), and Ask the Sounding Board What If on the scene card's turn teaching. The Sounding Board part of New on Your Pages was already built (src/core/pagereader.ts, with Update the Plan, Keep the Plan, I'm Not Sure Yet).
+- Still to come from earlier notes: Plot Holes' From the Sounding Board group and an unanswered-question check.
