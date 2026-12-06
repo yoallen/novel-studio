@@ -114,7 +114,7 @@ p { margin: 0 0 0.75em; }
 .btn.danger { color: var(--danger); border-color: currentColor; }
 .btn.small { font-size: 0.875rem; padding: 0.2em 0.6em; }
 
-input[type='text'], input[type='number'], input[type='search'], input[type='url'], select, textarea {
+input[type='text'], input[type='number'], input[type='search'], input[type='url'], input[type='password'], select, textarea {
   background: var(--sheet); border: 1px solid var(--edge); border-radius: var(--r-sm); padding: 0.5em 0.7em; width: 100%;
 }
 textarea { resize: vertical; min-height: 4.5em; line-height: 1.5; }
@@ -1463,6 +1463,12 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .voice-row .btn.link { justify-self: start; padding-left: 0; }
 .voice-who { font-family: var(--book); }
 .voice-select { max-width: 100%; }
+.voice-connect { margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--edge); }
+.voice-connect-body { display: grid; gap: 0.6rem; }
+.voice-service h4 { margin: 0.3rem 0 0.2rem; font-family: var(--book); font-weight: 700; color: var(--heading, var(--ink)); }
+.voice-keys { align-items: flex-end; flex-wrap: wrap; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.voice-keys label.field { margin-bottom: 0; flex: 1 1 9rem; min-width: 0; }
+.voice-keys label.field input { width: 100%; }
 .voice-note { margin: 0.4rem 0 0.6rem; }
 
 /* The Pitch Kit */

@@ -27,6 +27,7 @@ if (EDITION_ID === 'mosaic') {
 const here = app.getAppPath();
 const userData = app.getPath('userData');
 const keyFile = join(userData, 'claude-key.bin');
+const voiceFile = join(userData, 'voice-keys.bin');
 const logFile = join(userData, EDITION_ID === 'mosaic' ? 'mosaic-and-ink.log' : 'story-canon.log');
 const log = (m: string) => { try { appendFileSync(logFile, `${new Date().toISOString()} ${m}\n`); } catch { /* nowhere to write */ } };
 
@@ -47,6 +48,22 @@ function writeKey(key: string | null): boolean {
     writeFileSync(keyFile, safeStorage.encryptString(key));
     return true;
   } catch (e) { log(`key: ${(e as Error).message}`); return false; }
+}
+
+/** Online voice keys (Microsoft Azure, ElevenLabs), kept the same way as the Sounding Board's key. */
+function readVoiceKeys() {
+  try {
+    if (!existsSync(voiceFile) || !safeStorage.isEncryptionAvailable()) return null;
+    return JSON.parse(safeStorage.decryptString(readFileSync(voiceFile)));
+  } catch (e) { log(`voices: ${(e as Error).message}`); return null; }
+}
+function writeVoiceKeys(keys: { azure?: unknown; elevenlabs?: unknown }): boolean {
+  try {
+    if (!keys.azure && !keys.elevenlabs) { rmSync(voiceFile, { force: true }); return true; }
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('Secure storage is not available on this computer.');
+    writeFileSync(voiceFile, safeStorage.encryptString(JSON.stringify(keys)));
+    return true;
+  } catch (e) { log(`voices: ${(e as Error).message}`); return false; }
 }
 
 function tryPort(port: number): Promise<number | null> {
@@ -87,6 +104,8 @@ async function start() {
     seedDir: join(resources, 'seed'),
     aiKey: readKey(),
     onKeyChange: writeKey,
+    voiceKeys: readVoiceKeys(),
+    onVoiceKeysChange: writeVoiceKeys,
     desktop: true,
   });
   service = built.app;

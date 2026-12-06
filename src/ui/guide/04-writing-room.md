@@ -441,7 +441,7 @@ The row of links above the page holds the tools for the moments when writing get
 - **Read the Scene** reads from the top. **From the Cursor** starts where your cursor is.
 - While it reads: **Pause**, then **Go On**; or **Stop**.
 - **Speed** is a slider.
-- **Follow Along**, when ticked, selects each word on the page as it is read, so you can see where you are.
+- **Follow Along**, when ticked, selects each word on the page as it is read, so you can see where you are. With an online voice, it selects the whole passage being read instead.
 
 **Echoes.** An **echo** is the same word, or a word from the same family (*walked* and *walking*), used twice or more within about 120 words. Only words of four letters or more count, and common little words and your characters' and places' names are left out. Each echo shows as a small chip, such as *tide ×2*. Click a chip to select the first use on the page; click again for the next. Sometimes a repeat is rhythm and you keep it. Sometimes it is an echo and you change one.
 
@@ -470,6 +470,27 @@ The voices in each list are grouped by accent, such as *English (United Kingdom)
 **The common mistake** is expecting every computer to have the same voices. Voices come from the computer itself. If a voice you chose on one computer is not on another, a line says so and the default voice reads in its place. To add voices on Windows, open Windows **Settings**, then **Time & language**, then **Speech**, and under **Manage voices** choose **Add voices**. English voices from many countries, and other languages, are free to add.
 
 **Example.** In *The Keeper of Gull Point*, you choose an *English (United States)* voice for the narrator, an *English (Ireland)* voice for old Mrs. Avery and a younger voice for Marisol. You press **Hear a Sample** beside Mrs. Avery and hear "You'll catch your death up there." Then **Read the Scene**, and the porch conversation plays like a radio drama.
+
+### Read It Back: Online Voices
+
+**What it is.** The voices that come with a computer are free and private, but the choice can be thin. An **online voice** comes from a voice service on the internet, read in a natural-sounding voice, with many more accents. Two services work with Story Canon: **Microsoft Azure** and **ElevenLabs**. You connect your own account, so any cost is between you and the service.
+
+**How to connect.** Open **Choose Voices**, then click **Connect Online Voices** at the bottom.
+
+- **Microsoft Azure** has the widest choice of English accents: Nigeria, Kenya, Tanzania, South Africa, India, Ireland and many more. A free account includes a monthly amount of reading, and past that the cost is low. In the Azure portal, create a **Speech** resource, then copy one of its two keys and its region (one word, such as *eastus*). Paste both and click **Connect**.
+- **ElevenLabs** has very expressive voices, at a higher cost per word. A free account includes a small monthly amount. In ElevenLabs, open your profile, copy your key, paste it and click **Connect**.
+
+Story Canon tries the key before it keeps it, so a wrong key or region says so at once. Once connected, that service's voices join the lists, grouped by accent with the service named, such as *English (Nigeria), from Microsoft Azure*. Choose them for the narrator or any character, and **Hear a Sample** as with any voice. **Disconnect** removes the key.
+
+**What is sent, and what is kept.** When an online voice reads, only the passage being read goes to that service. Nothing else in your novel does, and voices from your computer never send anything. Your key is kept in this computer's secure storage, never in your novel or its backups. A passage you have already heard in the same voice is not sent or paid for again while the program is open.
+
+**Why it helps.** A character from Lagos read in a Nigerian English voice, or an Irish grandmother read in an Irish one, lets you hear whether the dialogue you wrote sounds like the person you imagined. The computer's own voices may not have the accent you need.
+
+**The common mistake** is reading the whole book with an online voice every day and being surprised by the bill. Use online voices for the characters whose voices matter most, and the computer's voice for the narrator, or keep an eye on your account's usage page. If a service's free amount is used up, Story Canon says so plainly and you can switch back to a computer voice.
+
+**Example.** In *The Keeper of Gull Point*, you connect Microsoft Azure on its free account and give Mrs. Avery *Connor*, an *English (Ireland)* voice, and keep the narrator on your computer's voice. **Read the Scene**: the narration reads as before, and Mrs. Avery's lines come from Azure in an Irish voice.
+
+Microsoft Azure and ElevenLabs are separate companies. Story Canon is not affiliated with, endorsed by or sponsored by either.
 
 ### Writing Room: Remind Me
 

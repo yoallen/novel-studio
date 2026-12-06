@@ -660,6 +660,17 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   app.get(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.status(params(req, P).id));
   app.patch(onlyAi('/api/projects/:id/ai'), async (req) => svc.ai.configure(params(req, P).id, body(req, z.object({ enabled: z.boolean().optional(), shareManuscript: z.boolean().optional(), model: z.string().regex(/^[a-z0-9.-]{3,60}$/).optional() }))));
   app.put(onlyAi('/api/ai/key'), async (req) => { const b = body(req, z.object({ key: z.string().max(400).nullable() })); svc.ai.setKey(b.key); const kept = svc.opts.onKeyChange ? svc.opts.onKeyChange(b.key?.trim() || null) : true; return { keySet: svc.ai.hasKey(), kept }; });
+  // ----- online voices for Read Aloud (both editions; the writer's own keys) -----
+  app.get('/api/voices/online', async () => svc.voices.all());
+  app.put('/api/voices/keys', async (req) => {
+    const b = body(req, z.object({ azure: z.object({ key: z.string().min(8).max(400), region: z.string().min(2).max(40) }).nullable().optional(), elevenlabs: z.string().min(8).max(400).nullable().optional() }));
+    return svc.voices.setKeys(b);
+  });
+  app.post('/api/voices/speak', async (req) => {
+    const b = body(req, z.object({ voice: z.string().min(3).max(200), text: z.string().min(1).max(4000) }));
+    const audio = await svc.voices.speak(b.voice, b.text);
+    return { audio: audio.toString('base64'), type: 'audio/mpeg' };
+  });
   app.get(onlyAi('/api/projects/:id/ai/context'), async (req) => { const q = z.object({ element: id.optional(), scene: id.optional() }).parse(req.query); return { text: svc.ai.context(params(req, P).id, q.element ?? null, q.scene ?? null) }; });
   app.post(onlyAi('/api/conversations/:id/ask'), async (req) => svc.ai.ask(params(req, P).id, body(req, z.object({ text: z.string().min(1).max(200_000), mode: z.enum(['discuss', 'teach', 'show', 'hand', 'critique', 'resources']).optional(), focusElementId: id.nullable().optional(), sceneId: id.nullable().optional() }))));
 

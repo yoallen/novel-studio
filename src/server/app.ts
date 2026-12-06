@@ -34,6 +34,7 @@ import { registerRoutes } from './routes.js';
 import { snapshot } from '../core/backup.js';
 import { Sync } from '../core/sync.js';
 import { RoadNotes } from '../core/roadnotes.js';
+import { OnlineVoices, type VoiceKeys } from '../core/voices.js';
 
 export interface AppOptions {
   dataPath: string;          // SQLite file
@@ -52,6 +53,12 @@ export interface AppOptions {
   aiKey?: string | null;
   /** Called when she saves or removes her API key, so the desktop shell can keep it in the operating system's secure storage. */
   onKeyChange?: (key: string | null) => boolean;
+  /** Keys for online Read Aloud voices (Microsoft Azure, ElevenLabs), handed over by the desktop shell from secure storage. */
+  voiceKeys?: VoiceKeys | null;
+  /** Called when she connects or disconnects an online voice service, so the desktop shell can keep the keys safe. */
+  onVoiceKeysChange?: (keys: VoiceKeys) => boolean;
+  /** Tests hand in a fake network for the voice services. */
+  voiceFetch?: typeof fetch;
   /** Present only in the desktop app: the window can show the system's folder picker. */
   desktop?: boolean;
   /** Sharing between computers: how often to look (default 60 s) and how long changes wait before sharing (default 5 min). */
@@ -72,6 +79,7 @@ export interface Services {
   zoom: Zoom;
   continuity: Continuity;
   ai: Collaborator;
+  voices: OnlineVoices;
   importer: Importer;
   exporter: Exporter;
   setup: Setup;
@@ -108,7 +116,7 @@ export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance
   const store = new Store(opts.dataPath);
   const brain = new Brain(store), ms = new Manuscript(store);
   const structure = new Structure(store, brain, ms), ripple = new Ripple(store, brain, ms, structure);
-  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, cafe: null as unknown as Cafe, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
+  const services: Services = { store, brain, ms, desk: new WritingDesk(store, brain, ms), convs: new Conversations(store, brain), structure, ripple, zoom: new Zoom(store, brain, ms, structure, ripple), continuity: new Continuity(store, brain, ms, structure, ripple), ai: null as unknown as Collaborator, voices: new OnlineVoices(opts.voiceKeys, opts.onVoiceKeysChange, opts.voiceFetch), importer: null as unknown as Importer, exporter: null as unknown as Exporter, setup: null as unknown as Setup, lenses: null as unknown as Lenses, books: null as unknown as Books, cast: null as unknown as Cast, progress: new Progress(store, ms), coach: null as unknown as Coach, storytime: new StoryTime(store, brain, ms), sync: null as unknown as Sync, roadNotes: null as unknown as RoadNotes, found: null as unknown as Found, pages: null as unknown as PageReader, cafe: null as unknown as Cafe, openNovel: () => null, hereNow: () => {}, opts, backupDir: () => opts.backupDir };
   services.backupDir = () => {
     const r = store.db.prepare("SELECT value_json FROM settings WHERE key='backup_dir'").get() as { value_json: string } | undefined;
     const chosen = r ? (JSON.parse(r.value_json) as string) : '';

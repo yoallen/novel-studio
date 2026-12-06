@@ -356,3 +356,7 @@ Yolanda named the program and the company Mosaic & Ink, with the line ". . . unt
 - Mockups shown (canvas "Story Canon Round 3 Mockups"), waiting on her: movement in the Writing Room, Start a New Page Here, Read It Back as a Book, the Value Square, the Braid, About Mosaic & Ink, the phone, the wall display, Scratch Pad tasks and labels, genre starter kits, style sheet and mood board, companion novels, the authorship record.
 - Rights review: on hold (her word).
 - Not answered yet: Remind Me on the room lists; Common Things You Can Do in This Room.
+
+## 2026-12-06: online voices built
+
+Read Aloud can use Microsoft Azure and ElevenLabs voices with the writer's own key (hers: the cost goes with the writer). Keys are tried before they are kept, kept by the desktop shell in secure storage (voice-keys.bin), never in the novel or backups, and never sent back to the window. Only the passage being read is sent. Computer voices and online voices mix in one reading; Follow Along marks the whole passage for online voices. Not yet tried against the real services from here (the network is closed): she plans a free Azure account to test.

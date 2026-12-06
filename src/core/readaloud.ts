@@ -46,3 +46,20 @@ export function firstLineOf(parts: Part[], id: string) {
   const p = parts.find((x) => x.speaker === id);
   return p ? p.text.replace(/^[“"]|[”"]$/g, '').trim() : '';
 }
+
+// ----- online voices -----
+export interface ReadPart { text: string; start: number; voice: string }
+export const isOnline = (voice: string) => voice.startsWith('azure:') || voice.startsWith('elevenlabs:');
+
+/** Neighbouring parts in the same online voice go as one request: fewer calls, and the voice keeps its flow. */
+export function joinOnline(parts: ReadPart[], max = 3500): ReadPart[] {
+  const out: ReadPart[] = [];
+  for (const p of parts) {
+    const last = out[out.length - 1];
+    if (last && isOnline(p.voice) && last.voice === p.voice && last.text.length + p.text.length < max && last.start + last.text.length <= p.start) {
+      last.text = last.text + ' '.repeat(p.start - (last.start + last.text.length)) + p.text;
+    } else out.push({ ...p });
+  }
+  return out;
+}
+
