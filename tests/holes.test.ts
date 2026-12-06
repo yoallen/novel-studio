@@ -44,6 +44,33 @@ describe("The Editor's Desk: Plot Holes", () => {
     expect(ct.holes(pid).later).toEqual([]);
   });
 
+  it('asks about a question the story raises and never answers, and shows what the Sounding Board found', () => {
+    env = freshStore();
+    const pid = env.brain.createProject('The Keeper of Gull Point').id as string;
+    const st = new Structure(env.store, env.brain, env.ms);
+    const ct = new Continuity(env.store, env.brain, env.ms, st, new Ripple(env.store, env.brain, env.ms, st));
+    st.applySaveTheCat(pid);
+    const beat = (k: string) => st.beats(pid).find((b) => b.attrs.template_key === k)!.element.id as string;
+    const q = env.brain.createElement(pid, { kind: 'question', title: 'Who lit the lamp?' });
+    const card = st.addCard(pid, { title: 'The stair', beatId: beat('setup') });
+    env.brain.link(pid, { fromId: card.id, toId: q.id, relation: 'raises' as never });
+    let h = ct.holes(pid);
+    const open = h.groups.flatMap((g) => g.items).find((i) => i.kind === 'A Question Never Answered')!;
+    expect(open.question).toBe('"The stair" raises "Who lit the lamp?", but nothing in the story answers it yet.');
+    const answer = st.addCard(pid, { title: 'The lamp room', beatId: beat('finale') });
+    env.brain.link(pid, { fromId: answer.id, toId: q.id, relation: 'answers' as never });
+    expect(ct.holes(pid).groups.flatMap((g) => g.items).some((i) => i.kind === 'A Question Never Answered')).toBe(false);
+
+    const p = env.brain.project(pid);
+    env.brain.updateProject(pid, { profile: { ...p.profile, board_holes: { at: '2026-12-06T11:00:00.000Z', items: [{ key: 'board:1', kind: 'A Motive in Question', question: 'Why does Eli stay on the island?', why: 'Nothing keeps him there.', records: ['The stair'] }] } } });
+    h = ct.holes(pid);
+    const g = h.groups.find((x) => x.name === 'From the Sounding Board')!;
+    expect(g.items[0]!.links.map((l) => l.title)).toEqual(['The stair']);
+    expect(h.boardAt).toBe('2026-12-06T11:00:00.000Z');
+    ct.respond(pid, { key: 'board:1', status: 'deferred' });
+    expect(ct.holes(pid).later.map((l) => l.key)).toEqual(['board:1']);
+  });
+
   it('every kind has a plain name and a reason, with no em dashes', () => {
     for (const k of Object.values(HOLE_KINDS)) { expect(k.kind).toMatch(/^[A-Z]/); expect(k.why).not.toMatch(/—/); expect(k.kind).not.toMatch(/—/); }
   });

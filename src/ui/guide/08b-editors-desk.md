@@ -27,17 +27,31 @@ Plot holes matter because readers keep score. They remember the brass key in cha
 
 Every item is a **question, never a verdict**. Some holes are deliberate: a mystery you mean to leave open, a thread that belongs to the next book. Only you know which is which, so the Desk asks and you decide.
 
-### Plot Holes: The Three Groups
+### Plot Holes: The Groups
 
-The questions are gathered into three groups, so related problems sit together:
+The questions are gathered into groups, so related problems sit together:
 
-- **Promises Not Kept**: setups with no payoff, payoffs with no setup, and hints or answers that come in the wrong order.
+- **Promises Not Kept**: setups with no payoff, payoffs with no setup, a question the story raises and never answers, and hints or answers that come in the wrong order.
 - **Knowledge and Time**: a character who knows too soon, someone in two places at once, and an effect that comes before its cause.
 - **People and Threads**: a storyline dropped or running on its own, a viewpoint character who goes quiet, and a secret seen too soon.
 
 Under each question is its **kind** in small gray letters, such as *A Setup With No Payoff*, then links to the scenes and records involved. A link to a scene opens that page in the Writing Room; a link to a record opens it in the Story Brain.
 
-### Plot Holes: Opening a Question
+**A Question Never Answered.** When a scene raises a question (a link in the Story Brain saying the scene *raises* it) and no scene *answers* it, Plot Holes asks about it. A question you mean to leave open, for a sequel or for the reader to wonder about, is a choice: say so with **It's Intentional**.
+
+<!--ai-->### Plot Holes: From the Sounding Board
+
+The groups above follow rules: they find what your Story Brain records. Below them, **From the Sounding Board** reads the whole story the way a reader would: what your Story Brain holds and every scene in order, with what is at stake in each. It looks for three kinds of hole that rules cannot see:
+
+- **A Motive in Question**: a character acting without a reason the story has given.
+- **Cause and Effect**: an event with no cause, or a cause with no effect.
+- **Something Does Not Add Up**: anything else a careful reader would stumble on.
+
+It looks only when you ask. Press **Ask the Sounding Board to Look**; after that, the button reads **Ask It to Look Again**, with the date and time of its last look beside it. It lists at most eight questions, strongest first, and they are answered with the same four buttons as every other question. Asking again replaces its list with a fresh one. Your answers to its earlier questions are kept, and if it asks the very same question again, your answer still stands.
+
+**The common mistake** is treating its list as a verdict. The Sounding Board reads only what is recorded and written; you know what is still in your head. Open each question, read the moment, and decide.
+
+<!--/ai-->### Plot Holes: Opening a Question
 
 Click a question to open it. It lifts onto a sheet of its own, with a short reason it may be a hole and four buttons. Only the open question shows them, so the page stays a calm list you can read straight down.
 

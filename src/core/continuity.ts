@@ -14,13 +14,14 @@ const partRank = (t: unknown) => { const s = String(t ?? '').toLowerCase(); cons
 const yes = (v: unknown) => /^(y|yes|true|significant|must)/i.test(String(v ?? '').trim());
 
 /** The groups Plot Holes are gathered into, in the order she reads them. */
-export const HOLE_GROUPS = ['Promises Not Kept', 'Knowledge and Time', 'People and Threads'] as const;
+export const HOLE_GROUPS = ['Promises Not Kept', 'Knowledge and Time', 'People and Threads', 'From the Sounding Board'] as const;
 /** Which checks amount to a hole, their plain names, and why each may be one. Checks not listed here are not holes. */
 export const HOLE_KINDS: Record<string, { group: (typeof HOLE_GROUPS)[number]; kind: string; why: string }> = {
   'unpaid promise': { group: 'Promises Not Kept', kind: 'A Setup With No Payoff', why: 'You marked this as a detail that matters. Readers remember a detail like that and wait for it to pay off; if the book ends first, it reads as forgotten. Pay it off, cut it, or mark it intentional if it belongs to a later book.' },
   'payoff without a plant': { group: 'Promises Not Kept', kind: 'A Payoff With No Setup', why: 'A payoff lands when the reader saw it coming without knowing it. With nothing planted earlier, it can read as convenient. A small mention in an earlier scene is often all it takes.' },
   'setup before payoff': { group: 'Promises Not Kept', kind: 'Paid Off Before It Is Set Up', why: 'In your story order, the payoff comes before the scene that plants it. The reader meets the answer before the question exists.' },
   'foreshadowing': { group: 'Promises Not Kept', kind: 'Foreshadowed Out of Order', why: 'A hint works by coming first. Here the hint falls after the thing it points to, so it reads as a reminder instead of a promise.' },
+  'raised never answered': { group: 'Promises Not Kept', kind: 'A Question Never Answered', why: 'The story asks this, and readers keep turning pages to learn the answer. If the book ends without one, it reads as forgotten. Answer it, cut the question, or mark it intentional if you mean to leave it open, or to answer it in a later book.' },
   'raised before answered': { group: 'Promises Not Kept', kind: 'Answered Before It Is Asked', why: 'The answer arrives before the question is raised, so the reader never feels the question pull them forward.' },
   'acting before knowing': { group: 'Knowledge and Time', kind: 'Knows Too Soon', why: 'A character acts on something before the scene where they learn it. Readers notice when someone knows what they could not know yet.' },
   'two places at once': { group: 'Knowledge and Time', kind: 'In Two Places at Once', why: 'Your scene clock puts this character in two places at the same story time. One of the times or places may need to move.' },
@@ -330,8 +331,25 @@ export class Continuity {
     };
     const open = r.open.map(shape).filter((x): x is NonNullable<typeof x> => !!x);
     const later = r.later.map((f) => { const h = shape(f); return h ? { ...h, noteId: f.note.id as string } : null; }).filter((x): x is NonNullable<typeof x> => !!x);
+    // From the Sounding Board: what it found when she last asked it to look, answered the same way.
+    const board = this.boardHoles(projectId);
+    const notes = new Map((this.store.db.prepare('SELECT id, finding_key, status FROM finding_notes WHERE project_id=? AND deleted_at IS NULL').all(projectId) as Row[]).map((n) => [n.finding_key as string, n]));
+    const titles = new Map(this.brain.elements(projectId).map((e) => [String(e.title).toLowerCase(), e]));
+    for (const b of board.items) {
+      const links = b.records.map((t) => titles.get(t.toLowerCase())).filter(Boolean).map((e) => ({ id: e!.id as string, title: e!.title as string, sceneId: sceneOf(e!.id as string) }));
+      const h = { key: b.key, group: 'From the Sounding Board' as const, kind: b.kind, question: b.question, why: b.why, links, sceneId: links.find((l) => l.sceneId)?.sceneId ?? null };
+      const n = notes.get(b.key);
+      if (!n) open.push(h); else if (n.status === 'deferred') later.push({ ...h, noteId: n.id as string });
+    }
     const groups = HOLE_GROUPS.map((name) => ({ name, items: open.filter((h) => h.group === name) })).filter((g) => g.items.length);
-    return { groups, later, count: open.length };
+    return { groups, later, count: open.length, boardAt: board.at };
+  }
+
+  /** What the Sounding Board found when she last asked it to look over the story. */
+  boardHoles(projectId: string): { at: string | null; items: { key: string; kind: string; question: string; why: string; records: string[] }[] } {
+    const p = this.brain.project(projectId);
+    const b = (p.profile as Record<string, unknown>).board_holes as { at?: string; items?: unknown[] } | undefined;
+    return { at: b?.at ?? null, items: Array.isArray(b?.items) ? (b!.items as never) : [] };
   }
 
   /** Respond to a finding: intentional (with her reason), not now, or resolved. Quiets that exact question. */

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
 import { findOnOpen } from './flush';
+import { HAS_AI } from '../edition';
+import { clockTime } from './clock';
 import { download, SavedNote, type Saved } from './FilesView';
 
 // The Editor's Desk: the revising side of the program, beside The Writing Room. It is on the menu only when she
@@ -9,7 +11,7 @@ import { download, SavedNote, type Saved } from './FilesView';
 
 interface Link { id: string; title: string; sceneId: string | null }
 interface Hole { key: string; group: string; kind: string; question: string; why: string; links: Link[]; sceneId: string | null; noteId?: string }
-interface Holes { groups: { name: string; items: Hole[] }[]; later: Hole[]; count: number }
+interface Holes { groups: { name: string; items: Hole[] }[]; later: Hole[]; count: number; boardAt: string | null }
 
 const openRecord = (ctx: Ctx, id: string) => { try { sessionStorage.setItem('ns-brain-sel', JSON.stringify({ kind: 'element', id })); } catch { /* ignore */ } ctx.go('brain'); };
 const count = (n: number, one: string, many: string) => `${n === 0 ? 'No' : n === 1 ? 'One' : n.toLocaleString()} ${n === 1 ? one : many}`;
@@ -108,6 +110,12 @@ function PlotHoles({ ctx }: { ctx: Ctx }) {
     try { await api.post(`/api/projects/${ctx.projectId}/review/respond`, { key: hole.key, status, text: hole.question }); setOpen(null); await load(); }
     catch (e) { setError((e as Error).message); }
   }
+  const [looking, setLooking] = useState(false);
+  async function askBoard() {
+    setLooking(true); setError('');
+    try { setH(await api.post(`/api/projects/${ctx.projectId}/holes/ask`, {})); } catch (e) { setError((e as Error).message); }
+    setLooking(false);
+  }
   async function bringBack(hole: Hole) {
     try { await api.del(`/api/finding-notes/${hole.noteId}`); await load(); } catch (e) { setError((e as Error).message); }
   }
@@ -124,7 +132,7 @@ function PlotHoles({ ctx }: { ctx: Ctx }) {
           <p className="small muted">The Desk reads what your Story Brain and pages record. As you mark clues, secrets, storylines and scene times, it has more to read.</p>
         </div>
       )}
-      {h.groups.map((g) => (
+      {h.groups.filter((g) => g.name !== 'From the Sounding Board').map((g) => (
         <section key={g.name} className="desk-group">
           <h2>{g.name}</h2>
           <ul className="holes">
@@ -132,6 +140,16 @@ function PlotHoles({ ctx }: { ctx: Ctx }) {
           </ul>
         </section>
       ))}
+      {(HAS_AI || h.groups.some((g) => g.name === 'From the Sounding Board')) && (
+        <section className="desk-group" aria-label="From the Sounding Board">
+          <h2>From the Sounding Board</h2>
+          <p className="small muted desk-board-note">The checks above follow rules: they find what your Story Brain records. The Sounding Board reads the whole story the way a reader would, for a character acting without a reason, a cause with no effect, or anything else a careful reader might stumble on. It looks only when you ask.</p>
+          {(() => { const g = h.groups.find((x) => x.name === 'From the Sounding Board'); return g ? (
+            <ul className="holes">{g.items.map((hole) => <HoleItem key={hole.key} ctx={ctx} hole={hole} open={open === hole.key} onToggle={() => setOpen(open === hole.key ? null : hole.key)} onAnswer={answer} />)}</ul>
+          ) : h.boardAt ? <p className="small">Nothing open from its last look.</p> : null; })()}
+          {HAS_AI && <p className="row desk-board-ask"><button className="btn small" disabled={looking} onClick={() => void askBoard()}>{looking ? 'Reading Your Story…' : h.boardAt ? 'Ask It to Look Again' : 'Ask the Sounding Board to Look'}</button>{h.boardAt && <span className="small faint">Last looked {new Date(h.boardAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })} at {clockTime(new Date(h.boardAt))}.</span>}</p>}
+        </section>
+      )}
       {h.later.length > 0 && (
         <section className="desk-group">
           <button className="btn link" aria-expanded={showLater} onClick={() => setShowLater(!showLater)}>{count(h.later.length, 'question', 'questions')} set aside for now</button>

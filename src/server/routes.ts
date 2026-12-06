@@ -639,6 +639,12 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
     const b = body(req, z.object({ feel: z.enum(['wonderful', 'good', 'steady', 'hard', 'stuck']).nullable(), words: z.string().max(10_000), wrote: z.number().int().min(0).max(1_000_000), minutes: z.number().int().min(0).max(100_000), scene: z.string().max(300).nullable().optional(), name: z.string().max(120).nullable().optional() }));
     return new BoardReads(brain, svc.ai).checkin(pid, b);
   });
+  app.post(onlyAi('/api/projects/:id/holes/ask'), async (req) => {
+    const pid = params(req, P).id;
+    const units = svc.ripple.order(pid, { plans: true });
+    await new BoardReads(brain, svc.ai).holes(pid, svc.continuity, units.map((u) => { const st = u.planId ? brain.field(u.planId, 'stake') : null; const v = st?.current ?? st?.latest; return `${u.title}${typeof v?.value === 'string' ? `. At stake: ${v.value}` : ''}`; }));
+    return svc.continuity.holes(pid);
+  });
   app.post(onlyAi('/api/elements/:id/what-if'), async (req) => new BoardReads(brain, svc.ai).whatIf(params(req, P).id));
   app.get('/api/projects/:id/holes', async (req) => continuity.holes(params(req, P).id));
   app.post('/api/projects/:id/review/respond', async (req) => continuity.respond(params(req, P).id, body(req, z.object({ key: z.string().min(1).max(500), status: z.enum(['intentional', 'deferred', 'resolved']), note: z.string().max(5000).optional(), text: z.string().max(5000).optional() }))));

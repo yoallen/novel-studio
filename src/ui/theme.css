@@ -1508,3 +1508,5 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .ask-all-q { grid-column: 1 / -1; font-family: var(--book); font-style: italic; font-size: 1.15rem; color: var(--struct); margin: 0 0 0.4rem; }
 .ask-all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem 1rem; margin-top: 1rem; }
 .ask-all-answer textarea { font-family: var(--book); }
+.desk-board-note { max-width: 46rem; margin: 0.2rem 0 0.6rem; }
+.desk-board-ask { gap: 0.8rem; align-items: center; flex-wrap: wrap; }

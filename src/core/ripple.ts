@@ -168,6 +168,11 @@ export class Ripple {
       if (l.relation === 'raises' && (!raised.has(q) || raised.get(q)! > pos.get(by)!)) raised.set(q, pos.get(by)!);
       if (l.relation === 'answers' && (!answered.has(q) || answered.get(q)!.at > pos.get(by)!)) answered.set(q, { at: pos.get(by)!, by });
     }
+    // A question the story raises and nothing answers yet (an open question can be meant: she says so).
+    for (const [q, at] of raised) if (!answered.has(q)) {
+      const by = links.find((l) => l.relation === 'raises' && l.to_id === q && has(l.from_id as string) && pos.get(l.from_id as string) === at)!.from_id as string;
+      add({ key: `qa-open:${q}`, rule: 'raised never answered', severity: 'question', elements: [el(q), el(by)], message: `"${title(by)}" raises "${title(q)}", but nothing in the story answers it yet.` });
+    }
     for (const [q, a] of answered) if (raised.has(q) && a.at < raised.get(q)!) {
       add({ key: `qa:${q}`, rule: 'raised before answered', severity: 'question', elements: [el(q), el(a.by)], message: `"${title(q)}" would be answered in "${title(a.by)}" before the story raises it.` });
     }

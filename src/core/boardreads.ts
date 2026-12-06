@@ -5,6 +5,8 @@
 import { Brain } from './brain.js';
 import type { Collaborator, AiTool } from './ai.js';
 import { checkinReply, type Feel } from './checkin.js';
+import type { Continuity } from './continuity.js';
+import { createHash } from 'node:crypto';
 
 const clean = (t: string) => t.replace(/\s*\u2014\s*/g, ', ').trim();
 
@@ -26,6 +28,19 @@ const WHATIF_TOOL: AiTool = {
 const WHATIF_SYSTEM = `You are the Sounding Board inside a novel-writing program. A scene's Opening Value and Ending Value are the same, so the value at stake has not changed charge yet.
 Ask two or three what-if questions, each one sentence beginning "What if", about how the stake could stand somewhere new by the end of the scene. Use only what the scene card and the pages say. Ask; never tell her what to do, never judge the scene, and never write prose for her. Never use em dashes.`;
 
+const HOLES_TOOL: AiTool = {
+  name: 'list_plot_questions',
+  description: 'Places where the story may not add up, as questions for the author.',
+  input_schema: { type: 'object', properties: { items: { type: 'array', items: { type: 'object', properties: {
+    kind: { type: 'string', enum: ['A Motive in Question', 'Cause and Effect', 'Something Does Not Add Up'] },
+    question: { type: 'string', description: 'One question to the author, naming who or what is involved.' },
+    why: { type: 'string', description: 'One or two sentences on why a reader might stumble here.' },
+    records: { type: 'array', items: { type: 'string' }, description: 'Exact titles of the records or scenes involved, as given.' },
+  }, required: ['kind', 'question', 'why', 'records'] } } }, required: ['items'] },
+};
+const HOLES_SYSTEM = `You are the Sounding Board inside a novel-writing program, helping the author revise. Read what her Story Brain and scene plan record and find places the story may not add up: a character acting without a reason the story has given (A Motive in Question), an event with no cause or a cause with no effect (Cause and Effect), or anything else a careful reader would stumble on (Something Does Not Add Up).
+List at most eight, the strongest first. Each is a question to the author, never a verdict: a hole may be a mystery she means. Use only what is given; never invent facts, and name records by their exact titles. Never suggest prose and never use em dashes. If you find nothing, return an empty list.`;
+
 export class BoardReads {
   constructor(private brain: Brain, private ai: Collaborator) {}
 
@@ -41,6 +56,21 @@ export class BoardReads {
       const reply = clean(String(out?.reply ?? ''));
       return reply ? { by: 'board' as const, reply } : { by: 'coach' as const, reply: rules };
     } catch { return { by: 'coach' as const, reply: rules }; }
+  }
+
+  /** Ask the Sounding Board to look over the whole story for motive and cause-and-effect holes. */
+  async holes(projectId: string, continuity: Continuity, scenes: string[]) {
+    if (!this.on(projectId)) return;
+    const content = [this.ai.context(projectId), '', 'THE SCENES IN ORDER:', ...scenes.map((x, i) => `${i + 1}. ${x}`)].join('\n').slice(0, 120_000);
+    const out = await this.ai.callTool(projectId, { system: HOLES_SYSTEM, content, tool: HOLES_TOOL, maxTokens: 2500 });
+    const kinds = ['A Motive in Question', 'Cause and Effect', 'Something Does Not Add Up'];
+    const items = ((out?.items as Record<string, unknown>[] | undefined) ?? []).slice(0, 8).map((x) => {
+      const question = clean(String(x.question ?? '')); const why = clean(String(x.why ?? ''));
+      return { key: `board:${createHash('sha1').update(question.toLowerCase()).digest('hex').slice(0, 16)}`, kind: kinds.includes(String(x.kind)) ? String(x.kind) : 'Something Does Not Add Up', question, why, records: ((x.records as unknown[]) ?? []).map(String).slice(0, 6) };
+    }).filter((x) => x.question);
+    const p = this.brain.project(projectId);
+    this.brain.updateProject(projectId, { profile: { ...p.profile, board_holes: { at: new Date().toISOString(), items } } }, undefined, undefined, 'Plot Holes: the Sounding Board looked over the story');
+    void continuity;
   }
 
   /** What-if questions for a scene card whose turn stands still. */
