@@ -1043,6 +1043,7 @@ export function registerRoutes(app: FastifyInstance, svc: Services) {
   const anyObj = z.record(z.string(), z.unknown());
   app.get('/api/scenes/:id/piece', async (req) => press.piece(params(req, P).id));
   app.patch('/api/scenes/:id/piece', async (req) => press.setPiece(params(req, P).id, body(req, anyObj) as never));
+  app.post('/api/scenes/:id/piece/keep', async (req) => press.keepVersion(params(req, P).id, body(req, z.object({ name: z.string().max(120).optional() })).name));
   app.get('/api/chapters/:id/issue', async (req) => press.issue(params(req, P).id));
   app.patch('/api/chapters/:id/issue', async (req) => press.setIssue(params(req, P).id, body(req, anyObj) as never));
   app.get('/api/chapters/:id/card', async (req) => press.chapter(params(req, P).id));

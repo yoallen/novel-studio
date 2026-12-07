@@ -3,7 +3,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { Pages } from './Pages';
 import { V } from './vocab';
-import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, THINK_FIELDS, THESIS_TESTS, STAGES, KIND_WRITING, DRIVES, DRIVE_FIELDS, PURPOSE_NAMES, kindWriting, TECHNIQUES, BUILD_STEPS, LADDER, type Drive, type Teaching } from './pressTeach';
+import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, THINK_FIELDS, THESIS_TESTS, STAGES, KIND_WRITING, DRIVES, DRIVE_FIELDS, PURPOSE_NAMES, kindWriting, TECHNIQUES, BUILD_STEPS, LADDER, READER_FIRST, CRAFT_MOVES, type Drive, type Teaching } from './pressTeach';
 
 // Nonfiction and publications: the article card beside a piece, the chapter card beside a nonfiction chapter,
 // the Editorial Calendar, The Back of the Book, and the book proposal. Everything saves when you click away.
@@ -111,6 +111,8 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
     ...(p.assignedWords > 0 && typeof words === 'number' ? [[words <= p.assignedWords * 1.1, `Within the assignment: ${words.toLocaleString()} of ${p.assignedWords.toLocaleString()} words.`] as [boolean, string]] : []),
     ...(stage.key === 'proofreading' ? [[!!check?.clear, 'Every fact, quote and link checked.'] as [boolean, string]] : []),
   ];
+  const lived = STAGES.map((x) => x.key).filter((k) => p.stagesDone.includes(k) || k === p.stage);
+  const drafted = (typeof words === 'number' && words > 0) || ['drafting', 'revising', 'editing', 'proofreading'].includes(p.stage);
   const groups = (Object.keys(DRIVES) as Drive[]).map((d) => ({ d, kinds: SHAPES.filter((x) => KIND_WRITING[x.key]?.drive === d) }));
   return (
     <div className="press-panel">
@@ -122,6 +124,7 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
           <select value={p.stage} onChange={(e) => void save({ stage: e.target.value })}>{STAGES.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</select></label>
         <p className="small">{stage.what}</p>
         <p className="small muted">{stage.program}</p>
+        {lived.length > 1 && <p className="small press-lived">You have worked in {lived.map((k) => STAGES.find((x) => x.key === k)?.name).join(', ')}. The process is not a straight line: go back to any stage when the piece asks for it.</p>}
         {stageQs.length > 0 && (
           <details className="press-teach press-questions">
             <summary>Questions for {stage.key === 'prewriting' && shape ? shape.name : stage.name}</summary>
@@ -142,6 +145,13 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
               <p className="small press-drive"><strong>{drive.name}.</strong> {drive.line}</p>
               {shape && <div className="press-shape"><p>{shape.what}</p><p className="small"><strong>Use it for:</strong> {shape.when}</p><p className="small"><strong>The common mistake.</strong> {shape.mistake}</p><p className="small press-eg"><strong>Example.</strong> {shape.example}</p></div>}
             </div>
+            {p.shape && (
+              <details className="press-teach press-blend" open={p.alsoKinds.length > 0}>
+                <summary>It Also Has Something Of{p.alsoKinds.length ? `: ${p.alsoKinds.map((k: string) => SHAPES.find((x) => x.key === k)?.name).filter(Boolean).join(', ')}` : ''}</summary>
+                <p className="small muted">A piece can live where several kinds meet: a column with something of a devotional, an open letter that also persuades. Your voice may naturally sit at that crossing.</p>
+                <div className="press-blend-kinds">{SHAPES.filter((x) => x.key !== p.shape).map((x) => <label key={x.key} className="row small"><input type="checkbox" checked={p.alsoKinds.includes(x.key)} onChange={(e) => void save({ alsoKinds: e.target.checked ? [...p.alsoKinds, x.key] : p.alsoKinds.filter((k: string) => k !== x.key) })} />{x.name}</label>)}</div>
+              </details>
+            )}
             <fieldset className="press-purposes"><legend>What It Should Do for the Reader</legend>
               {PURPOSE_NAMES.map(([k, l]) => <label key={k} className="row small"><input type="checkbox" checked={p.purposes.includes(k)} onChange={(e) => void save({ purposes: e.target.checked ? [...p.purposes, k] : p.purposes.filter((x: string) => x !== k) })} />{l}</label>)}
             </fieldset>
@@ -187,6 +197,9 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
         ) },
         { title: 'The Outline', filled: p.outline.length > 0, content: (
           <Outline outline={p.outline} shape={shape} onSave={(outline) => void save({ outline })} />
+        ) },
+        { title: 'Reading My Own Draft', hidden: !drafted, filled: Object.keys(p.asked).some((k) => k.startsWith('rd-') && p.asked[k].trim()) || p.kept.length > 0, content: (
+          <ReadingMyDraft p={p} sceneId={sceneId} onSave={(patch) => void save(patch)} onKept={setP} onError={setError} />
         ) },
         { title: 'Does It Hold Together?', hidden: !checking, filled: holds.every(([ok]) => ok), content: (
           <>
@@ -681,5 +694,54 @@ function DeeperQuestions({ questions, heart, onSave, onUse }: { questions: { id:
       )}
       <button className="btn link small" onClick={() => onSave([...questions, { id: uid(), technique: '', q: '' }])}>Write a Question of My Own</button>
     </section>
+  );
+}
+
+/** Reading My Own Draft: keep the draft as it is, read it as a reader first, name the ideas in it and the questions they
+ *  raise, and name the craft moves already there. Her own eyes first, before anyone else's assessment. */
+function ReadingMyDraft({ p, sceneId, onSave, onKept, onError }: { p: any; sceneId: string; onSave: (patch: any) => void; onKept: (p: any) => void; onError: (m: string) => void }) {
+  const [name, setName] = useState('');
+  const [open, setOpen] = useState<string | null>(null);
+  async function keep() {
+    try { onKept(await api.post(`/api/scenes/${sceneId}/piece/keep`, { name })); setName(''); } catch (e) { onError((e as Error).message); }
+  }
+  const when = (iso: string) => { const d = new Date(iso); return `${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace('AM', 'a.m.').replace('PM', 'p.m.')}`; };
+  return (
+    <>
+      <p className="small muted">Read your draft with your own eyes before anyone else's. First as a reader, then as its writer: what works, what surprised you, what it turned out to be, and what is worth exploring when you revise.</p>
+      <h3>Keep This Version</h3>
+      <p className="small muted">Save the draft exactly as it is, word for word, before you change it. A first draft is a record of your unfiltered thinking; keep it. Your page is not touched.</p>
+      <div className="row small">
+        <input type="text" aria-label="Name This Version" placeholder={`Version ${p.kept.length + 1}`} value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: 220 }} />
+        <button className="btn small" onClick={() => void keep()}>Keep This Version</button>
+      </div>
+      {p.kept.length > 0 && (
+        <ul className="press-kept">{p.kept.map((v: any) => (
+          <li key={v.id}><strong>{v.name}</strong> <span className="small muted">{when(v.at)}, {v.words.toLocaleString()} words</span>{' '}
+            <button className="btn link small" aria-expanded={open === v.id} onClick={() => setOpen(open === v.id ? null : v.id)}>{open === v.id ? 'Close It' : 'Read It'}</button>
+            {open === v.id && <div className="press-kept-text">{v.text || 'This version was blank.'}</div>}</li>
+        ))}</ul>
+      )}
+      <h3>As a Reader First</h3>
+      <Asked items={READER_FIRST} asked={p.asked} onSave={(k, v) => onSave({ asked: { [k]: v } })} />
+      <h3>Ideas in My Draft</h3>
+      <p className="small muted">Each idea your draft holds, with a question to explore when you revise. These are not corrections; they are ways to go deeper. Ask a Deeper Question, on Thinking It Through, helps you form them.</p>
+      <Rows label="Ideas in My Draft" rows={p.ideas} addLabel="Add an Idea" empty="None yet."
+        blank={() => ({ id: uid(), idea: '', question: '' })} onSave={(rows) => onSave({ ideas: rows })}
+        cols={[{ key: 'idea', label: 'The Idea' }, { key: 'question', label: 'A Question to Explore', kind: 'area' }]} />
+      <h3>Craft Moves</h3>
+      <p className="small muted">Moves writers use, by name. You may already be using some without knowing what they are called. Note where each one is in your draft, or leave it.</p>
+      <ul className="press-craft">{CRAFT_MOVES.map((m) => (
+        <li key={m.key}>
+          <details className="press-teach"><summary>{m.name}{p.craft[m.key]?.trim() ? <span className="press-craft-used"> Used</span> : null}</summary>
+            <p className="small">{m.what}</p>
+            <p className="small"><strong>Why it works.</strong> {m.why}</p>
+            <p className="small"><strong>The common mistake.</strong> {m.mistake}</p>
+            <p className="small press-eg"><strong>Example.</strong> {m.example}</p>
+            <Field label="Where I Used It" value={p.craft[m.key] ?? ''} area onSave={(v) => onSave({ craft: { [m.key]: v } })} />
+          </details>
+        </li>
+      ))}</ul>
+    </>
   );
 }

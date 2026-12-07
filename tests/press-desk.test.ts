@@ -129,3 +129,27 @@ describe("the writer's side of a piece", () => {
     expect(press.calendar(pid).issues[0]!.pieces[0]).toMatchObject({ stage: 'prewriting', stageName: 'Prewriting and Discovery' });
   });
 });
+
+describe('reading her own draft', () => {
+  it('keeps a version word for word, remembers the stages she worked in, and keeps ideas and craft notes', () => {
+    const { pid, press } = paper();
+    const i = (env.ms.addChapter(pid) as any).id;
+    const sc = (env.ms.addScene(i, { text: 'Dear Port Ellery, you have told yourselves the matter is closed.' }) as any).id;
+    press.setPiece(sc, { stage: 'drafting' } as any);
+    press.setPiece(sc, { stage: 'prewriting' } as any);
+    press.setPiece(sc, { stage: 'revising' } as any);
+    expect(press.piece(sc).stagesDone).toEqual(['prewriting', 'drafting', 'revising']);
+    const k = press.keepVersion(sc, 'Dear Port Ellery v1');
+    expect(k.kept[0]).toMatchObject({ name: 'Dear Port Ellery v1', text: 'Dear Port Ellery, you have told yourselves the matter is closed.' });
+    expect(press.keepVersion(sc).kept[1]!.name).toBe('Version 2');
+    // An ordinary save never drops a kept version.
+    press.setPiece(sc, { headline: 'Dear Port Ellery' } as any);
+    expect(press.piece(sc).kept).toHaveLength(2);
+    press.setPiece(sc, { craft: { address: 'The salutation.' } } as any);
+    press.setPiece(sc, { craft: { volta: 'Ask.' }, ideas: [{ idea: 'Loyalty', question: 'Is loyalty the problem, or what we are loyal to?' }], alsoKinds: ['devotional'] } as any);
+    const p = press.piece(sc);
+    expect(p.craft).toEqual({ address: 'The salutation.', volta: 'Ask.' });
+    expect(p.ideas[0]).toMatchObject({ idea: 'Loyalty' });
+    expect(p.alsoKinds).toEqual(['devotional']);
+  });
+});

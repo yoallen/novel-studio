@@ -141,7 +141,7 @@ test("a piece's writer: what kind of piece, Thinking It Through by kind, the sta
   await card.getByLabel('My Question 1').fill('What separates loyalty that holds a town together from loyalty that keeps it from the truth?');
   await card.getByLabel('My Question 1').blur();
   await expect(card.getByLabel('My Question 1')).toHaveValue(/^What separates loyalty/);
-  if (SHOT) { await card.getByLabel('My Question 1').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOT}/piece-deeper.png` }); }
+  if (SHOT) { await card.locator('.press-deeper').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOT}/piece-deeper.png` }); }
   await card.getByRole('button', { name: 'Make It The Question I Am Exploring' }).click();
   await expect(card.getByLabel('The Question I Am Exploring')).toHaveValue('What separates loyalty that holds a town together from loyalty that keeps it from the truth?');
   await card.getByLabel('The Question I Am Exploring').fill('Why does everyone say the matter is closed?');
@@ -186,4 +186,34 @@ test("a piece's writer: what kind of piece, Thinking It Through by kind, the sta
   await expect(beam).toContainText('A harbor that will not ask what went wrong will keep losing boats.');
   await expect(beam).toContainText('At the inquest.');
   if (SHOT) await page.screenshot({ path: `${SHOT}/piece-highbeam.png` });
+});
+
+test('reading her own draft: keep the version, read as a reader first, ideas, craft moves, and a piece that blends kinds', async ({ page }) => {
+  await start(page, 'A Publication', `Dear Port Ellery ${Date.now()}`);
+  await page.locator('.ProseMirror').click();
+  await page.keyboard.type('Dear Port Ellery, you have told yourselves the matter is closed.');
+  await expect(page.getByRole('status').filter({ hasText: /^Saved$/ })).toBeVisible({ timeout: 15_000 });
+  const card = page.getByRole('complementary', { name: 'The Article Card' });
+  await card.getByLabel('Where I Am in the Writing').selectOption({ label: 'Drafting' });
+  await expect(card).toContainText('You have worked in Prewriting and Discovery, Drafting.');
+  await card.getByRole('tab', { name: /What Kind of Piece/ }).click();
+  await card.getByRole('combobox', { name: 'Kind of Piece', exact: true }).selectOption({ label: 'The Open Letter' });
+  await card.getByText('It Also Has Something Of').click();
+  await card.locator('.press-blend').getByLabel('The Devotional').click();
+  await expect(card.locator('.press-blend').getByLabel('The Devotional')).toBeChecked();
+  await expect(card.getByText(/It Also Has Something Of: The Devotional/)).toBeVisible();
+  await card.getByRole('tab', { name: /Reading My Own Draft/ }).click();
+  await card.getByLabel('Name This Version').fill('Dear Port Ellery v1');
+  await card.getByRole('button', { name: 'Keep This Version' }).click();
+  await expect(card.locator('.press-kept')).toContainText('Dear Port Ellery v1');
+  await card.getByRole('button', { name: 'Read It' }).click();
+  await expect(card.locator('.press-kept-text')).toHaveText('Dear Port Ellery, you have told yourselves the matter is closed.');
+  await card.getByLabel('What struck you, reading it as a reader rather than as its writer?').fill('It talks to the town like a person.');
+  await card.getByLabel('What struck you, reading it as a reader rather than as its writer?').blur();
+  await card.getByText('Direct Address').click();
+  const address = card.locator('.press-craft details', { hasText: 'Direct Address' });
+  await address.getByLabel('Where I Used It').fill('The salutation.');
+  await address.getByLabel('Where I Used It').blur();
+  await expect(card.locator('.press-craft-used')).toHaveCount(1);
+  if (SHOT) await page.screenshot({ path: `${SHOT}/piece-reading.png` });
 });

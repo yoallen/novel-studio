@@ -482,3 +482,11 @@ Not built from her ChatGPT list (exist under other names or later): Idea Noteboo
 ## 2026-12-06, 7:43 p.m.: Ask a Deeper Question (from her ChatGPT study guide, read in full), BUILT
 
 "The difference between a tool that helps someone produce better writing and a tool that helps someone become a better writer." On Thinking It Through: How a Deeper Question Is Built (assertion, motivation, assumption, contradiction, distinction; the ladder from observation to discernment), seven techniques with patterns (challenge an assumption, examine a contradiction, establish a distinction, examine a threshold, investigate motivation, reverse the perspective, examine consequences), Start a Question From This Pattern, Write a Question of My Own, Make It (the heart). Lines I Want to Keep and What Else Is Coming Up (follow the discovery) on every kind. Two more thesis tests (the goal or the way; the opposite with time). Sounding Board: two levels (writing and thinking), sometimes asks her to form the question. Later, if she wants it: the same Ask a Deeper Question for nonfiction chapters and novels.
+
+## 2026-12-06, 8:09 p.m.: Reading her own draft (from her ChatGPT response to Dear Beloved v1), BUILT
+
+Read her draft in full; no critique given (she is drafting). From the response: a reader first, then an editor; save v1 exactly as it is; the process is not linear; a piece can live where several forms meet; name the craft moves she already uses; identify her own strengths before anyone else's lens.
+- Reading My Own Draft (Article Card, once there are words or at Drafting): Keep This Version (word for word, from the autosave journal when newer; named, dated, Read It), As a Reader First (six questions), Ideas in My Draft (idea with a question to explore), Craft Moves (Direct Address, Anaphora, Extended Metaphor, The Callback, The Volta, The Standalone Line, The Rhetorical Question, The Rule of Three; Where I Used It, Used).
+- Where I Am in the Writing remembers the stages she has worked in (stagesDone) and says the process is not a straight line.
+- New kinds: The Open Letter (relationship), The Devotional (question). It Also Has Something Of (alsoKinds).
+- Sounding Board: a reader first on a shared draft; no line edits unless asked.

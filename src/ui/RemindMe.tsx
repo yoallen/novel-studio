@@ -252,7 +252,7 @@ function Arguing({ data }: { data: any }) {
   const rows = ([['thesis', kw.heart], ...DRIVE_FIELDS[kw.drive].map((k) => [k, THINK_FIELDS[k]?.label ?? k]), ['takeaway', THINK_FIELDS.takeaway!.label]] as [string, string][]).filter(([k]) => (t[k] ?? '').trim());
   return (<>
     <H>What Is This Piece For?</H>
-    <p className="remind-line">{shape ? shape.name : 'Still discovering what kind of piece this is'}.{data.reader ? ` For ${data.reader}` : ''}</p>
+    <p className="remind-line">{shape ? shape.name : 'Still discovering what kind of piece this is'}{data.alsoKinds?.length ? `, with something of ${data.alsoKinds.map((k: string) => SHAPES.find((x) => x.key === k)?.name).filter(Boolean).join(' and ')}` : ''}.{data.reader ? ` For ${data.reader}` : ''}</p>
     {rows.length === 0 ? <p className="small muted">Nothing written yet. Thinking It Through, on this piece's Article Card, holds its heart and what the reader takes away.</p> : (
       <dl className="remind-facts">{rows.map(([k, l]) => <Fragment key={k}><dt>{l}</dt><dd>{t[k]}</dd></Fragment>)}</dl>
     )}

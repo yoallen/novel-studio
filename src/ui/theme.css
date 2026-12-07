@@ -2047,3 +2047,10 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .press-technique-teach { border-left: 3px solid var(--struct); padding: 0.2rem 0 0.4rem 0.8rem; margin: 0 0 0.6rem; }
 .press-myqs { padding-left: 1.3rem; display: grid; gap: 0.7rem; margin: 0.6rem 0; }
 .press-myqs textarea { width: 100%; font-family: var(--book); margin-top: 0.2rem; }
+/* Reading My Own Draft */
+.press-lived { color: var(--struct); font-style: italic; font-family: var(--book); }
+.press-blend-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.2rem 0.75rem; margin-top: 0.4rem; }
+.press-kept { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: grid; gap: 0.5rem; }
+.press-kept-text { white-space: pre-wrap; font-family: var(--book); background: var(--page); border-left: 3px solid var(--line-strong); padding: 0.6rem 0.8rem; margin-top: 0.4rem; max-height: 22rem; overflow: auto; }
+.press-craft { list-style: none; padding: 0; margin: 0.4rem 0; display: grid; gap: 0.2rem; }
+.press-craft-used { font-family: var(--ui); font-style: normal; font-size: 0.75rem; color: var(--st-decided); margin-left: 0.4rem; }

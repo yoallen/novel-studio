@@ -112,12 +112,14 @@ The newsroom status (**Idea** to **Published**) stays on **Where It Stands**. On
 **Kind of Piece** is the form, grouped by what drives it:
 
 - **Driven by a Position** (*here is what I believe, and why*): **The Opinion Essay**, **The Op-Ed**, **The Editorial** (the publication's own stand), **Thought Leadership** (a challenge to what your field believes) and **The Review**.
-- **Driven by a Question or an Experience** (*here is what I have been wondering; let me explore it with you*): **The Personal Column**, the kind of column that starts from an everyday moment and arrives at a revelation or a question left open, and **The Personal Essay**.
+- **Driven by a Question or an Experience** (*here is what I have been wondering; let me explore it with you*): **The Personal Column**, the kind of column that starts from an everyday moment and arrives at a revelation or a question left open, **The Personal Essay** and **The Devotional**.
 - **Driven by What the Reader Needs**: **The Informational Article**, **The Explainer**, **The How-To** and **The List**.
 - **Driven by a Story or a Subject**: **The Reported Article** (the inverted pyramid), **The Feature**, **The Profile** and **The Q&A**.
-- **Driven by the Relationship**: **The Letter to Your Readers**, a newsletter to clients or a community.
+- **Driven by the Relationship**: **The Letter to Your Readers**, a newsletter to clients or a community, and **The Open Letter**, written to one reader and published for all.
 
 Choose one and the card teaches it: what it is, what it is for, the common mistake and an example. Until you choose, it says **Still Discovering**, and that is a real answer: some writers only learn what kind of piece they are writing by exploring it.
+
+**It Also Has Something Of** (once you choose a kind) lets you tick the other kinds a piece borrows from. A piece can live where several kinds meet: an open letter with something of a devotional, a column that also persuades. You often learn this after the first draft, when you can see what the piece turned out to be.
 
 Below it: **What It Should Do for the Reader** (**Explore an Idea**, **Inform or Educate**, **Persuade**, **Entertain**, **Encourage Reflection**, **Connect With My Readers**, **Inspire Action**; tick any), **Who It Is For** (this piece's reader, when it differs from the publication's), and **Other Ways In**: the same subject tried as different kinds of piece. **Try Another Way In** adds one; **Make It** (with the kind's name) turns the piece into that kind. **The Driving Question of Each Kind** folds out the question each kind starts from.
 
@@ -157,11 +159,24 @@ Then seven ways of thinking, each a button: **Challenge an Assumption** (*What a
 
 The moves of your kind of piece, in order, each with a line for what goes there. **Lay Out the Moves of** (the kind) fills them in: for an opinion essay, *The Opening, The Problem, The Thesis, The Argument, The Objection, The Answer, The Resolution, The Closing*; for a personal column, *An Everyday Moment, An Observation About People, The Larger Question, Experiences That Bear on It, Wit, Reflection and Contradiction, A Revelation or a Question Left Open*. Rename, reorder (**Up**, **Down**), remove or add any. It is scaffolding, not a formula; the piece should still sound like you.
 
+### The Article Card: Reading My Own Draft
+
+**What it is.** A page that appears once the piece has words, or once you reach Drafting. It asks you to read your draft with your own eyes before anyone else's, so another person's assessment never becomes the only lens you see your work through.
+
+- **Keep This Version**: saves the draft exactly as it is, word for word, under a name you give it (*Dear Port Ellery v1*), with the date, time and word count. Your page is not touched. **Read It** opens a kept version. A first draft is a record of your unfiltered thinking; keep it before you revise.
+- **As a Reader First**: six questions, answered in your own words. What struck you, reading it as a reader? What is already working? Where did the draft go somewhere you did not plan? (That is often its discovery.) Where is the turn? Which line is strongest? What kind of piece did it turn out to be?
+- **Ideas in My Draft**: each idea the draft holds, with **A Question to Explore** when you revise. These are not corrections; they are ways to go deeper.
+- **Craft Moves**: moves writers use, by name, each with what it is, why it works, the common mistake and an example, and **Where I Used It**: **Direct Address**, **Anaphora** (repeating the same words at the start of successive sentences), **Extended Metaphor**, **The Callback**, **The Volta, or the Turn**, **The Standalone Line**, **The Rhetorical Question** and **The Rule of Three**. A move you have noted shows **Used**. You may already use some without knowing their names; naming them lets you use them on purpose.
+
+**Why it helps.** The writing process is not a straight line. A draft often finds something prewriting never did, and the right next step can be back to Thinking It Through. **Where I Am in the Writing** remembers every stage you have worked in and says so, so going back never feels like going wrong.
+
+**The common mistake** is confusing the roughness of a first draft with an inability to write. A first draft's job is to give you a complete piece of your own thinking, in your own voice. Everything else comes after.
+
 ### The Article Card: Does It Hold Together?
 
 While you revise, edit and proofread: what you planned, set against what is there, for your kind of piece. The heart written down; the objection answered (a position), the experiences and where you arrived (a question), sources behind what you tell the reader (a need or a subject), one thing of value and one invitation (a letter); the takeaway; a line for every move; a headline and dek that make the same promise; the length against the assignment; and, when proofreading, every fact, quote and link checked. Each is marked filled in ink or open in pencil. A blank is a question to ask yourself, not a mark against you.
 
-**Remind Me** beside a piece asks **What Is This Piece For?**: its kind, its heart, what the reader takes away, your own questions, the lines you want to keep, your terms and your outline, while you write.<!--ai--> With the Sounding Board on, Ask About This Piece knows your kind of piece, your stage and your thinking, and coaches one question at a time, without supplying your conclusions or your sentences; while you draft, it does not critique. It teaches the craft of thinking along with the craft of writing: now and then it asks you to form the next question yourself, then looks at your question with you.<!--/ai-->
+**Remind Me** beside a piece asks **What Is This Piece For?**: its kind, its heart, what the reader takes away, your own questions, the lines you want to keep, your terms and your outline, while you write.<!--ai--> With the Sounding Board on, Ask About This Piece knows your kind of piece, your stage and your thinking, and coaches one question at a time, without supplying your conclusions or your sentences; while you draft, it does not critique. It teaches the craft of thinking along with the craft of writing: now and then it asks you to form the next question yourself, then looks at your question with you. When you share a draft, it responds as a reader first, and does not line-edit unless you ask.<!--/ai-->
 
 ### The Article Card: The Piece
 

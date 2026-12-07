@@ -46,6 +46,16 @@ export interface Piece {
   stage: string;
   /** The piece's moves in order, each with what goes there. */
   outline: { id: string; move: string; note: string }[];
+  /** Other kinds this piece has something of: a piece can live where several forms meet. */
+  alsoKinds: string[];
+  /** The stages she has worked in, in the order she first reached them. The process is not a straight line. */
+  stagesDone: string[];
+  /** Ideas she found in her own draft, each with a question to explore when she revises. */
+  ideas: { id: string; idea: string; question: string }[];
+  /** Where she used each craft move, by move. */
+  craft: Record<string, string>;
+  /** Versions she kept, word for word, so a first draft is never overwritten. */
+  kept: { id: string; name: string; at: string; words: number; text: string }[];
   /** Deeper questions she forms herself, each with the technique she used. */
   questions: { id: string; technique: string; q: string }[];
   /** Her answers to the questions to think with, by question key. */
@@ -73,6 +83,11 @@ export function cleanPiece(v: any): Piece {
     angles: arr(v?.angles, (x) => ({ id: s(x?.id, 20) || ID(), kind: s(x?.kind, 40), angle: s(x?.angle, 2000) }), 30),
     publishedUrl: s(v?.publishedUrl, 2000), publishedOn: date(v?.publishedOn),
     stage: WRITING_STAGES.includes(v?.stage) ? v.stage : 'prewriting',
+    alsoKinds: arr(v?.alsoKinds, (x) => s(x, 40), 8).filter(Boolean),
+    stagesDone: arr(v?.stagesDone, (x) => ((WRITING_STAGES as readonly string[]).includes(x) ? x : ''), 7).filter(Boolean),
+    ideas: arr(v?.ideas, (x) => ({ id: s(x?.id, 20) || ID(), idea: s(x?.idea, 600), question: s(x?.question, 2000) }), 40),
+    craft: Object.fromEntries(Object.entries(typeof v?.craft === 'object' && v?.craft ? v.craft : {}).filter(([k]) => /^[a-z]{1,30}$/i.test(k)).slice(0, 30).map(([k, x]) => [k, s(x, 3000)])),
+    kept: arr(v?.kept, (x) => ({ id: s(x?.id, 20) || ID(), name: s(x?.name, 120), at: s(x?.at, 40), words: Math.max(0, Math.round(Number(x?.words) || 0)), text: s(x?.text, 300_000) }), 30),
     questions: arr(v?.questions, (x) => ({ id: s(x?.id, 20) || ID(), technique: s(x?.technique, 40), q: s(x?.q, 2000) }), 60),
     outline: arr(v?.outline, (x) => ({ id: s(x?.id, 20) || ID(), move: s(x?.move, 200), note: s(x?.note, 5000) }), 60),
     asked: Object.fromEntries(Object.entries(typeof v?.asked === 'object' && v?.asked ? v.asked : {}).slice(0, 100).map(([k, x]) => [k.slice(0, 40), s(x, 5000)])),
@@ -157,7 +172,12 @@ export class Press {
     const pid = this.projectOfScene(sceneId);
     const before = this.piece(sceneId);
     // Thinking and answers merge field by field, so saving one never clears the rest.
-    const next = cleanPiece({ ...before, ...patch, thinking: { ...before.thinking, ...(patch.thinking ?? {}) }, asked: { ...before.asked, ...(patch.asked ?? {}) } });
+    const merged: any = { ...before, ...patch, thinking: { ...before.thinking, ...(patch.thinking ?? {}) }, asked: { ...before.asked, ...(patch.asked ?? {}) }, craft: { ...before.craft, ...(patch.craft ?? {}) } };
+    // Every stage she works in is remembered, so the card can show the process as she actually lived it.
+    if (patch.stage && !before.stagesDone.includes(before.stage)) merged.stagesDone = [...before.stagesDone, before.stage];
+    if (patch.stage && !merged.stagesDone.includes(patch.stage)) merged.stagesDone = [...(merged.stagesDone ?? before.stagesDone), patch.stage];
+    if (!patch.kept) merged.kept = before.kept;
+    const next = cleanPiece(merged);
     this.put(pid, sceneId, 'piece', next, 'The article card');
     // A piece still called by its default name ("Piece 3"), or by its old headline, takes the new headline as its name.
     const title = String(this.ms.scene(sceneId).title ?? '');
@@ -277,6 +297,17 @@ export class Press {
     else if (m.frequency === 'quarterly') d.setUTCMonth(d.getUTCMonth() + 3);
     const next = d.toISOString().slice(0, 10);
     return next < today ? today : next;
+  }
+
+  /** Keep this piece exactly as it stands now, word for word, under a name. Nothing on the page changes. */
+  keepVersion(sceneId: string, name?: string) {
+    const p = this.piece(sceneId);
+    const sc = this.ms.scene(sceneId) as Row;
+    // The latest words, even ones still in the autosave journal and not yet a committed version.
+    const draft = this.store.db.prepare('SELECT text FROM autosave_journal WHERE scene_id=?').get(sceneId) as { text: string } | undefined;
+    const text = String(draft?.text ?? sc.text ?? '');
+    const v = { id: ID(), name: (name ?? '').trim().slice(0, 120) || `Version ${p.kept.length + 1}`, at: new Date().toISOString(), words: text.trim() ? text.trim().split(/\s+/).length : 0, text };
+    return this.setPiece(sceneId, { kept: [...p.kept, v] } as Partial<Piece>);
   }
 
   /** A new issue at the end, dated for when the next one would go out. */
