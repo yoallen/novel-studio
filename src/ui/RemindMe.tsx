@@ -1,21 +1,22 @@
 import { BRAND } from '../brand';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';
 import { V } from './vocab';
+import { SHAPES, THINK_FIELDS, DRIVE_FIELDS, kindWriting } from './pressTeach';
 
 // Remind me: the story's memory and the craft, beside the page. It only reads; nothing she writes is touched,
 // and she never has to leave the scene. Each answer links to where its full page lives, for when she wants more.
 
 export type Topic = 'characters' | 'voice' | 'storylines' | 'knows' | 'decided' | 'promises' | 'next' | 'beat' | 'beats' | 'scene' | 'names' | 'when'
-  | 'due' | 'covered' | 'unchecked' | 'piece' | 'chapter';
+  | 'due' | 'covered' | 'unchecked' | 'piece' | 'chapter' | 'arguing';
 
 /** The reminders that fit each kind of project. A publication asks about issues, coverage and checking;
  *  a nonfiction book about the reader's promise; a novel about its story. */
 const FOR_KIND: Record<string, Topic[]> = {
   novel: ['characters', 'names', 'when', 'voice', 'storylines', 'knows', 'decided', 'promises', 'next', 'beat', 'beats', 'scene'],
   nonfiction: ['chapter', 'characters', 'names', 'when', 'voice', 'decided', 'next'],
-  publication: ['due', 'covered', 'unchecked', 'piece', 'names', 'decided'],
+  publication: ['arguing', 'due', 'covered', 'unchecked', 'piece', 'names', 'decided'],
 };
 /** Each room's reminders, by kind: the ones a novel's room asks, and the ones that take their place elsewhere. */
 export const roomTopics = (novel: Topic[], nonfiction: Topic[], publication: Topic[]): Topic[] =>
@@ -34,6 +35,7 @@ const QUESTIONS: Record<Topic, string> = {
   scene: 'What Makes a Scene Work?',
   names: 'Who Goes by What Name?',
   when: 'When Is This?',
+  arguing: 'What Is This Piece For?',
   due: 'What Is Due Next?',
   covered: 'Have I Covered This Before?',
   unchecked: 'What Still Needs Checking?',
@@ -57,6 +59,7 @@ const SOURCE: Partial<Record<Topic, string>> = {
   covered: 'From the Article Cards of every other issue: headline, angle and tags.',
   unchecked: "From this piece's Article Card: its facts, quotes and links not yet checked, and any source off the record.",
   piece: "From this piece's Article Card.",
+  arguing: "From What Kind of Piece, Thinking It Through and The Outline, on this piece's Article Card.",
   chapter: "From this chapter's Chapter Card.",
 };
 const SHOW_SOURCE = 'ns-remind-source';
@@ -80,7 +83,7 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
       : topic === 'due' ? `/api/projects/${ctx.projectId}/issue-desk`
       : topic === 'covered' ? `/api/projects/${ctx.projectId}/covered?sceneId=${sceneId}`
       : topic === 'unchecked' ? `/api/scenes/${sceneId}/fact-check`
-      : topic === 'piece' ? `/api/scenes/${sceneId}/piece`
+      : topic === 'piece' || topic === 'arguing' ? `/api/scenes/${sceneId}/piece`
       : topic === 'chapter' ? null
       : `/api/scenes/${sceneId}/remind/${topic}`;
     if (url) { api.get(url).then(setData).catch((e) => setError(e.message)); return; }
@@ -116,6 +119,7 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
         <>
           <p className="remind-group">{V().kind === 'novel' ? 'Your Story' : `Your ${V().Project}`}</p>
           <ul className="remind-list">
+            {ask('arguing', QUESTIONS.arguing, 'Its heart, what the reader takes away, and your outline, while you write.')}
             {ask('due', QUESTIONS.due, 'The next issue, its lineup, and anything running late.')}
             {ask('covered', QUESTIONS.covered, 'Pieces in other issues that share this one\'s words, so you do not repeat yourself.')}
             {ask('unchecked', QUESTIONS.unchecked, 'Facts, quotes and links on this piece not yet checked.')}
@@ -159,6 +163,7 @@ export function RemindMe({ ctx, sceneId, onShowPlan, topics, startAt, title = 'R
           {topic === 'covered' && <Covered data={data} />}
           {topic === 'unchecked' && <Unchecked data={data} />}
           {topic === 'piece' && <PieceWork data={data} />}
+          {topic === 'arguing' && <Arguing data={data} />}
           {topic === 'chapter' && <ChapterPromise data={data} />}
           {showSource && SOURCE[topic] && <p className="small faint remind-source">{SOURCE[topic]}</p>}
         </div>
@@ -236,6 +241,23 @@ function PieceWork({ data }: { data: any }) {
           <div className="remind-line remind-yours">{data[k]?.trim() ? data[k] : <span className="faint">Not written on this piece's Article Card yet.</span>}</div></li>
       ))}</ul>
     )}
+  </>);
+}
+
+function Arguing({ data }: { data: any }) {
+  if (!data) return <><H>What Is This Piece For?</H><Loading /></>;
+  const t = data.thinking ?? {};
+  const kw = kindWriting(data.shape ?? '');
+  const shape = SHAPES.find((x) => x.key === data.shape);
+  const rows = ([['thesis', kw.heart], ...DRIVE_FIELDS[kw.drive].map((k) => [k, THINK_FIELDS[k]?.label ?? k]), ['takeaway', THINK_FIELDS.takeaway!.label]] as [string, string][]).filter(([k]) => (t[k] ?? '').trim());
+  return (<>
+    <H>What Is This Piece For?</H>
+    <p className="remind-line">{shape ? shape.name : 'Still discovering what kind of piece this is'}.{data.reader ? ` For ${data.reader}` : ''}</p>
+    {rows.length === 0 ? <p className="small muted">Nothing written yet. Thinking It Through, on this piece's Article Card, holds its heart and what the reader takes away.</p> : (
+      <dl className="remind-facts">{rows.map(([k, l]) => <Fragment key={k}><dt>{l}</dt><dd>{t[k]}</dd></Fragment>)}</dl>
+    )}
+    {t.terms?.length > 0 && (<><Label>Terms I Am Defining</Label><ul className="remind-bullets">{t.terms.map((x: any) => <li key={x.id}><b>{x.word}</b>{x.means ? `: ${x.means}` : ''}</li>)}</ul></>)}
+    {data.outline?.length > 0 && (<><Label>The Outline</Label><ol className="remind-bullets">{data.outline.map((o: any) => <li key={o.id}><b>{o.move}</b>{o.note ? `: ${o.note}` : ''}</li>)}</ol></>)}
   </>);
 }
 
@@ -524,7 +546,7 @@ export function HighBeam({ ctx, sceneId }: { ctx: Ctx; sceneId: string }) {
     {open && (
       <aside className="remind-peek" aria-label="High Beam">
         <button className="btn link small remind-peek-close" onClick={() => setOpen(false)}>Dip Back to the Page</button>
-        <RemindMe ctx={ctx} sceneId={sceneId} onShowPlan={() => setOpen(false)} topics={roomTopics(['next', 'storylines', 'promises', 'beat'], ['chapter', 'next', 'decided'], ['due', 'covered', 'unchecked'])} startAt={roomTopics(['next'], ['chapter'], ['due'])[0]} title="High Beam" />
+        <RemindMe ctx={ctx} sceneId={sceneId} onShowPlan={() => setOpen(false)} topics={roomTopics(['next', 'storylines', 'promises', 'beat'], ['chapter', 'next', 'decided'], ['arguing', 'due', 'unchecked'])} startAt={roomTopics(['next'], ['chapter'], ['arguing'])[0]} title="High Beam" />
       </aside>
     )}
   </>);

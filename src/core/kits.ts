@@ -61,7 +61,7 @@ export const PUB_KITS: PubKit[] = [
     turnsOn: ['The front-of-book, features, columns and back-page departments', 'A theme for each issue', 'Volume and number on each issue, if you like'] },
   { key: 'newspaper', name: 'Newspaper', line: 'News first, every issue', frequency: 'weekly', delivery: ['print'], departments: ['Front Page', 'Local', 'Opinion', 'Features', 'Calendar'],
     issue: { low: 5_000, high: 15_000 }, piece: { low: 300, high: 800 }, note: 'News stories run short; features 800 to 1,500 words; an op-ed commonly 600 to 800.',
-    turnsOn: ['Front Page, Local, Opinion, Features and Calendar departments', 'The Inverted Pyramid as the first shape on each piece', 'Volume and number on each issue, if you like'] },
+    turnsOn: ['Front Page, Local, Opinion, Features and Calendar departments', 'The Reported Article, in the inverted pyramid, as the first kind of piece', 'Volume and number on each issue, if you like'] },
   { key: 'blog', name: 'Blog or Column', line: 'One piece at a time', frequency: 'weekly', delivery: ['web'], departments: [],
     issue: { low: 800, high: 2_000 }, piece: { low: 800, high: 2_000 }, note: 'Each issue is usually one piece.',
     turnsOn: ['One piece per issue', 'Markdown (.md) chosen first when you export, for pasting into most blog editors'] },

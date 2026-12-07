@@ -22,9 +22,11 @@ test('a publication: the article card, the fact-check list, Editorial Calendar, 
   const card = page.getByRole('complementary', { name: 'The Article Card' });
   // The card opens beside the page on its own; the button above the page says so.
   await expect(page.getByRole('button', { name: 'Hide the Article Card' })).toBeVisible();
+  await card.getByRole('tab', { name: /The Piece/ }).click();
   await card.getByLabel('Headline').fill('The Boat That Came Home');
   await card.getByLabel('Dek').fill('Twelve years after Eli Vega drowned, his boat is back in the cove.');
-  await card.getByLabel('Shape').selectOption({ label: 'The Feature' });
+  await card.getByRole('tab', { name: /What Kind of Piece/ }).click();
+  await card.getByRole('combobox', { name: 'Kind of Piece', exact: true }).selectOption({ label: 'The Feature' });
   await expect(page.getByLabel('Piece Title')).toHaveValue('The Boat That Came Home');
   await expect(page.getByRole('complementary', { name: 'Binder' })).toContainText('The Boat That Came Home');
   await expect(card).toContainText('Opens on a scene or a person');

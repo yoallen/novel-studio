@@ -175,6 +175,23 @@ export class Collaborator {
       lines.push('', `FOCUS SCENE: "${s.title}"${s.reserved ? ` (kept for the author: ${s.reserved}; do not draft it)` : ''}`);
       // Her settled draft is the truth for this scene: where it and the scene plan disagree, the draft wins.
       if (s.confirmed) lines.push('The author has settled this draft: where the prose and the scene plan disagree, the prose is right and the plan is history.');
+      // A publication's piece: her own thinking, so the Sounding Board coaches it as a writing partner, one question at a time.
+      const pr = this.store.db.prepare("SELECT data_json FROM press WHERE unit_id=? AND list_key='piece' AND deleted_at IS NULL").get(sceneId) as { data_json: string } | undefined;
+      if (pr) {
+        try {
+          const pc = JSON.parse(pr.data_json) as { headline?: string; angle?: string; stage?: string; thinking?: Record<string, unknown>; outline?: { move: string; note: string }[] };
+          const t = (pc.thinking ?? {}) as Record<string, string>;
+          lines.push('This is a piece in a publication (an article, column or essay), and the author is writing it herself. Coach it as a writing partner: ask one question at a time, test her reasoning, point out gaps, and never supply her conclusions, her argument or her sentences.');
+          if (pc.stage) lines.push(`Where she is in the writing: ${pc.stage}.${pc.stage === 'drafting' ? ' While she drafts, do not critique; help her keep going.' : ''}`);
+          if ((pc as { shape?: string }).shape) lines.push(`Kind of piece: ${(pc as { shape?: string }).shape}. Not every piece argues: a column or personal essay explores a question, an informational piece serves what the reader needs, a letter serves a relationship. Coach it as that kind.`);
+          else lines.push('She has not decided what kind of piece this is yet. Help her discover it; do not push her to a thesis.');
+          const LBL: Record<string, string> = { origin: 'Where it came from', topic: 'Topic', thesis: 'The heart of the piece (its thesis, question, or what the reader needs)', tension: 'The tension', objection: 'The best objection', answer: 'Her answer to it', observations: 'Experiences and observations', contradictions: 'The contradictions', discovery: 'What she discovered or still questions', believes: 'What the reader believes now', findOut: 'What she needs to find out', why: 'Why now', value: 'What she can give her readers', invitation: 'The invitation', takeaway: 'What the reader takes away' };
+          for (const [k, label] of Object.entries(LBL)) if (typeof t[k] === 'string' && t[k]) lines.push(`${label}: ${String(t[k]).slice(0, 1500)}`);
+          if (pc.headline) lines.push(`Headline: ${pc.headline}`);
+          if (pc.angle) lines.push(`Angle: ${pc.angle}`);
+          if (pc.outline?.length) lines.push(`Her outline: ${pc.outline.map((o) => `${o.move}${o.note ? `: ${o.note}` : ''}`).join(' | ').slice(0, 3000)}`);
+        } catch { /* skip */ }
+      }
       if (ai.shareManuscript) lines.push("The author’s prose (do not rewrite it; comment only if asked):", String(s.text).slice(-12000));
       else lines.push('(The author has not chosen to share manuscript prose with the Sounding Board.)');
     }

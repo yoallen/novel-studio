@@ -30,7 +30,7 @@ The stage and draft line that a book shows, **I Finished This Draft**, and **Pla
 
 **Start Your Publication.** On a blank publication, three questions take the place of Plant the Seed: **Who Is It For?**, **What Does Every Issue Promise Them?** and **What Leads the First Issue?** Answer any. The first two go on the masthead in Publication Setup; the headline becomes the first piece of your first issue, and it opens to write. **Not Now** puts it away for good. A publication's **Set Up This Publication** notice stays until you choose a kit or set how often it comes out.
 
-**Remind Me on a publication** asks **What Is Due Next?** (the next issue, its lineup and anything late), **Have I Covered This Before?** (pieces in other issues that share this one's words, closest first), **What Still Needs Checking?** (this piece's facts, quotes and links not yet checked, and sources off the record) and, beside the page, **What Makes a Piece Work?** (the headline, dek, angle, lede, nut graf and kicker taught, with what this piece's Article Card holds). The story questions, such as storylines and promises to the reader, are a novel's and do not appear.
+**Remind Me on a publication** asks **What Is This Piece For?** (see The Article Card, below), **What Is Due Next?** (the next issue, its lineup and anything late), **Have I Covered This Before?** (pieces in other issues that share this one's words, closest first), **What Still Needs Checking?** (this piece's facts, quotes and links not yet checked, and sources off the record) and, beside the page, **What Makes a Piece Work?** (the headline, dek, angle, lede, nut graf and kicker taught, with what this piece's Article Card holds). The story questions, such as storylines and promises to the reader, are a novel's and do not appear.
 
 **Example.** *The Packet's* home page names *Write "Harbor Notes" for Issue 41*, past its deadline. **The Next Issue** shows Issue 41 going out Thursday, **In Progress**, 1,850 of a usual 4,000 words, with *The Boat That Came Home* drafted and *Harbor Notes* still assigned; **Before It Goes Out** lists one piece to draft, one to edit and two facts to check.
 
@@ -50,7 +50,7 @@ A nonfiction book's home page keeps the book's stage and draft, like a novel's, 
 - **What It Is**: **Kind of Publication**, **How Often** and **How It Reaches Readers** (Email, Print, The Web, Social Media). With Email ticked, the export opens on Email Newsletter (.html) and Where Was I? asks for a subject line and preview text on each issue.
 - **Its Readers and Its Promise**: **Who It Is For**, **The Promise** and **The Voice**, each with How to Write It.
 - **The Masthead**: **Tagline**, **Publisher or Byline**, and **How Issues Are Numbered**: *Issue 1, Issue 2* or *Vol. 1, No. 1*, with **This Volume**. New issues take the numbering; a name you give an issue stays.
-- **Usual Lengths**: for an issue and a piece. A new piece's **Assigned Length** starts at the usual piece length, and with the Newspaper kit its **Shape** starts at **The Inverted Pyramid**.
+- **Usual Lengths**: for an issue and a piece. A new piece's **Assigned Length** starts at the usual piece length, and with the Newspaper kit its **Kind of Piece** starts at **The Reported Article**.
 - **Departments**, the same list as in the Editorial Calendar.
 
 **Why it helps.** A publication is a promise kept on a rhythm. Deciding who it is for, what it promises and how often it comes means every issue starts from the same place, and you can say no to what does not belong.
@@ -89,7 +89,63 @@ For a publication, the Editor's Desk opens on **Fact-Check** in place of Plot Ho
 
 ## The Article Card
 
-**What it is.** The card beside a piece of a publication, opened with **Show the Article Card** above the page. It has five pages, each a tab: **The Piece**, **Where It Stands**, **Sources and Facts**, **This Issue** and **Already Covered**. Everything saves when you click away. Under each field, **How to Write It** folds out the move, why it works, the common mistake and an example.
+**What it is.** The card beside a piece of a publication, opened with **Show the Article Card** above the page. Above its pages, **Where I Am in the Writing** says which stage of the writing you are in. Then its pages, each a tab: **What Kind of Piece**, **Thinking It Through**, **The Outline**, **Does It Hold Together?** (while revising, editing and proofreading), **The Piece**, **Where It Stands**, **Sources and Facts**, **This Issue** and **Already Covered**. The first three are for the writer working out the piece; the rest are for the piece on its way to readers. Everything saves when you click away. Under each field, **How to Write It** folds out the move, why it works, the common mistake and an example.
+
+**The principle.** Not every writer begins with something to say. Sometimes a writer begins with something to understand. So the card never asks every piece for a thesis: what it asks depends on the kind of piece, and you can leave the kind undecided until you know.
+
+### The Article Card: Where I Am in the Writing
+
+The stages of writing a piece, apart from where it stands in the newsroom. Any stage can be revisited, and not every piece needs every one. Each brings its own questions under **Questions for** the stage, answered in your own words and kept on the card.
+
+- **Prewriting and Discovery**: finding out what you think, or what you want to understand. The questions are the ones that start your kind of piece: *What position are you defending?* for an opinion essay, *What are you curious about?* for a column, *What do your readers need to know?* for an informational article, *What problem is your audience facing?* for a letter to your readers.
+- **Research**: finding facts, sources and people. **Sources and Facts** keeps what you find.
+- **Organizing**: deciding the order, in **The Outline**.
+- **Drafting**: writing it through without stopping to fix. The Fact-Check List folds away (**Show It Anyway** brings it back), so checking never pulls you off the page.
+- **Revising**: the thinking again: clarity, coherence, depth, originality and what the piece does to the reader. **Does It Hold Together?** appears.
+- **Editing**: the sentences. Self-Editing, in the Editor's Desk, counts adverbs, weak verbs, repeats and long sentences.
+- **Proofreading**: the last look. The Fact-Check List comes back in full.
+
+The newsroom status (**Idea** to **Published**) stays on **Where It Stands**. One tracks where the piece is in its life; the other, where you are in the writing. Where Was I? shows both in **The Lineup**.
+
+### The Article Card: What Kind of Piece
+
+**Kind of Piece** is the form, grouped by what drives it:
+
+- **Driven by a Position** (*here is what I believe, and why*): **The Opinion Essay**, **The Op-Ed**, **The Editorial** (the publication's own stand), **Thought Leadership** (a challenge to what your field believes) and **The Review**.
+- **Driven by a Question or an Experience** (*here is what I have been wondering; let me explore it with you*): **The Personal Column**, the kind of column that starts from an everyday moment and arrives at a revelation or a question left open, and **The Personal Essay**.
+- **Driven by What the Reader Needs**: **The Informational Article**, **The Explainer**, **The How-To** and **The List**.
+- **Driven by a Story or a Subject**: **The Reported Article** (the inverted pyramid), **The Feature**, **The Profile** and **The Q&A**.
+- **Driven by the Relationship**: **The Letter to Your Readers**, a newsletter to clients or a community.
+
+Choose one and the card teaches it: what it is, what it is for, the common mistake and an example. Until you choose, it says **Still Discovering**, and that is a real answer: some writers only learn what kind of piece they are writing by exploring it.
+
+Below it: **What It Should Do for the Reader** (**Explore an Idea**, **Inform or Educate**, **Persuade**, **Entertain**, **Encourage Reflection**, **Connect With My Readers**, **Inspire Action**; tick any), **Who It Is For** (this piece's reader, when it differs from the publication's), and **Other Ways In**: the same subject tried as different kinds of piece. **Try Another Way In** adds one; **Make It** (with the kind's name) turns the piece into that kind. **The Driving Question of Each Kind** folds out the question each kind starts from.
+
+**Example.** One frustration at the harbor office could become five pieces: an informational article (*five signs the harbor is hiding something*), a personal column (*why everyone says the matter is closed*), an opinion essay (*a harbor that will not ask what went wrong will keep losing boats*), a letter to the boat owners on the harbor list, or a thought leadership piece for other harbor masters. The experience is the same; what you do with it depends on your purpose.
+
+### The Article Card: Thinking It Through
+
+The thinking before the writing. Every kind keeps **Where This Came From** (tell it as you would over coffee), **Topic** and **What the Reader Takes Away**. The heart of the piece takes the name that fits the kind: **Thesis** for an opinion essay, **The Question I Am Exploring** for a column, **What the Reader Needs to Know** for an informational article, **What the Reader Will Be Able to Do** for a how-to, **What My Readers Are Facing** for a letter, **What I Am Thinking About** while you are still discovering. Change the kind and what you wrote stays, under its new name.
+
+Then the fields that fit what drives it:
+
+- A position: **The Tension**, **The Best Objection** and **My Answer to It**, with **Test Your Thesis** and **Terms I Am Defining**.
+- A question: **Experiences and Observations**, **The Contradictions** and **What I Discovered, or Am Still Questioning**, with **Test Your Question** and **Terms I Am Defining**.
+- The reader's need: **What the Reader Believes Now** and **What I Need to Find Out**.
+- A story or subject: **Why Now** and **What I Need to Find Out**.
+- The relationship: **What I Can Give Them** and **The Invitation**.
+
+**The common mistake** is deciding the heart too early, or forcing every piece into an argument. A column can end on a better question; an informational piece does not need a position to defend.
+
+### The Article Card: The Outline
+
+The moves of your kind of piece, in order, each with a line for what goes there. **Lay Out the Moves of** (the kind) fills them in: for an opinion essay, *The Opening, The Problem, The Thesis, The Argument, The Objection, The Answer, The Resolution, The Closing*; for a personal column, *An Everyday Moment, An Observation About People, The Larger Question, Experiences That Bear on It, Wit, Reflection and Contradiction, A Revelation or a Question Left Open*. Rename, reorder (**Up**, **Down**), remove or add any. It is scaffolding, not a formula; the piece should still sound like you.
+
+### The Article Card: Does It Hold Together?
+
+While you revise, edit and proofread: what you planned, set against what is there, for your kind of piece. The heart written down; the objection answered (a position), the experiences and where you arrived (a question), sources behind what you tell the reader (a need or a subject), one thing of value and one invitation (a letter); the takeaway; a line for every move; a headline and dek that make the same promise; the length against the assignment; and, when proofreading, every fact, quote and link checked. Each is marked filled in ink or open in pencil. A blank is a question to ask yourself, not a mark against you.
+
+**Remind Me** beside a piece asks **What Is This Piece For?**: its kind, its heart, what the reader takes away, your terms and your outline, while you write.<!--ai--> With the Sounding Board on, Ask About This Piece knows your kind of piece, your stage and your thinking, and coaches one question at a time, without supplying your conclusions or your sentences; while you draft, it does not critique.<!--/ai-->
 
 ### The Article Card: The Piece
 
@@ -98,14 +154,13 @@ The parts every editor asks about, in the order a reader meets them:
 - **Headline**: the promise of the piece in a few words, written for a reader who is scanning. The common mistake is a pun that says nothing. *The Boat That Came Home.* A piece still called by its first name (*Piece 1*) takes its headline as its name in the Binder and above the page, and keeps following the headline; a name you gave it yourself stays.
 - **Dek**: the line under the headline that gives the stakes. Also called the standfirst or subhead. The common mistake is saying the headline again in longer words. *Twelve years after Eli Vega drowned, his boat is back in the cove, and someone tied it there.*
 - **The Angle**: the one specific thing the piece is about. A topic is *the harbor*; an angle is *who had the keys to the harbor office the night of the mayday*. An angle decides what goes in and what stays out; without one, a piece becomes everything you learned.
-- **Shape**: the form the piece takes. Choose one and the card teaches it: what it is, what it is for, the common mistake and an example. The shapes are **The Inverted Pyramid** (news, most important first), **The Feature** (a scene, then the nut graf, then the body, then a kicker), **The Profile**, **The Q&A**, **The How-To**, **The List**, **The Personal Essay**, **The Op-Ed**, **The Explainer** and **The Review**.
 - **Lede**: the opening. A news lede gives who, what, when and where in a sentence; a feature lede opens on a scene, a person or a surprising detail. The common mistake is warming up, so the real start is in paragraph three.
 - **Nut Graf**: the paragraph, usually third or fourth in a feature, that says why this matters now. The common mistake is leaving it out: the reader enjoys the opening and never learns why it matters.
 - **Kicker**: the ending that lands, such as a quote, an image or a return to the lede. The common mistake is summarizing.
 
 You can fill in the lede, nut graf and kicker as plans before you write, or paste them in after. They are for you; the piece itself is on the page.
 
-**Example.** For *The Packet's* front page you choose **The Feature**. Lede: *The boat was in the cove at first light.* Nut graf: *The Vega boat is the first vessel lost off Gull Point to come back, and its return reopens a question the harbor commission closed in 2012.* Kicker: *Up at the light, the radio is still off.*
+**Example.** For *The Packet's* front page you choose **The Feature**, on What Kind of Piece. Lede: *The boat was in the cove at first light.* Nut graf: *The Vega boat is the first vessel lost off Gull Point to come back, and its return reopens a question the harbor commission closed in 2012.* Kicker: *Up at the light, the radio is still off.*
 
 ### The Article Card: Where It Stands
 
@@ -114,6 +169,7 @@ You can fill in the lede, nut graf and kicker as plans before you write, or past
 - **Deadline**: the date it is due. A piece past its deadline and not yet **Ready** or **Published** is marked late in the Editorial Calendar.
 - **Assigned Length, in Words**: the length you were asked for. The card shows your words against it: *640 of 800 words*, *right at the assignment* or *over the assignment*.
 - **Byline**: who wrote it, if not you.
+- **Where It Ran** and **Published On**: the web address and the date, once it is out. **Already Covered** shows where each earlier piece ran, so the card doubles as your archive.
 - **Tags**: three or four words that say what the piece touches. **Already Covered** uses them.
 
 ### The Article Card: Sources and Facts

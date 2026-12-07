@@ -104,3 +104,23 @@ describe("a nonfiction book's desk", () => {
     expect(d.withPromise).toBe(1);
   });
 });
+
+describe("the writer's side of a piece", () => {
+  it('keeps the thinking field by field, the writing stage, the outline and the answers', () => {
+    const { pid, press } = paper();
+    const i = (env.ms.addChapter(pid) as any).id;
+    const sc = (env.ms.addScene(i, {}) as any).id;
+    expect(press.piece(sc).stage).toBe('prewriting');
+    press.setPiece(sc, { thinking: { thesis: 'A harbor that will not ask what went wrong will keep losing boats.' } } as any);
+    press.setPiece(sc, { thinking: { objection: 'Reopening an old loss hurts the families.' } } as any);
+    const p = press.piece(sc);
+    expect(p.thinking).toMatchObject({ thesis: 'A harbor that will not ask what went wrong will keep losing boats.', objection: 'Reopening an old loss hurts the families.' });
+    press.setPiece(sc, { asked: { 'pw-why': 'Nobody would say who closed it.' } } as any);
+    press.setPiece(sc, { asked: { 'tt-0': 'Closed and settled.' } } as any);
+    expect(press.piece(sc).asked).toEqual({ 'pw-why': 'Nobody would say who closed it.', 'tt-0': 'Closed and settled.' });
+    press.setPiece(sc, { stage: 'drafting', outline: [{ move: 'The Opening', note: 'At the inquest' }] } as any);
+    expect(press.piece(sc)).toMatchObject({ stage: 'drafting', outline: [{ move: 'The Opening', note: 'At the inquest' }] });
+    expect(press.setPiece(sc, { stage: 'nonsense' } as any).stage).toBe('prewriting');
+    expect(press.calendar(pid).issues[0]!.pieces[0]).toMatchObject({ stage: 'prewriting', stageName: 'Prewriting and Discovery' });
+  });
+});

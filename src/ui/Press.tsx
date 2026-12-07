@@ -3,7 +3,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { Pages } from './Pages';
 import { V } from './vocab';
-import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, type Teaching } from './pressTeach';
+import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, THINK_FIELDS, THESIS_TESTS, STAGES, KIND_WRITING, DRIVES, DRIVE_FIELDS, PURPOSE_NAMES, kindWriting, type Drive, type Teaching } from './pressTeach';
 
 // Nonfiction and publications: the article card beside a piece, the chapter card beside a nonfiction chapter,
 // the Editorial Calendar, The Back of the Book, and the book proposal. Everything saves when you click away.
@@ -72,6 +72,7 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
   const [check, setCheck] = useState<any>(null);
   const [covered, setCovered] = useState<any[] | null>(null);
   const [error, setError] = useState('');
+  const [showCheck, setShowCheck] = useState(false);
   const load = () => {
     api.get(`/api/scenes/${sceneId}/piece`).then(setP).catch((e) => setError(e.message));
     api.get(`/api/scenes/${sceneId}/fact-check`).then(setCheck).catch(() => {});
@@ -83,22 +84,120 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
   const saveIssue = async (patch: any) => { if (!chapterId) return; try { setIssue(await api.patch(`/api/chapters/${chapterId}/issue`, patch)); } catch (e) { setError((e as Error).message); } };
   if (!p) return <p className="muted small">Opening the article card.</p>;
   const shape = SHAPES.find((x) => x.key === p.shape);
+  const kw = kindWriting(p.shape);
+  const drive = DRIVES[kw.drive];
   const near = (covered ?? []).filter((c) => c.shared.length > 0).slice(0, 6);
+  const stage = STAGES.find((x) => x.key === p.stage) ?? STAGES[0]!;
+  // Prewriting asks the questions that fit the kind of piece; the other stages ask their own.
+  const stageQs = stage.key === 'prewriting' ? kw.prompts : stage.questions;
+  const th = p.thinking;
+  const T = THINK_FIELDS;
+  const val = (k: string) => (th[k] ?? '') as string;
+  const saveThink = (patch: any) => save({ thinking: patch });
+  const checking = stage.key === 'revising' || stage.key === 'editing' || stage.key === 'proofreading';
+  const extra = DRIVE_FIELDS[kw.drive];
+  const testing = kw.drive === 'position' || kw.drive === 'question';
+  const has = (k: string) => !!val(k).trim();
+  // Does It Hold Together?: what was planned, set against what is there, for this kind of piece. The judging is hers.
+  const holds: [boolean, string][] = [
+    [has('thesis'), `The heart of the piece: ${kw.heart}.`],
+    ...(kw.drive === 'position' ? [[has('objection') && has('answer'), 'The best objection, and your answer to it.'] as [boolean, string]] : []),
+    ...(kw.drive === 'question' ? [[has('observations'), 'Experiences and observations that bear on the question.'] as [boolean, string], [has('discovery'), 'Where you arrived, or what you are still questioning.'] as [boolean, string]] : []),
+    ...(kw.drive === 'need' || kw.drive === 'subject' ? [[p.sources.length + p.claims.length > 0, 'Sources or facts behind what you tell the reader.'] as [boolean, string]] : []),
+    ...(kw.drive === 'relationship' ? [[has('value'), 'One useful thing you give them.'] as [boolean, string], [has('invitation'), 'One invitation.'] as [boolean, string]] : []),
+    [has('takeaway'), 'What the reader takes away.'],
+    [p.outline.length > 0 && p.outline.every((o: any) => o.note.trim()), p.outline.length ? 'A line for every move in The Outline.' : 'An outline, so you can see each move is there.'],
+    [!!p.headline.trim() && !!p.dek.trim(), 'A headline and a dek that make the same promise as the piece.'],
+    ...(p.assignedWords > 0 && typeof words === 'number' ? [[words <= p.assignedWords * 1.1, `Within the assignment: ${words.toLocaleString()} of ${p.assignedWords.toLocaleString()} words.`] as [boolean, string]] : []),
+    ...(stage.key === 'proofreading' ? [[!!check?.clear, 'Every fact, quote and link checked.'] as [boolean, string]] : []),
+  ];
+  const groups = (Object.keys(DRIVES) as Drive[]).map((d) => ({ d, kinds: SHAPES.filter((x) => KIND_WRITING[x.key]?.drive === d) }));
   return (
     <div className="press-panel">
       <h2>The Article Card</h2>
       <p className="small muted">Everything here saves when you click away.</p>
       {error && <div className="notice error" role="alert">{error}</div>}
+      <div className="press-stage">
+        <label className="field press-field"><span>Where I Am in the Writing</span>
+          <select value={p.stage} onChange={(e) => void save({ stage: e.target.value })}>{STAGES.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</select></label>
+        <p className="small">{stage.what}</p>
+        <p className="small muted">{stage.program}</p>
+        {stageQs.length > 0 && (
+          <details className="press-teach press-questions">
+            <summary>Questions for {stage.key === 'prewriting' && shape ? shape.name : stage.name}</summary>
+            <p className="small muted">One at a time, in your own words. Nobody grades these; they are for finding out what you think.</p>
+            <Asked items={stageQs} asked={p.asked} onSave={(k, v) => void save({ asked: { [k]: v } })} />
+          </details>
+        )}
+      </div>
       <Pages storeKey="article-card" label="The Article Card" compact pages={[
+        { title: 'What Kind of Piece', filled: !!p.shape || p.purposes.length > 0, content: (
+          <>
+            <p className="small muted">Not every piece starts with something to say. Some start with something to understand. Choose what fits, or stay on Still Discovering until you know.</p>
+            <div className="field press-field"><label><span>Kind of Piece</span>
+              <select value={p.shape} onChange={(e) => void save({ shape: e.target.value })}>
+                <option value="">Still Discovering</option>
+                {groups.map((g) => <optgroup key={g.d} label={DRIVES[g.d].name}>{g.kinds.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</optgroup>)}
+              </select></label>
+              <p className="small press-drive"><strong>{drive.name}.</strong> {drive.line}</p>
+              {shape && <div className="press-shape"><p>{shape.what}</p><p className="small"><strong>Use it for:</strong> {shape.when}</p><p className="small"><strong>The common mistake.</strong> {shape.mistake}</p><p className="small press-eg"><strong>Example.</strong> {shape.example}</p></div>}
+            </div>
+            <fieldset className="press-purposes"><legend>What It Should Do for the Reader</legend>
+              {PURPOSE_NAMES.map(([k, l]) => <label key={k} className="row small"><input type="checkbox" checked={p.purposes.includes(k)} onChange={(e) => void save({ purposes: e.target.checked ? [...p.purposes, k] : p.purposes.filter((x: string) => x !== k) })} />{l}</label>)}
+            </fieldset>
+            <Field label="Who It Is For" value={p.reader} area placeholder="The reader of this piece, if not the publication's usual reader" onSave={(v) => void save({ reader: v })} />
+            <h3>Other Ways In</h3>
+            <p className="small muted">The same subject can become a column, an informational article, an opinion essay or a letter to your readers, and each asks a different question. Try a few before you choose.</p>
+            <Rows label="Other Ways In" rows={p.angles} addLabel="Try Another Way In" empty="None yet."
+              blank={() => ({ id: uid(), kind: '', angle: '' })} onSave={(rows) => void save({ angles: rows })}
+              cols={[{ key: 'kind', label: 'As', kind: 'select', options: [['', 'Choose a Kind'], ...SHAPES.map((x) => [x.key, x.name] as [string, string])] }, { key: 'angle', label: 'The Way In', kind: 'area' }]} />
+            {p.angles.some((a: any) => a.kind && a.kind !== p.shape) && (
+              <p className="small">Use one: {p.angles.filter((a: any) => a.kind && a.kind !== p.shape).map((a: any) => <button key={a.id} className="btn link small" onClick={() => void save({ shape: a.kind, ...(a.angle && !p.angle ? { angle: a.angle } : {}) })}>Make It {SHAPES.find((x) => x.key === a.kind)?.name}</button>)}</p>
+            )}
+            <details className="press-teach"><summary>The Driving Question of Each Kind</summary>
+              <ul className="small press-kind-qs">{SHAPES.map((x) => <li key={x.key}><strong>{x.name}:</strong> {KIND_WRITING[x.key]?.prompts[0]?.q ?? x.when}</li>)}</ul>
+            </details>
+          </>
+        ) },
+        { title: 'Thinking It Through', filled: !!(val('thesis') || val('origin') || val('topic')), content: (
+          <>
+            <p className="small muted">Before the writing, the thinking. For {shape ? shape.name : 'a piece still being discovered'}, the heart is <strong>{kw.heart}</strong>. It is allowed to change.</p>
+            <Field label={T.origin!.label} value={val('origin')} area t={T.origin} placeholder="Tell it the way you would over coffee" onSave={(v) => void saveThink({ origin: v })} />
+            <Field label={T.topic!.label} value={val('topic')} t={T.topic} onSave={(v) => void saveThink({ topic: v })} />
+            <Field label={kw.heart} value={val('thesis')} area t={T.heart} placeholder={kw.heartHint} onSave={(v) => void saveThink({ thesis: v })} />
+            {testing && (
+              <details className="press-teach press-questions">
+                <summary>{kw.drive === 'position' ? 'Test Your Thesis' : 'Test Your Question'}</summary>
+                <Asked items={THESIS_TESTS.map((q, i) => ({ key: `tt-${i}`, q }))} asked={p.asked} onSave={(k, v) => void save({ asked: { [k]: v } })} />
+              </details>
+            )}
+            {extra.map((k) => <Field key={k} label={T[k]!.label} value={val(k)} area t={T[k]} placeholder={k === 'observations' ? 'One per line' : undefined} onSave={(v) => void saveThink({ [k]: v })} />)}
+            {testing && (<>
+              <h3>{T.terms!.label}</h3>
+              <TeachFold t={T.terms!} />
+              <Rows label={T.terms!.label} rows={th.terms} addLabel="Add a Term" empty="None yet. Add any word the piece turns on."
+                blank={() => ({ id: uid(), word: '', means: '' })} onSave={(rows) => void saveThink({ terms: rows })}
+                cols={[{ key: 'word', label: 'The Word' }, { key: 'means', label: 'What I Mean by It', kind: 'area' }]} />
+            </>)}
+            <Field label={T.takeaway!.label} value={val('takeaway')} area t={T.takeaway} onSave={(v) => void saveThink({ takeaway: v })} />
+          </>
+        ) },
+        { title: 'The Outline', filled: p.outline.length > 0, content: (
+          <Outline outline={p.outline} shape={shape} onSave={(outline) => void save({ outline })} />
+        ) },
+        { title: 'Does It Hold Together?', hidden: !checking, filled: holds.every(([ok]) => ok), content: (
+          <>
+            <p className="small muted">What you planned for {shape ? shape.name : 'this piece'}, set against what is there. A blank is a question to ask yourself, not a mark against you.</p>
+            <ul className="press-holds">{holds.map(([ok, t]) => <li key={t} data-ok={ok ? 'yes' : undefined}><span className="press-hold-mark" aria-hidden="true" />{t} <span className="sr-only">{ok ? 'There.' : 'Not yet.'}</span></li>)}</ul>
+            {val('thesis') && <p className="small"><strong>{kw.heart}:</strong> <span className="press-angle">{val('thesis')}</span></p>}
+            {val('takeaway') && <p className="small"><strong>The reader takes away:</strong> <span className="press-angle">{val('takeaway')}</span></p>}
+          </>
+        ) },
         { title: 'The Piece', filled: !!(p.headline || p.angle), content: (
           <>
             <Field label="Headline" value={p.headline} t={PIECE_FIELDS.headline} onSave={(v) => void save({ headline: v })} />
             <Field label="Dek" value={p.dek} area t={PIECE_FIELDS.dek} onSave={(v) => void save({ dek: v })} />
             <Field label="The Angle" value={p.angle} area t={PIECE_FIELDS.angle} onSave={(v) => void save({ angle: v })} />
-            <div className="field press-field"><label><span>Shape</span>
-              <select value={p.shape} onChange={(e) => void save({ shape: e.target.value })}><option value="">Not chosen</option>{SHAPES.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</select></label>
-              {shape && <div className="press-shape"><p>{shape.what}</p><p className="small"><strong>Use it for:</strong> {shape.when}</p><p className="small"><strong>The common mistake.</strong> {shape.mistake}</p><p className="small press-eg"><strong>Example.</strong> {shape.example}</p></div>}
-            </div>
             <Field label="Lede" value={p.lede} area t={PIECE_FIELDS.lede} placeholder="Your opening, or a note on how it opens" onSave={(v) => void save({ lede: v })} />
             <Field label="Nut Graf" value={p.nutGraf} area t={PIECE_FIELDS.nutGraf} onSave={(v) => void save({ nutGraf: v })} />
             <Field label="Kicker" value={p.kicker} area t={PIECE_FIELDS.kicker} onSave={(v) => void save({ kicker: v })} />
@@ -113,6 +212,8 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
             <Field label="Assigned Length, in Words" value={p.assignedWords ? String(p.assignedWords) : ''} placeholder="800" onSave={(v) => void save({ assignedWords: Number(v.replace(/[^0-9]/g, '')) || 0 })} />
             {p.assignedWords > 0 && typeof words === 'number' && <p className="small press-length">{words.toLocaleString()} of {p.assignedWords.toLocaleString()} words{words > p.assignedWords * 1.1 ? ', over the assignment' : words >= p.assignedWords * 0.9 ? ', right at the assignment' : ''}.</p>}
             <Field label="Byline" value={p.byline} placeholder="Who wrote it, if not you" onSave={(v) => void save({ byline: v })} />
+            <Field label="Where It Ran" value={p.publishedUrl} placeholder="The web address, once it is out" onSave={(v) => void save({ publishedUrl: v })} />
+            <Field label="Published On" type="date" value={p.publishedOn} onSave={(v) => void save({ publishedOn: v })} />
             <Field label="Tags" value={p.tags.join(', ')} placeholder="boat, harbor, 2012" t={PIECE_FIELDS.tags} onSave={(v) => void save({ tags: v.split(',').map((x) => x.trim()).filter(Boolean) })} />
           </>
         ) },
@@ -132,7 +233,9 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
               blank={() => ({ id: uid(), text: '', source: '', verified: false })} onSave={(rows) => void save({ claims: rows })}
               cols={[{ key: 'text', label: 'The Fact', kind: 'area' }, { key: 'source', label: 'Where It Comes From' }, { key: 'verified', label: 'Checked', kind: 'check' }]} />
             <h3>The Fact-Check List</h3>
-            {check && (check.clear ? <p className="small press-clear">Nothing left to check in this piece.</p> : (
+            {stage.key === 'drafting' && !showCheck ? (
+              <p className="small muted">While you draft, the checking waits, so nothing pulls you off the page. Keep adding facts and quotes above as you go. <button className="btn link small" onClick={() => setShowCheck(true)}>Show It Anyway</button></p>
+            ) : check && (check.clear ? <p className="small press-clear">Nothing left to check in this piece.</p> : (
               <ul className="press-check">{check.items.map((x: any, i: number) => (
                 <li key={i}><span className="press-check-kind">{({ claim: 'Fact', quote: 'Quote', link: 'Link', source: 'Source' } as Record<string, string>)[x.kind]}</span> {x.text}<br /><span className="small muted">{x.why}</span>
                   {x.kind === 'link' && <> <button className="btn link small" onClick={() => void save({ checkedLinks: [...p.checkedLinks, x.text] })}>I Checked It</button></>}</li>
@@ -156,7 +259,7 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
             <p className="small muted">Earlier pieces that share words or tags with this one, closest first, so you can build on them instead of repeating them.</p>
             {near.length === 0 ? <p className="small">Nothing close yet. Add a headline, an angle or tags, and pieces like this one show here.</p> : (
               <ul className="press-covered">{near.map((c) => (
-                <li key={c.id}><button className="btn link" onClick={() => onOpenScene(c.id)}>{c.headline}</button><span className="small faint"> in {c.issue}{c.date ? `, ${fmtDate(c.date)}` : ''}</span>{c.angle && <span className="small press-angle">{c.angle}</span>}<span className="small muted"> Shares: {c.shared.join(', ')}</span></li>
+                <li key={c.id}><button className="btn link" onClick={() => onOpenScene(c.id)}>{c.headline}</button><span className="small faint"> in {c.issue}{c.date ? `, ${fmtDate(c.date)}` : ''}</span>{c.angle && <span className="small press-angle">{c.angle}</span>}{c.url && <span className="small faint"> Ran at {c.url}.</span>}<span className="small muted"> Shares: {c.shared.join(', ')}</span></li>
               ))}</ul>
             )}
           </>
@@ -482,5 +585,52 @@ export function MediaKit({ ctx }: { ctx: Ctx }) {
         </section>
       </>)}
     </div></div>
+  );
+}
+
+/** Questions to think with, each with its own answer, kept on the card. */
+function Asked({ items, asked, onSave }: { items: { key: string; q: string }[]; asked: Record<string, string>; onSave: (key: string, v: string) => void }) {
+  return (
+    <ol className="press-asked">
+      {items.map((x) => (
+        <li key={x.key}>
+          <label className="field"><span>{x.q}</span>
+            <textarea rows={2} defaultValue={asked[x.key] ?? ''} key={`${x.key}-${asked[x.key] ?? ''}`} onBlur={(e) => { if (e.target.value !== (asked[x.key] ?? '')) onSave(x.key, e.target.value); }} /></label>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The Outline: the piece's moves in order, each with a line for what goes there. Starts from the shape's moves. */
+function Outline({ outline, shape, onSave }: { outline: { id: string; move: string; note: string }[]; shape: { key: string; name: string } | undefined; onSave: (o: { id: string; move: string; note: string }[]) => void }) {
+  const moves = shape ? KIND_WRITING[shape.key]?.moves : undefined;
+  const move = (i: number, d: number) => { const o = [...outline]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j]!, o[i]!]; onSave(o); };
+  const set = (i: number, patch: any) => onSave(outline.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <>
+      <p className="small muted">The order of your piece, one move at a time, with a line for what goes in each. It is scaffolding, not a formula: rename, reorder or drop any move, and the piece should still sound like you.</p>
+      {outline.length === 0 && (
+        <p className="small">
+          {moves ? <button className="btn small" onClick={() => onSave(moves.map((m) => ({ id: uid(), move: m, note: '' })))}>Lay Out the Moves of {shape!.name}</button>
+            : <span className="muted">Choose a Kind of Piece and its moves can be laid out here. Or start your own. </span>}
+          {' '}<button className="btn link small" onClick={() => onSave([{ id: uid(), move: 'The Opening', note: '' }])}>Start My Own</button>
+        </p>
+      )}
+      <ol className="press-outline">
+        {outline.map((o, i) => (
+          <li key={o.id}>
+            <div className="row small">
+              <input type="text" aria-label={`Move ${i + 1}`} defaultValue={o.move} key={`m-${o.id}-${o.move}`} onBlur={(e) => { if (e.target.value !== o.move) set(i, { move: e.target.value }); }} className="press-move" />
+              <button className="btn small" disabled={i === 0} aria-label={`Move ${o.move || i + 1} Up`} onClick={() => move(i, -1)}>Up</button>
+              <button className="btn small" disabled={i === outline.length - 1} aria-label={`Move ${o.move || i + 1} Down`} onClick={() => move(i, 1)}>Down</button>
+              <button className="btn link small" onClick={() => onSave(outline.filter((_, j) => j !== i))}>Remove</button>
+            </div>
+            <textarea rows={2} aria-label={`What goes in ${o.move || `move ${i + 1}`}`} placeholder="What goes here" defaultValue={o.note} key={`n-${o.id}-${o.note}`} onBlur={(e) => { if (e.target.value !== o.note) set(i, { note: e.target.value }); }} />
+          </li>
+        ))}
+      </ol>
+      {outline.length > 0 && <button className="btn small" onClick={() => onSave([...outline, { id: uid(), move: '', note: '' }])}>Add a Move</button>}
+    </>
   );
 }

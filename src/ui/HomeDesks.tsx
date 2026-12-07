@@ -85,7 +85,7 @@ export function IssueDesk({ ctx }: { ctx: Ctx }) {
                 <li key={p.id} data-late={p.late ? 'yes' : undefined}>
                   <button className="btn link" onClick={() => ctx.openScene(p.id)}>{p.title}</button>
                   {p.department && <span className="cal-dept">{p.department}</span>}
-                  <span className="small muted"> {p.statusName}{p.deadline ? `, due ${short(p.deadline)}` : ''}{p.late ? ', late' : ''}. {n(p.words)}{p.assignedWords ? ` of ${n(p.assignedWords)}` : ''} words.</span>
+                  <span className="small muted"> {p.statusName}{p.stageName && !['ready', 'published'].includes(p.status) ? `, ${p.stageName.toLowerCase()}` : ''}{p.deadline ? `, due ${short(p.deadline)}` : ''}{p.late ? ', late' : ''}. {n(p.words)}{p.assignedWords ? ` of ${n(p.assignedWords)}` : ''} words.</span>
                 </li>
               ))}
             </ol>

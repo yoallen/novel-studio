@@ -20,6 +20,10 @@ export const PIECE_STATUSES = ['idea', 'pitched', 'assigned', 'drafted', 'edited
 export const PIECE_STATUS_NAMES: Record<string, string> = { idea: 'Idea', pitched: 'Pitched', assigned: 'Assigned', drafted: 'Drafted', edited: 'Edited', fact_checked: 'Fact-Checked', ready: 'Ready', published: 'Published' };
 export const ISSUE_STATUSES = ['planning', 'in_progress', 'ready', 'sent'] as const;
 export const ISSUE_STATUS_NAMES: Record<string, string> = { planning: 'Planning', in_progress: 'In Progress', ready: 'Ready', sent: 'Sent' };
+// Where the writer is in the writing, apart from where the piece is in the newsroom.
+export const WRITING_STAGES = ['prewriting', 'research', 'organizing', 'drafting', 'revising', 'editing', 'proofreading'] as const;
+export const WRITING_STAGE_NAMES: Record<string, string> = { prewriting: 'Prewriting and Discovery', research: 'Research', organizing: 'Organizing', drafting: 'Drafting', revising: 'Revising', editing: 'Editing', proofreading: 'Proofreading' };
+export const PURPOSES = ['explore', 'inform', 'persuade', 'entertain', 'reflect', 'connect', 'act'] as const;
 export const PERMISSION_STATUSES = ['needed', 'requested', 'granted', 'not_needed', 'denied'] as const;
 export const CONSENT_STATUSES = ['not_asked', 'asked', 'yes', 'no', 'not_needed'] as const;
 
@@ -30,6 +34,20 @@ export interface Piece {
   quotes: { id: string; text: string; who: string; when: string; verified: boolean }[];
   claims: { id: string; text: string; source: string; verified: boolean }[];
   checkedLinks: string[];
+  /** The writer's thinking before the writing: what prompted it, what it argues, against what, and for whom. */
+  // The heart of the piece is kept as `thesis` whatever drives it: a thesis, a question, what the reader needs, an idea.
+  thinking: Record<string, string> & { terms: { id: string; word: string; means: string }[] };
+  /** What the piece should do for the reader, and who it is for. */
+  purposes: string[]; reader: string;
+  /** Other ways into the same subject, each as a kind of piece. */
+  angles: { id: string; kind: string; angle: string }[];
+  /** Where it ran, for the archive. */
+  publishedUrl: string; publishedOn: string;
+  stage: string;
+  /** The piece's moves in order, each with what goes there. */
+  outline: { id: string; move: string; note: string }[];
+  /** Her answers to the questions to think with, by question key. */
+  asked: Record<string, string>;
 }
 export interface Issue { date: string; theme: string; status: string; subject: string; preview: string; note: string }
 export interface ChapterCard { promise: string; takeaway: string; questions: string[]; summary: string; notes: { id: string; phrase: string; note: string }[] }
@@ -44,6 +62,17 @@ export function cleanPiece(v: any): Piece {
     quotes: arr(v?.quotes, (x) => ({ id: s(x?.id, 20) || ID(), text: s(x?.text, 3000), who: s(x?.who, 200), when: s(x?.when, 120), verified: b(x?.verified) })),
     claims: arr(v?.claims, (x) => ({ id: s(x?.id, 20) || ID(), text: s(x?.text, 2000), source: s(x?.source, 600), verified: b(x?.verified) })),
     checkedLinks: arr(v?.checkedLinks, (x) => s(x, 2000), 500).filter(Boolean),
+    thinking: {
+      ...Object.fromEntries(Object.entries(typeof v?.thinking === 'object' && v?.thinking ? v.thinking : {}).filter(([k, x]) => k !== 'terms' && typeof x === 'string' && /^[a-z]{1,30}$/i.test(k)).slice(0, 40).map(([k, x]) => [k, s(x, 8000)])),
+      terms: arr(v?.thinking?.terms, (x) => ({ id: s(x?.id, 20) || ID(), word: s(x?.word, 120), means: s(x?.means, 2000) }), 30),
+    } as Piece['thinking'],
+    purposes: arr(v?.purposes, (x) => ((PURPOSES as readonly string[]).includes(x) ? x : ''), 7).filter(Boolean),
+    reader: s(v?.reader, 2000),
+    angles: arr(v?.angles, (x) => ({ id: s(x?.id, 20) || ID(), kind: s(x?.kind, 40), angle: s(x?.angle, 2000) }), 30),
+    publishedUrl: s(v?.publishedUrl, 2000), publishedOn: date(v?.publishedOn),
+    stage: WRITING_STAGES.includes(v?.stage) ? v.stage : 'prewriting',
+    outline: arr(v?.outline, (x) => ({ id: s(x?.id, 20) || ID(), move: s(x?.move, 200), note: s(x?.note, 5000) }), 60),
+    asked: Object.fromEntries(Object.entries(typeof v?.asked === 'object' && v?.asked ? v.asked : {}).slice(0, 100).map(([k, x]) => [k.slice(0, 40), s(x, 5000)])),
   };
 }
 export function cleanIssue(v: any): Issue {
@@ -124,7 +153,8 @@ export class Press {
   setPiece(sceneId: string, patch: Partial<Piece>) {
     const pid = this.projectOfScene(sceneId);
     const before = this.piece(sceneId);
-    const next = cleanPiece({ ...before, ...patch });
+    // Thinking and answers merge field by field, so saving one never clears the rest.
+    const next = cleanPiece({ ...before, ...patch, thinking: { ...before.thinking, ...(patch.thinking ?? {}) }, asked: { ...before.asked, ...(patch.asked ?? {}) } });
     this.put(pid, sceneId, 'piece', next, 'The article card');
     // A piece still called by its default name ("Piece 3"), or by its old headline, takes the new headline as its name.
     const title = String(this.ms.scene(sceneId).title ?? '');
@@ -181,7 +211,7 @@ export class Press {
       const pieces = c.scenes.map((sc) => {
         const p = pcs.get(sc.id) ?? cleanPiece({});
         const late = !!p.deadline && p.deadline < today && !['ready', 'published'].includes(p.status) && i.status !== 'sent';
-        return { id: sc.id, title: p.headline || sc.title, department: p.department, status: p.status, statusName: PIECE_STATUS_NAMES[p.status], deadline: p.deadline, words: sc.word_count, assignedWords: p.assignedWords, late };
+        return { id: sc.id, title: p.headline || sc.title, department: p.department, status: p.status, statusName: PIECE_STATUS_NAMES[p.status], stage: p.stage, stageName: WRITING_STAGE_NAMES[p.stage] ?? '', deadline: p.deadline, words: sc.word_count, assignedWords: p.assignedWords, late };
       });
       return { id: c.id, number: c.number, title: c.title, ...i, statusName: ISSUE_STATUS_NAMES[i.status], pieces, words: pieces.reduce((n, p) => n + p.words, 0), late: pieces.some((p) => p.late) };
     });
@@ -196,14 +226,14 @@ export class Press {
     const here = sceneId ? pcs.get(sceneId) ?? cleanPiece({}) : null;
     const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter((w) => w.length > 3));
     const mine = here ? new Set([...words(`${here.headline} ${here.angle}`), ...here.tags.map((t) => t.toLowerCase())]) : new Set<string>();
-    const out: { id: string; issueId: string; issue: string; date: string; headline: string; angle: string; tags: string[]; department: string; shared: string[] }[] = [];
+    const out: { id: string; issueId: string; issue: string; date: string; headline: string; angle: string; tags: string[]; department: string; shared: string[]; url: string }[] = [];
     for (const c of this.outline(projectId)) {
       for (const sc of c.scenes) {
         if (sc.id === sceneId) continue;
         const p = pcs.get(sc.id) ?? cleanPiece({});
         const theirs = new Set([...words(`${p.headline || sc.title} ${p.angle}`), ...p.tags.map((t) => t.toLowerCase())]);
         const shared = [...mine].filter((w) => theirs.has(w));
-        out.push({ id: sc.id, issueId: c.id, issue: c.title, date: iss.get(c.id)?.date ?? '', headline: p.headline || sc.title, angle: p.angle, tags: p.tags, department: p.department, shared });
+        out.push({ id: sc.id, issueId: c.id, issue: c.title, date: iss.get(c.id)?.date ?? '', headline: p.headline || sc.title, angle: p.angle, tags: p.tags, department: p.department, shared, url: p.publishedUrl });
       }
     }
     return here ? out.sort((a, b2) => b2.shared.length - a.shared.length) : out;

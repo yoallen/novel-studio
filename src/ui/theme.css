@@ -2024,3 +2024,16 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .press-label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 .book-kind { font-size: 0.75rem; }
 @media (max-width: 640px) { .issue-desk-email, .book-desk-plan { grid-template-columns: 1fr; } }
+/* The writer's side of the Article Card: the stage, questions to think with, the outline, and Does It Hold Together? */
+.press-stage { background: var(--page); border-left: 3px solid var(--struct); padding: 0.6rem 0.9rem 0.4rem; margin: 0 0 1rem; }
+.press-stage .field { margin-bottom: 0.3rem; }
+.press-stage p { margin: 0.2rem 0; }
+.press-asked { padding-left: 1.2rem; margin: 0.4rem 0 0; display: grid; gap: 0.5rem; }
+.press-asked .field span { font-family: var(--book); font-weight: 400; }
+.press-outline { padding-left: 1.4rem; margin: 0.6rem 0; display: grid; gap: 0.8rem; }
+.press-outline .press-move { font-family: var(--book); flex: 1 1 10rem; min-width: 0; }
+.press-outline textarea { width: 100%; margin-top: 0.3rem; }
+.press-holds { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; gap: 0.45rem; }
+.press-holds li { display: flex; gap: 0.6rem; align-items: baseline; }
+.press-hold-mark { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid var(--pencil, var(--muted)); transform: translateY(0.05rem); }
+.press-holds li[data-ok] .press-hold-mark { background: var(--st-decided, var(--ink)); border-color: var(--st-decided, var(--ink)); }
