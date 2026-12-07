@@ -1,3 +1,4 @@
+// New on Your Pages, beside the page: names that match no record, and a scene with no plan or beat. It only offers.
 import { useState } from 'react';
 import type { Ctx } from './App';
 import { addRecord, notAName, told } from './brainAdd';

@@ -1,3 +1,5 @@
+// Capture (Ctrl+Shift+N): a thought, question or idea caught in one box without leaving the page, filed
+// where she chooses. Developer Guide: "The Story Brain".
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import type { Ctx } from './App';

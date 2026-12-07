@@ -1,3 +1,5 @@
+// The window's build settings. The window is built to plain files that the local service serves, with nothing
+// fetched from the internet, and STORY_EDITION=mosaic builds it as Mosaic & Ink.
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';

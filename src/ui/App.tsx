@@ -1,3 +1,6 @@
+// The window's frame: the header, the Views list, the Story Strip, and which screen is showing. It holds
+// what every screen shares (the open project, its settings, how to open a scene or another view) and hands
+// it to each screen as `ctx`. Developer Guide: "The Window: App and Its Views".
 import { ResearchRoom } from './ResearchRoom';
 import { PublicationSetup } from './PublicationSetup';
 import { BackOfBookView, CalendarView, MediaKit } from './Press';

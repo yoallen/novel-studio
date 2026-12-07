@@ -1,3 +1,5 @@
+// Find and Replace, in her pages only: she sees every change first, ticks what should change, and the whole
+// replace is one step in the Story Trail.
 import { HAS_CONVERSATIONS } from '../edition';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';

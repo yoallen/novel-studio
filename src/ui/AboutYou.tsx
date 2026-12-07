@@ -1,3 +1,4 @@
+// About You: who the author is, in the author's own words. Asked once in the Library; always editable in Settings.
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { BRAND } from '../brand';

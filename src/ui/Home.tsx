@@ -1,3 +1,5 @@
+// Where Was I?, the home page of a book: the next thing to write, how the words are going, notes left for later,
+// questions still open. Publications and nonfiction books add their own desks (HomeDesks.tsx).
 import { CommonThings } from './HowTo';
 import { RoomRemind, roomTopics } from './RemindMe';
 import { BRAND } from '../brand';

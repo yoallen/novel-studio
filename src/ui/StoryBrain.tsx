@@ -1,3 +1,5 @@
+// The Story Brain: one trusted place where the story lives. Kinds on the left, the chosen record in the middle;
+// questions and ideas keep their own spaces. Developer Guide: "The Story Brain".
 import { CommonThings } from './HowTo';
 import { V } from './vocab';
 import { RoomRemind } from './RemindMe';

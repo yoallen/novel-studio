@@ -227,6 +227,38 @@ export async function snapshot(store: Store, dir: string, label = 'auto', keep =
   return { file, bytes: statSync(file).size };
 }
 
+/**
+ * Before an update changes the shape of the library (a new schema migration), keep a copy of it exactly
+ * as the older version left it. This is what makes going back to an older version possible: an older
+ * program cannot open a library a newer one has upgraded, but it can open this copy. The five most
+ * recent are kept. Runs before the library is opened for work; it never changes the library itself.
+ */
+export function copyBeforeUpgrade(dataPath: string, defaultDir: string): string | null {
+  if (!existsSync(dataPath)) return null;
+  const latest = MIGRATIONS[MIGRATIONS.length - 1]!.version;
+  const db = new Database(dataPath);
+  try {
+    const hasMeta = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").get();
+    if (!hasMeta) return null;
+    const row = db.prepare("SELECT value FROM meta WHERE key='schema_version'").get() as { value: string } | undefined;
+    const current = row ? Number(row.value) : 0;
+    if (!current || current >= latest) return null;
+    // Backups go where she chose, if she chose; otherwise the usual place.
+    let dir = defaultDir;
+    try {
+      const r = db.prepare("SELECT value_json FROM settings WHERE key='backup_dir'").get() as { value_json: string } | undefined;
+      const chosen = r ? (JSON.parse(r.value_json) as string) : '';
+      if (chosen && existsSync(chosen)) dir = chosen;
+    } catch { /* the usual place */ }
+    mkdirSync(dir, { recursive: true });
+    const stamp = nowIso().replace(/[:.]/g, '-');
+    const file = join(dir, `${BRAND.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${stamp}-schema${current}-before-upgrade.sqlite3`);
+    db.exec(`VACUUM INTO '${file.replace(/'/g, "''")}'`);
+    rotate(dir, 'before-upgrade', 5);
+    return file;
+  } finally { db.close(); }
+}
+
 function rotate(dir: string, label: string, keep: number) {
   const names = readdirSync(dir);
   const files = names.filter((f) => f.endsWith(`-${label}.sqlite3`)).sort();

@@ -1,3 +1,5 @@
+// The scene's plan beside the page: its card, readiness (information, never a gate), and the questions and ideas
+// tied to this scene.
 import { Pages } from './Pages';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';

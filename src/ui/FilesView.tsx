@@ -1,3 +1,5 @@
+// Import and Export: bring work in (manuscripts, planning documents, plotting sheets, chat exports) and send it out
+// in any format, read back and checked. Developer Guide: "Import and Export".
 import { BRAND } from '../brand';
 import { V } from './vocab';
 import { Pages } from './Pages';

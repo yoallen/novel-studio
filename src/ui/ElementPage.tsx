@@ -1,3 +1,5 @@
+// A record's page in the Story Brain: its fields in notebook pages, ink and pencil, competing possibilities,
+// the decision history, connections, and the teaching beside each field. Developer Guide: "The Story Brain".
 import { sceneTurnDeep, chargeOf, DEPTHS, turnSignature } from '../core/turn';
 import { tagWord } from '../core/labels';
 import { FieldTeach, GroupTeach, KindTeach } from './Teach';

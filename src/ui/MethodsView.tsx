@@ -1,3 +1,4 @@
+// My Methods: methods of her own, from any teacher or book. They live with her, not with one novel, so any novel can use them.
 import { HAS_AI } from '../edition';
 import { V } from './vocab';
 import { useEffect, useState } from 'react';

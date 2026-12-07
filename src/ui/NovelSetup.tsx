@@ -1,3 +1,5 @@
+// Novel Setup (and Book Setup for a nonfiction book): genres and story types, how the story is told, the
+// storytelling toolkit, and the starter kits. Every choice switches tools on or off. Developer Guide: "Setup".
 import { StarterKit } from './StarterKit';
 import { NfKitSection, BookPlanSection, useBookPlan } from './BookPlan';
 import { V } from './vocab';

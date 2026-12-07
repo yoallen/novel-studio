@@ -1,3 +1,4 @@
+// Read Aloud's player: one reading, part by part, in voices from this computer and from an online service, in order.
 import { api } from './api';
 import { isOnline, joinOnline, type ReadPart } from '../core/readaloud';
 export { isOnline, joinOnline, type ReadPart };

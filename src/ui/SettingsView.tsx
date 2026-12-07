@@ -1,3 +1,5 @@
+// Settings: everything that belongs to the open book (its words, goals, statuses, the Sounding Board, appearance,
+// sharing and backups), page by page. Developer Guide: "Settings and Setup".
 import { CafeSettingsPage } from './CafeSettings';
 import { V } from './vocab';
 import { clockTime } from './clock';

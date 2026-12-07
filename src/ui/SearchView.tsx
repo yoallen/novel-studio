@@ -1,3 +1,5 @@
+// Search: one box that finds words anywhere in the open project (pages, records, conversations, documents),
+// narrowed by where each result lives. Developer Guide: "Finding Things".
 import { V } from './vocab';
 import { HAS_CONVERSATIONS } from '../edition';
 import { useEffect, useRef, useState } from 'react';

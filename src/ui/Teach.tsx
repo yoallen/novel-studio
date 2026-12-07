@@ -1,3 +1,5 @@
+// The teaching shown beside fields and kinds: what it is, why it matters, the common mistake and an example,
+// folded under How to Write It. Reads the teaching in src/ui/fieldteach. Developer Guide: "Teaching and the Guide".
 import { useState } from 'react';
 import { TEACH, NEED_WORDS, teachField } from './fieldteach';
 import { LearnMore } from './Help';

@@ -1,3 +1,5 @@
+// Add to Story Brain from the page (Ctrl+Shift+A or right-click on selected words): the box that files words
+// from her pages as a new record or onto an existing one, in pencil. Developer Guide: "The Story Brain".
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Ctx } from './App';
 import { api } from './api';

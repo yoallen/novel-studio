@@ -1,3 +1,5 @@
+// The words and marks for a statement's status (Decided, Developing, Still Open and the rest), in the
+// writer's chosen words, shared by every screen. Developer Guide: "Ink and Pencil".
 import { dateAndTime } from './clock';
 import { DEFAULT_STATUS_LABELS } from '../core/labels';
 

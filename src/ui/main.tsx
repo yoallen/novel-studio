@@ -1,3 +1,4 @@
+// Where the window starts: loads the fonts and styles, reads Mosaic & Ink's Sounding Board switch, then draws App.
 import { createRoot } from 'react-dom/client';
 import '@fontsource/literata/400.css';
 import '@fontsource/literata/400-italic.css';

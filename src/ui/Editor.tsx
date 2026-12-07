@@ -1,3 +1,5 @@
+// The page itself: the manuscript editor (TipTap), how it saves, page sheets, notes for later and the spelling check.
+// Developer Guide: "The Manuscript and How Saving Works".
 import { dateAndTime } from './clock';
 import { V } from './vocab';
 import { cleanText } from '../core/cleantext';

@@ -13,6 +13,7 @@ import { extname, join, normalize } from 'node:path';
 import { timingSafeEqual } from 'node:crypto';
 import { z, ZodError } from 'zod';
 import { Store, AppError } from '../core/store.js';
+import { copyBeforeUpgrade } from '../core/backup.js';
 import { Brain } from '../core/brain.js';
 import { Manuscript } from '../core/manuscript.js';
 import { WritingDesk } from '../core/writing.js';
@@ -115,6 +116,8 @@ function safeEqual(a: string, b: string) {
 }
 
 export async function buildApp(opts: AppOptions): Promise<{ app: FastifyInstance; services: Services }> {
+  // An update that changes the library's shape keeps a copy of it first, so an older version can always be gone back to.
+  try { copyBeforeUpgrade(opts.dataPath, opts.backupDir); } catch (e) { console.error('before-upgrade copy:', (e as Error).message); }
   const store = new Store(opts.dataPath);
   const brain = new Brain(store), ms = new Manuscript(store);
   const structure = new Structure(store, brain, ms), ripple = new Ripple(store, brain, ms, structure);
