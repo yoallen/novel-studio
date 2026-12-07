@@ -46,6 +46,8 @@ export interface Piece {
   stage: string;
   /** The piece's moves in order, each with what goes there. */
   outline: { id: string; move: string; note: string }[];
+  /** Deeper questions she forms herself, each with the technique she used. */
+  questions: { id: string; technique: string; q: string }[];
   /** Her answers to the questions to think with, by question key. */
   asked: Record<string, string>;
 }
@@ -71,6 +73,7 @@ export function cleanPiece(v: any): Piece {
     angles: arr(v?.angles, (x) => ({ id: s(x?.id, 20) || ID(), kind: s(x?.kind, 40), angle: s(x?.angle, 2000) }), 30),
     publishedUrl: s(v?.publishedUrl, 2000), publishedOn: date(v?.publishedOn),
     stage: WRITING_STAGES.includes(v?.stage) ? v.stage : 'prewriting',
+    questions: arr(v?.questions, (x) => ({ id: s(x?.id, 20) || ID(), technique: s(x?.technique, 40), q: s(x?.q, 2000) }), 60),
     outline: arr(v?.outline, (x) => ({ id: s(x?.id, 20) || ID(), move: s(x?.move, 200), note: s(x?.note, 5000) }), 60),
     asked: Object.fromEntries(Object.entries(typeof v?.asked === 'object' && v?.asked ? v.asked : {}).slice(0, 100).map(([k, x]) => [k.slice(0, 40), s(x, 5000)])),
   };

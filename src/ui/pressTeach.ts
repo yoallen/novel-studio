@@ -138,6 +138,8 @@ export const THINK_FIELDS: Record<string, Teaching> = {
   why: { label: 'Why Now', what: 'Why this story, or this person, matters to readers this week.', why: 'A good subject without a reason to read it now waits forever in a reader\'s inbox.', mistake: 'Assuming the subject is its own reason.', example: 'The boat came back on Tuesday.' },
   value: { label: 'What I Can Give Them', what: 'The one useful thing in this piece: an insight, a tool, a warning, a resource.', why: 'A newsletter to clients is a relationship. Each issue earns the next by giving something of value.', mistake: 'Making the newsletter about your news instead of their need.', example: 'A checklist for the fog season, one page, to keep on the boat.' },
   invitation: { label: 'The Invitation', what: 'What you invite them to do: reply, come, try, reflect, book a call.', why: 'An invitation turns reading into a relationship. Without one, the reader closes the email and moves on.', mistake: 'Three invitations, so they take none.', example: 'Bring your questions to the dock meeting Thursday.' },
+  keep: { label: 'Lines I Want to Keep', what: 'Sentences that came out while you were thinking and felt true, one per line. Keep them as they came; do not polish them yet.', why: 'The best line in a piece often arrives in prewriting, half-formed. Kept here, it waits for its place instead of getting lost.', mistake: 'Polishing it now, and sanding off what made it true.', example: 'Closed is a word people use when they are still afraid of the answer.' },
+  coming: { label: 'What Else Is Coming Up', what: 'Themes that showed up while you thought, one per line, even ones that seem secondary.', why: 'In prewriting, an idea you thought was a side road often turns out to be the center. Follow the discovery: write it down before deciding.', mistake: 'Cutting a theme because it was not in the plan, before you know whether it is the piece.', example: 'Loyalty as a kind of fear. What a town owes the families. Why nobody asks the harbor master directly.' },
   takeaway: { label: 'What the Reader Takes Away', what: 'What you want the reader to understand, feel, believe or do when they finish.', why: 'A piece is for the reader. Naming what they leave with keeps you writing to them, not to yourself.', mistake: 'Leaving it as "think about it." Say what you hope they will think, or do.', example: 'Ask your commissioner who decided the 2012 log stays closed.' },
   terms: { label: 'Terms I Am Defining', what: 'The words the piece leans on, with what you mean by each.', why: 'Readers bring their own meanings. If the piece turns on a word, decide what it means before someone else decides for you.', mistake: 'Borrowing someone else\'s definition without testing it against your own experience.', example: 'Closed: the commission stopped asking. Settled: someone found the answer.' },
 };
@@ -149,6 +151,8 @@ export const THESIS_TESTS = [
   'Who loses if you are right?',
   'Is this always true, or true only in some cases? Which cases?',
   'What do you know, and what do you only suspect?',
+  'Is the trouble the goal itself, or the way you have been going about it?',
+  'Could the opposite be true, given more time, or under different conditions?',
 ];
 
 export const PURPOSE_NAMES: [string, string][] = [['explore', 'Explore an Idea'], ['inform', 'Inform or Educate'], ['persuade', 'Persuade'], ['entertain', 'Entertain'], ['reflect', 'Encourage Reflection'], ['connect', 'Connect With My Readers'], ['act', 'Inspire Action']];
@@ -163,4 +167,35 @@ export const STAGES: Stage[] = [
   { key: 'revising', name: 'Revising', what: 'Looking again at the thinking: clarity, coherence, depth, originality, and what it does to the reader.', program: 'Does It Hold Together? checks the piece against what you planned.', questions: q('rv', 'Clarity: where would a reader have to read a sentence twice?', 'Coherence: does each part lead to the next, or just sit beside it?', 'Depth: where did you stop at the first answer?', 'Originality: what here could only you have written?', 'Reader impact: read only the last paragraph. Does it leave the reader where you meant to?') },
   { key: 'editing', name: 'Editing', what: 'The sentences: word choice, rhythm, grammar. The thinking is settled now.', program: 'Self-Editing, in the Editor\'s Desk, counts adverbs, watch words, weak verbs, repeats and long sentences.', questions: q('ed', 'Which sentence is trying to do two jobs?', 'Where did you stumble reading it aloud? Read It Back will read it to you.') },
   { key: 'proofreading', name: 'Proofreading', what: 'The last look before it goes out: spelling, names, links, numbers, the headline and the dek.', program: 'The Fact-Check List comes back in full, with a last checklist. When it runs, record where in Where It Stands.', questions: [] },
+];
+
+// ----- Ask a Deeper Question: teaching the writer to form her own questions, not only to answer them.
+// The difference between a tool that helps someone produce better writing and one that helps someone become a better writer.
+
+export const TECHNIQUES: { key: string; name: string; pattern: string; why: string; example: string }[] = [
+  { key: 'assumption', name: 'Challenge an Assumption', pattern: 'What am I accepting as true without examining it?', why: 'Most stuck thinking rests on something nobody checked.', example: 'Am I assuming the commission closed the inquiry to protect someone?' },
+  { key: 'contradiction', name: 'Examine a Contradiction', pattern: 'How can both ___ and ___ be true?', why: 'Two things you believe that pull against each other are where the interesting piece lives.', example: 'How can the town both want the truth and want the matter closed?' },
+  { key: 'distinction', name: 'Establish a Distinction', pattern: 'What separates ___ from ___?', why: 'It moves you past good or bad. Something can be both, and the question is what tells them apart.', example: 'What separates loyalty that holds a town together from loyalty that keeps it from the truth?' },
+  { key: 'threshold', name: 'Examine a Threshold', pattern: 'At what point does ___ become ___?', why: 'Most things are not wrong; they become wrong past a line. Find the line.', example: 'At what point does keeping watch become hiding?' },
+  { key: 'motivation', name: 'Investigate Motivation', pattern: 'What is really driving ___?', why: 'The same behavior can come from very different reasons, and the reason changes what the piece says.', example: 'What is really driving the commission to keep the log closed?' },
+  { key: 'reverse', name: 'Reverse the Perspective', pattern: 'Under what circumstances would the opposite be true?', why: 'It tests your position from the other side before a reader does.', example: 'When would keeping the log closed be the kinder choice?' },
+  { key: 'consequence', name: 'Examine Consequences', pattern: 'If ___ is true, what else must I consider?', why: 'A claim carries other claims with it. Following them shows how far your thinking reaches.', example: 'If the log is opened, what does the town owe the families?' },
+];
+
+/** How a deeper question is built, step by step, from what you already said. */
+export const BUILD_STEPS: { name: string; what: string; example: string }[] = [
+  { name: 'Identify the Assertion', what: 'What did you say is true?', example: 'The harbor should open the 2012 log.' },
+  { name: 'Identify the Motivation', what: 'What drives the behavior you are writing about?', example: 'The commission keeps it closed out of loyalty to each other.' },
+  { name: 'Examine the Assumption', what: 'What is generally believed about that motivation?', example: 'Loyalty is a good thing. We admire it.' },
+  { name: 'Recognize the Contradiction', what: 'Where does something usually good lead somewhere bad, or the reverse?', example: 'The same loyalty that holds the town together keeps it from the truth.' },
+  { name: 'Investigate the Distinction', what: 'Instead of asking whether it is good or bad, ask what separates its good form from its harmful one.', example: 'What separates loyalty that holds a town together from loyalty that keeps it from the truth?' },
+];
+
+/** From the surface to the depths: each question builds on the one before. */
+export const LADDER: [string, string][] = [
+  ['Observation', 'Why does the commission keep the log closed?'],
+  ['Motivation', 'What are they afraid of losing if they open it?'],
+  ['Assumption', 'Is loyalty always admirable?'],
+  ['Contradiction', 'Can a virtue become a liability?'],
+  ['Discernment', 'What separates loyalty that holds a town together from loyalty that keeps it from the truth?'],
 ];

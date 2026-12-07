@@ -3,7 +3,7 @@ import { api } from './api';
 import type { Ctx } from './App';
 import { Pages } from './Pages';
 import { V } from './vocab';
-import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, THINK_FIELDS, THESIS_TESTS, STAGES, KIND_WRITING, DRIVES, DRIVE_FIELDS, PURPOSE_NAMES, kindWriting, type Drive, type Teaching } from './pressTeach';
+import { CHAPTER_FIELDS, ISSUE_FIELDS, PIECE_FIELDS, SHAPES, MEDIA_FIELDS, THINK_FIELDS, THESIS_TESTS, STAGES, KIND_WRITING, DRIVES, DRIVE_FIELDS, PURPOSE_NAMES, kindWriting, TECHNIQUES, BUILD_STEPS, LADDER, type Drive, type Teaching } from './pressTeach';
 
 // Nonfiction and publications: the article card beside a piece, the chapter card beside a nonfiction chapter,
 // the Editorial Calendar, The Back of the Book, and the book proposal. Everything saves when you click away.
@@ -179,6 +179,9 @@ export function ArticlePanel({ ctx, sceneId, chapterId, words, onOpenScene, onRe
                 blank={() => ({ id: uid(), word: '', means: '' })} onSave={(rows) => void saveThink({ terms: rows })}
                 cols={[{ key: 'word', label: 'The Word' }, { key: 'means', label: 'What I Mean by It', kind: 'area' }]} />
             </>)}
+            <Field label={T.keep!.label} value={val('keep')} area t={T.keep} placeholder="One per line, as they came" onSave={(v) => void saveThink({ keep: v })} />
+            <Field label={T.coming!.label} value={val('coming')} area t={T.coming} placeholder="One per line" onSave={(v) => void saveThink({ coming: v })} />
+            <DeeperQuestions questions={p.questions} heart={kw.heart} onSave={(questions) => void save({ questions })} onUse={(q) => void saveThink({ thesis: q })} />
             <Field label={T.takeaway!.label} value={val('takeaway')} area t={T.takeaway} onSave={(v) => void saveThink({ takeaway: v })} />
           </>
         ) },
@@ -632,5 +635,51 @@ function Outline({ outline, shape, onSave }: { outline: { id: string; move: stri
       </ol>
       {outline.length > 0 && <button className="btn small" onClick={() => onSave([...outline, { id: uid(), move: '', note: '' }])}>Add a Move</button>}
     </>
+  );
+}
+
+/** Ask a Deeper Question: she forms her own questions with a thinking technique, and keeps them. The program teaches the
+ *  technique and offers its pattern; the question is hers. */
+function DeeperQuestions({ questions, heart, onSave, onUse }: { questions: { id: string; technique: string; q: string }[]; heart: string; onSave: (q: { id: string; technique: string; q: string }[]) => void; onUse: (q: string) => void }) {
+  const [pick, setPick] = useState('');
+  const t = TECHNIQUES.find((x) => x.key === pick);
+  const set = (i: number, patch: any) => onSave(questions.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <section className="press-deeper" aria-label="Ask a Deeper Question">
+      <h3>Ask a Deeper Question</h3>
+      <p className="small muted">Learning to ask the question matters as much as answering it. Choose a way of thinking, start from its pattern, and make the question your own. A deeper question rarely arrives from nowhere: each one builds on what you already said.</p>
+      <details className="press-teach">
+        <summary>How a Deeper Question Is Built</summary>
+        <ol className="press-build">{BUILD_STEPS.map((b) => <li key={b.name}><strong>{b.name}.</strong> {b.what} <span className="press-eg">{b.example}</span></li>)}</ol>
+        <p className="small"><strong>From the surface to the depths.</strong> The same subject, each question building on the one before:</p>
+        <ol className="press-build">{LADDER.map(([level, q]) => <li key={level}><strong>{level}:</strong> <span className="press-eg">{q}</span></li>)}</ol>
+        <p className="small"><strong>The common mistake</strong> is asking whether something is good or bad. Establishing a distinction and examining a threshold move past that: something can be both, and the question is what tells them apart, or where one becomes the other.</p>
+      </details>
+      <div className="press-techniques" role="radiogroup" aria-label="Ways of Thinking">
+        {TECHNIQUES.map((x) => <button key={x.key} type="button" role="radio" aria-checked={pick === x.key} className="press-technique" onClick={() => setPick(pick === x.key ? '' : x.key)}>{x.name}</button>)}
+      </div>
+      {t && (
+        <div className="press-technique-teach">
+          <p className="small"><strong>{t.pattern}</strong> {t.why}</p>
+          <p className="small press-eg"><strong>Example.</strong> {t.example}</p>
+          <button className="btn small" onClick={() => { onSave([...questions, { id: uid(), technique: t.key, q: t.pattern }]); setPick(''); }}>Start a Question From This Pattern</button>
+        </div>
+      )}
+      {questions.length > 0 && (
+        <ol className="press-myqs">
+          {questions.map((x, i) => (
+            <li key={x.id}>
+              <span className="small faint">{TECHNIQUES.find((y) => y.key === x.technique)?.name ?? 'My Own'}</span>
+              <textarea rows={3} aria-label={`My Question ${i + 1}`} defaultValue={x.q} key={`${x.id}-${x.q}`} onBlur={(e) => { if (e.target.value !== x.q) set(i, { q: e.target.value }); }} />
+              <div className="row small">
+                <button className="btn link small" onClick={() => onUse(x.q)}>Make It {heart}</button>
+                <button className="btn link small" onClick={() => onSave(questions.filter((_, j) => j !== i))}>Remove</button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <button className="btn link small" onClick={() => onSave([...questions, { id: uid(), technique: '', q: '' }])}>Write a Question of My Own</button>
+    </section>
   );
 }

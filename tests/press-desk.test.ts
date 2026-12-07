@@ -121,6 +121,11 @@ describe("the writer's side of a piece", () => {
     press.setPiece(sc, { stage: 'drafting', outline: [{ move: 'The Opening', note: 'At the inquest' }] } as any);
     expect(press.piece(sc)).toMatchObject({ stage: 'drafting', outline: [{ move: 'The Opening', note: 'At the inquest' }] });
     expect(press.setPiece(sc, { stage: 'nonsense' } as any).stage).toBe('prewriting');
+    press.setPiece(sc, { questions: [{ technique: 'distinction', q: 'What separates loyalty that holds a town together from loyalty that keeps it from the truth?' }], thinking: { keep: 'Closed is a word people use when they are afraid.' } } as any);
+    const k = press.piece(sc);
+    expect(k.questions[0]).toMatchObject({ technique: 'distinction' });
+    expect(k.thinking.keep).toBe('Closed is a word people use when they are afraid.');
+    expect(k.thinking.thesis).toBe('A harbor that will not ask what went wrong will keep losing boats.');
     expect(press.calendar(pid).issues[0]!.pieces[0]).toMatchObject({ stage: 'prewriting', stageName: 'Prewriting and Discovery' });
   });
 });

@@ -256,6 +256,8 @@ function Arguing({ data }: { data: any }) {
     {rows.length === 0 ? <p className="small muted">Nothing written yet. Thinking It Through, on this piece's Article Card, holds its heart and what the reader takes away.</p> : (
       <dl className="remind-facts">{rows.map(([k, l]) => <Fragment key={k}><dt>{l}</dt><dd>{t[k]}</dd></Fragment>)}</dl>
     )}
+    {data.questions?.some((x: any) => x.q?.trim()) && (<><Label>My Questions</Label><ul className="remind-bullets">{data.questions.filter((x: any) => x.q?.trim()).map((x: any) => <li key={x.id}>{x.q}</li>)}</ul></>)}
+    {(t.keep ?? '').trim() && (<><Label>Lines I Want to Keep</Label><ul className="remind-bullets">{String(t.keep).split('\n').filter((x: string) => x.trim()).map((x: string, i: number) => <li key={i}>{x}</li>)}</ul></>)}
     {t.terms?.length > 0 && (<><Label>Terms I Am Defining</Label><ul className="remind-bullets">{t.terms.map((x: any) => <li key={x.id}><b>{x.word}</b>{x.means ? `: ${x.means}` : ''}</li>)}</ul></>)}
     {data.outline?.length > 0 && (<><Label>The Outline</Label><ol className="remind-bullets">{data.outline.map((o: any) => <li key={o.id}><b>{o.move}</b>{o.note ? `: ${o.note}` : ''}</li>)}</ol></>)}
   </>);

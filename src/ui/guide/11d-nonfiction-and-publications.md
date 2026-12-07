@@ -135,7 +135,23 @@ Then the fields that fit what drives it:
 - A story or subject: **Why Now** and **What I Need to Find Out**.
 - The relationship: **What I Can Give Them** and **The Invitation**.
 
+Every kind also keeps **Lines I Want to Keep** (sentences that came out while you were thinking and felt true, kept as they came, unpolished) and **What Else Is Coming Up** (themes that showed up along the way). In prewriting, an idea you thought was a side road often turns out to be the center; write it down before you decide.
+
 **The common mistake** is deciding the heart too early, or forcing every piece into an argument. A column can end on a better question; an informational piece does not need a position to defend.
+
+### The Article Card: Ask a Deeper Question
+
+**What it is.** On Thinking It Through, a way to learn to form your own questions, not only answer the program's. Learning to ask the question matters as much as answering it: it is the difference between a tool that helps you produce better writing and one that helps you become a better writer.
+
+**How a Deeper Question Is Built** folds out the five steps: identify the assertion (what you said is true), identify the motivation (what drives the behavior), examine the assumption (what is generally believed about it), recognize the contradiction (where something usually good leads somewhere bad), and investigate the distinction (instead of asking whether it is good or bad, ask what separates its good form from its harmful one). Beside it, the same subject from the surface to the depths: observation, motivation, assumption, contradiction, discernment, each question building on the one before.
+
+Then seven ways of thinking, each a button: **Challenge an Assumption** (*What am I accepting as true without examining it?*), **Examine a Contradiction** (*How can both ___ and ___ be true?*), **Establish a Distinction** (*What separates ___ from ___?*), **Examine a Threshold** (*At what point does ___ become ___?*), **Investigate Motivation** (*What is really driving ___?*), **Reverse the Perspective** (*Under what circumstances would the opposite be true?*) and **Examine Consequences** (*If ___ is true, what else must I consider?*). Choose one to see why it works and an example, then **Start a Question From This Pattern** and make it your own. **Write a Question of My Own** starts a blank one. Each question you keep can become the heart of the piece (**Make It** with the heart's name).
+
+**Why it works.** A deeper question rarely arrives from nowhere. Each one builds on what you already said, so you never have to conjure a brilliant question out of thin air.
+
+**The common mistake** is asking whether something is good or bad. Establishing a distinction and examining a threshold move past that: something can be both, and the question is what tells them apart, or where one becomes the other.
+
+**Example.** For *The Packet*: the assertion, *the harbor should open the 2012 log*; the motivation, *loyalty among the commissioners*; the assumption, *loyalty is a good thing*; the contradiction, *the same loyalty that holds the town together keeps it from the truth*; the distinction, *What separates loyalty that holds a town together from loyalty that keeps it from the truth?*
 
 ### The Article Card: The Outline
 
@@ -145,7 +161,7 @@ The moves of your kind of piece, in order, each with a line for what goes there.
 
 While you revise, edit and proofread: what you planned, set against what is there, for your kind of piece. The heart written down; the objection answered (a position), the experiences and where you arrived (a question), sources behind what you tell the reader (a need or a subject), one thing of value and one invitation (a letter); the takeaway; a line for every move; a headline and dek that make the same promise; the length against the assignment; and, when proofreading, every fact, quote and link checked. Each is marked filled in ink or open in pencil. A blank is a question to ask yourself, not a mark against you.
 
-**Remind Me** beside a piece asks **What Is This Piece For?**: its kind, its heart, what the reader takes away, your terms and your outline, while you write.<!--ai--> With the Sounding Board on, Ask About This Piece knows your kind of piece, your stage and your thinking, and coaches one question at a time, without supplying your conclusions or your sentences; while you draft, it does not critique.<!--/ai-->
+**Remind Me** beside a piece asks **What Is This Piece For?**: its kind, its heart, what the reader takes away, your own questions, the lines you want to keep, your terms and your outline, while you write.<!--ai--> With the Sounding Board on, Ask About This Piece knows your kind of piece, your stage and your thinking, and coaches one question at a time, without supplying your conclusions or your sentences; while you draft, it does not critique. It teaches the craft of thinking along with the craft of writing: now and then it asks you to form the next question yourself, then looks at your question with you.<!--/ai-->
 
 ### The Article Card: The Piece
 

@@ -2037,3 +2037,13 @@ mark.search-mark { background: color-mix(in srgb, var(--jewel-gold) 30%, transpa
 .press-holds li { display: flex; gap: 0.6rem; align-items: baseline; }
 .press-hold-mark { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid var(--pencil, var(--muted)); transform: translateY(0.05rem); }
 .press-holds li[data-ok] .press-hold-mark { background: var(--st-decided, var(--ink)); border-color: var(--st-decided, var(--ink)); }
+/* Ask a Deeper Question */
+.press-deeper { margin: 1.25rem 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.press-build { padding-left: 1.2rem; display: grid; gap: 0.35rem; margin: 0.4rem 0 0.6rem; }
+.press-techniques { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.press-technique { font: inherit; font-size: 0.8125rem; padding: 0.3rem 0.65rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.press-technique[aria-checked="true"] { background: var(--struct); border-color: var(--struct); color: var(--page); }
+.press-technique:focus-visible { outline: 2px solid var(--struct); outline-offset: 2px; }
+.press-technique-teach { border-left: 3px solid var(--struct); padding: 0.2rem 0 0.4rem 0.8rem; margin: 0 0 0.6rem; }
+.press-myqs { padding-left: 1.3rem; display: grid; gap: 0.7rem; margin: 0.6rem 0; }
+.press-myqs textarea { width: 100%; font-family: var(--book); margin-top: 0.2rem; }

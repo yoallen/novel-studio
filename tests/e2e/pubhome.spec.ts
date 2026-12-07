@@ -134,6 +134,18 @@ test("a piece's writer: what kind of piece, Thinking It Through by kind, the sta
   await card.getByLabel('The Question I Am Exploring').fill('Why does everyone say the matter is closed?');
   await expect(card.getByLabel('Experiences and Observations')).toBeVisible();
   await expect(card.getByLabel('The Best Objection')).toHaveCount(0);
+  // Ask a Deeper Question: choose a way of thinking, start from its pattern, make it hers, and use it as the heart.
+  await card.getByRole('radio', { name: 'Establish a Distinction' }).click();
+  await expect(card).toContainText('What separates ___ from ___?');
+  await card.getByRole('button', { name: 'Start a Question From This Pattern' }).click();
+  await card.getByLabel('My Question 1').fill('What separates loyalty that holds a town together from loyalty that keeps it from the truth?');
+  await card.getByLabel('My Question 1').blur();
+  await expect(card.getByLabel('My Question 1')).toHaveValue(/^What separates loyalty/);
+  if (SHOT) { await card.getByLabel('My Question 1').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOT}/piece-deeper.png` }); }
+  await card.getByRole('button', { name: 'Make It The Question I Am Exploring' }).click();
+  await expect(card.getByLabel('The Question I Am Exploring')).toHaveValue('What separates loyalty that holds a town together from loyalty that keeps it from the truth?');
+  await card.getByLabel('The Question I Am Exploring').fill('Why does everyone say the matter is closed?');
+  await card.getByLabel('The Question I Am Exploring').blur();
   await card.getByLabel('What the Reader Takes Away').fill('Closed is a word people use when they are still afraid of the answer.');
   await card.getByLabel('What the Reader Takes Away').blur();
   if (SHOT) await page.screenshot({ path: `${SHOT}/piece-thinking-column.png` });
